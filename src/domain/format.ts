@@ -1,0 +1,59 @@
+import type { ServerId } from "./types";
+
+export const SERVER_LABEL: Record<ServerId, string> = {
+  TW2: "台服",
+  KR: "韓服",
+  NA1: "美服",
+};
+
+export const SERVER_CODE: Record<ServerId, string> = {
+  TW2: "TW2",
+  KR: "KR",
+  NA1: "NA1",
+};
+
+export function formatPercent(rate: number): string {
+  return `${(rate * 100).toFixed(1)}%`;
+}
+
+export function formatScore(score: number): string {
+  return score.toFixed(1);
+}
+
+export function formatPlace(place: number): string {
+  return place.toFixed(2);
+}
+
+export function formatInt(value: number): string {
+  return new Intl.NumberFormat("zh-Hant-HK").format(value);
+}
+
+export function formatPoints(gap: number): string {
+  return `${(gap * 100).toFixed(1)} 個百分點`;
+}
+
+export function formatUpdated(iso: string): string {
+  const text = new Intl.DateTimeFormat("zh-Hant-HK", {
+    timeZone: "Asia/Hong_Kong",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(new Date(iso));
+  return `${text}（香港時間）`;
+}
+
+export function formatCutoff(iso: string): string {
+  const text = new Intl.DateTimeFormat("zh-Hant-HK", {
+    timeZone: "Asia/Hong_Kong",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(new Date(iso));
+  return `${text}（香港時間）`;
+}

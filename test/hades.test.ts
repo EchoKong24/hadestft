@@ -1,0 +1,437 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { activeTraits, UNITS } from "../src/domain/catalog";
+import { clusterBoard, pickCarry } from "../src/domain/cluster";
+import { LOW_SAMPLE_BELOW } from "../src/domain/score";
+import {
+  compositeScore,
+  equalWeight,
+  patternFrom,
+  pickRate,
+  serverCallouts,
+  serverWinRate,
+  shrinkScore,
+  tierForRank,
+} from "../src/domain/score";
+import type { ServerId, ServerStats } from "../src/domain/types";
+import { buildView, rawTier } from "../src/domain/view";
+import { buildSampleDataset } from "../pipeline/sample";
+import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
+import { compMatches, relatedComps } from "../src/domain/search";
+import { formatHash, parseHash } from "../src/state";
+import {
+  CatalogMissingError,
+  RiotAuthError,
+  aggregateBoards,
+  boardsFromMatch,
+  catalogFromCdragon,
+  createRiotClient,
+  inPatchWindow,
+  takeNew,
+  type GameCatalog,
+} from "../pipeline/riot";
+
+const dataset = buildSampleDataset();
+const all = buildView(dataset, "all");
+
+function byId(id: string) {
+  const comp = all.ranked.find((item) => item.comp.id === id);
+  assert.ok(comp, id);
+  return comp;
+}
+
+test("composite uses the published weights", () => {
+  assert.equal(compositeScore(0.5, 0.125), 45);
+  assert.ok(Math.abs(compositeScore(0.6, 0.2) - 60) < 1e-9);
+});
+
+test("server rates are equal-weighted, not pooled by games", () => {
+  const servers = {
+    TW2: { games: 10, wins: 10, top4: 10, placementSum: 10, uniquePlayers: 1 },
+    KR: { games: 1000, wins: 0, top4: 0, placementSum: 8000, uniquePlayers: 1 },
+    NA1: { games: 10, wins: 5, top4: 5, placementSum: 40, uniquePlayers: 1 },
+  } satisfies Record<ServerId, ServerStats>;
+  assert.equal(equalWeight(servers, serverWinRate), 0.5);
+  const pooled = 15 / 1020;
+  assert.notEqual(equalWeight(servers, serverWinRate), pooled);
+});
+
+test("every sample comp has recommended item sets for three roles", () => {
+  for (const comp of dataset.comps) {
+    for (const role of ["主C", "主坦", "副C"] as const) {
+      const sets = comp.itemSets.filter((itemSet) => itemSet.role === role);
+      assert.ok(sets.length >= 1, `${comp.id} ${role}`);
+    }
+    for (const itemSet of comp.itemSets) {
+      assert.equal(itemSet.items.length, 3, comp.id);
+      assert.ok(itemSet.wins <= itemSet.games && itemSet.games > 0, comp.id);
+      assert.ok(comp.board.some((unit) => unit.id === itemSet.unitId), `${comp.id} ${itemSet.unitId}`);
+      assert.ok(itemSet.items.every((item) => item.icon.startsWith("items/DA_")), itemSet.items[0]?.name);
+    }
+    if (comp.id === "spark-jinx") {
+      assert.equal(comp.itemSets.filter((itemSet) => itemSet.role === "主C").length, 2);
+      assert.ok(comp.itemSets.some((itemSet) => itemSet.games < LOW_SAMPLE_BELOW));
+      assert.ok(comp.itemSets.filter((itemSet) => itemSet.role === "主C").every((itemSet) => itemSet.unitId === "jinx"));
+    }
+  }
+});
+
+test("shrink pulls a tiny sample harder than a large one", () => {
+  const tiny = shrinkScore(80, 28, 55);
+  const large = shrinkScore(80, 800, 55);
+  assert.ok(tiny < large);
+  assert.ok(tiny > 55);
+  assert.ok(large > 78);
+});
+
+test("sample data is labeled and internally consistent", () => {
+  assert.equal(dataset.meta.isSample, true);
+  assert.match(dataset.meta.disclaimer, /示範數據/);
+  assert.equal(dataset.meta.servers.join(","), "TW2,KR,NA1");
+  assert.equal(dataset.meta.patch.gameVersionUnchanged, true);
+  assert.ok(dataset.meta.patch.balanceCutoff);
+  for (const comp of dataset.comps) {
+    for (const server of dataset.meta.servers) {
+      const stats = comp.servers[server];
+      assert.ok(stats.wins <= stats.top4 && stats.top4 <= stats.games, comp.id);
+      assert.ok(stats.uniquePlayers <= stats.games, comp.id);
+      const average = stats.placementSum / stats.games;
+      assert.ok(average >= 1 && average <= 8, `${comp.id} ${server}`);
+    }
+    assert.equal(
+      comp.augments.pattern,
+      patternFrom(comp.augments.entries.map((entry) => entry.category)),
+      comp.id,
+    );
+    assert.match(comp.signature.icon, comp.signature.type === "trait" ? /^traits\// : /^augments\//);
+    assert.match(comp.carry.icon ?? "", /^champions\/DA_/);
+    const cells = new Set<string>();
+    for (const unit of comp.board) {
+      assert.equal(typeof unit.row, "number", comp.id);
+      assert.equal(typeof unit.col, "number", comp.id);
+      assert.ok((unit.row ?? -1) >= 0 && (unit.row ?? 9) <= 3);
+      assert.ok((unit.col ?? -1) >= 0 && (unit.col ?? 9) <= 6);
+      const cell = `${unit.row}:${unit.col}`;
+      assert.equal(cells.has(cell), false, `${comp.id} ${cell}`);
+      cells.add(cell);
+    }
+    const early = comp.transitions.find((transition) => transition.stage === "前期");
+    assert.ok(early, comp.id);
+    for (const unit of early.units) assert.ok(unit.cost <= 3, `${comp.id} ${unit.name}`);
+    assert.ok(activeTraits(early.units.map((unit) => ({ id: unit.id, stars: unit.stars }))).length >= 1);
+    if (comp.signature.type === "trait") {
+      const low = Object.values(UNITS).filter(
+        (unit) => unit.traits.includes(comp.signature.id) && unit.cost <= 2,
+      );
+      if (low.length > 0) {
+        const present = low.filter((unit) => early.units.some((placed) => placed.id === unit.id));
+        assert.ok(present.length >= Math.min(2, low.length), comp.id);
+      }
+    }
+  }
+});
+
+test("tiers are relative and the lucky sample is kept out of S", () => {
+  for (const tier of ["S", "A", "B", "C"] as const) {
+    assert.ok(all.tiers[tier].length > 0, tier);
+  }
+  const seraphine = byId("indie-seraphine");
+  assert.equal(seraphine.lowSample, true);
+  assert.equal(rawTier(dataset, "indie-seraphine", "all"), "S");
+  assert.notEqual(seraphine.tier, "S");
+  assert.equal(buildView(dataset, "loose").ranked.some((comp) => comp.comp.id === "indie-seraphine"), false);
+  assert.equal(all.ranked.some((comp) => comp.comp.id === "mariachi-nidalee"), false);
+  assert.ok(buildView(dataset, "strict").ranked.length < all.ranked.length);
+  assert.equal(tierForRank(0, 15), "S");
+  assert.equal(tierForRank(14, 15), "C");
+});
+
+test("two Jinx lines differ by trait versus exclusive augment", () => {
+  const spark = byId("spark-jinx");
+  const encore = byId("encore-jinx");
+  assert.equal(spark.comp.carry.id, encore.comp.carry.id);
+  assert.equal(spark.comp.signature.type, "trait");
+  assert.equal(encore.comp.signature.type, "augment");
+  assert.equal(encore.comp.signature.exclusive, true);
+  assert.notEqual(spark.comp.clusterKey, encore.comp.clusterKey);
+});
+
+test("server callouts need an 8 point gap and enough games on both sides", () => {
+  assert.equal(byId("spark-jinx").callout.labeled?.server, "KR");
+  assert.equal(byId("pentakill-kayle").callout.labeled?.server, "TW2");
+  assert.equal(byId("truedmg-yasuo").callout.labeled, null);
+  assert.equal(byId("beach-syndra").callout.labeled, null);
+  assert.ok((byId("beach-syndra").callout.suppressed?.gap ?? 0) > 0.08);
+  const direct = serverCallouts({
+    TW2: { games: 100, wins: 10, top4: 50, placementSum: 400, uniquePlayers: 10 },
+    KR: { games: 100, wins: 10, top4: 57, placementSum: 400, uniquePlayers: 10 },
+    NA1: { games: 100, wins: 10, top4: 52, placementSum: 400, uniquePlayers: 10 },
+  });
+  assert.equal(direct.labeled, null);
+});
+
+test("steal section is low pick, high score, and at least 50 games", () => {
+  const ids = all.steal.map((comp) => comp.comp.id).sort();
+  assert.deepEqual(ids, ["edm-vi", "rb-mel"]);
+  for (const comp of all.steal) {
+    assert.ok(comp.pickRate < 0.01);
+    assert.ok(comp.games >= 50);
+    assert.ok(comp.uniquePlayers > 0);
+  }
+  assert.equal(buildView(dataset, "strict").steal.some((comp) => comp.comp.id === "edm-vi"), false);
+  assert.equal(buildView(dataset, "steady").steal.some((comp) => comp.comp.id === "rb-mel"), true);
+});
+
+test("pick rate is the equal-weight of per-server rates", () => {
+  const comp = dataset.comps.find((item) => item.id === "edm-vi");
+  assert.ok(comp);
+  const manual =
+    (comp.servers.TW2.games / 8400 + comp.servers.KR.games / 10200 + comp.servers.NA1.games / 7200) / 3;
+  assert.equal(pickRate(comp.servers, dataset.meta.observedGames), manual);
+  assert.ok(manual < 0.01);
+});
+
+test("clustering keeps flex units together and splits an exclusive augment", () => {
+  const jinx = (items: number, extra: { id: string; cost: number; traitIds: string[] }[]) =>
+    clusterBoard({
+      units: [
+        { id: "jinx", cost: 4, stars: 2, itemCount: items, traitIds: ["ionic", "hitmaker"] },
+        { id: "elise", cost: 1, stars: 2, itemCount: 0, traitIds: ["ionic"] },
+        ...extra.map((unit) => ({ ...unit, stars: 2, itemCount: 0 })),
+      ],
+      traitsActive: [{ id: "ionic", kind: "band", unique: false, tier: 1, unitCount: 3 }],
+      augments: [],
+    });
+  const a = jinx(3, [{ id: "sett", cost: 1, traitIds: ["heart"] }]);
+  const b = jinx(3, [{ id: "lulu", cost: 2, traitIds: ["hyper"] }]);
+  assert.equal(a.key, b.key);
+  const exclusive = clusterBoard({
+    units: [{ id: "jinx", cost: 4, stars: 2, itemCount: 3, traitIds: ["ionic", "hitmaker"] }],
+    traitsActive: [{ id: "ionic", kind: "band", unique: false, tier: 2, unitCount: 5 }],
+    augments: [{ id: "pow-encore", exclusiveTo: "jinx" }],
+  });
+  assert.equal(exclusive.signature.type, "augment");
+  assert.notEqual(exclusive.key, a.key);
+  const carry = pickCarry([
+    { id: "vi", cost: 5, stars: 1, itemCount: 0, traitIds: ["edm"] },
+    { id: "jinx", cost: 4, stars: 2, itemCount: 3, traitIds: ["ionic"] },
+  ]);
+  assert.equal(carry.id, "jinx");
+});
+
+test("b-patch cutoff ignores game_version and drops earlier matches", () => {
+  const patch = { balanceCutoff: "2026-12-02T10:00:00.000Z", windowEnd: null };
+  assert.equal(inPatchWindow(Date.parse("2026-12-02T09:59:00.000Z"), patch), false);
+  assert.equal(inPatchWindow(Date.parse("2026-12-02T10:00:00.000Z"), patch), true);
+  const catalog: GameCatalog = {
+    setId: "test",
+    units: {
+      TFT_Jinx: { id: "TFT_Jinx", name: "吉茵珂絲", cost: 4, traits: ["ionic"], icon: null },
+    },
+    traits: {
+      ionic: { id: "ionic", name: "離子火花", breakpoints: [3], unique: false, kind: "band" },
+    },
+    exclusiveAugments: {},
+  };
+  const match = {
+    info: {
+      game_datetime: Date.parse("2026-12-02T12:00:00.000Z"),
+      queue_id: 1100,
+      participants: [
+        {
+          puuid: "diamond",
+          placement: 1,
+          augments: [],
+          traits: [{ name: "ionic", num_units: 3, tier_current: 1 }],
+          units: [{ character_id: "TFT_Jinx", itemNames: ["a", "b", "c"], tier: 2 }],
+        },
+        {
+          puuid: "gold",
+          placement: 8,
+          units: [{ character_id: "TFT_Jinx", itemNames: ["a", "b", "c"], tier: 2 }],
+        },
+      ],
+    },
+  };
+  const counted = boardsFromMatch(match, "TW2", new Set(["diamond"]), catalog, patch);
+  assert.equal(counted.length, 1);
+  assert.equal(counted[0]?.placement, 1);
+  assert.equal(
+    boardsFromMatch(
+      { info: { ...match.info, game_datetime: Date.parse("2026-12-01T00:00:00.000Z") } },
+      "TW2",
+      new Set(["diamond"]),
+      catalog,
+      patch,
+    ).length,
+    0,
+  );
+  assert.equal(boardsFromMatch({ info: { ...match.info, queue_id: 1090 } }, "KR", new Set(["diamond"]), catalog, patch).length, 0);
+  const totals = aggregateBoards(counted);
+  assert.equal(totals.get(counted[0]!.clusterKey)?.servers.TW2.wins, 1);
+  assert.equal(totals.get(counted[0]!.clusterKey)?.servers.TW2.uniquePlayers, 1);
+});
+
+test("remote catalog refuses a missing set and reads breakpoints", () => {
+  assert.throws(
+    () => catalogFromCdragon({ setData: [{ mutator: "TFTSet16", champions: [], traits: [] }] }, "TFTSet19"),
+    CatalogMissingError,
+  );
+  const catalog = catalogFromCdragon(
+    {
+      setData: [
+        {
+          mutator: "TFTSet19",
+          champions: [
+            { apiName: "TFT19_Jinx", name: "吉茵珂絲", cost: 4, traits: ["離子火花"] },
+            { apiName: "TFT19_Only", name: "獨奏", cost: 5, traits: ["獨立"] },
+          ],
+          traits: [
+            { apiName: "ionic", name: "離子火花", effects: [{ minUnits: 3 }, { minUnits: 5 }] },
+            { apiName: "indie", name: "獨立", effects: [{ minUnits: 1 }] },
+          ],
+        },
+      ],
+    },
+    "TFTSet19",
+  );
+  assert.deepEqual(catalog.traits.ionic?.breakpoints, [3, 5]);
+  assert.equal(catalog.traits.indie?.unique, true);
+  assert.equal(catalog.units.TFT19_Jinx?.traits[0], "ionic");
+});
+
+test("a rejected key fails before any dataset write", async () => {
+  const client = createRiotClient("not-a-real-key", async () => new Response("no", { status: 401 }));
+  await assert.rejects(() => client.getJson("https://example.invalid/tft"), RiotAuthError);
+});
+
+test("match ids are not fetched twice", () => {
+  const seen = new Set<string>();
+  assert.equal(takeNew(seen, "KR_1"), true);
+  assert.equal(takeNew(seen, "KR_1"), false);
+});
+
+test("generate without a key keeps the existing json", () => {
+  const tsx = "node_modules/.bin/tsx";
+  const wrote = spawnSync(tsx, ["pipeline/generate.ts", "--sample"], { encoding: "utf8" });
+  assert.equal(wrote.status, 0, wrote.stderr);
+  const before = readFileSync("public/data/comps.json", "utf8");
+  const referenceBefore = readFileSync("public/data/reference.json", "utf8");
+  const kept = spawnSync(tsx, ["pipeline/generate.ts"], {
+    encoding: "utf8",
+    env: { ...process.env, RIOT_API_KEY: "" },
+  });
+  assert.equal(kept.status, 0, kept.stderr);
+  assert.match(kept.stdout, /保留/);
+  assert.equal(readFileSync("public/data/comps.json", "utf8"), before);
+  assert.equal(readFileSync("public/data/reference.json", "utf8"), referenceBefore);
+  const parsed = JSON.parse(before) as { meta: { isSample: boolean }; comps: unknown[] };
+  assert.equal(parsed.meta.isSample, true);
+  assert.equal(parsed.comps.length, dataset.comps.length);
+});
+
+test("the data page route stays on one hash", () => {
+  assert.deepEqual(parseHash("#/data"), { name: "data", section: "champions", q: "", collab: [] });
+  assert.deepEqual(parseHash("#/data?s=true-damage"), { name: "data", section: "true-damage", q: "", collab: [] });
+  assert.deepEqual(parseHash("#/data?s=nope"), { name: "data", section: "champions", q: "", collab: [] });
+  assert.equal(formatHash({ name: "data", section: "champions" }), "#/data");
+  assert.equal(formatHash({ name: "data", section: "items" }), "#/data?s=items");
+  assert.deepEqual(parseHash("#/?f=strict"), { name: "home", filter: "strict", q: "" });
+  assert.deepEqual(parseHash("#/", "loose"), { name: "home", filter: "loose", q: "" });
+  assert.equal(formatHash({ name: "comp", id: "spark-jinx", filter: "loose" }), "#/comp/spark-jinx?f=loose");
+  const collabHash = formatHash({ name: "data", section: "collab", collab: ["塔里克", "卡蜜兒"] });
+  const collabRoute = parseHash(collabHash);
+  assert.equal(collabRoute.name, "data");
+  if (collabRoute.name === "data") {
+    assert.deepEqual(collabRoute.collab, ["塔里克", "卡蜜兒"]);
+    assert.equal(collabRoute.section, "collab");
+  }
+});
+
+test("collab lookup uses only the 40 groups and does not treat Sona as a clue", () => {
+  assert.equal(COLLAB_GROUPS.length, 40);
+  assert.equal(COLLAB_GROUPS.every((group) => group.champions.length === 5 || group.champions.length === 6), true);
+  assert.equal(COLLAB_GROUPS.some((group) => group.champions.includes(SONA_NAME)), false);
+  assert.equal(matchingGroups([]).length, 40);
+  assert.equal(matchingGroups(["索娜"]).length, 40);
+  const taric = matchingGroups(["塔里克"]);
+  assert.ok(taric.length > 1);
+  const locked = matchingGroups(["塔里克", "卡蜜兒"]);
+  assert.equal(locked.length, 1);
+  assert.equal(locked[0]?.id, 1);
+  assert.deepEqual(locked[0]?.champions, ["塔里克", "卡蜜兒", "伊澤瑞爾", "姍娜", "泰貝爾", "蒙多醫生"]);
+  const splits = distinguishingChampions(taric, ["塔里克"]);
+  assert.ok(splits.length > 0);
+  assert.equal(splits.some((item) => item.name === "塔里克" || item.name === SONA_NAME), false);
+  assert.equal(splits.every((item) => item.count < taric.length), true);
+  const traits = new Map<string, string[]>([
+    ["姍娜", ["True Damage", "金曲製造機"]],
+    ["伊澤瑞爾", ["心鋼之聲"]],
+  ]);
+  const tips = recommendTransitions(
+    locked[0]!.champions,
+    traits,
+    [
+      { id: "a", name: "甲", units: ["姍娜", "別人"], traits: ["True Damage"] },
+      { id: "b", name: "乙", units: ["沒有"], traits: ["搖滾樂"] },
+    ],
+  );
+  assert.equal(tips[0]?.id, "a");
+  assert.deepEqual(tips[0]?.sharedUnits, ["姍娜"]);
+  assert.equal(tips.some((tip) => tip.id === "b"), false);
+  assert.equal(compMatches(dataset.comps[0]!, dataset.comps[0]!.carry.name), true);
+  const related = relatedComps(
+    ["吉茵珂絲", "希瓦娜"],
+    [
+      { id: "self", name: "自己", units: ["吉茵珂絲", "希瓦娜"] },
+      { id: "other", name: "別套", units: ["吉茵珂絲", "希瓦娜", "姍娜"] },
+      { id: "weak", name: "少", units: ["吉茵珂絲"] },
+    ],
+    "self",
+  );
+  assert.deepEqual(related.map((comp) => comp.id), ["other"]);
+});
+
+test("the reference file fills DataTFT facts without inventing a missing trait", () => {
+  const data = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as {
+    source: { datatft: { version: string } };
+    champions: { id: string; name: string; cost: number; traits: string[] }[];
+    items: { id: string; name: string; recipe: string[]; effect: string | null }[];
+    traits: { id: string; name: string; breakpoints: { level: string; effect: string }[] | null }[];
+    augments: { name: string; tier: string | null; description: string }[];
+    augmentRewards: { available: boolean; sections: { title: string; groups: { rows: string[][] }[]; lists: unknown[] }[] };
+    traitRewards: { sections: { title: string; groups: unknown[]; note: string }[] };
+    trueDamageRewards: { available: boolean; currency: string; rows: string[][] };
+  };
+  assert.equal(data.source.datatft.version, "19.1");
+  const jinx = data.champions.find((row) => row.id === "DA_Jinx19");
+  assert.deepEqual(jinx?.traits, ["Ionic Spark", "金曲製造機"]);
+  const costs = new Map<number, number>();
+  for (const champion of data.champions) costs.set(champion.cost, (costs.get(champion.cost) ?? 0) + 1);
+  assert.deepEqual([...costs.entries()], [[1, 15], [2, 18], [3, 16], [4, 22], [5, 19], [7, 4]]);
+  const edge = data.items.find((row) => row.id === "DA_InfinityEdge");
+  assert.deepEqual(edge?.recipe, ["暴風之劍", "格鬥手套"]);
+  assert.match(edge?.effect ?? "", /精準/);
+  const damage = data.traits.find((row) => row.id === "DA_TrueDamage19");
+  assert.equal(damage?.breakpoints?.[0]?.level, "A面 3");
+  assert.match(damage?.breakpoints?.[0]?.effect ?? "", /閃光/);
+  assert.equal(data.traits.find((row) => row.name === "神祕樂器")?.breakpoints, null);
+  const crown = data.augments.find((row) => row.name === "金曲製造機之冠");
+  assert.equal(crown?.tier, "棱彩");
+  assert.match(crown?.description ?? "", /姍娜/);
+  assert.equal(data.trueDamageRewards.available, true);
+  assert.equal(data.trueDamageRewards.currency, "閃光");
+  assert.deepEqual(data.trueDamageRewards.rows[0], ["0", "50%", "Magnetic Remover"]);
+  assert.ok(data.trueDamageRewards.rows.some((row) => row[0] === "1000" && row[1] === "50%" && row[2].includes("聖光藍Buff")));
+  const thresholds = [...new Set(data.trueDamageRewards.rows.map((row) => row[0]))];
+  assert.deepEqual(thresholds, ["0", "30", "60", "100", "150", "225", "300", "400", "500", "600", "800", "1000"]);
+  assert.equal(data.augmentRewards.available, true);
+  assert.ok(data.augmentRewards.sections.some((section) => section.title === "特性階梯"));
+  const refresh = data.augmentRewards.sections.find((section) => section.title === "強化符文刷新機率");
+  assert.deepEqual(refresh?.groups[0]?.rows[0], ["白銀", "白銀", "黃金", "18%"]);
+  const collab = data.traitRewards.sections.find((section) => section.title === "合作");
+  assert.equal(collab?.groups.length, 0);
+  assert.match(collab?.note ?? "", /40/);
+});

@@ -1,0 +1,42 @@
+name: Update composition data
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 02:00 香港時間。開發金鑰通常撑不過一天，失敗時不會改寫資料。
+    - cron: "0 18 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - run: npm ci
+
+      - name: Refresh static JSON
+        env:
+          # 倉庫設定 → Secrets → Actions → RIOT_API_KEY
+          # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          # 可選。game_version 不變的 b-patch 用這個時間切開，例如 2026-12-02T10:00:00.000Z
+          HADES_BALANCE_CUTOFF: ${{ vars.HADES_BALANCE_CUTOFF }}
+          TFT_SET_ID: ${{ vars.TFT_SET_ID }}
+        run: npm run generate
+
+      - name: Commit dataset when it changed
+        run: |
+          git diff --quiet -- public/data/comps.json && exit 0
+          git config user.name "hades-data"
+          git config user.email "hades-data@users.noreply.github.com"
+          git add public/data/comps.json
+          git commit -m "Update composition dataset"
+          git push

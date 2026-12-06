@@ -1,0 +1,6210 @@
+{
+  "meta": {
+    "isSample": true,
+    "disclaimer": "此為示範數據，並非即時對局統計",
+    "generatedAt": "2026-12-03T10:00:00.000Z",
+    "source": "sample",
+    "rankFilter": "DIAMOND+",
+    "servers": [
+      "TW2",
+      "KR",
+      "NA1"
+    ],
+    "observedGames": {
+      "TW2": 8400,
+      "KR": 10200,
+      "NA1": 7200
+    },
+    "patch": {
+      "label": "19.1b",
+      "setId": "TFTSet19",
+      "setName": "稜彩巡演",
+      "gameVersion": "TFT Set 19",
+      "gameVersionUnchanged": true,
+      "balanceCutoff": "2026-12-02T10:00:00.000Z",
+      "windowStart": "2026-12-02T10:00:00.000Z",
+      "windowEnd": null,
+      "note": "19.1 與 19.1b 的 game_version 字串相同。視窗只收這個時間之後的對局，不靠下一號版本才切開。"
+    },
+    "scoring": {
+      "formula": "綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。三個伺服器先各自計比率，再等權平均。",
+      "shrinkPriorGames": 24,
+      "minGamesDefault": 20,
+      "serverMinGames": 80,
+      "serverGap": 0.08,
+      "stealMaxPickRate": 0.01,
+      "stealMinGames": 50,
+      "stealAboveSd": 0.45
+    }
+  },
+  "comps": [
+    {
+      "id": "spark-jinx",
+      "name": "Ionic Spark・吉茵珂絲",
+      "clusterKey": "jinx|trait:ionic",
+      "carry": {
+        "id": "jinx",
+        "name": "吉茵珂絲",
+        "icon": "champions/DA_Jinx19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "ionic",
+        "name": "Ionic Spark",
+        "exclusive": false,
+        "blurb": "標記用離子火花。同一隻吉茵珂絲的另一條線看專屬符文，不是這條。",
+        "icon": "traits/DA_IonicSpark19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 320,
+          "wins": 51,
+          "top4": 176,
+          "placementSum": 1254,
+          "uniquePlayers": 214
+        },
+        "KR": {
+          "games": 390,
+          "wins": 94,
+          "top4": 257,
+          "placementSum": 1326,
+          "uniquePlayers": 248
+        },
+        "NA1": {
+          "games": 210,
+          "wins": 34,
+          "top4": 116,
+          "placementSum": 832,
+          "uniquePlayers": 142
+        }
+      },
+      "board": [
+        {
+          "id": "elise",
+          "name": "伊莉絲",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Elise19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "yunara",
+          "name": "尤娜拉",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yunara19.png",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "annie",
+          "name": "安妮",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Annie19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "lux",
+          "name": "拉克絲",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lux19.png",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "id": "shyvana",
+          "name": "希瓦娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Shyvana19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "aurora",
+          "name": "歐羅拉",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Aurora19.png",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "jinx",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "最後耳語",
+            "巨人殺手"
+          ],
+          "icon": "champions/DA_Jinx19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "senna",
+          "name": "姍娜",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Senna19.png",
+          "row": 3,
+          "col": 4
+        }
+      ],
+      "traits": [
+        {
+          "id": "ionic",
+          "name": "Ionic Spark",
+          "count": 7,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
+          "id": "hitmaker",
+          "name": "金曲製造機",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.64
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.57
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.44
+        },
+        {
+          "name": "鬼索的狂暴之刃",
+          "rate": 0.31
+        },
+        {
+          "name": "死神之刃",
+          "rate": 0.22
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.16
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "jinx",
+          "games": 210,
+          "wins": 52,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        },
+        {
+          "role": "主C",
+          "unitId": "jinx",
+          "games": 36,
+          "wins": 11,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "shyvana",
+          "games": 148,
+          "wins": 33,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "shyvana",
+          "games": 72,
+          "wins": 14,
+          "items": [
+            {
+              "name": "石像鬼磐核",
+              "icon": "items/DA_GargoyleStoneplate.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "皇冠守衛",
+              "icon": "items/DA_Crownguard.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "senna",
+          "games": 96,
+          "wins": 18,
+          "items": [
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 經濟 1 戰力",
+        "entries": [
+          {
+            "name": "思緒清晰",
+            "category": "經濟",
+            "rate": 0.27,
+            "icon": "augments/DA_ClearMind.png"
+          },
+          {
+            "name": "升級！",
+            "category": "經濟",
+            "rate": 0.22,
+            "icon": "augments/DA_LevelUp.png"
+          },
+          {
+            "name": "狂戰士II",
+            "category": "戰力",
+            "rate": 0.19,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "四隻離子火花都是一、二費，前排伊莉絲，後面三隻正常打牌。",
+          "units": [
+            {
+              "id": "elise",
+              "name": "伊莉絲",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Elise19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "yunara",
+              "name": "尤娜拉",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Yunara19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "annie",
+              "name": "安妮",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Annie19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lux",
+              "name": "拉克絲",
+              "cost": 2,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Lux19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "先把羈絆推到 5，吉茵珂絲有一件輸出裝再找希瓦娜。歐羅拉可以晚一點。",
+          "units": [
+            {
+              "id": "elise",
+              "name": "伊莉絲",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Elise19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "yunara",
+              "name": "尤娜拉",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Yunara19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "annie",
+              "name": "安妮",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Annie19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lux",
+              "name": "拉克絲",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lux19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "shyvana",
+              "name": "希瓦娜",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Shyvana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "jinx",
+              "name": "吉茵珂絲",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Jinx19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "離子火花到 5 才穩定送禮物，7 才有階段獎勵。吉茵珂絲要吃滿三件物理裝才是大咖，前排用伊莉絲和希瓦娜拖到第二波禮物。沒有第三件輸出裝，或羈絆停在 3，就不要把經濟全部壓進去。"
+    },
+    {
+      "id": "encore-jinx",
+      "name": "金曲製造機之冠・吉茵珂絲",
+      "clusterKey": "jinx|augment:DA_19_HitmakerCrown",
+      "carry": {
+        "id": "jinx",
+        "name": "吉茵珂絲",
+        "icon": "champions/DA_Jinx19.png"
+      },
+      "signature": {
+        "type": "augment",
+        "id": "DA_19_HitmakerCrown",
+        "name": "金曲製造機之冠",
+        "exclusive": true,
+        "blurb": "Data Dragon 裡沒有吉茵珂絲專屬的英雄符文。這條示範線用官方的「金曲製造機之冠」：它直接給金曲製造機徽章、無盡之刃和姍娜，沒有這顆就不轉成這盤。標記是符文，不是羈絆。",
+        "icon": "augments/DA_19_HitmakerCrown.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 130,
+          "wins": 26,
+          "top4": 84,
+          "placementSum": 445,
+          "uniquePlayers": 96
+        },
+        "KR": {
+          "games": 160,
+          "wins": 30,
+          "top4": 99,
+          "placementSum": 568,
+          "uniquePlayers": 118
+        },
+        "NA1": {
+          "games": 110,
+          "wins": 22,
+          "top4": 71,
+          "placementSum": 374,
+          "uniquePlayers": 84
+        }
+      },
+      "board": [
+        {
+          "id": "renekton",
+          "name": "雷尼克頓",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Renekton19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "galio",
+          "name": "加里歐",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Galio19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "lucian",
+          "name": "路西恩",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lucian19.png",
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "tristana",
+          "name": "崔絲塔娜",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Tristana19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "senna",
+          "name": "姍娜",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Senna19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "jinx",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "鬼索的狂暴之刃",
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "icon": "champions/DA_Jinx19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 1,
+          "col": 1
+        }
+      ],
+      "traits": [
+        {
+          "id": "hitmaker",
+          "name": "金曲製造機",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "hyper",
+          "name": "超流行",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "jazz",
+          "name": "爵士樂",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "鬼索的狂暴之刃",
+          "rate": 0.58
+        },
+        {
+          "name": "無盡之刃",
+          "rate": 0.49
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.41
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.33
+        },
+        {
+          "name": "海妖之怒",
+          "rate": 0.21
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.14
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "jinx",
+          "games": 120,
+          "wins": 31,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        },
+        {
+          "role": "主C",
+          "unitId": "jinx",
+          "games": 64,
+          "wins": 14,
+          "items": [
+            {
+              "name": "海妖之怒",
+              "icon": "items/DA_KrakensFury.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "galio",
+          "games": 88,
+          "wins": 20,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "senna",
+          "games": 70,
+          "wins": 15,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 裝備 1 經濟 1 戰力",
+        "entries": [
+          {
+            "name": "潘朵拉的道具",
+            "category": "裝備",
+            "rate": 0.24,
+            "icon": "augments/DA_PandorasItemsI.png"
+          },
+          {
+            "name": "儲蓄帳戶",
+            "category": "經濟",
+            "rate": 0.18,
+            "icon": null
+          },
+          {
+            "name": "更致命之刃",
+            "category": "戰力",
+            "rate": 0.21,
+            "icon": "augments/DA_DeadlierBlades.png"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "路西恩、崔絲塔娜、露璐、加里歐都是正常的二、三費，主打星和超流行先轉起來。",
+          "units": [
+            {
+              "id": "lucian",
+              "name": "路西恩",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lucian19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "galio",
+              "name": "加里歐",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Galio19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "專屬符文已經在手上，再補姍娜，讓吉茵珂絲成為兩名大咖之一。符文沒來就不要為了這條賣離子火花。",
+          "units": [
+            {
+              "id": "lucian",
+              "name": "路西恩",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lucian19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "galio",
+              "name": "加里歐",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Galio19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "senna",
+              "name": "姍娜",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Senna19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "jinx",
+              "name": "吉茵珂絲",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Jinx19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "這條線的前提是拿到官方符文「金曲製造機之冠」。成型看金曲製造機 4，路西恩、崔絲塔娜、姍娜都是這個羈絆的本職。符文沒來，就繼續打 Ionic Spark，不要為了一個名字硬轉。"
+    },
+    {
+      "id": "kda-ahri",
+      "name": "K/DA・阿璃",
+      "clusterKey": "ahri|trait:kda",
+      "carry": {
+        "id": "ahri",
+        "name": "阿璃",
+        "icon": "champions/DA_19_Ahri.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "kda",
+        "name": "K/DA",
+        "exclusive": false,
+        "blurb": "K/DA 用星級合計開歌，不是用頭數。七隻二星大約落在 13 這段。",
+        "icon": "traits/DA_KDA19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 220,
+          "wins": 40,
+          "top4": 136,
+          "placementSum": 801,
+          "uniquePlayers": 156
+        },
+        "KR": {
+          "games": 250,
+          "wins": 42,
+          "top4": 148,
+          "placementSum": 940,
+          "uniquePlayers": 170
+        },
+        "NA1": {
+          "games": 160,
+          "wins": 30,
+          "top4": 98,
+          "placementSum": 589,
+          "uniquePlayers": 112
+        }
+      },
+      "board": [
+        {
+          "id": "lillia",
+          "name": "莉莉亞",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lillia19.png",
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "neeko",
+          "name": "妮可",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Neeko19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "gragas",
+          "name": "古拉格斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Gragas19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "evelynn",
+          "name": "伊芙琳",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Evelynn19.png",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "kaisa",
+          "name": "凱莎",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kaisa19.png",
+          "row": 2,
+          "col": 6
+        },
+        {
+          "id": "ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "死亡之帽",
+            "寶石手套",
+            "精進之矛"
+          ],
+          "icon": "champions/DA_19_Ahri.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "leona",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "kda",
+          "name": "K/DA",
+          "count": 14,
+          "countMode": "stars",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10,
+            13,
+            15
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.61
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.52
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.47
+        },
+        {
+          "name": "大天使之杖",
+          "rate": 0.28
+        },
+        {
+          "name": "藍霸符",
+          "rate": 0.24
+        },
+        {
+          "name": "海克斯科技槍刃",
+          "rate": 0.13
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "ahri",
+          "games": 160,
+          "wins": 36,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "精進之矛",
+              "icon": "items/DA_SpearOfShojin.png"
+            }
+          ]
+        },
+        {
+          "role": "主C",
+          "unitId": "ahri",
+          "games": 74,
+          "wins": 14,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "大天使之杖",
+              "icon": "items/DA_ArchangelsStaff.png"
+            },
+            {
+              "name": "藍Buff",
+              "icon": "items/DA_BlueBuff.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "leona",
+          "games": 130,
+          "wins": 26,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "kaisa",
+          "games": 90,
+          "wins": 17,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "黑魔禁書",
+              "icon": "items/DA_Morellonomicon.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 2 戰力",
+        "entries": [
+          {
+            "name": "值得等待",
+            "category": "經濟",
+            "rate": 0.16,
+            "icon": "augments/DA_WorththeWait.png"
+          },
+          {
+            "name": "星界之心",
+            "category": "戰力",
+            "rate": 0.23,
+            "icon": null
+          },
+          {
+            "name": "治療靈球 I",
+            "category": "戰力",
+            "rate": 0.17,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "莉莉亞、妮可、古拉格斯都是 K/DA 的一、二費，星級先疊起來。",
+          "units": [
+            {
+              "id": "lillia",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lillia19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "neeko",
+              "name": "妮可",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Neeko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "gragas",
+              "name": "古拉格斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gragas19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "伊芙琳和凱莎把星級推進 7 以上。阿璃一件法強裝就可以先上，雷歐娜晚一點補。",
+          "units": [
+            {
+              "id": "lillia",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lillia19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "neeko",
+              "name": "妮可",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Neeko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "gragas",
+              "name": "古拉格斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gragas19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "evelynn",
+              "name": "伊芙琳",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Evelynn19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "kaisa",
+              "name": "凱莎",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Kaisa19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ahri",
+              "name": "阿璃",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_19_Ahri.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "K/DA 看的是星級合計，不是單純站滿。這份成型是七隻二星，歌曲開到後段。阿璃吃法強和回藍，雷歐娜負責前排。前期不用等五費，莉莉亞和妮可就能開始玩。"
+    },
+    {
+      "id": "rock-vayne",
+      "name": "搖滾樂・汎",
+      "clusterKey": "vayne|trait:rock",
+      "carry": {
+        "id": "vayne",
+        "name": "汎",
+        "icon": "champions/DA_Vayne19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "rock",
+        "name": "搖滾樂",
+        "exclusive": false,
+        "blurb": "搖滾 7 把地獄偶像推到這條線的上限。",
+        "icon": "traits/DA_DemonVision19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 150,
+          "wins": 26,
+          "top4": 90,
+          "placementSum": 558,
+          "uniquePlayers": 108
+        },
+        "KR": {
+          "games": 170,
+          "wins": 27,
+          "top4": 96,
+          "placementSum": 660,
+          "uniquePlayers": 120
+        },
+        "NA1": {
+          "games": 110,
+          "wins": 18,
+          "top4": 64,
+          "placementSum": 418,
+          "uniquePlayers": 80
+        }
+      },
+      "board": [
+        {
+          "id": "varus",
+          "name": "法洛士",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Varus19.png",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "olaf",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "camille",
+          "name": "卡蜜兒",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Camille19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "swain",
+          "name": "斯溫",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Swain19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "vayne",
+          "name": "汎",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "最後耳語",
+            "巨人殺手"
+          ],
+          "icon": "champions/DA_Vayne19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "locke",
+          "name": "洛克",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Locke19.png",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "pyke",
+          "name": "派克",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Pyke19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "rock",
+          "name": "搖滾樂",
+          "count": 7,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.66
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.51
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.48
+        },
+        {
+          "name": "鬼索的狂暴之刃",
+          "rate": 0.27
+        },
+        {
+          "name": "死神之刃",
+          "rate": 0.19
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.15
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "vayne",
+          "games": 140,
+          "wins": 30,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "olaf",
+          "games": 100,
+          "wins": 18,
+          "items": [
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "varus",
+          "games": 66,
+          "wins": 11,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 戰力 1 裝備",
+        "entries": [
+          {
+            "name": "究極暴擊",
+            "category": "戰力",
+            "rate": 0.22,
+            "icon": null
+          },
+          {
+            "name": "羽量級 II",
+            "category": "戰力",
+            "rate": 0.15,
+            "icon": null
+          },
+          {
+            "name": "組件自助餐",
+            "category": "裝備",
+            "rate": 0.2,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "法洛士、歐拉夫、卡蜜兒都是搖滾本體，一、二費就能把 3 羈絆點亮。",
+          "units": [
+            {
+              "id": "varus",
+              "name": "法洛士",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Varus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "camille",
+              "name": "卡蜜兒",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Camille19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "斯溫和汎先上，搖滾 5 已經能打。洛克和派克是後面的補強，不是入場券。",
+          "units": [
+            {
+              "id": "varus",
+              "name": "法洛士",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Varus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "camille",
+              "name": "卡蜜兒",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Camille19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "swain",
+              "name": "斯溫",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Swain19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "vayne",
+              "name": "汎",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Vayne19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "locke",
+              "name": "洛克",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Locke19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "搖滾 7 讓地獄偶像吃滿這條線的成長。汎吃穿甲物理裝，法洛士、歐拉夫、卡蜜兒前期就用得到。沒有看到汎的輸出裝之前，用 5 羈絆過渡就好，不必為了派克把血量打穿。"
+    },
+    {
+      "id": "pentakill-kayle",
+      "name": "殺五社・凱爾",
+      "clusterKey": "kayle|trait:pentakill",
+      "carry": {
+        "id": "kayle",
+        "name": "凱爾",
+        "icon": "champions/DA_Kayle19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "pentakill",
+        "name": "殺五社",
+        "exclusive": false,
+        "blurb": "台服這條的前四率明顯高過韓服，而且兩邊樣本都夠。",
+        "icon": "traits/DA_Pentakill19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 140,
+          "wins": 28,
+          "top4": 91,
+          "placementSum": 487,
+          "uniquePlayers": 102
+        },
+        "KR": {
+          "games": 160,
+          "wins": 22,
+          "top4": 86,
+          "placementSum": 643,
+          "uniquePlayers": 114
+        },
+        "NA1": {
+          "games": 100,
+          "wins": 16,
+          "top4": 58,
+          "placementSum": 384,
+          "uniquePlayers": 74
+        }
+      },
+      "board": [
+        {
+          "id": "gnar",
+          "name": "吶兒",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Gnar19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "olaf",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "karthus",
+          "name": "卡爾瑟斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Karthus19.png",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "viego",
+          "name": "維爾戈",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Viego19.png",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "kayle",
+          "name": "凱爾",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "鬼索的狂暴之刃",
+            "寶石手套",
+            "巨人殺手"
+          ],
+          "icon": "champions/DA_Kayle19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "yorick",
+          "name": "約瑞科",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yorick19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "mordekaiser",
+          "name": "魔鬥凱薩",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Mordekaiser19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 3
+        }
+      ],
+      "traits": [
+        {
+          "id": "pentakill",
+          "name": "殺五社",
+          "count": 7,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "鬼索的狂暴之刃",
+          "rate": 0.63
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.46
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.39
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.28
+        },
+        {
+          "name": "死亡之帽",
+          "rate": 0.22
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.18
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "kayle",
+          "games": 150,
+          "wins": 34,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        },
+        {
+          "role": "主C",
+          "unitId": "kayle",
+          "games": 42,
+          "wins": 12,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "精進之矛",
+              "icon": "items/DA_SpearOfShojin.png"
+            },
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "mordekaiser",
+          "games": 110,
+          "wins": 22,
+          "items": [
+            {
+              "name": "石像鬼磐核",
+              "icon": "items/DA_GargoyleStoneplate.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "皇冠守衛",
+              "icon": "items/DA_Crownguard.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "karthus",
+          "games": 80,
+          "wins": 14,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "黑魔禁書",
+              "icon": "items/DA_Morellonomicon.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 1 裝備 1 戰力",
+        "entries": [
+          {
+            "name": "錢滾錢",
+            "category": "經濟",
+            "rate": 0.14,
+            "icon": null
+          },
+          {
+            "name": "攜帶型打鐵舖",
+            "category": "裝備",
+            "rate": 0.18,
+            "icon": "augments/DA_PortableForge.png"
+          },
+          {
+            "name": "速度爆發",
+            "category": "戰力",
+            "rate": 0.21,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "吶兒、歐拉夫、卡爾瑟斯是五殺的一、二費，3 羈絆就可以先打。",
+          "units": [
+            {
+              "id": "gnar",
+              "name": "吶兒",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gnar19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "karthus",
+              "name": "卡爾瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Karthus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "維爾戈和凱爾把羈絆推到 5。約瑞科和魔鬥凱薩是上限，不是現在必須有的牌。",
+          "units": [
+            {
+              "id": "gnar",
+              "name": "吶兒",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gnar19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "karthus",
+              "name": "卡爾瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Karthus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "viego",
+              "name": "維爾戈",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Viego19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "kayle",
+              "name": "凱爾",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Kayle19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "五殺搖滾 7 有處刑，也有鬼。凱爾靠攻速和法強疊層，前期吶兒、歐拉夫、卡爾瑟斯就能運作。魔鬥凱薩是最後的前排；沒有他，5 羈絆已經是一盤完整的牌，不必空等。"
+    },
+    {
+      "id": "illbeats-draven",
+      "name": "IllBeats・達瑞文",
+      "clusterKey": "draven|trait:illbeats",
+      "carry": {
+        "id": "draven",
+        "name": "達瑞文",
+        "icon": "champions/DA_Draven19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "illbeats",
+        "name": "IllBeats",
+        "exclusive": false,
+        "blurb": "病拍 4 是主標記。搖滾 3 是這份成型順便帶上的前排輸出。",
+        "icon": "traits/DA_Illbeats19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 100,
+          "wins": 16,
+          "top4": 58,
+          "placementSum": 390,
+          "uniquePlayers": 74
+        },
+        "KR": {
+          "games": 120,
+          "wins": 17,
+          "top4": 66,
+          "placementSum": 482,
+          "uniquePlayers": 86
+        },
+        "NA1": {
+          "games": 80,
+          "wins": 12,
+          "top4": 45,
+          "placementSum": 317,
+          "uniquePlayers": 60
+        }
+      },
+      "board": [
+        {
+          "id": "illaoi",
+          "name": "伊羅旖",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Illaoi19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "draven",
+          "name": "達瑞文",
+          "cost": 3,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "嗜血者",
+            "巨人殺手"
+          ],
+          "icon": "champions/DA_Draven19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "yuumi",
+          "name": "悠咪",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yuumi19.png",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "olaf",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "varus",
+          "name": "法洛士",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Varus19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "camille",
+          "name": "卡蜜兒",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Camille19.png",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 1
+        }
+      ],
+      "traits": [
+        {
+          "id": "illbeats",
+          "name": "IllBeats",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "rock",
+          "name": "搖滾樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.57
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.48
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.36
+        },
+        {
+          "name": "泰坦的決意",
+          "rate": 0.29
+        },
+        {
+          "name": "死神之刃",
+          "rate": 0.18
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.16
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "draven",
+          "games": 120,
+          "wins": 22,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 95,
+          "wins": 16,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "varus",
+          "games": 58,
+          "wins": 9,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 經濟 1 戰力",
+        "entries": [
+          {
+            "name": "投資策略",
+            "category": "經濟",
+            "rate": 0.19,
+            "icon": "augments/DA_InvestmentStrategyI.png"
+          },
+          {
+            "name": "免費招待",
+            "category": "經濟",
+            "rate": 0.12,
+            "icon": null
+          },
+          {
+            "name": "最後一搏",
+            "category": "戰力",
+            "rate": 0.16,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 5",
+          "note": "伊羅旖是病拍的二費。法洛士、歐拉夫、卡蜜兒把搖滾 3 點亮，前期就有一盤能打的牌。",
+          "units": [
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "varus",
+              "name": "法洛士",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Varus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "camille",
+              "name": "卡蜜兒",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Camille19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "布郎姆和達瑞文一到，病拍 3 就成型。悠咪是四費，有再補。",
+          "units": [
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "draven",
+              "name": "達瑞文",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Draven19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "varus",
+              "name": "法洛士",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Varus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "olaf",
+              "name": "歐拉夫",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Olaf19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "camille",
+              "name": "卡蜜兒",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Camille19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "病拍滿層後混音會分給全隊，達瑞文吃物理輸出裝。伊羅旖是這條前期唯一的低費病拍，布郎姆和達瑞文三費開始才像一盤牌。搖滾 3 用來補前排，標記仍然是病拍。"
+    },
+    {
+      "id": "heart-yone",
+      "name": "心鋼之聲・犽凝",
+      "clusterKey": "yone|trait:heart",
+      "carry": {
+        "id": "yone",
+        "name": "犽凝",
+        "icon": "champions/DA_Yone19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "heart",
+        "name": "心鋼之聲",
+        "exclusive": false,
+        "blurb": "心之鋼 5 要選偏向。這條在示範裡強度只是中段。",
+        "icon": "traits/DA_Heartsteel19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 120,
+          "wins": 16,
+          "top4": 62,
+          "placementSum": 502,
+          "uniquePlayers": 88
+        },
+        "KR": {
+          "games": 150,
+          "wins": 19,
+          "top4": 75,
+          "placementSum": 636,
+          "uniquePlayers": 104
+        },
+        "NA1": {
+          "games": 90,
+          "wins": 12,
+          "top4": 46,
+          "placementSum": 378,
+          "uniquePlayers": 66
+        }
+      },
+      "board": [
+        {
+          "id": "kayn",
+          "name": "慨影",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kayn19.png",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "id": "sett",
+          "name": "賽特",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Sett19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "ezreal",
+          "name": "伊澤瑞爾",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ezreal19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "ksante",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "yone",
+          "name": "犽凝",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "icon": "champions/DA_Yone19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "aphelios",
+          "name": "亞菲利歐",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Aphelios19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 1,
+          "col": 1
+        }
+      ],
+      "traits": [
+        {
+          "id": "heart",
+          "name": "心鋼之聲",
+          "count": 6,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.52
+        },
+        {
+          "name": "泰坦的決意",
+          "rate": 0.49
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.44
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.26
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.21
+        },
+        {
+          "name": "石像鬼磐核",
+          "rate": 0.14
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "yone",
+          "games": 130,
+          "wins": 22,
+          "items": [
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "ksante",
+          "games": 100,
+          "wins": 15,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "aphelios",
+          "games": 70,
+          "wins": 11,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 2 戰力",
+        "entries": [
+          {
+            "name": "精打細算",
+            "category": "經濟",
+            "rate": 0.15,
+            "icon": null
+          },
+          {
+            "name": "越戰越強",
+            "category": "戰力",
+            "rate": 0.18,
+            "icon": null
+          },
+          {
+            "name": "集中火力",
+            "category": "戰力",
+            "rate": 0.16,
+            "icon": "augments/DA_FocusedFire.png"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "賽特、慨影、伊澤瑞爾都是心之鋼的低費，1 羈絆的團隊加成就可以先掛著。",
+          "units": [
+            {
+              "id": "sett",
+              "name": "賽特",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Sett19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "kayn",
+              "name": "慨影",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kayn19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ezreal",
+              "name": "伊澤瑞爾",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ezreal19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "卡桑帝和犽凝讓心之鋼跨過 5。亞菲利歐是五費，有再上。",
+          "units": [
+            {
+              "id": "sett",
+              "name": "賽特",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Sett19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "kayn",
+              "name": "慨影",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kayn19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ezreal",
+              "name": "伊澤瑞爾",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ezreal19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ksante",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "yone",
+              "name": "犽凝",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Yone19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "心之鋼 5 要選一次偏向，犽凝是四費主C，吃續航和攻擊。前期賽特、慨影、伊澤瑞爾就能把羈絆掛上。示範數據裡它不是冷門，但也沒有強到要搶，按自己的裝和牌庫決定。"
+    },
+    {
+      "id": "truedmg-yasuo",
+      "name": "True Damage・犽宿",
+      "clusterKey": "yasuo|trait:truedmg",
+      "carry": {
+        "id": "yasuo",
+        "name": "犽宿",
+        "icon": "champions/DA_Yasuo19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "truedmg",
+        "name": "True Damage",
+        "exclusive": false,
+        "blurb": "三個伺服器的前四率差距都在 8 個百分點以內，所以不標強勢。",
+        "icon": "traits/DA_TrueDamage19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 110,
+          "wins": 14,
+          "top4": 58,
+          "placementSum": 458,
+          "uniquePlayers": 80
+        },
+        "KR": {
+          "games": 130,
+          "wins": 16,
+          "top4": 64,
+          "placementSum": 556,
+          "uniquePlayers": 92
+        },
+        "NA1": {
+          "games": 90,
+          "wins": 12,
+          "top4": 46,
+          "placementSum": 380,
+          "uniquePlayers": 64
+        }
+      },
+      "board": [
+        {
+          "id": "kennen",
+          "name": "凱能",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kennen19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "qiyana",
+          "name": "姬亞娜",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Qiyana19.png",
+          "row": 2,
+          "col": 5
+        },
+        {
+          "id": "ekko",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ekko19.png",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "senna",
+          "name": "姍娜",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Senna19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "yasuo",
+          "name": "犽宿",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "icon": "champions/DA_Yasuo19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "truedmg",
+          "name": "True Damage",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.48
+        },
+        {
+          "name": "泰坦的決意",
+          "rate": 0.46
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.41
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.24
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.19
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.12
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "yasuo",
+          "games": 110,
+          "wins": 17,
+          "items": [
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 90,
+          "wins": 13,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "senna",
+          "games": 64,
+          "wins": 9,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 戰力 1 經濟",
+        "entries": [
+          {
+            "name": "嗜血狂怒",
+            "category": "戰力",
+            "rate": 0.2,
+            "icon": null
+          },
+          {
+            "name": "玻璃大砲",
+            "category": "戰力",
+            "rate": 0.13,
+            "icon": "augments/DA_GlassCannon_Silver.png"
+          },
+          {
+            "name": "多元投資組合",
+            "category": "經濟",
+            "rate": 0.11,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 5",
+          "note": "凱能、姬亞娜再加三費艾克，真實傷害 3 就成立。塔里克站前面。",
+          "units": [
+            {
+              "id": "kennen",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "qiyana",
+              "name": "姬亞娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Qiyana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ekko",
+              "name": "艾克",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Ekko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "艾克一上，真實傷害 3 成立。犽宿和姍娜是四費和三費的主輸出，不必同時三星。",
+          "units": [
+            {
+              "id": "kennen",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "qiyana",
+              "name": "姬亞娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Qiyana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ekko",
+              "name": "艾克",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ekko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "senna",
+              "name": "姍娜",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Senna19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "yasuo",
+              "name": "犽宿",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Yasuo19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "真實傷害 5 會分 A 面和 B 面累積獎勵，犽宿吃續航物理裝。凱能、姬亞娜前期就能玩，艾克是三費的轉折。三個伺服器的前四率沒有差到要特別標哪一區。"
+    },
+    {
+      "id": "classical-jhin",
+      "name": "古典樂・燼",
+      "clusterKey": "jhin|trait:classical",
+      "carry": {
+        "id": "jhin",
+        "name": "燼",
+        "icon": "champions/DA_Jhin19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "classical",
+        "name": "古典樂",
+        "exclusive": false,
+        "blurb": "古典樂 6 是上限。七個人裡有五費，但前期四隻低費就已經能打。",
+        "icon": "traits/DA_Virtuosos19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 100,
+          "wins": 13,
+          "top4": 50,
+          "placementSum": 428,
+          "uniquePlayers": 72
+        },
+        "KR": {
+          "games": 120,
+          "wins": 14,
+          "top4": 56,
+          "placementSum": 528,
+          "uniquePlayers": 84
+        },
+        "NA1": {
+          "games": 80,
+          "wins": 10,
+          "top4": 38,
+          "placementSum": 349,
+          "uniquePlayers": 58
+        }
+      },
+      "board": [
+        {
+          "id": "katarina",
+          "name": "卡特蓮娜",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Katarina19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "nasus",
+          "name": "納瑟斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Nasus19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "renata",
+          "name": "睿娜妲．格萊斯克",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_RenataGlasc19.png",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "samira",
+          "name": "煞蜜拉",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Samira19.png",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "id": "jhin",
+          "name": "燼",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "無盡之刃",
+            "最後耳語",
+            "巨人殺手"
+          ],
+          "icon": "champions/DA_Jhin19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "thresh",
+          "name": "瑟雷西",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Thresh19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "vladimir",
+          "name": "弗拉迪米爾",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Vladimir19.png",
+          "row": 2,
+          "col": 6
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "classical",
+          "name": "古典樂",
+          "count": 7,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "無盡之刃",
+          "rate": 0.6
+        },
+        {
+          "name": "最後耳語",
+          "rate": 0.55
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.34
+        },
+        {
+          "name": "鬼索的狂暴之刃",
+          "rate": 0.22
+        },
+        {
+          "name": "死神之刃",
+          "rate": 0.17
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.11
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "jhin",
+          "games": 100,
+          "wins": 16,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "thresh",
+          "games": 84,
+          "wins": 12,
+          "items": [
+            {
+              "name": "石像鬼磐核",
+              "icon": "items/DA_GargoyleStoneplate.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "皇冠守衛",
+              "icon": "items/DA_Crownguard.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "samira",
+          "games": 55,
+          "wins": 8,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 裝備 2 戰力",
+        "entries": [
+          {
+            "name": "頂裝",
+            "category": "裝備",
+            "rate": 0.17,
+            "icon": "augments/DA_MaxBuild.png"
+          },
+          {
+            "name": "精準射擊",
+            "category": "戰力",
+            "rate": 0.19,
+            "icon": null
+          },
+          {
+            "name": "致命節奏",
+            "category": "戰力",
+            "rate": 0.15,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "卡特蓮娜、納瑟斯、睿娜妲、煞蜜拉全是一、二費古典樂，4 羈絆直接成立。",
+          "units": [
+            {
+              "id": "katarina",
+              "name": "卡特蓮娜",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Katarina19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "nasus",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Nasus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renata",
+              "name": "睿娜妲．格萊斯克",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_RenataGlasc19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "samira",
+              "name": "煞蜜拉",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Samira19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "燼和瑟雷西把古典樂推過 6。弗拉迪米爾是加分，不是現在要找的牌。",
+          "units": [
+            {
+              "id": "katarina",
+              "name": "卡特蓮娜",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Katarina19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "nasus",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Nasus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renata",
+              "name": "睿娜妲．格萊斯克",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_RenataGlasc19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "samira",
+              "name": "煞蜜拉",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Samira19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "jhin",
+              "name": "燼",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Jhin19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "thresh",
+              "name": "瑟雷西",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Thresh19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "古典樂靠魅惑疊傷害，燼吃穿甲。前期四隻低費就能把 4 羈絆打完，不是空等四費。弗拉迪米爾讓上限更高，但沒有他，燼加瑟雷西已經是一盤可以停的牌。"
+    },
+    {
+      "id": "gufeng-leesin",
+      "name": "古風・李星",
+      "clusterKey": "leesin|trait:gufeng",
+      "carry": {
+        "id": "leesin",
+        "name": "李星",
+        "icon": "champions/DA_LeeSin19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "gufeng",
+        "name": "古風",
+        "exclusive": false,
+        "blurb": "古風沒有一、二費。前期要用別的低費羈絆運營，看到四費再轉。",
+        "icon": "traits/DA_Heavenscale19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 70,
+          "wins": 8,
+          "top4": 32,
+          "placementSum": 314,
+          "uniquePlayers": 52
+        },
+        "KR": {
+          "games": 90,
+          "wins": 9,
+          "top4": 38,
+          "placementSum": 414,
+          "uniquePlayers": 64
+        },
+        "NA1": {
+          "games": 55,
+          "wins": 6,
+          "top4": 24,
+          "placementSum": 249,
+          "uniquePlayers": 40
+        }
+      },
+      "board": [
+        {
+          "id": "wukong",
+          "name": "悟空",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Wukong19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "xayah",
+          "name": "剎雅",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Xayah19.png",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "janna",
+          "name": "珍娜",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Janna19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "leesin",
+          "name": "李星",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "泰坦的決意",
+            "嗜血者",
+            "正義手套"
+          ],
+          "icon": "champions/DA_LeeSin19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "illaoi",
+          "name": "伊羅旖",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Illaoi19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "renekton",
+          "name": "雷尼克頓",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Renekton19.png",
+          "row": 1,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "gufeng",
+          "name": "古風",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "illbeats",
+          "name": "IllBeats",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "泰坦的決意",
+          "rate": 0.51
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.42
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.33
+        },
+        {
+          "name": "無盡之刃",
+          "rate": 0.27
+        },
+        {
+          "name": "石像鬼磐核",
+          "rate": 0.18
+        },
+        {
+          "name": "海克斯科技槍刃",
+          "rate": 0.12
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "leesin",
+          "games": 80,
+          "wins": 11,
+          "items": [
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 70,
+          "wins": 9,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "xayah",
+          "games": 48,
+          "wins": 7,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 經濟 1 裝備",
+        "entries": [
+          {
+            "name": "專打後期",
+            "category": "經濟",
+            "rate": 0.18,
+            "icon": "augments/DA_LateGameSpecialist.png"
+          },
+          {
+            "name": "堅決投資者",
+            "category": "經濟",
+            "rate": 0.12,
+            "icon": null
+          },
+          {
+            "name": "雙倍裝備",
+            "category": "裝備",
+            "rate": 0.16,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "古風沒有低費，所以前期打超流行：希格斯、露璐、崔絲塔娜都是本職。",
+          "units": [
+            {
+              "id": "ziggs",
+              "name": "希格斯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ziggs19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "看到悟空和剎雅再留李星的位子。珍娜是五費，沒有也不用拆掉超流行。",
+          "units": [
+            {
+              "id": "ziggs",
+              "name": "希格斯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ziggs19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "wukong",
+              "name": "悟空",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Wukong19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "xayah",
+              "name": "剎雅",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Xayah19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "leesin",
+              "name": "李星",
+              "cost": 5,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_LeeSin19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "古風四個人裡有兩隻五費，成本很高，示範裡的成績也付不起這個價。前期用超流行正常運營，悟空和剎雅連續出現再考慮李星。這是推薦過渡，不是從對局時間軸算出來的。"
+    },
+    {
+      "id": "beach-syndra",
+      "name": "海灘流行樂・星朵拉",
+      "clusterKey": "syndra|trait:beach",
+      "carry": {
+        "id": "syndra",
+        "name": "星朵拉",
+        "icon": "champions/DA_Syndra19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "beach",
+        "name": "海灘流行樂",
+        "exclusive": false,
+        "blurb": "美服前四率高出一截，但該服樣本不到 80 場，所以不標成強勢。",
+        "icon": "traits/DA_OceanSong19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 90,
+          "wins": 8,
+          "top4": 36,
+          "placementSum": 416,
+          "uniquePlayers": 66
+        },
+        "KR": {
+          "games": 100,
+          "wins": 8,
+          "top4": 38,
+          "placementSum": 474,
+          "uniquePlayers": 72
+        },
+        "NA1": {
+          "games": 40,
+          "wins": 5,
+          "top4": 20,
+          "placementSum": 174,
+          "uniquePlayers": 32
+        }
+      },
+      "board": [
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "zoe",
+          "name": "柔依",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Zoe19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "ashe",
+          "name": "艾希",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ashe19.png",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "renekton",
+          "name": "雷尼克頓",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Renekton19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "syndra",
+          "name": "星朵拉",
+          "cost": 3,
+          "stars": 2,
+          "items": [
+            "死亡之帽",
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "icon": "champions/DA_Syndra19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "graves",
+          "name": "葛雷夫",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Graves19.png",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "zac",
+          "name": "札克",
+          "cost": 4,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Zac19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 3
+        }
+      ],
+      "traits": [
+        {
+          "id": "beach",
+          "name": "海灘流行樂",
+          "count": 7,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.58
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.44
+        },
+        {
+          "name": "大天使之杖",
+          "rate": 0.36
+        },
+        {
+          "name": "藍霸符",
+          "rate": 0.27
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.21
+        },
+        {
+          "name": "黑魔禁書",
+          "rate": 0.14
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "syndra",
+          "games": 90,
+          "wins": 12,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "大天使之杖",
+              "icon": "items/DA_ArchangelsStaff.png"
+            },
+            {
+              "name": "藍Buff",
+              "icon": "items/DA_BlueBuff.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "zac",
+          "games": 76,
+          "wins": 9,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "ashe",
+          "games": 40,
+          "wins": 6,
+          "items": [
+            {
+              "name": "鬼索的狂暴之刃",
+              "icon": "items/DA_GuinsoosRageblade.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 1 裝備 1 戰力",
+        "entries": [
+          {
+            "name": "意外之財",
+            "category": "經濟",
+            "rate": 0.14,
+            "icon": null
+          },
+          {
+            "name": "裝備升級",
+            "category": "裝備",
+            "rate": 0.15,
+            "icon": null
+          },
+          {
+            "name": "祕法爆發",
+            "category": "戰力",
+            "rate": 0.18,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "塔里克、柔依、艾希、雷尼克頓都是海灘流行的一、二費，3 羈絆直接有樂器。",
+          "units": [
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "zoe",
+              "name": "柔依",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Zoe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ashe",
+              "name": "艾希",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ashe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renekton",
+              "name": "雷尼克頓",
+              "cost": 2,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Renekton19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "星朵拉是三費主C。葛雷夫和札克是四費，用來把樂器加到兩件，不是前期牌。",
+          "units": [
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "zoe",
+              "name": "柔依",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Zoe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ashe",
+              "name": "艾希",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ashe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renekton",
+              "name": "雷尼克頓",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Renekton19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "syndra",
+              "name": "星朵拉",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Syndra19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "graves",
+              "name": "葛雷夫",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Graves19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "海灘流行 7 會放到兩件樂器，星朵拉吃法強。塔里克、柔依、艾希、雷尼克頓前期就在，不必等四費才開始。美服的前四率看起來高一截，但那邊不到 80 場，先不當成伺服器強勢。"
+    },
+    {
+      "id": "hyper-teemo",
+      "name": "超流行・提摩",
+      "clusterKey": "teemo|trait:hyper",
+      "carry": {
+        "id": "teemo",
+        "name": "提摩",
+        "icon": "champions/DA_Teemo19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "hyper",
+        "name": "超流行",
+        "exclusive": false,
+        "blurb": "超流行的低費很完整。提摩是五費才把羈絆補滿，目前示範成績偏弱。",
+        "icon": "traits/DA_GlitterBomb19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 64,
+          "wins": 6,
+          "top4": 26,
+          "placementSum": 293,
+          "uniquePlayers": 48
+        },
+        "KR": {
+          "games": 70,
+          "wins": 6,
+          "top4": 26,
+          "placementSum": 329,
+          "uniquePlayers": 52
+        },
+        "NA1": {
+          "games": 48,
+          "wins": 5,
+          "top4": 19,
+          "placementSum": 223,
+          "uniquePlayers": 36
+        }
+      },
+      "board": [
+        {
+          "id": "kobuko",
+          "name": "柯布柯",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kobuko19.png",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "ziggs",
+          "name": "希格斯",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ziggs19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "tristana",
+          "name": "崔絲塔娜",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Tristana19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "teemo",
+          "name": "提摩",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "死亡之帽",
+            "寶石手套",
+            "精進之矛"
+          ],
+          "icon": "champions/DA_Teemo19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "illaoi",
+          "name": "伊羅旖",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Illaoi19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 1,
+          "col": 1
+        }
+      ],
+      "traits": [
+        {
+          "id": "hyper",
+          "name": "超流行",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "illbeats",
+          "name": "IllBeats",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.54
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.47
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.33
+        },
+        {
+          "name": "藍霸符",
+          "rate": 0.26
+        },
+        {
+          "name": "大天使之杖",
+          "rate": 0.19
+        },
+        {
+          "name": "黑魔禁書",
+          "rate": 0.11
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "teemo",
+          "games": 70,
+          "wins": 9,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "精進之矛",
+              "icon": "items/DA_SpearOfShojin.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 60,
+          "wins": 7,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "tristana",
+          "games": 44,
+          "wins": 6,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 經濟 1 戰力",
+        "entries": [
+          {
+            "name": "爆炸性成長",
+            "category": "經濟",
+            "rate": 0.16,
+            "icon": null
+          },
+          {
+            "name": "午餐錢",
+            "category": "經濟",
+            "rate": 0.13,
+            "icon": null
+          },
+          {
+            "name": "糖分超載",
+            "category": "戰力",
+            "rate": 0.2,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "可酷伯、希格斯、露璐、崔絲塔娜都是超流行本體，4 羈絆前期就能玩。",
+          "units": [
+            {
+              "id": "kobuko",
+              "name": "柯布柯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kobuko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ziggs",
+              "name": "希格斯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ziggs19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "病拍兩隻補前排。提摩是五費，沒自然到就用崔絲塔娜當輸出，不要為了五費倒光利息。",
+          "units": [
+            {
+              "id": "kobuko",
+              "name": "柯布柯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kobuko19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ziggs",
+              "name": "希格斯",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ziggs19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "超流行靠熱鬧值滾獎勵，低費四隻就能把大部分羈絆打完。提摩是五費才補滿，示範數據裡整條偏弱，先當認識用，不要因為名字好看就全投入。"
+    },
+    {
+      "id": "indie-seraphine",
+      "name": "硬地音樂・瑟菈紛",
+      "clusterKey": "seraphine|trait:indie",
+      "carry": {
+        "id": "seraphine",
+        "name": "瑟菈紛",
+        "icon": "champions/DA_Seraphine19_Indie.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "indie",
+        "name": "硬地音樂",
+        "exclusive": false,
+        "blurb": "只有三十多場。全部篩選會把綜合分向平均拉，避免這種幸運樣本直接進 S。",
+        "icon": "traits/DA_Seraphine19_IndieTrait.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 12,
+          "wins": 2,
+          "top4": 7,
+          "placementSum": 43,
+          "uniquePlayers": 10
+        },
+        "KR": {
+          "games": 12,
+          "wins": 3,
+          "top4": 7,
+          "placementSum": 41,
+          "uniquePlayers": 9
+        },
+        "NA1": {
+          "games": 12,
+          "wins": 2,
+          "top4": 7,
+          "placementSum": 43,
+          "uniquePlayers": 8
+        }
+      },
+      "board": [
+        {
+          "id": "seraphine",
+          "name": "瑟菈紛",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "死亡之帽",
+            "藍霸符",
+            "寶石手套"
+          ],
+          "icon": "champions/DA_Seraphine19_Indie.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "elise",
+          "name": "伊莉絲",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Elise19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "tristana",
+          "name": "崔絲塔娜",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Tristana19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "annie",
+          "name": "安妮",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Annie19.png",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "lux",
+          "name": "拉克絲",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lux19.png",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "galio",
+          "name": "加里歐",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Galio19.png",
+          "row": 1,
+          "col": 3
+        }
+      ],
+      "traits": [
+        {
+          "id": "ionic",
+          "name": "Ionic Spark",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
+          "id": "hyper",
+          "name": "超流行",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "indie",
+          "name": "硬地音樂",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.42
+        },
+        {
+          "name": "藍霸符",
+          "rate": 0.36
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.31
+        },
+        {
+          "name": "大天使之杖",
+          "rate": 0.22
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.17
+        },
+        {
+          "name": "黑魔禁書",
+          "rate": 0.08
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "seraphine",
+          "games": 22,
+          "wins": 7,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "大天使之杖",
+              "icon": "items/DA_ArchangelsStaff.png"
+            },
+            {
+              "name": "藍Buff",
+              "icon": "items/DA_BlueBuff.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "galio",
+          "games": 18,
+          "wins": 5,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "tristana",
+          "games": 16,
+          "wins": 4,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "2 經濟 1 戰力",
+        "entries": [
+          {
+            "name": "早期教育",
+            "category": "經濟",
+            "rate": 0.28,
+            "icon": "augments/DA_EarlyLearnings.png"
+          },
+          {
+            "name": "私房錢",
+            "category": "經濟",
+            "rate": 0.19,
+            "icon": "augments/DA_Hustler.png"
+          },
+          {
+            "name": "增幅之力",
+            "category": "戰力",
+            "rate": 0.17,
+            "icon": "augments/DA_AugmentedPower.png"
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "瑟菈紛自己就是二費。旁邊用伊莉絲、安妮、拉克絲先把離子火花點到 3，牌是正常低費。",
+          "units": [
+            {
+              "id": "seraphine",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "elise",
+              "name": "伊莉絲",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Elise19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "annie",
+              "name": "安妮",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Annie19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lux",
+              "name": "拉克絲",
+              "cost": 2,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Lux19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 6",
+          "note": "她發下來的三星低費可以留，但不要為了獨立把一盤已經能打的離子火花拆掉。",
+          "units": [
+            {
+              "id": "seraphine",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "elise",
+              "name": "伊莉絲",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Elise19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "annie",
+              "name": "安妮",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Annie19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lux",
+              "name": "拉克絲",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lux19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "tristana",
+              "name": "崔絲塔娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Tristana19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "獨立瑟菈紛在這三十多場裡看起來很亮，那正是小樣本會騙人的地方。全部篩選會把綜合分向平均拉一點，所以她不會因為這幾場就進 S。標記是樣本不足，不要把她當已驗證的主線。"
+    },
+    {
+      "id": "edm-vi",
+      "name": "電子舞曲・菲艾",
+      "clusterKey": "vi|trait:edm",
+      "carry": {
+        "id": "vi",
+        "name": "菲艾",
+        "icon": "champions/DA_Vi19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "edm",
+        "name": "電子舞曲",
+        "exclusive": false,
+        "blurb": "電音只有兩個人，菲艾又是五費，所以出場率很低。適合放在偷分區看，不是大眾牌。",
+        "icon": "traits/DA_EDM19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 18,
+          "wins": 3,
+          "top4": 11,
+          "placementSum": 67,
+          "uniquePlayers": 9
+        },
+        "KR": {
+          "games": 24,
+          "wins": 3,
+          "top4": 14,
+          "placementSum": 91,
+          "uniquePlayers": 11
+        },
+        "NA1": {
+          "games": 16,
+          "wins": 2,
+          "top4": 9,
+          "placementSum": 60,
+          "uniquePlayers": 8
+        }
+      },
+      "board": [
+        {
+          "id": "jax",
+          "name": "賈克斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Jax19.png",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "vi",
+          "name": "菲艾",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "泰坦的決意",
+            "嗜血者",
+            "無盡之刃"
+          ],
+          "icon": "champions/DA_Vi19.png",
+          "row": 3,
+          "col": 6
+        },
+        {
+          "id": "illaoi",
+          "name": "伊羅旖",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Illaoi19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "draven",
+          "name": "達瑞文",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Draven19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "yuumi",
+          "name": "悠咪",
+          "cost": 4,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Yuumi19.png",
+          "row": 2,
+          "col": 5
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "illbeats",
+          "name": "IllBeats",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "edm",
+          "name": "電子舞曲",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "泰坦的決意",
+          "rate": 0.55
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.46
+        },
+        {
+          "name": "無盡之刃",
+          "rate": 0.34
+        },
+        {
+          "name": "石像鬼磐核",
+          "rate": 0.28
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.19
+        },
+        {
+          "name": "巨人殺手",
+          "rate": 0.12
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "vi",
+          "games": 34,
+          "wins": 7,
+          "items": [
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 28,
+          "wins": 5,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "draven",
+          "games": 24,
+          "wins": 4,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 裝備 2 戰力",
+        "entries": [
+          {
+            "name": "組件組合包",
+            "category": "裝備",
+            "rate": 0.22,
+            "icon": null
+          },
+          {
+            "name": "泰坦之武",
+            "category": "戰力",
+            "rate": 0.19,
+            "icon": null
+          },
+          {
+            "name": "最後一搏",
+            "category": "戰力",
+            "rate": 0.17,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 5",
+          "note": "電音前期只有二費賈克斯。伊羅旖和布郎姆先把病拍 2 打起來，當菲艾來之前的前排。",
+          "units": [
+            {
+              "id": "jax",
+              "name": "賈克斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Jax19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "布郎姆和達瑞文把病拍補上，當菲艾來之前的輸出。菲艾沒來就不要把病拍拆掉硬等。",
+          "units": [
+            {
+              "id": "jax",
+              "name": "賈克斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Jax19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "illaoi",
+              "name": "伊羅旖",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Illaoi19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "draven",
+              "name": "達瑞文",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Draven19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "電音只有賈克斯和菲艾，菲艾又是五費，出場率自然低。賈克斯二費就能先掛著，前排用病拍。示範裡前四率不差，但不重複玩家很少，當偷分觀察，不要當大家都在玩的牌。"
+    },
+    {
+      "id": "rb-mel",
+      "name": "R&B・梅爾",
+      "clusterKey": "mel|trait:rb",
+      "carry": {
+        "id": "mel",
+        "name": "梅爾",
+        "icon": "champions/DA_Mel19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "rb",
+        "name": "R&B",
+        "exclusive": false,
+        "blurb": "梅爾和銳兒連結之後才是這條。出場率仍低於 1%，樣本超過 100 場。",
+        "icon": "traits/DA_RnB19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 70,
+          "wins": 13,
+          "top4": 43,
+          "placementSum": 256,
+          "uniquePlayers": 52
+        },
+        "KR": {
+          "games": 86,
+          "wins": 14,
+          "top4": 50,
+          "placementSum": 325,
+          "uniquePlayers": 60
+        },
+        "NA1": {
+          "games": 60,
+          "wins": 11,
+          "top4": 36,
+          "placementSum": 222,
+          "uniquePlayers": 44
+        }
+      },
+      "board": [
+        {
+          "id": "katarina",
+          "name": "卡特蓮娜",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Katarina19.png",
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "nasus",
+          "name": "納瑟斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Nasus19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "renata",
+          "name": "睿娜妲．格萊斯克",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_RenataGlasc19.png",
+          "row": 2,
+          "col": 3
+        },
+        {
+          "id": "samira",
+          "name": "煞蜜拉",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Samira19.png",
+          "row": 2,
+          "col": 5
+        },
+        {
+          "id": "thresh",
+          "name": "瑟雷西",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Thresh19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "alistar",
+          "name": "亞歷斯塔",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Alistar19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "mel",
+          "name": "梅爾",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "死亡之帽",
+            "寶石手套",
+            "精進之矛"
+          ],
+          "icon": "champions/DA_Mel19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "rell",
+          "name": "銳兒",
+          "cost": 5,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Rell19.png",
+          "row": 1,
+          "col": 3
+        }
+      ],
+      "traits": [
+        {
+          "id": "classical",
+          "name": "古典樂",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "rb",
+          "name": "R&B",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            2
+          ],
+          "unique": false
+        },
+        {
+          "id": "country",
+          "name": "鄉村音樂",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.59
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.48
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.41
+        },
+        {
+          "name": "大天使之杖",
+          "rate": 0.25
+        },
+        {
+          "name": "藍霸符",
+          "rate": 0.2
+        },
+        {
+          "name": "海克斯科技槍刃",
+          "rate": 0.11
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "mel",
+          "games": 90,
+          "wins": 20,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "精進之矛",
+              "icon": "items/DA_SpearOfShojin.png"
+            }
+          ]
+        },
+        {
+          "role": "主C",
+          "unitId": "mel",
+          "games": 48,
+          "wins": 9,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "海克斯科技槍刃",
+              "icon": "items/DA_HextechGunblade.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "rell",
+          "games": 80,
+          "wins": 16,
+          "items": [
+            {
+              "name": "石像鬼磐核",
+              "icon": "items/DA_GargoyleStoneplate.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "皇冠守衛",
+              "icon": "items/DA_Crownguard.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "samira",
+          "games": 60,
+          "wins": 11,
+          "items": [
+            {
+              "name": "嗜血者",
+              "icon": "items/DA_Bloodthirster.png"
+            },
+            {
+              "name": "泰坦的決意",
+              "icon": "items/DA_TitansResolve.png"
+            },
+            {
+              "name": "正義手套",
+              "icon": "items/DA_HandOfJustice.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 2 戰力",
+        "entries": [
+          {
+            "name": "避險基金",
+            "category": "經濟",
+            "rate": 0.13,
+            "icon": "augments/DA_HedgeFund.png"
+          },
+          {
+            "name": "連續施法",
+            "category": "戰力",
+            "rate": 0.18,
+            "icon": null
+          },
+          {
+            "name": "魔力祝福",
+            "category": "戰力",
+            "rate": 0.16,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "R&B 沒有一、二費。前期打古典樂四隻低費，這盤牌本身就能用。",
+          "units": [
+            {
+              "id": "katarina",
+              "name": "卡特蓮娜",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Katarina19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "nasus",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Nasus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renata",
+              "name": "睿娜妲．格萊斯克",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_RenataGlasc19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "samira",
+              "name": "煞蜜拉",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Samira19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "瑟雷西補上古典樂。梅爾或銳兒只來一隻時先不要賣主C，兩隻都到了再把輸出交給梅爾。",
+          "units": [
+            {
+              "id": "katarina",
+              "name": "卡特蓮娜",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Katarina19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "nasus",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Nasus19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "renata",
+              "name": "睿娜妲．格萊斯克",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_RenataGlasc19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "samira",
+              "name": "煞蜜拉",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Samira19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "thresh",
+              "name": "瑟雷西",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Thresh19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "mel",
+              "name": "梅爾",
+              "cost": 4,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Mel19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "R&B 兩個人連結之後，梅爾受到的一部分傷害會轉到銳兒。出場率低於 1%，是因為兩隻關鍵牌都貴。前期沒有 R&B 可以玩，就用古典樂的四隻低費正常打牌，兩隻都到了再投入。"
+    },
+    {
+      "id": "mariachi-nidalee",
+      "name": "流浪樂手・奈德麗",
+      "clusterKey": "nidalee|trait:mariachi",
+      "carry": {
+        "id": "nidalee",
+        "name": "奈德麗",
+        "icon": "champions/DA_Nidalee19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "mariachi",
+        "name": "流浪樂手",
+        "exclusive": false,
+        "blurb": "不到 20 場。全部篩選也不會讓她出現，用來確認樣本下限真的有在生效。",
+        "icon": "traits/DA_Nidalee19_UniqueTrait.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 4,
+          "wins": 2,
+          "top4": 3,
+          "placementSum": 12,
+          "uniquePlayers": 3
+        },
+        "KR": {
+          "games": 5,
+          "wins": 2,
+          "top4": 4,
+          "placementSum": 16,
+          "uniquePlayers": 4
+        },
+        "NA1": {
+          "games": 3,
+          "wins": 1,
+          "top4": 2,
+          "placementSum": 10,
+          "uniquePlayers": 2
+        }
+      },
+      "board": [
+        {
+          "id": "nidalee",
+          "name": "奈德麗",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "死亡之帽",
+            "寶石手套",
+            "精進之矛"
+          ],
+          "icon": "champions/DA_Nidalee19.png",
+          "row": 3,
+          "col": 5
+        },
+        {
+          "id": "sett",
+          "name": "賽特",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Sett19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "lulu",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "id": "braum",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 1,
+          "col": 1
+        },
+        {
+          "id": "taric",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "zoe",
+          "name": "柔依",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Zoe19.png",
+          "row": 1,
+          "col": 3
+        },
+        {
+          "id": "ashe",
+          "name": "艾希",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ashe19.png",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "id": "leona",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 3,
+          "col": 2
+        }
+      ],
+      "traits": [
+        {
+          "id": "beach",
+          "name": "海灘流行樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "heart",
+          "name": "心鋼之聲",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "mariachi",
+          "name": "流浪樂手",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "死亡之帽",
+          "rate": 0.5
+        },
+        {
+          "name": "寶石手套",
+          "rate": 0.33
+        },
+        {
+          "name": "精進之矛",
+          "rate": 0.25
+        }
+      ],
+      "itemSets": [
+        {
+          "role": "主C",
+          "unitId": "nidalee",
+          "games": 8,
+          "wins": 3,
+          "items": [
+            {
+              "name": "死亡之帽",
+              "icon": "items/DA_RabadonsDeathcap.png"
+            },
+            {
+              "name": "寶石手套",
+              "icon": "items/DA_JeweledGauntlet.png"
+            },
+            {
+              "name": "精進之矛",
+              "icon": "items/DA_SpearOfShojin.png"
+            }
+          ]
+        },
+        {
+          "role": "主坦",
+          "unitId": "braum",
+          "games": 7,
+          "wins": 2,
+          "items": [
+            {
+              "name": "好戰者鎧甲",
+              "icon": "items/DA_WarmogsArmor.png"
+            },
+            {
+              "name": "龍之爪",
+              "icon": "items/DA_DragonsClaw.png"
+            },
+            {
+              "name": "刺藤胸甲",
+              "icon": "items/DA_BrambleVest.png"
+            }
+          ]
+        },
+        {
+          "role": "副C",
+          "unitId": "ashe",
+          "games": 6,
+          "wins": 2,
+          "items": [
+            {
+              "name": "無盡之刃",
+              "icon": "items/DA_InfinityEdge.png"
+            },
+            {
+              "name": "最後耳語",
+              "icon": "items/DA_LastWhisper.png"
+            },
+            {
+              "name": "巨人殺手",
+              "icon": "items/DA_GiantSlayer.png"
+            }
+          ]
+        }
+      ],
+      "augments": {
+        "pattern": "1 經濟 1 裝備 1 戰力",
+        "entries": [
+          {
+            "name": "思緒清晰",
+            "category": "經濟",
+            "rate": 0.25,
+            "icon": "augments/DA_ClearMind.png"
+          },
+          {
+            "name": "潘朵拉的道具",
+            "category": "裝備",
+            "rate": 0.17,
+            "icon": "augments/DA_PandorasItemsI.png"
+          },
+          {
+            "name": "星界之心",
+            "category": "戰力",
+            "rate": 0.17,
+            "icon": null
+          }
+        ]
+      },
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "等級 4",
+          "note": "街頭樂只有奈德麗自己。前期先打海灘流行的低費，不要空等五費。",
+          "units": [
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "zoe",
+              "name": "柔依",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Zoe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ashe",
+              "name": "艾希",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ashe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "sett",
+              "name": "賽特",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Sett19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "等級 7",
+          "note": "奈德麗沒有自然到就繼續海灘流行。她不是一盤牌的入場券。",
+          "units": [
+            {
+              "id": "taric",
+              "name": "塔里克",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Taric19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "zoe",
+              "name": "柔依",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Zoe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "ashe",
+              "name": "艾希",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ashe19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "sett",
+              "name": "賽特",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Sett19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "braum",
+              "name": "布郎姆",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Braum19.png",
+              "row": null,
+              "col": null
+            },
+            {
+              "id": "lulu",
+              "name": "露璐",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lulu19.png",
+              "row": null,
+              "col": null
+            }
+          ]
+        }
+      ],
+      "commitNote": "這幾場的名次好看，但樣本不到 20，連全部篩選都不會放上來。留在資料裡，是為了確認下限真的有在擋。"
+    }
+  ]
+}
