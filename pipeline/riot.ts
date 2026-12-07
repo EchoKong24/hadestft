@@ -2,7 +2,7 @@ import { clusterBoard, type ClusterInput, type ClusterUnit } from "../src/domain
 import type { ServerId, ServerStats } from "../src/domain/types";
 
 export const PLATFORMS: Record<ServerId, { platform: string; regional: string }> = {
-  TW2: { platform: "tw2.api.riotgames.com", regional: "asia.api.riotgames.com" },
+  TW2: { platform: "tw2.api.riotgames.com", regional: "sea.api.riotgames.com" },
   KR: { platform: "kr.api.riotgames.com", regional: "asia.api.riotgames.com" },
   NA1: { platform: "na1.api.riotgames.com", regional: "americas.api.riotgames.com" },
 };
@@ -60,6 +60,7 @@ export interface CatalogTrait {
   unique: boolean;
   /** Public TFT JSON does not reliably label origin versus class. */
   kind: "band" | "class" | "unique";
+  icon?: string | null;
 }
 
 export interface GameCatalog {
@@ -87,6 +88,16 @@ interface RawSet {
   name?: string;
   champions?: RawChampion[];
   traits?: RawTrait[];
+}
+
+interface ReferenceDocument {
+  champions?: { id: string; name: string; cost: number; icon?: string | null; traits?: string[] }[];
+  traits?: {
+    id: string;
+    name: string;
+    icon?: string | null;
+    breakpoints?: { level: string; effect: string }[] | null;
+  }[];
 }
 
 export function catalogFromCdragon(document: { setData?: RawSet[] }, setId: string): GameCatalog {
@@ -138,10 +149,76 @@ export function catalogFromCdragon(document: { setData?: RawSet[] }, setId: stri
   return { setId, units, traits, exclusiveAugments: {} };
 }
 
+/** Fallback catalog built from local public/data/reference.json when CDragon lacks Set 19. */
+export function catalogFromReference(document: ReferenceDocument, setId: string): GameCatalog {
+  const traits: Record<string, CatalogTrait> = {};
+  for (const trait of document.traits ?? []) {
+    if (!trait.id || !trait.name) continue;
+    const parsed = [
+      ...new Set(
+        (trait.breakpoints ?? [])
+          .map((bp) => Number(bp.level.match(/\d+/)?.[0] ?? ""))
+          .filter((value) => Number.isFinite(value) && value > 0 && value < 30),
+      ),
+    ].sort((a, b) => a - b);
+    traits[trait.id] = {
+      id: trait.id,
+      name: trait.name,
+      breakpoints: parsed.length > 0 ? parsed : [1],
+      unique: false,
+      kind: "band",
+      icon: trait.icon ?? null,
+    };
+  }
+  const units: Record<string, CatalogUnit> = {};
+  const traitUsers = new Map<string, number>();
+  for (const champion of document.champions ?? []) {
+    if (!champion.id || !champion.name || !champion.cost || champion.cost > 7) continue;
+    const traitIds = (champion.traits ?? [])
+      .map((token) => resolveTraitId(token, traits))
+      .filter((id): id is string => Boolean(id));
+    units[champion.id] = {
+      id: champion.id,
+      name: champion.name,
+      cost: champion.cost,
+      traits: traitIds,
+      icon: champion.icon ?? null,
+    };
+    for (const traitId of new Set(traitIds)) {
+      traitUsers.set(traitId, (traitUsers.get(traitId) ?? 0) + 1);
+    }
+  }
+  for (const [traitId, users] of traitUsers) {
+    if (users === 1 && traits[traitId]) {
+      traits[traitId] = { ...traits[traitId], unique: true, kind: "unique" };
+    }
+  }
+  return { setId, units, traits, exclusiveAugments: {} };
+}
+
+function normalizeToken(raw: string): string {
+  return raw
+    .replace(/^(DA_|TFT\d*_)/i, "")
+    .replace(/(19|UniqueTrait)$/i, "")
+    .replace(/[^a-z0-9]/gi, "")
+    .toLowerCase();
+}
+
 function resolveTraitId(token: string, traits: Record<string, CatalogTrait>): string | null {
   if (traits[token]) return token;
   const byName = Object.values(traits).find((trait) => trait.name === token);
-  return byName?.id ?? null;
+  if (byName) return byName.id;
+  const needle = normalizeToken(token);
+  if (!needle) return null;
+  const byNorm = Object.values(traits).find((trait) => normalizeToken(trait.id) === needle);
+  return byNorm?.id ?? null;
+}
+
+function resolveUnit(catalog: GameCatalog, characterId: string): CatalogUnit | undefined {
+  if (catalog.units[characterId]) return catalog.units[characterId];
+  const needle = normalizeToken(characterId);
+  if (!needle) return undefined;
+  return Object.values(catalog.units).find((unit) => normalizeToken(unit.id) === needle);
 }
 
 interface MatchUnit {
@@ -233,7 +310,7 @@ function participantToCluster(participant: MatchParticipant, catalog: GameCatalo
   const units: ClusterUnit[] = [];
   for (const unit of participant.units ?? []) {
     if (!unit.character_id) continue;
-    const known = catalog.units[unit.character_id];
+    const known = resolveUnit(catalog, unit.character_id);
     if (!known) continue;
     units.push({
       id: known.id,
@@ -253,7 +330,9 @@ function participantToCluster(participant: MatchParticipant, catalog: GameCatalo
   const traitsActive = [...traitCounts.entries()].flatMap(([id, unitCount]) => {
     const meta = catalog.traits[id];
     if (!meta) return [];
-    const listed = (participant.traits ?? []).find((trait) => trait.name === id);
+    const listed = (participant.traits ?? []).find(
+      (trait) => trait.name && resolveTraitId(trait.name, catalog.traits) === id,
+    );
     const count = listed?.num_units ?? unitCount;
     if (count < meta.breakpoints[0]!) return [];
     const tier = listed?.tier_current ?? meta.breakpoints.filter((breakpoint) => count >= breakpoint).length;
@@ -281,7 +360,12 @@ function ownsExclusive(catalog: GameCatalog, augmentId: string, present: Set<str
 }
 
 function carryItems(participant: MatchParticipant, carryId: string): string[] {
-  const unit = (participant.units ?? []).find((candidate) => candidate.character_id === carryId);
+  const needle = normalizeToken(carryId);
+  const unit = (participant.units ?? []).find(
+    (candidate) =>
+      candidate.character_id === carryId ||
+      (candidate.character_id ? normalizeToken(candidate.character_id) === needle : false),
+  );
   return unit?.itemNames ?? [];
 }
 
@@ -333,18 +417,30 @@ export interface RiotClient {
   getJson<T>(url: string): Promise<T>;
 }
 
-export function createRiotClient(apiKey: string, fetchImpl: typeof fetch = fetch): RiotClient {
+export function createRiotClient(
+  apiKey: string,
+  fetchImpl: typeof fetch = fetch,
+  minIntervalMs = fetchImpl === fetch ? 1250 : 0,
+): RiotClient {
+  const lastByHost = new Map<string, number>();
   return {
     async getJson<T>(url: string): Promise<T> {
+      const host = new URL(url).host;
       let attempt = 0;
       while (true) {
+        if (minIntervalMs > 0) {
+          const prev = lastByHost.get(host) ?? 0;
+          const wait = prev + minIntervalMs - Date.now();
+          if (wait > 0) await delay(wait);
+          lastByHost.set(host, Date.now());
+        }
         const response = await fetchImpl(url, {
           headers: { "X-Riot-Token": apiKey },
         });
         if (response.status === 401 || response.status === 403) throw new RiotAuthError();
-        if (response.status === 429 && attempt < 3) {
-          const retryAfter = Number(response.headers.get("Retry-After") ?? "1");
-          await delay((Number.isFinite(retryAfter) ? retryAfter : 1) * 1000);
+        if (response.status === 429 && attempt < 6) {
+          const retryAfter = Number(response.headers.get("Retry-After") ?? "2");
+          await delay((Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 2) * 1000);
           attempt += 1;
           continue;
         }
@@ -410,8 +506,8 @@ function delay(ms: number): Promise<void> {
 }
 
 export const UPDATE_LIMITS = {
-  maxPlayers: positiveEnv("HADES_MAX_PLAYERS", 60),
-  matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 8),
+  maxPlayers: positiveEnv("HADES_MAX_PLAYERS", 25),
+  matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 5),
 };
 
 function positiveEnv(name: string, fallback: number): number {

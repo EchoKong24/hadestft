@@ -4,22 +4,26 @@ import { fileURLToPath } from "node:url";
 import { buildSampleDataset } from "./sample";
 import {
   CatalogMissingError,
+  PLATFORMS,
   RiotAuthError,
   UPDATE_LIMITS,
   aggregateBoards,
   boardsFromMatch,
   catalogFromCdragon,
+  catalogFromReference,
   createRiotClient,
   listDiamondPlusPuuids,
   recentMatchIds,
   takeNew,
   type CountedBoard,
+  type GameCatalog,
   type MatchInfo,
 } from "./riot";
 import type { Dataset, ServerId } from "../src/domain/types";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
+const referencePath = path.join(root, "public", "data", "reference.json");
 
 const CDRAGON_TFT = "https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json";
 
@@ -55,16 +59,27 @@ async function main(): Promise<void> {
   }
 }
 
+async function loadCatalog(setId: string): Promise<GameCatalog> {
+  try {
+    const response = await fetch(CDRAGON_TFT);
+    if (response.ok) {
+      return catalogFromCdragon(
+        (await response.json()) as Parameters<typeof catalogFromCdragon>[0],
+        setId,
+      );
+    }
+    console.warn(`Community Dragon 回應 ${response.status}，改用本地 reference.json 作為 ${setId} 目錄。`);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    console.warn(`Community Dragon 尚未提供 ${setId}（${reason}），改用本地 reference.json。`);
+  }
+  const refDoc = JSON.parse(await readFile(referencePath, "utf8")) as Parameters<typeof catalogFromReference>[0];
+  return catalogFromReference(refDoc, setId);
+}
+
 async function buildRiotDataset(apiKey: string): Promise<Dataset> {
   const setId = process.env.TFT_SET_ID?.trim() || "TFTSet19";
-  const response = await fetch(CDRAGON_TFT);
-  if (!response.ok) {
-    throw new Error(`讀不到 Community Dragon 的 TFT 資料（${response.status}）`);
-  }
-  const catalog = catalogFromCdragon(
-    (await response.json()) as Parameters<typeof catalogFromCdragon>[0],
-    setId,
-  );
+  const catalog = await loadCatalog(setId);
   const client = createRiotClient(apiKey);
   const patch = {
     balanceCutoff: process.env.HADES_BALANCE_CUTOFF?.trim() || null,
@@ -76,11 +91,11 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
     const puuids = await listDiamondPlusPuuids(client, server, UPDATE_LIMITS.maxPlayers);
     const diamond = new Set(puuids);
     const seenMatches = new Set<string>();
+    const host = PLATFORMS[server].regional;
     for (const puuid of puuids) {
       const ids = await recentMatchIds(client, server, puuid, UPDATE_LIMITS.matchesPerPlayer);
       for (const matchId of ids) {
         if (!takeNew(seenMatches, matchId)) continue;
-        const host = server === "NA1" ? "americas.api.riotgames.com" : "asia.api.riotgames.com";
         const match = await client.getJson<{ info?: MatchInfo }>(
           `https://${host}/tft/match/v1/matches/${matchId}`,
         );
@@ -107,7 +122,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
         carry: {
           id: cluster.carryId,
           name: carry?.name ?? cluster.carryId,
-          icon: null,
+          icon: curated?.carry.icon ?? carry?.icon ?? null,
         },
         signature: curated?.signature ?? {
           type: cluster.signatureType,
@@ -115,7 +130,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
           name: signatureName,
           exclusive: cluster.signatureType === "augment",
           blurb: "由對局聚類得到的標記。",
-          icon: "",
+          icon: signatureTrait?.icon ?? "",
         },
         servers: cluster.servers,
         board: curated?.board ?? [],

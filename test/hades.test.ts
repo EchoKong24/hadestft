@@ -27,7 +27,9 @@ import {
   RiotAuthError,
   aggregateBoards,
   boardsFromMatch,
+  PLATFORMS,
   catalogFromCdragon,
+  catalogFromReference,
   createRiotClient,
   inPatchWindow,
   takeNew,
@@ -469,4 +471,38 @@ test("all 174 reference items have official effects populated and Giant Slayer h
   const mystic = data.traits.find((trait) => trait.id === "DA_MysticInstrument19");
   assert.equal(mystic?.breakpoints, null);
   assert.match(mystic?.effect ?? "", /作曲家/);
+});
+
+test("TW2 routes to SEA and local reference catalog resolves both DA_ and TFT19_ unit ids", () => {
+  assert.equal(PLATFORMS.TW2.regional, "sea.api.riotgames.com");
+  assert.equal(PLATFORMS.KR.regional, "asia.api.riotgames.com");
+  assert.equal(PLATFORMS.NA1.regional, "americas.api.riotgames.com");
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof catalogFromReference>[0];
+  const catalog = catalogFromReference(ref, "TFTSet19");
+  assert.equal(catalog.units.DA_Jinx19?.name, "吉茵珂絲");
+  assert.equal(catalog.traits.DA_IonicSpark19?.breakpoints[0], 3);
+  const patch = { balanceCutoff: "2026-12-02T10:00:00.000Z", windowEnd: null };
+  const counted = boardsFromMatch(
+    {
+      info: {
+        game_datetime: Date.parse("2026-12-03T12:00:00.000Z"),
+        queue_id: 1100,
+        participants: [
+          {
+            puuid: "p1",
+            placement: 2,
+            augments: [],
+            traits: [{ name: "TFT19_IonicSpark", num_units: 3, tier_current: 1 }],
+            units: [{ character_id: "TFT19_Jinx", itemNames: ["a", "b", "c"], tier: 2 }],
+          },
+        ],
+      },
+    },
+    "TW2",
+    new Set(["p1"]),
+    catalog,
+    patch,
+  );
+  assert.equal(counted.length, 1);
+  assert.equal(counted[0]?.carryId, "DA_Jinx19");
 });
