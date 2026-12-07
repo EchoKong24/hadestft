@@ -54,21 +54,21 @@ export function recommendTransitions(
   traitsByChampion: ReadonlyMap<string, readonly string[]>,
   comps: readonly { id: string; name: string; units: readonly string[]; traits: readonly string[] }[],
 ): OverlapComp[] {
-  const groupTraits = new Set<string>();
-  for (const name of group) {
-    for (const trait of traitsByChampion.get(name) ?? []) {
-      if (trait !== "合作") groupTraits.add(trait);
-    }
-  }
   const members = new Set(group);
   const ranked = comps
     .map((comp) => {
       const sharedUnits = [...new Set(comp.units.filter((name) => members.has(name)))];
-      const sharedTraits = [...new Set(comp.traits.filter((name) => groupTraits.has(name)))];
+      const sharedUnitTraits = new Set<string>();
+      for (const name of sharedUnits) {
+        for (const trait of traitsByChampion.get(name) ?? []) {
+          if (trait !== "合作") sharedUnitTraits.add(trait);
+        }
+      }
+      const sharedTraits = [...new Set(comp.traits.filter((name) => sharedUnitTraits.has(name)))];
       return { id: comp.id, name: comp.name, sharedUnits, sharedTraits };
     })
-    .filter((row) => row.sharedUnits.length + row.sharedTraits.length > 0);
-  const weight = (row: OverlapComp) => row.sharedUnits.length * 2 + row.sharedTraits.length;
+    .filter((row) => row.sharedUnits.length >= 2 || (row.sharedUnits.length >= 1 && row.sharedTraits.length >= 1));
+  const weight = (row: OverlapComp) => row.sharedUnits.length * 3 + row.sharedTraits.length * 2;
   ranked.sort((a, b) => weight(b) - weight(a) || a.name.localeCompare(b.name, "zh-Hant"));
   return ranked.slice(0, 5);
 }

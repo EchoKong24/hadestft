@@ -36,7 +36,7 @@ export function App() {
       )}
       <header className="site-header">
         <div className="brand">
-          <p className="kicker">雲頂之弈 · 陣容強度</p>
+          <p className="kicker">聯盟戰棋 · 陣容強度</p>
           <a className="wordmark" href="#/">
             Hades
           </a>
@@ -53,7 +53,7 @@ export function App() {
           <div className="patch">
             <span className="ticket">{data.dataset.meta.patch.label}</span>
             <p>
-              {data.dataset.meta.patch.setName}
+              {data.dataset.meta.patch.setName}（圖鑑基準 19.1）
               <span>鑽石以上 · 台服 TW2 · 韓服 KR · 美服 NA1</span>
             </p>
           </div>
@@ -119,7 +119,10 @@ export function App() {
           </p>
         )}
         <p>
-          右上角小標是官方羈絆六角圖或官方符文圖。英雄頭像是 Set 19 的官方商店圖。Hades 是個人作品，與 Riot Games 無關。中國伺服器不在官方 API 內，這裡不提供國服數據。
+          右上角小標是官方羈絆六角圖或官方符文圖。英雄頭像是 Set 19 的官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。
+        </p>
+        <p className="legal">
+          Hades isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
         </p>
       </footer>
     </>

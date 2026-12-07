@@ -42,7 +42,9 @@ export function CompCard({
       </div>
       <div className="card-copy">
         <h3>{comp.carry.name}</h3>
-        <p className="signature-name">{comp.signature.name}</p>
+        <p className="signature-name" title={comp.signature.name}>
+          {comp.signature.name}
+        </p>
         <p className="scoreline">
           <span className="score-label">綜合分</span> {formatScore(view.score)}
           {callout && <span className="server-chip">{SERVER_LABEL[callout.server]}強勢</span>}

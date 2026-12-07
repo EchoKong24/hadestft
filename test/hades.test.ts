@@ -21,6 +21,7 @@ import { buildSampleDataset } from "../pipeline/sample";
 import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
 import { compMatches, relatedComps } from "../src/domain/search";
 import { formatHash, parseHash } from "../src/state";
+import { formatCutoff } from "../src/domain/format";
 import {
   CatalogMissingError,
   RiotAuthError,
@@ -423,7 +424,7 @@ test("the reference file fills DataTFT facts without inventing a missing trait",
   assert.match(crown?.description ?? "", /姍娜/);
   assert.equal(data.trueDamageRewards.available, true);
   assert.equal(data.trueDamageRewards.currency, "閃光");
-  assert.deepEqual(data.trueDamageRewards.rows[0], ["0", "50%", "Magnetic Remover"]);
+  assert.deepEqual(data.trueDamageRewards.rows[0], ["0", "50%", "裝備移除器"]);
   assert.ok(data.trueDamageRewards.rows.some((row) => row[0] === "1000" && row[1] === "50%" && row[2].includes("聖光藍Buff")));
   const thresholds = [...new Set(data.trueDamageRewards.rows.map((row) => row[0]))];
   assert.deepEqual(thresholds, ["0", "30", "60", "100", "150", "225", "300", "400", "500", "600", "800", "1000"]);
@@ -434,4 +435,38 @@ test("the reference file fills DataTFT facts without inventing a missing trait",
   const collab = data.traitRewards.sections.find((section) => section.title === "合作");
   assert.equal(collab?.groups.length, 0);
   assert.match(collab?.note ?? "", /40/);
+});
+
+test("formatCutoff uses unambiguous YYYY-MM-DD HH:mm format in Hong Kong time", () => {
+  assert.equal(formatCutoff("2026-12-02T10:00:00.000Z"), "2026-12-02 18:00（香港時間）");
+});
+
+test("recommendTransitions filters out loose single-unit matches without shared traits", () => {
+  const traits = new Map<string, string[]>([
+    ["塔里克", ["海灘流行樂"]],
+    ["姍娜", ["True Damage", "金曲製造機"]],
+  ]);
+  const tips = recommendTransitions(
+    ["塔里克", "姍娜"],
+    traits,
+    [
+      { id: "loose-unit", name: "無關單卡", units: ["塔里克", "亞索"], traits: ["True Damage"] },
+      { id: "loose-trait", name: "僅羈絆重疊", units: ["亞索"], traits: ["True Damage"] },
+      { id: "valid", name: "真實傷害", units: ["姍娜", "亞索"], traits: ["True Damage"] },
+    ],
+  );
+  assert.deepEqual(tips.map((tip) => tip.id), ["valid"]);
+});
+
+test("all 174 reference items have official effects populated and Giant Slayer has all four stats", () => {
+  const data = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as {
+    items: { id: string; name: string; effect: string | null }[];
+    traits: { id: string; name: string; effect: string | null; breakpoints: unknown }[];
+  };
+  assert.equal(data.items.filter((item) => !item.effect).length, 0);
+  const gs = data.items.find((item) => item.id === "DA_GiantSlayer");
+  assert.match(gs?.effect ?? "", /物攻 \+15%.*魔攻 \+15%.*攻速 \+15%.*傷害增幅 \+15%/);
+  const mystic = data.traits.find((trait) => trait.id === "DA_MysticInstrument19");
+  assert.equal(mystic?.breakpoints, null);
+  assert.match(mystic?.effect ?? "", /作曲家/);
 });

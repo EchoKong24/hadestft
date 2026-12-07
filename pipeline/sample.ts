@@ -1211,7 +1211,7 @@ export function buildSampleDataset(generatedAt = SAMPLE_GENERATED_AT): Dataset {
       patch: {
         label: "19.1b",
         setId: "TFTSet19",
-        setName: "稜彩巡演",
+        setName: "稜鏡巡演",
         gameVersion: "TFT Set 19",
         gameVersionUnchanged: true,
         balanceCutoff: "2026-12-02T10:00:00.000Z",
