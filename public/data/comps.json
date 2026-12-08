@@ -2,7 +2,7 @@
   "meta": {
     "isSample": false,
     "disclaimer": "",
-    "generatedAt": "2026-12-08T19:50:01.680Z",
+    "generatedAt": "2026-12-08T20:27:44.847Z",
     "source": "riot",
     "rankFilter": "DIAMOND+",
     "servers": [
@@ -11,8 +11,8 @@
       "NA1"
     ],
     "observedGames": {
-      "TW2": 1304,
-      "KR": 1262,
+      "TW2": 1335,
+      "KR": 1238,
       "NA1": 1375
     },
     "patch": {
@@ -42,7 +42,7 @@
       "id": "da-smeech19-trait-da-mosher19",
       "name": "殺戮者・斯米奇",
       "clusterKey": "DA_Smeech19|trait:DA_Mosher19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Smeech19",
         "name": "斯米奇",
@@ -58,11 +58,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1,
-          "wins": 1,
-          "top4": 1,
-          "placementSum": 1,
-          "uniquePlayers": 1
+          "games": 2,
+          "wins": 2,
+          "top4": 2,
+          "placementSum": 2,
+          "uniquePlayers": 2
         },
         "KR": {
           "games": 1,
@@ -275,7 +275,7 @@
       "id": "da-drmundo19-trait-da-manager19",
       "name": "經紀人・蒙多醫生",
       "clusterKey": "DA_DrMundo19|trait:DA_Manager19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_DrMundo19",
         "name": "蒙多醫生",
@@ -541,7 +541,7 @@
       "id": "da-pyke19-trait-da-demonvision19",
       "name": "搖滾樂・派克",
       "clusterKey": "DA_Pyke19|trait:DA_DemonVision19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Pyke19",
         "name": "派克",
@@ -561,21 +561,21 @@
           "wins": 5,
           "top4": 19,
           "placementSum": 74,
-          "uniquePlayers": 19
+          "uniquePlayers": 20
         },
         "KR": {
-          "games": 28,
-          "wins": 5,
-          "top4": 20,
-          "placementSum": 99,
-          "uniquePlayers": 25
+          "games": 26,
+          "wins": 4,
+          "top4": 18,
+          "placementSum": 96,
+          "uniquePlayers": 23
         },
         "NA1": {
-          "games": 29,
-          "wins": 4,
-          "top4": 21,
-          "placementSum": 103,
-          "uniquePlayers": 29
+          "games": 27,
+          "wins": 3,
+          "top4": 20,
+          "placementSum": 95,
+          "uniquePlayers": 27
         }
       },
       "board": [
@@ -778,7 +778,7 @@
       "id": "da-vi19-trait-da-edm19",
       "name": "電子舞曲・菲艾",
       "clusterKey": "DA_Vi19|trait:DA_EDM19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Vi19",
         "name": "菲艾",
@@ -999,7 +999,7 @@
       "id": "da-evelynn19-trait-da-kda19",
       "name": "K/DA・伊芙琳",
       "clusterKey": "DA_Evelynn19|trait:DA_KDA19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Evelynn19",
         "name": "伊芙琳",
@@ -1015,25 +1015,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 45,
-          "wins": 8,
-          "top4": 29,
+          "games": 46,
+          "wins": 10,
+          "top4": 30,
           "placementSum": 168,
-          "uniquePlayers": 35
+          "uniquePlayers": 36
         },
         "KR": {
-          "games": 43,
-          "wins": 10,
-          "top4": 32,
-          "placementSum": 137,
-          "uniquePlayers": 35
+          "games": 42,
+          "wins": 9,
+          "top4": 30,
+          "placementSum": 141,
+          "uniquePlayers": 34
         },
         "NA1": {
-          "games": 52,
+          "games": 53,
           "wins": 12,
-          "top4": 40,
-          "placementSum": 175,
-          "uniquePlayers": 41
+          "top4": 41,
+          "placementSum": 177,
+          "uniquePlayers": 42
         }
       },
       "board": [
@@ -1238,7 +1238,7 @@
       "id": "da-zeri19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・婕莉",
       "clusterKey": "DA_Zeri19|trait:DA_Swiftstriker19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Zeri19",
         "name": "婕莉",
@@ -1254,25 +1254,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 57,
+          "games": 56,
           "wins": 9,
-          "top4": 18,
-          "placementSum": 297,
-          "uniquePlayers": 46
+          "top4": 19,
+          "placementSum": 288,
+          "uniquePlayers": 47
         },
         "KR": {
-          "games": 34,
-          "wins": 8,
-          "top4": 18,
-          "placementSum": 152,
-          "uniquePlayers": 27
+          "games": 31,
+          "wins": 7,
+          "top4": 15,
+          "placementSum": 144,
+          "uniquePlayers": 25
         },
         "NA1": {
-          "games": 34,
+          "games": 35,
           "wins": 10,
           "top4": 16,
-          "placementSum": 140,
-          "uniquePlayers": 26
+          "placementSum": 147,
+          "uniquePlayers": 27
         }
       },
       "board": [
@@ -1502,7 +1502,7 @@
       "id": "da-twistedfate19-trait-da-trickshot19",
       "name": "炫技射手・逆命",
       "clusterKey": "DA_TwistedFate19|trait:DA_Trickshot19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_TwistedFate19",
         "name": "逆命",
@@ -1518,18 +1518,18 @@
       },
       "servers": {
         "TW2": {
-          "games": 29,
+          "games": 31,
           "wins": 6,
-          "top4": 21,
-          "placementSum": 99,
-          "uniquePlayers": 27
+          "top4": 23,
+          "placementSum": 103,
+          "uniquePlayers": 29
         },
         "KR": {
           "games": 21,
           "wins": 4,
           "top4": 16,
           "placementSum": 67,
-          "uniquePlayers": 20
+          "uniquePlayers": 19
         },
         "NA1": {
           "games": 26,
@@ -1724,7 +1724,7 @@
       "id": "da-sona19-trait-da-sona19-uniquetrait",
       "name": "製作人・索娜",
       "clusterKey": "DA_Sona19|trait:DA_Sona19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Sona19",
         "name": "索娜",
@@ -1977,7 +1977,7 @@
       "id": "da-19-ahri-trait-da-kda19",
       "name": "K/DA・阿璃",
       "clusterKey": "DA_19_Ahri|trait:DA_KDA19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_19_Ahri",
         "name": "阿璃",
@@ -2000,18 +2000,18 @@
           "uniquePlayers": 35
         },
         "KR": {
-          "games": 38,
+          "games": 36,
           "wins": 2,
-          "top4": 21,
-          "placementSum": 158,
-          "uniquePlayers": 32
+          "top4": 18,
+          "placementSum": 157,
+          "uniquePlayers": 31
         },
         "NA1": {
-          "games": 34,
+          "games": 33,
           "wins": 3,
-          "top4": 12,
-          "placementSum": 179,
-          "uniquePlayers": 26
+          "top4": 11,
+          "placementSum": 175,
+          "uniquePlayers": 25
         }
       },
       "board": [
@@ -2233,7 +2233,7 @@
       "id": "da-smeech19-trait-da-jazz19",
       "name": "爵士樂・斯米奇",
       "clusterKey": "DA_Smeech19|trait:DA_Jazz19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Smeech19",
         "name": "斯米奇",
@@ -2249,10 +2249,10 @@
       },
       "servers": {
         "TW2": {
-          "games": 62,
-          "wins": 24,
+          "games": 63,
+          "wins": 23,
           "top4": 48,
-          "placementSum": 179,
+          "placementSum": 187,
           "uniquePlayers": 50
         },
         "KR": {
@@ -2265,8 +2265,8 @@
         "NA1": {
           "games": 67,
           "wins": 25,
-          "top4": 51,
-          "placementSum": 194,
+          "top4": 52,
+          "placementSum": 189,
           "uniquePlayers": 50
         }
       },
@@ -2456,7 +2456,7 @@
       "id": "da-lillia19-trait-da-bodyguard19",
       "name": "保鑣・莉莉亞",
       "clusterKey": "DA_Lillia19|trait:DA_Bodyguard19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lillia19",
         "name": "莉莉亞",
@@ -2602,7 +2602,7 @@
       "id": "da-draven19-trait-da-illbeats19",
       "name": "IllBeats・達瑞文",
       "clusterKey": "DA_Draven19|trait:DA_Illbeats19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Draven19",
         "name": "達瑞文",
@@ -2618,11 +2618,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 5,
+          "games": 6,
           "wins": 2,
-          "top4": 4,
-          "placementSum": 13,
-          "uniquePlayers": 5
+          "top4": 5,
+          "placementSum": 16,
+          "uniquePlayers": 6
         },
         "KR": {
           "games": 6,
@@ -2632,11 +2632,11 @@
           "uniquePlayers": 6
         },
         "NA1": {
-          "games": 7,
+          "games": 6,
           "wins": 0,
           "top4": 2,
-          "placementSum": 40,
-          "uniquePlayers": 7
+          "placementSum": 32,
+          "uniquePlayers": 6
         }
       },
       "board": [
@@ -2811,7 +2811,7 @@
       "id": "da-jhin19-trait-da-virtuosos19",
       "name": "古典樂・燼",
       "clusterKey": "DA_Jhin19|trait:DA_Virtuosos19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jhin19",
         "name": "燼",
@@ -2827,24 +2827,24 @@
       },
       "servers": {
         "TW2": {
-          "games": 76,
-          "wins": 10,
-          "top4": 33,
-          "placementSum": 341,
-          "uniquePlayers": 62
+          "games": 80,
+          "wins": 9,
+          "top4": 34,
+          "placementSum": 365,
+          "uniquePlayers": 64
         },
         "KR": {
           "games": 66,
-          "wins": 4,
-          "top4": 23,
-          "placementSum": 349,
+          "wins": 5,
+          "top4": 24,
+          "placementSum": 344,
           "uniquePlayers": 57
         },
         "NA1": {
-          "games": 70,
+          "games": 68,
           "wins": 4,
           "top4": 26,
-          "placementSum": 355,
+          "placementSum": 342,
           "uniquePlayers": 59
         }
       },
@@ -3069,7 +3069,7 @@
       "id": "da-taliyah19-trait-da-oceansong19",
       "name": "海灘流行樂・塔莉雅",
       "clusterKey": "DA_Taliyah19|trait:DA_OceanSong19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Taliyah19",
         "name": "塔莉雅",
@@ -3092,11 +3092,11 @@
           "uniquePlayers": 7
         },
         "KR": {
-          "games": 14,
+          "games": 12,
           "wins": 0,
-          "top4": 9,
-          "placementSum": 51,
-          "uniquePlayers": 12
+          "top4": 7,
+          "placementSum": 45,
+          "uniquePlayers": 10
         },
         "NA1": {
           "games": 11,
@@ -3296,25 +3296,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 42,
+          "games": 43,
           "wins": 5,
-          "top4": 12,
-          "placementSum": 227,
-          "uniquePlayers": 36
-        },
-        "KR": {
-          "games": 44,
-          "wins": 2,
-          "top4": 16,
-          "placementSum": 236,
+          "top4": 13,
+          "placementSum": 232,
           "uniquePlayers": 37
         },
-        "NA1": {
-          "games": 56,
+        "KR": {
+          "games": 42,
           "wins": 2,
-          "top4": 26,
-          "placementSum": 283,
-          "uniquePlayers": 49
+          "top4": 17,
+          "placementSum": 218,
+          "uniquePlayers": 35
+        },
+        "NA1": {
+          "games": 54,
+          "wins": 2,
+          "top4": 25,
+          "placementSum": 271,
+          "uniquePlayers": 47
         }
       },
       "board": [
@@ -3490,7 +3490,7 @@
       "id": "da-vayne19-trait-da-demonvision19",
       "name": "搖滾樂・汎",
       "clusterKey": "DA_Vayne19|trait:DA_DemonVision19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Vayne19",
         "name": "汎",
@@ -3506,11 +3506,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 29,
+          "games": 30,
           "wins": 2,
           "top4": 5,
-          "placementSum": 174,
-          "uniquePlayers": 29
+          "placementSum": 181,
+          "uniquePlayers": 30
         },
         "KR": {
           "games": 31,
@@ -3520,11 +3520,11 @@
           "uniquePlayers": 29
         },
         "NA1": {
-          "games": 23,
+          "games": 24,
           "wins": 0,
           "top4": 3,
-          "placementSum": 135,
-          "uniquePlayers": 21
+          "placementSum": 142,
+          "uniquePlayers": 22
         }
       },
       "board": [
@@ -3727,7 +3727,7 @@
       "id": "da-alune19-trait-da-heartsteel19",
       "name": "心鋼之聲・亞盧妮",
       "clusterKey": "DA_Alune19|trait:DA_Heartsteel19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Alune19",
         "name": "亞盧妮",
@@ -3750,17 +3750,17 @@
           "uniquePlayers": 32
         },
         "KR": {
-          "games": 25,
+          "games": 26,
           "wins": 0,
           "top4": 4,
-          "placementSum": 151,
+          "placementSum": 158,
           "uniquePlayers": 21
         },
         "NA1": {
           "games": 19,
           "wins": 0,
-          "top4": 5,
-          "placementSum": 104,
+          "top4": 4,
+          "placementSum": 111,
           "uniquePlayers": 18
         }
       },
@@ -3985,7 +3985,7 @@
       "id": "da-19-ahri-trait-da-choreographer19",
       "name": "編舞者・阿璃",
       "clusterKey": "DA_19_Ahri|trait:DA_Choreographer19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_19_Ahri",
         "name": "阿璃",
@@ -4001,25 +4001,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 117,
-          "wins": 18,
-          "top4": 64,
-          "placementSum": 504,
-          "uniquePlayers": 88
+          "games": 120,
+          "wins": 19,
+          "top4": 63,
+          "placementSum": 526,
+          "uniquePlayers": 90
         },
         "KR": {
-          "games": 114,
+          "games": 113,
           "wins": 13,
-          "top4": 58,
-          "placementSum": 513,
-          "uniquePlayers": 79
+          "top4": 57,
+          "placementSum": 506,
+          "uniquePlayers": 80
         },
         "NA1": {
-          "games": 111,
-          "wins": 7,
+          "games": 112,
+          "wins": 8,
           "top4": 44,
-          "placementSum": 533,
-          "uniquePlayers": 81
+          "placementSum": 539,
+          "uniquePlayers": 83
         }
       },
       "board": [
@@ -4243,7 +4243,7 @@
       "id": "da-nunu19-trait-da-frontman19",
       "name": "主唱・努努和威朗普",
       "clusterKey": "DA_Nunu19|trait:DA_Frontman19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Nunu19",
         "name": "努努和威朗普",
@@ -4266,11 +4266,11 @@
           "uniquePlayers": 5
         },
         "KR": {
-          "games": 2,
+          "games": 3,
           "wins": 0,
           "top4": 1,
-          "placementSum": 10,
-          "uniquePlayers": 2
+          "placementSum": 18,
+          "uniquePlayers": 3
         },
         "NA1": {
           "games": 6,
@@ -4509,7 +4509,7 @@
       "id": "da-kayle19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・凱爾",
       "clusterKey": "DA_Kayle19|trait:DA_Swiftstriker19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Kayle19",
         "name": "凱爾",
@@ -4525,25 +4525,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 37,
+          "games": 40,
           "wins": 2,
-          "top4": 19,
-          "placementSum": 162,
-          "uniquePlayers": 32
+          "top4": 20,
+          "placementSum": 179,
+          "uniquePlayers": 34
         },
         "KR": {
-          "games": 46,
+          "games": 47,
           "wins": 6,
-          "top4": 25,
-          "placementSum": 203,
+          "top4": 27,
+          "placementSum": 199,
           "uniquePlayers": 35
         },
         "NA1": {
           "games": 50,
           "wins": 4,
           "top4": 23,
-          "placementSum": 243,
-          "uniquePlayers": 41
+          "placementSum": 242,
+          "uniquePlayers": 42
         }
       },
       "board": [
@@ -4769,7 +4769,7 @@
       "id": "da-vayne19-trait-da-trickshot19",
       "name": "炫技射手・汎",
       "clusterKey": "DA_Vayne19|trait:DA_Trickshot19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Vayne19",
         "name": "汎",
@@ -4785,25 +4785,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 36,
-          "wins": 0,
-          "top4": 13,
-          "placementSum": 191,
-          "uniquePlayers": 28
+          "games": 40,
+          "wins": 1,
+          "top4": 15,
+          "placementSum": 209,
+          "uniquePlayers": 31
         },
         "KR": {
-          "games": 30,
+          "games": 29,
           "wins": 1,
-          "top4": 11,
-          "placementSum": 154,
+          "top4": 10,
+          "placementSum": 152,
           "uniquePlayers": 27
         },
         "NA1": {
-          "games": 51,
+          "games": 49,
           "wins": 2,
-          "top4": 19,
-          "placementSum": 264,
-          "uniquePlayers": 40
+          "top4": 18,
+          "placementSum": 254,
+          "uniquePlayers": 38
         }
       },
       "board": [
@@ -4990,7 +4990,7 @@
       "id": "da-ashe19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・艾希",
       "clusterKey": "DA_Ashe19|trait:DA_Swiftstriker19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Ashe19",
         "name": "艾希",
@@ -5013,18 +5013,18 @@
           "uniquePlayers": 3
         },
         "KR": {
-          "games": 11,
+          "games": 10,
           "wins": 1,
           "top4": 6,
-          "placementSum": 43,
-          "uniquePlayers": 11
+          "placementSum": 37,
+          "uniquePlayers": 10
         },
         "NA1": {
-          "games": 5,
+          "games": 6,
           "wins": 0,
           "top4": 4,
-          "placementSum": 19,
-          "uniquePlayers": 5
+          "placementSum": 27,
+          "uniquePlayers": 6
         }
       },
       "board": [
@@ -5205,7 +5205,7 @@
       "id": "da-senna19-trait-da-truedamage19",
       "name": "True Damage・姍娜",
       "clusterKey": "DA_Senna19|trait:DA_TrueDamage19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Senna19",
         "name": "姍娜",
@@ -5221,11 +5221,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 13,
+          "games": 12,
           "wins": 2,
           "top4": 8,
-          "placementSum": 55,
-          "uniquePlayers": 12
+          "placementSum": 47,
+          "uniquePlayers": 11
         },
         "KR": {
           "games": 10,
@@ -5235,11 +5235,11 @@
           "uniquePlayers": 9
         },
         "NA1": {
-          "games": 26,
-          "wins": 6,
-          "top4": 18,
-          "placementSum": 88,
-          "uniquePlayers": 23
+          "games": 27,
+          "wins": 5,
+          "top4": 19,
+          "placementSum": 92,
+          "uniquePlayers": 24
         }
       },
       "board": [
@@ -5406,7 +5406,7 @@
       "id": "da-mel19-trait-da-arcanist19",
       "name": "奧術大師・梅爾",
       "clusterKey": "DA_Mel19|trait:DA_Arcanist19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Mel19",
         "name": "梅爾",
@@ -5422,11 +5422,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 9,
+          "games": 10,
           "wins": 0,
           "top4": 2,
-          "placementSum": 51,
-          "uniquePlayers": 8
+          "placementSum": 59,
+          "uniquePlayers": 9
         },
         "KR": {
           "games": 15,
@@ -5436,11 +5436,11 @@
           "uniquePlayers": 15
         },
         "NA1": {
-          "games": 15,
+          "games": 16,
           "wins": 1,
-          "top4": 4,
-          "placementSum": 85,
-          "uniquePlayers": 15
+          "top4": 5,
+          "placementSum": 89,
+          "uniquePlayers": 16
         }
       },
       "board": [
@@ -5664,7 +5664,7 @@
       "id": "da-jax19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・賈克斯",
       "clusterKey": "DA_Jax19|trait:DA_Swiftstriker19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jax19",
         "name": "賈克斯",
@@ -5908,7 +5908,7 @@
       "id": "da-kayle19-trait-da-pentakill19",
       "name": "殺五社・凱爾",
       "clusterKey": "DA_Kayle19|trait:DA_Pentakill19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Kayle19",
         "name": "凱爾",
@@ -5924,25 +5924,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 19,
+          "games": 20,
           "wins": 2,
           "top4": 8,
-          "placementSum": 91,
+          "placementSum": 98,
           "uniquePlayers": 18
         },
         "KR": {
           "games": 20,
-          "wins": 2,
-          "top4": 8,
-          "placementSum": 103,
+          "wins": 1,
+          "top4": 7,
+          "placementSum": 107,
           "uniquePlayers": 17
         },
         "NA1": {
-          "games": 20,
+          "games": 19,
           "wins": 1,
-          "top4": 5,
-          "placementSum": 106,
-          "uniquePlayers": 18
+          "top4": 4,
+          "placementSum": 102,
+          "uniquePlayers": 17
         }
       },
       "board": [
@@ -6120,7 +6120,7 @@
       "id": "da-leesin19-trait-da-heavenscale19",
       "name": "古風・李星",
       "clusterKey": "DA_LeeSin19|trait:DA_Heavenscale19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_LeeSin19",
         "name": "李星",
@@ -6365,7 +6365,7 @@
       "id": "da-renekton19-trait-da-oceansong19",
       "name": "海灘流行樂・雷尼克頓",
       "clusterKey": "DA_Renekton19|trait:DA_OceanSong19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Renekton19",
         "name": "雷尼克頓",
@@ -6610,7 +6610,7 @@
       "id": "da-locke19-trait-da-demonvision19",
       "name": "搖滾樂・洛克",
       "clusterKey": "DA_Locke19|trait:DA_DemonVision19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Locke19",
         "name": "洛克",
@@ -6626,11 +6626,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2,
+          "games": 1,
           "wins": 0,
           "top4": 0,
-          "placementSum": 13,
-          "uniquePlayers": 2
+          "placementSum": 5,
+          "uniquePlayers": 1
         },
         "KR": {
           "games": 1,
@@ -6822,7 +6822,7 @@
       "id": "da-ziggs19-trait-da-glitterbomb19",
       "name": "超流行・希格斯",
       "clusterKey": "DA_Ziggs19|trait:DA_GlitterBomb19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ziggs19",
         "name": "希格斯",
@@ -7031,7 +7031,7 @@
       "id": "da-graves19-trait-da-oceansong19",
       "name": "海灘流行樂・葛雷夫",
       "clusterKey": "DA_Graves19|trait:DA_OceanSong19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Graves19",
         "name": "葛雷夫",
@@ -7047,25 +7047,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 72,
+          "games": 71,
           "wins": 3,
           "top4": 30,
-          "placementSum": 359,
-          "uniquePlayers": 59
+          "placementSum": 352,
+          "uniquePlayers": 58
         },
         "KR": {
-          "games": 70,
+          "games": 66,
           "wins": 1,
-          "top4": 33,
-          "placementSum": 344,
-          "uniquePlayers": 60
+          "top4": 30,
+          "placementSum": 328,
+          "uniquePlayers": 57
         },
         "NA1": {
-          "games": 74,
-          "wins": 7,
-          "top4": 35,
-          "placementSum": 341,
-          "uniquePlayers": 60
+          "games": 73,
+          "wins": 8,
+          "top4": 36,
+          "placementSum": 330,
+          "uniquePlayers": 59
         }
       },
       "board": [
@@ -7268,7 +7268,7 @@
       "id": "da-neeko19-trait-da-kda19",
       "name": "K/DA・妮可",
       "clusterKey": "DA_Neeko19|trait:DA_KDA19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Neeko19",
         "name": "妮可",
@@ -7291,10 +7291,10 @@
           "uniquePlayers": 13
         },
         "KR": {
-          "games": 21,
+          "games": 20,
           "wins": 2,
-          "top4": 11,
-          "placementSum": 101,
+          "top4": 10,
+          "placementSum": 98,
           "uniquePlayers": 18
         },
         "NA1": {
@@ -7425,7 +7425,7 @@
       "id": "da-tristana19-trait-da-glitterbomb19",
       "name": "超流行・崔絲塔娜",
       "clusterKey": "DA_Tristana19|trait:DA_GlitterBomb19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Tristana19",
         "name": "崔絲塔娜",
@@ -7654,7 +7654,7 @@
       "id": "da-vladimir19-trait-da-virtuosos19",
       "name": "古典樂・弗拉迪米爾",
       "clusterKey": "DA_Vladimir19|trait:DA_Virtuosos19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Vladimir19",
         "name": "弗拉迪米爾",
@@ -7670,25 +7670,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 20,
+          "games": 21,
           "wins": 0,
           "top4": 9,
-          "placementSum": 105,
-          "uniquePlayers": 20
+          "placementSum": 113,
+          "uniquePlayers": 21
         },
         "KR": {
           "games": 18,
           "wins": 4,
           "top4": 15,
-          "placementSum": 55,
+          "placementSum": 54,
           "uniquePlayers": 17
         },
         "NA1": {
-          "games": 11,
+          "games": 12,
           "wins": 0,
-          "top4": 8,
-          "placementSum": 45,
-          "uniquePlayers": 11
+          "top4": 9,
+          "placementSum": 49,
+          "uniquePlayers": 12
         }
       },
       "board": [
@@ -7937,8 +7937,8 @@
         "KR": {
           "games": 9,
           "wins": 0,
-          "top4": 7,
-          "placementSum": 34,
+          "top4": 8,
+          "placementSum": 29,
           "uniquePlayers": 9
         },
         "NA1": {
@@ -8191,18 +8191,18 @@
           "uniquePlayers": 10
         },
         "KR": {
-          "games": 11,
+          "games": 10,
           "wins": 4,
           "top4": 7,
-          "placementSum": 41,
-          "uniquePlayers": 11
+          "placementSum": 36,
+          "uniquePlayers": 10
         },
         "NA1": {
-          "games": 7,
+          "games": 8,
           "wins": 0,
           "top4": 4,
-          "placementSum": 32,
-          "uniquePlayers": 7
+          "placementSum": 38,
+          "uniquePlayers": 8
         }
       },
       "board": [
@@ -8389,7 +8389,7 @@
       "id": "da-jax19-trait-da-bodyguard19",
       "name": "保鑣・賈克斯",
       "clusterKey": "DA_Jax19|trait:DA_Bodyguard19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jax19",
         "name": "賈克斯",
@@ -8405,25 +8405,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 37,
+          "games": 40,
           "wins": 6,
-          "top4": 19,
-          "placementSum": 173,
-          "uniquePlayers": 33
+          "top4": 21,
+          "placementSum": 185,
+          "uniquePlayers": 36
         },
         "KR": {
-          "games": 36,
+          "games": 35,
           "wins": 8,
           "top4": 22,
-          "placementSum": 150,
+          "placementSum": 144,
           "uniquePlayers": 27
         },
         "NA1": {
           "games": 59,
-          "wins": 17,
-          "top4": 36,
-          "placementSum": 219,
-          "uniquePlayers": 46
+          "wins": 16,
+          "top4": 35,
+          "placementSum": 223,
+          "uniquePlayers": 47
         }
       },
       "board": [
@@ -8863,7 +8863,7 @@
       "id": "da-rakan19-trait-da-rakan19-uniquetrait",
       "name": "男團・銳空",
       "clusterKey": "DA_Rakan19|trait:DA_Rakan19_UniqueTrait",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Rakan19",
         "name": "銳空",
@@ -8893,11 +8893,11 @@
           "uniquePlayers": 1
         },
         "NA1": {
-          "games": 4,
-          "wins": 2,
-          "top4": 4,
-          "placementSum": 6,
-          "uniquePlayers": 4
+          "games": 3,
+          "wins": 1,
+          "top4": 3,
+          "placementSum": 5,
+          "uniquePlayers": 3
         }
       },
       "board": [
@@ -9071,7 +9071,7 @@
       "id": "da-viego19-trait-da-mosher19",
       "name": "殺戮者・維爾戈",
       "clusterKey": "DA_Viego19|trait:DA_Mosher19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Viego19",
         "name": "維爾戈",
@@ -9094,11 +9094,11 @@
           "uniquePlayers": 6
         },
         "KR": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
           "top4": 1,
-          "placementSum": 24,
-          "uniquePlayers": 4
+          "placementSum": 32,
+          "uniquePlayers": 5
         },
         "NA1": {
           "games": 5,
@@ -9247,7 +9247,7 @@
       "id": "da-aurora19-trait-da-renegade19",
       "name": "叛徒・歐羅拉",
       "clusterKey": "DA_Aurora19|trait:DA_Renegade19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Aurora19",
         "name": "歐羅拉",
@@ -9266,22 +9266,22 @@
           "games": 54,
           "wins": 3,
           "top4": 29,
-          "placementSum": 236,
-          "uniquePlayers": 39
+          "placementSum": 234,
+          "uniquePlayers": 40
         },
         "KR": {
-          "games": 25,
+          "games": 26,
           "wins": 1,
-          "top4": 11,
-          "placementSum": 119,
-          "uniquePlayers": 21
+          "top4": 10,
+          "placementSum": 130,
+          "uniquePlayers": 23
         },
         "NA1": {
-          "games": 57,
+          "games": 56,
           "wins": 4,
           "top4": 32,
-          "placementSum": 258,
-          "uniquePlayers": 39
+          "placementSum": 253,
+          "uniquePlayers": 38
         }
       },
       "board": [
@@ -9471,7 +9471,7 @@
       "id": "da-mel19-trait-da-rnb19",
       "name": "R&B・梅爾",
       "clusterKey": "DA_Mel19|trait:DA_RnB19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Mel19",
         "name": "梅爾",
@@ -9716,18 +9716,18 @@
           "uniquePlayers": 14
         },
         "KR": {
-          "games": 15,
-          "wins": 0,
-          "top4": 8,
-          "placementSum": 67,
-          "uniquePlayers": 14
+          "games": 17,
+          "wins": 1,
+          "top4": 10,
+          "placementSum": 72,
+          "uniquePlayers": 16
         },
         "NA1": {
-          "games": 14,
+          "games": 15,
           "wins": 0,
-          "top4": 4,
-          "placementSum": 84,
-          "uniquePlayers": 14
+          "top4": 5,
+          "placementSum": 86,
+          "uniquePlayers": 15
         }
       },
       "board": [
@@ -9939,7 +9939,7 @@
       "id": "da-yuumi19-trait-da-encore19",
       "name": "要不要來首安可曲・悠咪",
       "clusterKey": "DA_Yuumi19|trait:DA_Encore19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Yuumi19",
         "name": "悠咪",
@@ -9962,11 +9962,11 @@
           "uniquePlayers": 3
         },
         "KR": {
-          "games": 11,
+          "games": 12,
           "wins": 0,
           "top4": 4,
-          "placementSum": 66,
-          "uniquePlayers": 11
+          "placementSum": 74,
+          "uniquePlayers": 12
         },
         "NA1": {
           "games": 4,
@@ -10173,7 +10173,7 @@
       "id": "da-yuumi19-trait-da-illbeats19",
       "name": "IllBeats・悠咪",
       "clusterKey": "DA_Yuumi19|trait:DA_Illbeats19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Yuumi19",
         "name": "悠咪",
@@ -10437,22 +10437,22 @@
           "games": 4,
           "wins": 0,
           "top4": 1,
-          "placementSum": 24,
+          "placementSum": 25,
           "uniquePlayers": 4
         },
         "KR": {
-          "games": 8,
+          "games": 7,
           "wins": 1,
           "top4": 3,
-          "placementSum": 47,
-          "uniquePlayers": 8
+          "placementSum": 39,
+          "uniquePlayers": 7
         },
         "NA1": {
-          "games": 9,
+          "games": 8,
           "wins": 0,
           "top4": 1,
-          "placementSum": 57,
-          "uniquePlayers": 8
+          "placementSum": 52,
+          "uniquePlayers": 7
         }
       },
       "board": [
@@ -10658,18 +10658,18 @@
       },
       "servers": {
         "TW2": {
-          "games": 18,
-          "wins": 1,
-          "top4": 6,
-          "placementSum": 96,
-          "uniquePlayers": 18
+          "games": 20,
+          "wins": 2,
+          "top4": 7,
+          "placementSum": 104,
+          "uniquePlayers": 20
         },
         "KR": {
-          "games": 34,
+          "games": 33,
           "wins": 2,
           "top4": 9,
-          "placementSum": 182,
-          "uniquePlayers": 31
+          "placementSum": 174,
+          "uniquePlayers": 30
         },
         "NA1": {
           "games": 25,
@@ -10904,11 +10904,11 @@
           "uniquePlayers": 7
         },
         "NA1": {
-          "games": 6,
+          "games": 5,
           "wins": 3,
           "top4": 5,
-          "placementSum": 12,
-          "uniquePlayers": 6
+          "placementSum": 7,
+          "uniquePlayers": 5
         }
       },
       "board": [
@@ -11093,7 +11093,7 @@
       "id": "da-vladimir19-trait-da-arcanist19",
       "name": "奧術大師・弗拉迪米爾",
       "clusterKey": "DA_Vladimir19|trait:DA_Arcanist19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Vladimir19",
         "name": "弗拉迪米爾",
@@ -11116,18 +11116,18 @@
           "uniquePlayers": 6
         },
         "KR": {
-          "games": 4,
+          "games": 5,
           "wins": 1,
-          "top4": 2,
-          "placementSum": 20,
-          "uniquePlayers": 4
+          "top4": 3,
+          "placementSum": 24,
+          "uniquePlayers": 5
         },
         "NA1": {
-          "games": 14,
+          "games": 13,
           "wins": 2,
-          "top4": 7,
-          "placementSum": 66,
-          "uniquePlayers": 13
+          "top4": 6,
+          "placementSum": 63,
+          "uniquePlayers": 12
         }
       },
       "board": [
@@ -11338,7 +11338,7 @@
       "id": "da-xayah19-trait-da-heavenscale19",
       "name": "古風・剎雅",
       "clusterKey": "DA_Xayah19|trait:DA_Heavenscale19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Xayah19",
         "name": "剎雅",
@@ -11600,7 +11600,7 @@
       "id": "da-alune19-trait-da-prodigy19",
       "name": "不世之才・亞盧妮",
       "clusterKey": "DA_Alune19|trait:DA_Prodigy19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Alune19",
         "name": "亞盧妮",
@@ -11845,7 +11845,7 @@
       "id": "da-lux19-trait-da-ionicspark19",
       "name": "Ionic Spark・拉克絲",
       "clusterKey": "DA_Lux19|trait:DA_IonicSpark19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lux19",
         "name": "拉克絲",
@@ -12068,7 +12068,7 @@
       "id": "da-yone19-trait-da-heartsteel19",
       "name": "心鋼之聲・犽凝",
       "clusterKey": "DA_Yone19|trait:DA_Heartsteel19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Yone19",
         "name": "犽凝",
@@ -12091,18 +12091,18 @@
           "uniquePlayers": 5
         },
         "KR": {
-          "games": 8,
+          "games": 7,
           "wins": 0,
           "top4": 1,
-          "placementSum": 48,
-          "uniquePlayers": 8
+          "placementSum": 40,
+          "uniquePlayers": 7
         },
         "NA1": {
-          "games": 3,
+          "games": 4,
           "wins": 1,
           "top4": 2,
-          "placementSum": 10,
-          "uniquePlayers": 3
+          "placementSum": 17,
+          "uniquePlayers": 4
         }
       },
       "board": [
@@ -12246,7 +12246,7 @@
       "id": "da-evelynn19-trait-da-renegade19",
       "name": "叛徒・伊芙琳",
       "clusterKey": "DA_Evelynn19|trait:DA_Renegade19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Evelynn19",
         "name": "伊芙琳",
@@ -12262,11 +12262,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 18,
+          "games": 19,
           "wins": 4,
           "top4": 17,
-          "placementSum": 44,
-          "uniquePlayers": 18
+          "placementSum": 49,
+          "uniquePlayers": 19
         },
         "KR": {
           "games": 12,
@@ -12470,7 +12470,7 @@
       "id": "da-jinx19-trait-da-ionicspark19",
       "name": "Ionic Spark・吉茵珂絲",
       "clusterKey": "DA_Jinx19|trait:DA_IonicSpark19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jinx19",
         "name": "吉茵珂絲",
@@ -12486,25 +12486,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 67,
-          "wins": 4,
+          "games": 68,
+          "wins": 5,
           "top4": 28,
-          "placementSum": 319,
+          "placementSum": 324,
           "uniquePlayers": 54
         },
         "KR": {
-          "games": 65,
+          "games": 62,
           "wins": 4,
-          "top4": 23,
-          "placementSum": 327,
-          "uniquePlayers": 50
+          "top4": 22,
+          "placementSum": 313,
+          "uniquePlayers": 48
         },
         "NA1": {
-          "games": 69,
+          "games": 72,
           "wins": 7,
-          "top4": 31,
-          "placementSum": 328,
-          "uniquePlayers": 63
+          "top4": 32,
+          "placementSum": 339,
+          "uniquePlayers": 65
         }
       },
       "board": [
@@ -12739,7 +12739,7 @@
       "id": "da-ashe19-trait-da-oceansong19",
       "name": "海灘流行樂・艾希",
       "clusterKey": "DA_Ashe19|trait:DA_OceanSong19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ashe19",
         "name": "艾希",
@@ -12755,24 +12755,24 @@
       },
       "servers": {
         "TW2": {
-          "games": 24,
+          "games": 26,
           "wins": 1,
-          "top4": 9,
-          "placementSum": 115,
-          "uniquePlayers": 20
+          "top4": 10,
+          "placementSum": 124,
+          "uniquePlayers": 22
         },
         "KR": {
-          "games": 20,
-          "wins": 2,
-          "top4": 8,
-          "placementSum": 90,
-          "uniquePlayers": 19
+          "games": 16,
+          "wins": 1,
+          "top4": 7,
+          "placementSum": 70,
+          "uniquePlayers": 16
         },
         "NA1": {
-          "games": 20,
+          "games": 19,
           "wins": 2,
           "top4": 8,
-          "placementSum": 94,
+          "placementSum": 88,
           "uniquePlayers": 16
         }
       },
@@ -12989,7 +12989,7 @@
       "id": "da-renataglasc19-trait-da-choreographer19",
       "name": "編舞者・睿娜妲．格萊斯克",
       "clusterKey": "DA_RenataGlasc19|trait:DA_Choreographer19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_RenataGlasc19",
         "name": "睿娜妲．格萊斯克",
@@ -13222,7 +13222,7 @@
       "id": "da-syndra19-trait-da-oceansong19",
       "name": "海灘流行樂・星朵拉",
       "clusterKey": "DA_Syndra19|trait:DA_OceanSong19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Syndra19",
         "name": "星朵拉",
@@ -13460,7 +13460,7 @@
       "id": "da-olaf19-trait-da-juggernaut19",
       "name": "重裝戰士・歐拉夫",
       "clusterKey": "DA_Olaf19|trait:DA_Juggernaut19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Olaf19",
         "name": "歐拉夫",
@@ -13637,7 +13637,7 @@
       "id": "da-leona19-trait-da-manager19",
       "name": "經紀人・雷歐娜",
       "clusterKey": "DA_Leona19|trait:DA_Manager19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Leona19",
         "name": "雷歐娜",
@@ -13913,7 +13913,7 @@
       "id": "da-yasuo19-trait-da-truedamage19",
       "name": "True Damage・犽宿",
       "clusterKey": "DA_Yasuo19|trait:DA_TrueDamage19",
-      "trend": "down",
+      "trend": "up",
       "carry": {
         "id": "DA_Yasuo19",
         "name": "犽宿",
@@ -13943,11 +13943,11 @@
           "uniquePlayers": 1
         },
         "NA1": {
-          "games": 5,
+          "games": 4,
           "wins": 1,
           "top4": 2,
-          "placementSum": 23,
-          "uniquePlayers": 5
+          "placementSum": 17,
+          "uniquePlayers": 4
         }
       },
       "board": [
@@ -14159,17 +14159,17 @@
       },
       "servers": {
         "TW2": {
-          "games": 14,
+          "games": 13,
           "wins": 0,
           "top4": 6,
-          "placementSum": 78,
-          "uniquePlayers": 14
+          "placementSum": 70,
+          "uniquePlayers": 13
         },
         "KR": {
-          "games": 15,
-          "wins": 3,
+          "games": 16,
+          "wins": 2,
           "top4": 10,
-          "placementSum": 56,
+          "placementSum": 64,
           "uniquePlayers": 14
         },
         "NA1": {
@@ -14383,25 +14383,25 @@
       },
       "servers": {
         "TW2": {
-          "games": 9,
+          "games": 11,
           "wins": 1,
-          "top4": 6,
-          "placementSum": 35,
-          "uniquePlayers": 9
+          "top4": 7,
+          "placementSum": 44,
+          "uniquePlayers": 11
         },
         "KR": {
           "games": 10,
           "wins": 1,
-          "top4": 7,
-          "placementSum": 37,
+          "top4": 8,
+          "placementSum": 34,
           "uniquePlayers": 9
         },
         "NA1": {
-          "games": 14,
-          "wins": 0,
-          "top4": 7,
-          "placementSum": 68,
-          "uniquePlayers": 14
+          "games": 15,
+          "wins": 1,
+          "top4": 8,
+          "placementSum": 69,
+          "uniquePlayers": 15
         }
       },
       "board": [
@@ -14594,7 +14594,7 @@
       "id": "da-teemo19-trait-da-glitterbomb19",
       "name": "超流行・提摩",
       "clusterKey": "DA_Teemo19|trait:DA_GlitterBomb19",
-      "trend": "down",
+      "trend": "up",
       "carry": {
         "id": "DA_Teemo19",
         "name": "提摩",
@@ -14617,11 +14617,11 @@
           "uniquePlayers": 1
         },
         "KR": {
-          "games": 3,
+          "games": 2,
           "wins": 0,
           "top4": 1,
-          "placementSum": 13,
-          "uniquePlayers": 3
+          "placementSum": 8,
+          "uniquePlayers": 2
         },
         "NA1": {
           "games": 2,
@@ -14860,18 +14860,18 @@
           "uniquePlayers": 6
         },
         "KR": {
+          "games": 6,
+          "wins": 5,
+          "top4": 6,
+          "placementSum": 8,
+          "uniquePlayers": 6
+        },
+        "NA1": {
           "games": 5,
-          "wins": 4,
+          "wins": 3,
           "top4": 5,
           "placementSum": 7,
           "uniquePlayers": 5
-        },
-        "NA1": {
-          "games": 4,
-          "wins": 2,
-          "top4": 4,
-          "placementSum": 6,
-          "uniquePlayers": 4
         }
       },
       "board": [
@@ -15103,7 +15103,7 @@
       "id": "da-alune19-trait-da-manager19",
       "name": "經紀人・亞盧妮",
       "clusterKey": "DA_Alune19|trait:DA_Manager19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Alune19",
         "name": "亞盧妮",
@@ -15356,10 +15356,266 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
+      "id": "da-nidalee19-trait-da-choreographer19",
+      "name": "編舞者・奈德麗",
+      "clusterKey": "DA_Nidalee19|trait:DA_Choreographer19",
+      "trend": "down",
+      "carry": {
+        "id": "DA_Nidalee19",
+        "name": "奈德麗",
+        "icon": "champions/DA_Nidalee19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Choreographer19",
+        "name": "編舞者",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Choreographer19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 30,
+          "wins": 8,
+          "top4": 25,
+          "placementSum": 85,
+          "uniquePlayers": 28
+        },
+        "KR": {
+          "games": 21,
+          "wins": 2,
+          "top4": 16,
+          "placementSum": 71,
+          "uniquePlayers": 20
+        },
+        "NA1": {
+          "games": 23,
+          "wins": 4,
+          "top4": 17,
+          "placementSum": 78,
+          "uniquePlayers": 22
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Nidalee19",
+          "name": "奈德麗",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin",
+            "DA_ThiefsGloves"
+          ],
+          "icon": "champions/DA_Nidalee19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Garen19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_19_Ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_19_Ahri.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Alune19",
+          "name": "亞盧妮",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Alune19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Malzahar19",
+          "name": "馬爾札哈",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Malzahar19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yone19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_Choreographer19",
+          "name": "編舞者",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Heartsteel19",
+          "name": "心鋼之聲",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Manager19",
+          "name": "經紀人",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Prodigy19",
+          "name": "不世之才",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Nidalee19_UniqueTrait",
+          "name": "流浪樂手",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        },
+        {
+          "id": "DA_Garen19_UniqueTrait",
+          "name": "合成波",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        },
+        {
+          "id": "DA_Malzahar19_UniqueTrait",
+          "name": "作曲",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_JeweledGauntlet",
+          "rate": 0.42
+        },
+        {
+          "name": "DA_SpearOfShojin",
+          "rate": 0.24
+        },
+        {
+          "name": "DA_ThiefsGloves",
+          "rate": 0.22
+        },
+        {
+          "name": "DA_RabadonsDeathcap",
+          "rate": 0.16
+        },
+        {
+          "name": "DA_Morellonomicon",
+          "rate": 0.16
+        },
+        {
+          "name": "DA_GiantSlayer",
+          "rate": 0.15
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
       "id": "da-twistedfate19-trait-da-twistedfate19-uniquetrait",
       "name": "探戈・逆命",
       "clusterKey": "DA_TwistedFate19|trait:DA_TwistedFate19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_TwistedFate19",
         "name": "逆命",
@@ -15625,10 +15881,10 @@
           "uniquePlayers": 1
         },
         "KR": {
-          "games": 6,
+          "games": 7,
           "wins": 0,
-          "top4": 1,
-          "placementSum": 36,
+          "top4": 2,
+          "placementSum": 39,
           "uniquePlayers": 4
         },
         "NA1": {
@@ -15825,7 +16081,7 @@
       "id": "da-ezreal19-trait-da-encore19",
       "name": "要不要來首安可曲・伊澤瑞爾",
       "clusterKey": "DA_Ezreal19|trait:DA_Encore19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ezreal19",
         "name": "伊澤瑞爾",
@@ -16040,7 +16296,7 @@
       "id": "da-missfortune19-trait-da-hitmaker19",
       "name": "金曲製造機・好運姐",
       "clusterKey": "DA_MissFortune19|trait:DA_Hitmaker19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_MissFortune19",
         "name": "好運姐",
@@ -16056,17 +16312,17 @@
       },
       "servers": {
         "TW2": {
-          "games": 10,
-          "wins": 2,
-          "top4": 6,
-          "placementSum": 39,
-          "uniquePlayers": 10
+          "games": 9,
+          "wins": 1,
+          "top4": 5,
+          "placementSum": 38,
+          "uniquePlayers": 9
         },
         "KR": {
-          "games": 9,
+          "games": 8,
           "wins": 2,
           "top4": 6,
-          "placementSum": 29,
+          "placementSum": 23,
           "uniquePlayers": 7
         },
         "NA1": {
@@ -16304,7 +16560,7 @@
       "id": "da-vi19-trait-da-juggernaut19",
       "name": "重裝戰士・菲艾",
       "clusterKey": "DA_Vi19|trait:DA_Juggernaut19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Vi19",
         "name": "菲艾",
@@ -16334,11 +16590,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3,
+          "games": 4,
           "wins": 1,
           "top4": 2,
-          "placementSum": 9,
-          "uniquePlayers": 2
+          "placementSum": 15,
+          "uniquePlayers": 3
         }
       },
       "board": [
@@ -16515,7 +16771,7 @@
       "id": "da-aphelios19-trait-da-heartsteel19",
       "name": "心鋼之聲・亞菲利歐",
       "clusterKey": "DA_Aphelios19|trait:DA_Heartsteel19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Aphelios19",
         "name": "亞菲利歐",
@@ -16531,18 +16787,18 @@
       },
       "servers": {
         "TW2": {
-          "games": 5,
+          "games": 6,
           "wins": 1,
           "top4": 4,
-          "placementSum": 13,
-          "uniquePlayers": 5
+          "placementSum": 21,
+          "uniquePlayers": 6
         },
         "KR": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
           "top4": 4,
-          "placementSum": 13,
-          "uniquePlayers": 4
+          "placementSum": 18,
+          "uniquePlayers": 5
         },
         "NA1": {
           "games": 0,
@@ -16745,266 +17001,10 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
-      "id": "da-nidalee19-trait-da-choreographer19",
-      "name": "編舞者・奈德麗",
-      "clusterKey": "DA_Nidalee19|trait:DA_Choreographer19",
-      "trend": "up",
-      "carry": {
-        "id": "DA_Nidalee19",
-        "name": "奈德麗",
-        "icon": "champions/DA_Nidalee19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_Choreographer19",
-        "name": "編舞者",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Choreographer19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 29,
-          "wins": 8,
-          "top4": 24,
-          "placementSum": 82,
-          "uniquePlayers": 27
-        },
-        "KR": {
-          "games": 24,
-          "wins": 3,
-          "top4": 19,
-          "placementSum": 78,
-          "uniquePlayers": 21
-        },
-        "NA1": {
-          "games": 23,
-          "wins": 4,
-          "top4": 17,
-          "placementSum": 78,
-          "uniquePlayers": 22
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Nidalee19",
-          "name": "奈德麗",
-          "cost": 5,
-          "stars": 2,
-          "items": [
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin",
-            "DA_ThiefsGloves"
-          ],
-          "icon": "champions/DA_Nidalee19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Garen19",
-          "name": "蓋倫",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Garen19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Leona19",
-          "name": "雷歐娜",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Leona19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_19_Ahri",
-          "name": "阿璃",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_19_Ahri.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Alune19",
-          "name": "亞盧妮",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Alune19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Malzahar19",
-          "name": "馬爾札哈",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Malzahar19.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Yone19",
-          "name": "犽凝",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yone19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_Choreographer19",
-          "name": "編舞者",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Heartsteel19",
-          "name": "心鋼之聲",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            1,
-            3,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Manager19",
-          "name": "經紀人",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Prodigy19",
-          "name": "不世之才",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Nidalee19_UniqueTrait",
-          "name": "流浪樂手",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1
-          ],
-          "unique": true
-        },
-        {
-          "id": "DA_Garen19_UniqueTrait",
-          "name": "合成波",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1
-          ],
-          "unique": true
-        },
-        {
-          "id": "DA_Malzahar19_UniqueTrait",
-          "name": "作曲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1
-          ],
-          "unique": true
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_JeweledGauntlet",
-          "rate": 0.42
-        },
-        {
-          "name": "DA_SpearOfShojin",
-          "rate": 0.24
-        },
-        {
-          "name": "DA_ThiefsGloves",
-          "rate": 0.22
-        },
-        {
-          "name": "DA_RabadonsDeathcap",
-          "rate": 0.16
-        },
-        {
-          "name": "DA_Morellonomicon",
-          "rate": 0.16
-        },
-        {
-          "name": "DA_GiantSlayer",
-          "rate": 0.15
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
       "id": "da-akali-truedamage19-trait-da-truedamage19",
       "name": "True Damage・阿卡莉",
       "clusterKey": "DA_Akali_TrueDamage19|trait:DA_TrueDamage19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Akali_TrueDamage19",
         "name": "阿卡莉",
@@ -17225,7 +17225,7 @@
       "id": "da-akalikda19-trait-da-kda19",
       "name": "K/DA・阿卡莉",
       "clusterKey": "DA_AkaliKDA19|trait:DA_KDA19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_AkaliKDA19",
         "name": "阿卡莉",
@@ -17451,7 +17451,7 @@
       "id": "da-senna19-trait-da-hitmaker19",
       "name": "金曲製造機・姍娜",
       "clusterKey": "DA_Senna19|trait:DA_Hitmaker19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Senna19",
         "name": "姍娜",
@@ -17647,18 +17647,18 @@
           "uniquePlayers": 2
         },
         "KR": {
-          "games": 4,
-          "wins": 0,
-          "top4": 3,
-          "placementSum": 16,
-          "uniquePlayers": 4
-        },
-        "NA1": {
           "games": 3,
           "wins": 0,
-          "top4": 1,
-          "placementSum": 18,
+          "top4": 2,
+          "placementSum": 12,
           "uniquePlayers": 3
+        },
+        "NA1": {
+          "games": 2,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 15,
+          "uniquePlayers": 2
         }
       },
       "board": [
@@ -17847,7 +17847,7 @@
       "id": "da-sett19-trait-da-heartsteel19",
       "name": "心鋼之聲・賽特",
       "clusterKey": "DA_Sett19|trait:DA_Heartsteel19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Sett19",
         "name": "賽特",
@@ -18071,10 +18071,235 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
+      "id": "da-mordekaiser19-trait-da-pentakill19",
+      "name": "殺五社・魔鬥凱薩",
+      "clusterKey": "DA_Mordekaiser19|trait:DA_Pentakill19",
+      "trend": "up",
+      "carry": {
+        "id": "DA_Mordekaiser19",
+        "name": "魔鬥凱薩",
+        "icon": "champions/DA_Mordekaiser19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Pentakill19",
+        "name": "殺五社",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Pentakill19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 4,
+          "wins": 0,
+          "top4": 3,
+          "placementSum": 17,
+          "uniquePlayers": 4
+        },
+        "KR": {
+          "games": 6,
+          "wins": 1,
+          "top4": 6,
+          "placementSum": 15,
+          "uniquePlayers": 6
+        },
+        "NA1": {
+          "games": 9,
+          "wins": 1,
+          "top4": 5,
+          "placementSum": 38,
+          "uniquePlayers": 9
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Mordekaiser19",
+          "name": "魔鬥凱薩",
+          "cost": 5,
+          "stars": 1,
+          "items": [
+            "DA_EdgeOfNight",
+            "DA_GuinsoosRageblade",
+            "DA_Quicksilver"
+          ],
+          "icon": "champions/DA_Mordekaiser19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yorick19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Kayle19",
+          "name": "凱爾",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kayle19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Karthus19",
+          "name": "卡爾瑟斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Karthus19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Viego19",
+          "name": "維爾戈",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Viego19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Locke19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Swain19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_Pentakill19",
+          "name": "殺五社",
+          "count": 6,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_DemonVision19",
+          "name": "搖滾樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Swiftstriker19",
+          "name": "迅捷先鋒",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Arcanist19",
+          "name": "奧術大師",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_EdgeOfNight",
+          "rate": 0.57
+        },
+        {
+          "name": "DA_GuinsoosRageblade",
+          "rate": 0.54
+        },
+        {
+          "name": "DA_Quicksilver",
+          "rate": 0.28
+        },
+        {
+          "name": "DA_Bloodthirster",
+          "rate": 0.2
+        },
+        {
+          "name": "DA_Swiftstriker19_Emblem",
+          "rate": 0.17
+        },
+        {
+          "name": "DA_JeweledGauntlet",
+          "rate": 0.17
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
       "id": "da-pyke19-trait-da-renegade19",
       "name": "叛徒・派克",
       "clusterKey": "DA_Pyke19|trait:DA_Renegade19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Pyke19",
         "name": "派克",
@@ -18284,155 +18509,154 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
-      "id": "da-mordekaiser19-trait-da-pentakill19",
-      "name": "殺五社・魔鬥凱薩",
-      "clusterKey": "DA_Mordekaiser19|trait:DA_Pentakill19",
-      "trend": "up",
+      "id": "da-jinx19-trait-da-hitmaker19",
+      "name": "金曲製造機・吉茵珂絲",
+      "clusterKey": "DA_Jinx19|trait:DA_Hitmaker19",
+      "trend": "down",
       "carry": {
-        "id": "DA_Mordekaiser19",
-        "name": "魔鬥凱薩",
-        "icon": "champions/DA_Mordekaiser19.png"
+        "id": "DA_Jinx19",
+        "name": "吉茵珂絲",
+        "icon": "champions/DA_Jinx19.png"
       },
       "signature": {
         "type": "trait",
-        "id": "DA_Pentakill19",
-        "name": "殺五社",
+        "id": "DA_Hitmaker19",
+        "name": "金曲製造機",
         "exclusive": false,
         "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Pentakill19.png"
+        "icon": "traits/DA_Hitmaker19.png"
       },
       "servers": {
         "TW2": {
           "games": 5,
-          "wins": 0,
-          "top4": 3,
-          "placementSum": 23,
+          "wins": 1,
+          "top4": 2,
+          "placementSum": 22,
           "uniquePlayers": 5
         },
         "KR": {
-          "games": 5,
-          "wins": 1,
-          "top4": 5,
-          "placementSum": 12,
-          "uniquePlayers": 5
+          "games": 3,
+          "wins": 0,
+          "top4": 1,
+          "placementSum": 15,
+          "uniquePlayers": 3
         },
         "NA1": {
-          "games": 10,
+          "games": 4,
           "wins": 1,
-          "top4": 6,
-          "placementSum": 41,
-          "uniquePlayers": 9
+          "top4": 2,
+          "placementSum": 20,
+          "uniquePlayers": 4
         }
       },
       "board": [
         {
-          "id": "DA_Mordekaiser19",
-          "name": "魔鬥凱薩",
-          "cost": 5,
-          "stars": 1,
+          "id": "DA_Jinx19",
+          "name": "吉茵珂絲",
+          "cost": 4,
+          "stars": 2,
           "items": [
-            "DA_EdgeOfNight",
             "DA_GuinsoosRageblade",
-            "DA_Quicksilver"
+            "DA_InfinityEdge",
+            "DA_StrikersFlail"
           ],
-          "icon": "champions/DA_Mordekaiser19.png",
+          "icon": "champions/DA_Jinx19.png",
           "row": 3,
           "col": 0
         },
         {
-          "id": "DA_Yorick19",
-          "name": "約瑞科",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yorick19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Olaf19",
-          "name": "歐拉夫",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Olaf19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Kayle19",
-          "name": "凱爾",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Kayle19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Karthus19",
-          "name": "卡爾瑟斯",
+          "id": "DA_Annie19",
+          "name": "安妮",
           "cost": 2,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Karthus19.png",
+          "icon": "champions/DA_Annie19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lucian19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Shyvana19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
           "row": 3,
           "col": 2
         },
         {
-          "id": "DA_Viego19",
-          "name": "維爾戈",
-          "cost": 3,
+          "id": "DA_Xayah19",
+          "name": "剎雅",
+          "cost": 4,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Viego19.png",
+          "icon": "champions/DA_Xayah19.png",
           "row": 3,
           "col": 3
         },
         {
-          "id": "DA_Locke19",
-          "name": "洛克",
-          "cost": 4,
+          "id": "DA_Galio19",
+          "name": "加里歐",
+          "cost": 3,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Locke19.png",
+          "icon": "champions/DA_Galio19.png",
           "row": 3,
           "col": 4
         },
         {
-          "id": "DA_Swain19",
-          "name": "斯溫",
-          "cost": 3,
+          "id": "DA_Yuumi19",
+          "name": "悠咪",
+          "cost": 4,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Swain19.png",
+          "icon": "champions/DA_Yuumi19.png",
           "row": 3,
           "col": 5
         }
       ],
       "traits": [
         {
-          "id": "DA_Pentakill19",
-          "name": "殺五社",
-          "count": 6,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_DemonVision19",
-          "name": "搖滾樂",
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
           "count": 3,
           "countMode": "units",
           "breakpoints": [
             3,
-            4,
             5,
-            7
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Hitmaker19",
+          "name": "金曲製造機",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4
           ],
           "unique": false
         },
@@ -18449,8 +18673,458 @@
           "unique": false
         },
         {
-          "id": "DA_Swiftstriker19",
-          "name": "迅捷先鋒",
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Encore19",
+          "name": "要不要來首安可曲",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Illbeats19",
+          "name": "IllBeats",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_GuinsoosRageblade",
+          "rate": 1
+        },
+        {
+          "name": "DA_InfinityEdge",
+          "rate": 1
+        },
+        {
+          "name": "DA_StrikersFlail",
+          "rate": 0.33
+        },
+        {
+          "name": "DA_LastWhisper",
+          "rate": 0.33
+        },
+        {
+          "name": "DA_RedBuff",
+          "rate": 0.17
+        },
+        {
+          "name": "DA_KDA19_Emblem",
+          "rate": 0.17
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
+      "id": "da-kaisa19-trait-da-kda19",
+      "name": "K/DA・凱莎",
+      "clusterKey": "DA_Kaisa19|trait:DA_KDA19",
+      "trend": "steady",
+      "carry": {
+        "id": "DA_Kaisa19",
+        "name": "凱莎",
+        "icon": "champions/DA_Kaisa19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_KDA19",
+        "name": "K/DA",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_KDA19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 1,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 7,
+          "uniquePlayers": 1
+        },
+        "KR": {
+          "games": 3,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 18,
+          "uniquePlayers": 3
+        },
+        "NA1": {
+          "games": 4,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 26,
+          "uniquePlayers": 4
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Kaisa19",
+          "name": "凱莎",
+          "cost": 3,
+          "stars": 3,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_GuinsoosRageblade",
+            "DA_HextechGunblade"
+          ],
+          "icon": "champions/DA_Kaisa19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Gragas19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Lillia19",
+          "name": "莉莉亞",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lillia19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Draven19",
+          "name": "達瑞文",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Draven19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Yorick19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_KDA19",
+          "name": "K/DA",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10,
+            13,
+            15,
+            21
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
+          "count": 4,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Trickshot19",
+          "name": "炫技射手",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Illbeats19",
+          "name": "IllBeats",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_SpearOfShojin",
+          "rate": 0.75
+        },
+        {
+          "name": "DA_GuinsoosRageblade",
+          "rate": 0.5
+        },
+        {
+          "name": "DA_HextechGunblade",
+          "rate": 0.5
+        },
+        {
+          "name": "DA_Swiftstriker19_Emblem",
+          "rate": 0.25
+        },
+        {
+          "name": "DA_RedBuff",
+          "rate": 0.25
+        },
+        {
+          "name": "DA_Deathblade",
+          "rate": 0.25
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
+      "id": "da-samira19-trait-da-renegade19",
+      "name": "叛徒・煞蜜拉",
+      "clusterKey": "DA_Samira19|trait:DA_Renegade19",
+      "trend": "steady",
+      "carry": {
+        "id": "DA_Samira19",
+        "name": "煞蜜拉",
+        "icon": "champions/DA_Samira19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Renegade19",
+        "name": "叛徒",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Renegade19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 1,
+          "wins": 0,
+          "top4": 1,
+          "placementSum": 4,
+          "uniquePlayers": 1
+        },
+        "KR": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "NA1": {
+          "games": 1,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 8,
+          "uniquePlayers": 1
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Samira19",
+          "name": "煞蜜拉",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "DA_Component_BFSword",
+            "DA_Morellonomicon",
+            "DA_SpearOfShojin"
+          ],
+          "icon": "champions/DA_Samira19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Vayne19",
+          "name": "汎",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Vayne19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Locke19",
+          "name": "洛克",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Locke19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Camille19",
+          "name": "卡蜜兒",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Camille19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Pyke19",
+          "name": "派克",
+          "cost": 5,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Pyke19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yorick19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Swain19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_DemonVision19",
+          "name": "搖滾樂",
+          "count": 6,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Renegade19",
+          "name": "叛徒",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
@@ -18462,8 +19136,20 @@
           "unique": false
         },
         {
-          "id": "DA_Arcanist19",
-          "name": "奧術大師",
+          "id": "DA_Trickshot19",
+          "name": "炫技射手",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
@@ -18476,28 +19162,28 @@
       ],
       "carryItems": [
         {
-          "name": "DA_EdgeOfNight",
-          "rate": 0.57
+          "name": "DA_Component_BFSword",
+          "rate": 0.5
+        },
+        {
+          "name": "DA_Morellonomicon",
+          "rate": 0.5
+        },
+        {
+          "name": "DA_SpearOfShojin",
+          "rate": 0.5
         },
         {
           "name": "DA_GuinsoosRageblade",
-          "rate": 0.54
+          "rate": 0.5
         },
         {
-          "name": "DA_Quicksilver",
-          "rate": 0.28
+          "name": "DA_LastWhisper",
+          "rate": 0.5
         },
         {
-          "name": "DA_Bloodthirster",
-          "rate": 0.2
-        },
-        {
-          "name": "DA_Swiftstriker19_Emblem",
-          "rate": 0.17
-        },
-        {
-          "name": "DA_JeweledGauntlet",
-          "rate": 0.17
+          "name": "DA_BlueBuff",
+          "rate": 0.5
         }
       ],
       "itemSets": [],
@@ -18512,7 +19198,7 @@
       "id": "da-sona19-trait-da-collab19",
       "name": "合作・索娜",
       "clusterKey": "DA_Sona19|trait:DA_Collab19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Sona19",
         "name": "索娜",
@@ -18528,18 +19214,18 @@
       },
       "servers": {
         "TW2": {
-          "games": 3,
+          "games": 2,
           "wins": 0,
           "top4": 0,
-          "placementSum": 20,
-          "uniquePlayers": 3
+          "placementSum": 14,
+          "uniquePlayers": 2
         },
         "KR": {
-          "games": 4,
-          "wins": 2,
-          "top4": 2,
-          "placementSum": 16,
-          "uniquePlayers": 4
+          "games": 6,
+          "wins": 3,
+          "top4": 3,
+          "placementSum": 24,
+          "uniquePlayers": 6
         },
         "NA1": {
           "games": 2,
@@ -18773,696 +19459,10 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
-      "id": "da-samira19-trait-da-renegade19",
-      "name": "叛徒・煞蜜拉",
-      "clusterKey": "DA_Samira19|trait:DA_Renegade19",
-      "trend": "new",
-      "carry": {
-        "id": "DA_Samira19",
-        "name": "煞蜜拉",
-        "icon": "champions/DA_Samira19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_Renegade19",
-        "name": "叛徒",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Renegade19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 1,
-          "wins": 0,
-          "top4": 1,
-          "placementSum": 4,
-          "uniquePlayers": 1
-        },
-        "KR": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        },
-        "NA1": {
-          "games": 1,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 8,
-          "uniquePlayers": 1
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Samira19",
-          "name": "煞蜜拉",
-          "cost": 2,
-          "stars": 3,
-          "items": [
-            "DA_Component_BFSword",
-            "DA_Morellonomicon",
-            "DA_SpearOfShojin"
-          ],
-          "icon": "champions/DA_Samira19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Olaf19",
-          "name": "歐拉夫",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Olaf19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Vayne19",
-          "name": "汎",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Vayne19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Locke19",
-          "name": "洛克",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Locke19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Camille19",
-          "name": "卡蜜兒",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Camille19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Pyke19",
-          "name": "派克",
-          "cost": 5,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Pyke19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Yorick19",
-          "name": "約瑞科",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yorick19.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Swain19",
-          "name": "斯溫",
-          "cost": 3,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Swain19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_DemonVision19",
-          "name": "搖滾樂",
-          "count": 6,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            4,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Renegade19",
-          "name": "叛徒",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Trickshot19",
-          "name": "炫技射手",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_Component_BFSword",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_Morellonomicon",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_SpearOfShojin",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_GuinsoosRageblade",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_LastWhisper",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_BlueBuff",
-          "rate": 0.5
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
-      "id": "da-kaisa19-trait-da-kda19",
-      "name": "K/DA・凱莎",
-      "clusterKey": "DA_Kaisa19|trait:DA_KDA19",
-      "trend": "down",
-      "carry": {
-        "id": "DA_Kaisa19",
-        "name": "凱莎",
-        "icon": "champions/DA_Kaisa19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_KDA19",
-        "name": "K/DA",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_KDA19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 1,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 7,
-          "uniquePlayers": 1
-        },
-        "KR": {
-          "games": 3,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 18,
-          "uniquePlayers": 3
-        },
-        "NA1": {
-          "games": 3,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 19,
-          "uniquePlayers": 3
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Kaisa19",
-          "name": "凱莎",
-          "cost": 3,
-          "stars": 3,
-          "items": [
-            "DA_SpearOfShojin",
-            "DA_GuinsoosRageblade",
-            "DA_HextechGunblade"
-          ],
-          "icon": "champions/DA_Kaisa19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Gragas19",
-          "name": "古拉格斯",
-          "cost": 2,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Gragas19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Lillia19",
-          "name": "莉莉亞",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lillia19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Leona19",
-          "name": "雷歐娜",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Leona19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Braum19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Draven19",
-          "name": "達瑞文",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Draven19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Olaf19",
-          "name": "歐拉夫",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Olaf19.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Yorick19",
-          "name": "約瑞科",
-          "cost": 4,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Yorick19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_KDA19",
-          "name": "K/DA",
-          "count": 4,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7,
-            10,
-            13,
-            15,
-            21
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 4,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Trickshot19",
-          "name": "炫技射手",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Illbeats19",
-          "name": "IllBeats",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_SpearOfShojin",
-          "rate": 0.75
-        },
-        {
-          "name": "DA_GuinsoosRageblade",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_HextechGunblade",
-          "rate": 0.5
-        },
-        {
-          "name": "DA_Swiftstriker19_Emblem",
-          "rate": 0.25
-        },
-        {
-          "name": "DA_RedBuff",
-          "rate": 0.25
-        },
-        {
-          "name": "DA_Deathblade",
-          "rate": 0.25
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
-      "id": "da-jinx19-trait-da-hitmaker19",
-      "name": "金曲製造機・吉茵珂絲",
-      "clusterKey": "DA_Jinx19|trait:DA_Hitmaker19",
-      "trend": "up",
-      "carry": {
-        "id": "DA_Jinx19",
-        "name": "吉茵珂絲",
-        "icon": "champions/DA_Jinx19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_Hitmaker19",
-        "name": "金曲製造機",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Hitmaker19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 4,
-          "wins": 1,
-          "top4": 2,
-          "placementSum": 17,
-          "uniquePlayers": 4
-        },
-        "KR": {
-          "games": 3,
-          "wins": 0,
-          "top4": 1,
-          "placementSum": 15,
-          "uniquePlayers": 3
-        },
-        "NA1": {
-          "games": 4,
-          "wins": 1,
-          "top4": 2,
-          "placementSum": 20,
-          "uniquePlayers": 4
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Jinx19",
-          "name": "吉茵珂絲",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_InfinityEdge",
-            "DA_StrikersFlail"
-          ],
-          "icon": "champions/DA_Jinx19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Annie19",
-          "name": "安妮",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Annie19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Lucian19",
-          "name": "路西恩",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lucian19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Shyvana19",
-          "name": "希瓦娜",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Shyvana19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Braum19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Xayah19",
-          "name": "剎雅",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Xayah19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Galio19",
-          "name": "加里歐",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Galio19.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Yuumi19",
-          "name": "悠咪",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yuumi19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_IonicSpark19",
-          "name": "Ionic Spark",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7,
-            10
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Hitmaker19",
-          "name": "金曲製造機",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Frontman19",
-          "name": "主唱",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Illbeats19",
-          "name": "IllBeats",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_GuinsoosRageblade",
-          "rate": 1
-        },
-        {
-          "name": "DA_InfinityEdge",
-          "rate": 1
-        },
-        {
-          "name": "DA_StrikersFlail",
-          "rate": 0.33
-        },
-        {
-          "name": "DA_LastWhisper",
-          "rate": 0.33
-        },
-        {
-          "name": "DA_RedBuff",
-          "rate": 0.17
-        },
-        {
-          "name": "DA_KDA19_Emblem",
-          "rate": 0.17
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
       "id": "da-annie19-trait-da-ionicspark19",
       "name": "Ionic Spark・安妮",
       "clusterKey": "DA_Annie19|trait:DA_IonicSpark19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Annie19",
         "name": "安妮",
@@ -19716,7 +19716,7 @@
       "id": "da-malzahar19-trait-da-malzahar19-uniquetrait",
       "name": "作曲・馬爾札哈",
       "clusterKey": "DA_Malzahar19|trait:DA_Malzahar19_UniqueTrait",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Malzahar19",
         "name": "馬爾札哈",
@@ -19847,7 +19847,7 @@
       "id": "da-garen19-trait-da-choreographer19",
       "name": "編舞者・蓋倫",
       "clusterKey": "DA_Garen19|trait:DA_Choreographer19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Garen19",
         "name": "蓋倫",
@@ -20105,7 +20105,7 @@
       "id": "da-gnar19-trait-da-trickshot19",
       "name": "炫技射手・吶兒",
       "clusterKey": "DA_Gnar19|trait:DA_Trickshot19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Gnar19",
         "name": "吶兒",
@@ -20316,7 +20316,7 @@
       "id": "da-jhin19-trait-da-encore19",
       "name": "要不要來首安可曲・燼",
       "clusterKey": "DA_Jhin19|trait:DA_Encore19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jhin19",
         "name": "燼",
@@ -20551,7 +20551,7 @@
       "id": "da-lucian19-trait-da-jazz19",
       "name": "爵士樂・路西恩",
       "clusterKey": "DA_Lucian19|trait:DA_Jazz19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lucian19",
         "name": "路西恩",
@@ -20786,7 +20786,7 @@
       "id": "da-ksante19-trait-da-bodyguard19",
       "name": "保鑣・卡桑帝",
       "clusterKey": "DA_KSante19|trait:DA_Bodyguard19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_KSante19",
         "name": "卡桑帝",
@@ -20997,7 +20997,7 @@
       "id": "da-garen19-trait-da-garen19-uniquetrait",
       "name": "合成波・蓋倫",
       "clusterKey": "DA_Garen19|trait:DA_Garen19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Garen19",
         "name": "蓋倫",
@@ -21474,7 +21474,7 @@
       "id": "da-renekton19-trait-da-frontman19",
       "name": "主唱・雷尼克頓",
       "clusterKey": "DA_Renekton19|trait:DA_Frontman19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Renekton19",
         "name": "雷尼克頓",
@@ -21708,7 +21708,7 @@
       "id": "da-kaisa19-trait-da-trickshot19",
       "name": "炫技射手・凱莎",
       "clusterKey": "DA_Kaisa19|trait:DA_Trickshot19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Kaisa19",
         "name": "凱莎",
@@ -21738,11 +21738,11 @@
           "uniquePlayers": 2
         },
         "NA1": {
-          "games": 0,
+          "games": 1,
           "wins": 0,
           "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
+          "placementSum": 8,
+          "uniquePlayers": 1
         }
       },
       "board": [
@@ -21926,7 +21926,7 @@
       "id": "da-bard19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・巴德",
       "clusterKey": "DA_Bard19|trait:DA_Swiftstriker19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Bard19",
         "name": "巴德",
@@ -22151,7 +22151,7 @@
       "id": "da-bard19-trait-da-jazz19",
       "name": "爵士樂・巴德",
       "clusterKey": "DA_Bard19|trait:DA_Jazz19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Bard19",
         "name": "巴德",
@@ -22174,11 +22174,11 @@
           "uniquePlayers": 2
         },
         "KR": {
-          "games": 14,
+          "games": 15,
           "wins": 4,
-          "top4": 7,
-          "placementSum": 58,
-          "uniquePlayers": 12
+          "top4": 8,
+          "placementSum": 61,
+          "uniquePlayers": 13
         },
         "NA1": {
           "games": 6,
@@ -22410,7 +22410,7 @@
       "id": "da-xayah19-trait-da-hitmaker19",
       "name": "金曲製造機・剎雅",
       "clusterKey": "DA_Xayah19|trait:DA_Hitmaker19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Xayah19",
         "name": "剎雅",
@@ -22642,7 +22642,7 @@
       "id": "da-locke19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・洛克",
       "clusterKey": "DA_Locke19|trait:DA_Swiftstriker19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Locke19",
         "name": "洛克",
@@ -22877,11 +22877,11 @@
           "uniquePlayers": 1
         },
         "KR": {
-          "games": 1,
+          "games": 0,
           "wins": 0,
           "top4": 0,
-          "placementSum": 8,
-          "uniquePlayers": 1
+          "placementSum": 0,
+          "uniquePlayers": 0
         },
         "NA1": {
           "games": 1,
@@ -23064,7 +23064,7 @@
       "id": "da-alistar19-trait-da-alistar19-uniquetrait",
       "name": "鄉村音樂・亞歷斯塔",
       "clusterKey": "DA_Alistar19|trait:DA_Alistar19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Alistar19",
         "name": "亞歷斯塔",
@@ -23323,7 +23323,7 @@
       "id": "da-amumu19-trait-da-amumu19-uniquetrait",
       "name": "情緒搖滾・阿姆姆",
       "clusterKey": "DA_Amumu19|trait:DA_Amumu19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Amumu19",
         "name": "阿姆姆",
@@ -23557,7 +23557,7 @@
       "id": "da-viego19-trait-da-pentakill19",
       "name": "殺五社・維爾戈",
       "clusterKey": "DA_Viego19|trait:DA_Pentakill19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Viego19",
         "name": "維爾戈",
@@ -23759,7 +23759,7 @@
       "id": "da-yasuo19-trait-da-mosher19",
       "name": "殺戮者・犽宿",
       "clusterKey": "DA_Yasuo19|trait:DA_Mosher19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Yasuo19",
         "name": "犽宿",
@@ -23980,7 +23980,7 @@
       "id": "da-samira19-trait-da-trickshot19",
       "name": "炫技射手・煞蜜拉",
       "clusterKey": "DA_Samira19|trait:DA_Trickshot19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Samira19",
         "name": "煞蜜拉",
@@ -24206,7 +24206,7 @@
       "id": "da-lux19-trait-da-prodigy19",
       "name": "不世之才・拉克絲",
       "clusterKey": "DA_Lux19|trait:DA_Prodigy19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lux19",
         "name": "拉克絲",
@@ -24462,7 +24462,7 @@
       "id": "da-nidalee19-trait-da-nidalee19-uniquetrait",
       "name": "流浪樂手・奈德麗",
       "clusterKey": "DA_Nidalee19|trait:DA_Nidalee19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Nidalee19",
         "name": "奈德麗",
@@ -24708,7 +24708,7 @@
       "id": "da-katarina19-trait-da-mosher19",
       "name": "殺戮者・卡特蓮娜",
       "clusterKey": "DA_Katarina19|trait:DA_Mosher19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Katarina19",
         "name": "卡特蓮娜",
@@ -24947,7 +24947,7 @@
       "id": "da-yone19-trait-da-mosher19",
       "name": "殺戮者・犽凝",
       "clusterKey": "DA_Yone19|trait:DA_Mosher19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Yone19",
         "name": "犽凝",
@@ -25165,447 +25165,10 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
-      "id": "da-zac19-trait-da-juggernaut19",
-      "name": "重裝戰士・札克",
-      "clusterKey": "DA_Zac19|trait:DA_Juggernaut19",
-      "trend": "up",
-      "carry": {
-        "id": "DA_Zac19",
-        "name": "札克",
-        "icon": "champions/DA_Zac19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_Juggernaut19",
-        "name": "重裝戰士",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Juggernaut19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        },
-        "KR": {
-          "games": 2,
-          "wins": 0,
-          "top4": 1,
-          "placementSum": 9,
-          "uniquePlayers": 2
-        },
-        "NA1": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Zac19",
-          "name": "札克",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_SpiritVisage",
-            "DA_Evenshroud"
-          ],
-          "icon": "champions/DA_Zac19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Yorick19",
-          "name": "約瑞科",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yorick19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Gnar19",
-          "name": "吶兒",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Gnar19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Olaf19",
-          "name": "歐拉夫",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Olaf19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Vayne19",
-          "name": "汎",
-          "cost": 4,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Vayne19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Braum19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Draven19",
-          "name": "達瑞文",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Draven19.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Taric19",
-          "name": "塔里克",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Taric19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 5,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Pentakill19",
-          "name": "殺五社",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Trickshot19",
-          "name": "炫技射手",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Illbeats19",
-          "name": "IllBeats",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_GargoyleStoneplate",
-          "rate": 0.6
-        },
-        {
-          "name": "DA_SpiritVisage",
-          "rate": 0.4
-        },
-        {
-          "name": "DA_Evenshroud",
-          "rate": 0.33
-        },
-        {
-          "name": "DA_WarmogsArmor",
-          "rate": 0.27
-        },
-        {
-          "name": "DA_ThiefsGloves",
-          "rate": 0.2
-        },
-        {
-          "name": "DA_ProtectorsVow",
-          "rate": 0.2
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
-      "id": "da-leona19-trait-da-kda19",
-      "name": "K/DA・雷歐娜",
-      "clusterKey": "DA_Leona19|trait:DA_KDA19",
-      "trend": "down",
-      "carry": {
-        "id": "DA_Leona19",
-        "name": "雷歐娜",
-        "icon": "champions/DA_Leona19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_KDA19",
-        "name": "K/DA",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_KDA19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        },
-        "KR": {
-          "games": 2,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 14,
-          "uniquePlayers": 2
-        },
-        "NA1": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Leona19",
-          "name": "雷歐娜",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_ProtectorsVow",
-            "DA_Crownguard"
-          ],
-          "icon": "champions/DA_Leona19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Gragas19",
-          "name": "古拉格斯",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Gragas19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Evelynn19",
-          "name": "伊芙琳",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Evelynn19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Lillia19",
-          "name": "莉莉亞",
-          "cost": 1,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Lillia19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Neeko19",
-          "name": "妮可",
-          "cost": 1,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Neeko19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Ekko19",
-          "name": "艾克",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ekko19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Seraphine19_Indie",
-          "name": "瑟菈紛",
-          "cost": 2,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Seraphine19_Indie.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Kennen19",
-          "name": "凱能",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Kennen19.png",
-          "row": 3,
-          "col": 5
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_KDA19",
-          "name": "K/DA",
-          "count": 5,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7,
-            10,
-            13,
-            15,
-            21
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Prodigy19",
-          "name": "不世之才",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Seraphine19_IndieTrait",
-          "name": "硬地音樂",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1
-          ],
-          "unique": true
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_GargoyleStoneplate",
-          "rate": 0.43
-        },
-        {
-          "name": "DA_ProtectorsVow",
-          "rate": 0.33
-        },
-        {
-          "name": "DA_Crownguard",
-          "rate": 0.29
-        },
-        {
-          "name": "DA_WarmogsArmor",
-          "rate": 0.29
-        },
-        {
-          "name": "DA_AdaptiveHelm",
-          "rate": 0.19
-        },
-        {
-          "name": "DA_ThiefsGloves",
-          "rate": 0.19
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
       "id": "da-swain19-trait-da-arcanist19",
       "name": "奧術大師・斯溫",
       "clusterKey": "DA_Swain19|trait:DA_Arcanist19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Swain19",
         "name": "斯溫",
@@ -25845,10 +25408,447 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
+      "id": "da-zac19-trait-da-juggernaut19",
+      "name": "重裝戰士・札克",
+      "clusterKey": "DA_Zac19|trait:DA_Juggernaut19",
+      "trend": "steady",
+      "carry": {
+        "id": "DA_Zac19",
+        "name": "札克",
+        "icon": "champions/DA_Zac19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Juggernaut19",
+        "name": "重裝戰士",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Juggernaut19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "KR": {
+          "games": 2,
+          "wins": 0,
+          "top4": 1,
+          "placementSum": 9,
+          "uniquePlayers": 2
+        },
+        "NA1": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Zac19",
+          "name": "札克",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SpiritVisage",
+            "DA_Evenshroud"
+          ],
+          "icon": "champions/DA_Zac19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Yorick19",
+          "name": "約瑞科",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Yorick19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Gnar19",
+          "name": "吶兒",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Gnar19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Olaf19",
+          "name": "歐拉夫",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Olaf19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Vayne19",
+          "name": "汎",
+          "cost": 4,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Vayne19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Draven19",
+          "name": "達瑞文",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Draven19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Pentakill19",
+          "name": "殺五社",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Trickshot19",
+          "name": "炫技射手",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Illbeats19",
+          "name": "IllBeats",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_GargoyleStoneplate",
+          "rate": 0.6
+        },
+        {
+          "name": "DA_SpiritVisage",
+          "rate": 0.4
+        },
+        {
+          "name": "DA_Evenshroud",
+          "rate": 0.33
+        },
+        {
+          "name": "DA_WarmogsArmor",
+          "rate": 0.27
+        },
+        {
+          "name": "DA_ThiefsGloves",
+          "rate": 0.2
+        },
+        {
+          "name": "DA_ProtectorsVow",
+          "rate": 0.2
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
+      "id": "da-leona19-trait-da-kda19",
+      "name": "K/DA・雷歐娜",
+      "clusterKey": "DA_Leona19|trait:DA_KDA19",
+      "trend": "steady",
+      "carry": {
+        "id": "DA_Leona19",
+        "name": "雷歐娜",
+        "icon": "champions/DA_Leona19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_KDA19",
+        "name": "K/DA",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_KDA19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "KR": {
+          "games": 1,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 8,
+          "uniquePlayers": 1
+        },
+        "NA1": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_ProtectorsVow",
+            "DA_Crownguard"
+          ],
+          "icon": "champions/DA_Leona19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Gragas19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Evelynn19",
+          "name": "伊芙琳",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Evelynn19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Lillia19",
+          "name": "莉莉亞",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Lillia19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Neeko19",
+          "name": "妮可",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Neeko19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ekko19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_Seraphine19_Indie",
+          "name": "瑟菈紛",
+          "cost": 2,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Seraphine19_Indie.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kennen19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_KDA19",
+          "name": "K/DA",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10,
+            13,
+            15,
+            21
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Prodigy19",
+          "name": "不世之才",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Seraphine19_IndieTrait",
+          "name": "硬地音樂",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_GargoyleStoneplate",
+          "rate": 0.43
+        },
+        {
+          "name": "DA_ProtectorsVow",
+          "rate": 0.33
+        },
+        {
+          "name": "DA_Crownguard",
+          "rate": 0.29
+        },
+        {
+          "name": "DA_WarmogsArmor",
+          "rate": 0.29
+        },
+        {
+          "name": "DA_AdaptiveHelm",
+          "rate": 0.19
+        },
+        {
+          "name": "DA_ThiefsGloves",
+          "rate": 0.19
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
       "id": "da-ezreal19-trait-da-heartsteel19",
       "name": "心鋼之聲・伊澤瑞爾",
       "clusterKey": "DA_Ezreal19|trait:DA_Heartsteel19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ezreal19",
         "name": "伊澤瑞爾",
@@ -26083,7 +26083,7 @@
       "id": "da-karthus19-trait-da-pentakill19",
       "name": "殺五社・卡爾瑟斯",
       "clusterKey": "DA_Karthus19|trait:DA_Pentakill19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Karthus19",
         "name": "卡爾瑟斯",
@@ -26739,7 +26739,7 @@
       "id": "da-lulu19-trait-da-glitterbomb19",
       "name": "超流行・露璐",
       "clusterKey": "DA_Lulu19|trait:DA_GlitterBomb19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lulu19",
         "name": "露璐",
@@ -26769,11 +26769,11 @@
           "uniquePlayers": 1
         },
         "NA1": {
-          "games": 1,
+          "games": 2,
           "wins": 0,
           "top4": 0,
-          "placementSum": 8,
-          "uniquePlayers": 1
+          "placementSum": 16,
+          "uniquePlayers": 2
         }
       },
       "board": [
@@ -26972,7 +26972,7 @@
       "id": "da-kennen19-trait-da-truedamage19",
       "name": "True Damage・凱能",
       "clusterKey": "DA_Kennen19|trait:DA_TrueDamage19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Kennen19",
         "name": "凱能",
@@ -27169,7 +27169,7 @@
       "id": "da-ekko19-trait-da-prodigy19",
       "name": "不世之才・艾克",
       "clusterKey": "DA_Ekko19|trait:DA_Prodigy19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ekko19",
         "name": "艾克",
@@ -27380,7 +27380,7 @@
       "id": "da-elise19-trait-da-frontman19",
       "name": "主唱・伊莉絲",
       "clusterKey": "DA_Elise19|trait:DA_Frontman19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Elise19",
         "name": "伊莉絲",
@@ -27568,7 +27568,7 @@
       "id": "da-renataglasc19-trait-da-virtuosos19",
       "name": "古典樂・睿娜妲．格萊斯克",
       "clusterKey": "DA_RenataGlasc19|trait:DA_Virtuosos19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_RenataGlasc19",
         "name": "睿娜妲．格萊斯克",
@@ -27797,11 +27797,11 @@
           "uniquePlayers": 0
         },
         "KR": {
-          "games": 1,
+          "games": 0,
           "wins": 0,
           "top4": 0,
-          "placementSum": 5,
-          "uniquePlayers": 1
+          "placementSum": 0,
+          "uniquePlayers": 0
         },
         "NA1": {
           "games": 2,
@@ -27978,7 +27978,7 @@
       "id": "da-elise19-trait-da-ionicspark19",
       "name": "Ionic Spark・伊莉絲",
       "clusterKey": "DA_Elise19|trait:DA_IonicSpark19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Elise19",
         "name": "伊莉絲",
@@ -28190,10 +28190,222 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
+      "id": "da-kayn19-trait-da-heartsteel19",
+      "name": "心鋼之聲・慨影",
+      "clusterKey": "DA_Kayn19|trait:DA_Heartsteel19",
+      "trend": "new",
+      "carry": {
+        "id": "DA_Kayn19",
+        "name": "慨影",
+        "icon": "champions/DA_Kayn19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Heartsteel19",
+        "name": "心鋼之聲",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Heartsteel19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "KR": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "NA1": {
+          "games": 1,
+          "wins": 0,
+          "top4": 1,
+          "placementSum": 3,
+          "uniquePlayers": 1
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Kayn19",
+          "name": "慨影",
+          "cost": 1,
+          "stars": 3,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_Deathblade",
+            "DA_HandOfJustice"
+          ],
+          "icon": "champions/DA_Kayn19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Katarina19",
+          "name": "卡特蓮娜",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Katarina19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Sett19",
+          "name": "賽特",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Sett19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Elise19",
+          "name": "伊莉絲",
+          "cost": 1,
+          "stars": 3,
+          "items": [],
+          "icon": "champions/DA_Elise19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Nasus19",
+          "name": "納瑟斯",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Nasus19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Alune19",
+          "name": "亞盧妮",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Alune19.png",
+          "row": 3,
+          "col": 3
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 3,
+          "col": 4
+        },
+        {
+          "id": "DA_Aphelios19",
+          "name": "亞菲利歐",
+          "cost": 5,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Aphelios19.png",
+          "row": 3,
+          "col": 5
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_Heartsteel19",
+          "name": "心鋼之聲",
+          "count": 5,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Mosher19",
+          "name": "殺戮者",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Virtuosos19",
+          "name": "古典樂",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_InfinityEdge",
+          "rate": 1
+        },
+        {
+          "name": "DA_Deathblade",
+          "rate": 1
+        },
+        {
+          "name": "DA_HandOfJustice",
+          "rate": 1
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
       "id": "da-akali-truedamage19-trait-da-akali-truedamage19-uniquetrait",
       "name": "自由發揮・阿卡莉",
       "clusterKey": "DA_Akali_TrueDamage19|trait:DA_Akali_TrueDamage19_UniqueTrait",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Akali_TrueDamage19",
         "name": "阿卡莉",
@@ -28411,7 +28623,7 @@
       "id": "da-viego19-trait-da-choreographer19",
       "name": "編舞者・維爾戈",
       "clusterKey": "DA_Viego19|trait:DA_Choreographer19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Viego19",
         "name": "維爾戈",
@@ -28577,7 +28789,7 @@
       "id": "da-shyvana19-trait-da-ionicspark19",
       "name": "Ionic Spark・希瓦娜",
       "clusterKey": "DA_Shyvana19|trait:DA_IonicSpark19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Shyvana19",
         "name": "希瓦娜",
@@ -29068,7 +29280,7 @@
       "id": "da-sett19-trait-da-frontman19",
       "name": "主唱・賽特",
       "clusterKey": "DA_Sett19|trait:DA_Frontman19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Sett19",
         "name": "賽特",
@@ -29219,7 +29431,7 @@
       "id": "da-kennen19-trait-da-bodyguard19",
       "name": "保鑣・凱能",
       "clusterKey": "DA_Kennen19|trait:DA_Bodyguard19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Kennen19",
         "name": "凱能",
@@ -29451,7 +29663,7 @@
       "id": "da-taliyah19-trait-da-encore19",
       "name": "要不要來首安可曲・塔莉雅",
       "clusterKey": "DA_Taliyah19|trait:DA_Encore19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Taliyah19",
         "name": "塔莉雅",
@@ -29688,216 +29900,10 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
-      "id": "da-ziggs19-trait-da-arcanist19",
-      "name": "奧術大師・希格斯",
-      "clusterKey": "DA_Ziggs19|trait:DA_Arcanist19",
-      "trend": "steady",
-      "carry": {
-        "id": "DA_Ziggs19",
-        "name": "希格斯",
-        "icon": "champions/DA_Ziggs19.png"
-      },
-      "signature": {
-        "type": "trait",
-        "id": "DA_Arcanist19",
-        "name": "奧術大師",
-        "exclusive": false,
-        "blurb": "由對局聚類得到的標記。",
-        "icon": "traits/DA_Arcanist19.png"
-      },
-      "servers": {
-        "TW2": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        },
-        "KR": {
-          "games": 0,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 0,
-          "uniquePlayers": 0
-        },
-        "NA1": {
-          "games": 1,
-          "wins": 0,
-          "top4": 0,
-          "placementSum": 8,
-          "uniquePlayers": 1
-        }
-      },
-      "board": [
-        {
-          "id": "DA_Ziggs19",
-          "name": "希格斯",
-          "cost": 1,
-          "stars": 2,
-          "items": [
-            "DA_NashorsTooth",
-            "DA_SpearOfShojin",
-            "DA_ArchangelsStaff"
-          ],
-          "icon": "champions/DA_Ziggs19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Ashe19",
-          "name": "艾希",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ashe19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Lulu19",
-          "name": "露璐",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lulu19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Taric19",
-          "name": "塔里克",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Taric19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Annie19",
-          "name": "安妮",
-          "cost": 2,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Annie19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Syndra19",
-          "name": "星朵拉",
-          "cost": 3,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Syndra19.png",
-          "row": 3,
-          "col": 3
-        }
-      ],
-      "traits": [
-        {
-          "id": "DA_OceanSong19",
-          "name": "海灘流行樂",
-          "count": 3,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_GlitterBomb19",
-          "name": "超流行",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Arcanist19",
-          "name": "奧術大師",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Swiftstriker19",
-          "name": "迅捷先鋒",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Choreographer19",
-          "name": "編舞者",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Juggernaut19",
-          "name": "重裝戰士",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        }
-      ],
-      "carryItems": [
-        {
-          "name": "DA_NashorsTooth",
-          "rate": 1
-        },
-        {
-          "name": "DA_SpearOfShojin",
-          "rate": 1
-        },
-        {
-          "name": "DA_ArchangelsStaff",
-          "rate": 1
-        }
-      ],
-      "itemSets": [],
-      "augments": {
-        "pattern": "未分類",
-        "entries": []
-      },
-      "transitions": [],
-      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
-    },
-    {
       "id": "da-missfortune19-trait-da-missfortune19-uniquetrait",
       "name": "8-Bit・好運姐",
       "clusterKey": "DA_MissFortune19|trait:DA_MissFortune19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_MissFortune19",
         "name": "好運姐",
@@ -30147,10 +30153,216 @@
       "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
     },
     {
+      "id": "da-ziggs19-trait-da-arcanist19",
+      "name": "奧術大師・希格斯",
+      "clusterKey": "DA_Ziggs19|trait:DA_Arcanist19",
+      "trend": "steady",
+      "carry": {
+        "id": "DA_Ziggs19",
+        "name": "希格斯",
+        "icon": "champions/DA_Ziggs19.png"
+      },
+      "signature": {
+        "type": "trait",
+        "id": "DA_Arcanist19",
+        "name": "奧術大師",
+        "exclusive": false,
+        "blurb": "由對局聚類得到的標記。",
+        "icon": "traits/DA_Arcanist19.png"
+      },
+      "servers": {
+        "TW2": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "KR": {
+          "games": 0,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 0,
+          "uniquePlayers": 0
+        },
+        "NA1": {
+          "games": 1,
+          "wins": 0,
+          "top4": 0,
+          "placementSum": 8,
+          "uniquePlayers": 1
+        }
+      },
+      "board": [
+        {
+          "id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 1,
+          "stars": 2,
+          "items": [
+            "DA_NashorsTooth",
+            "DA_SpearOfShojin",
+            "DA_ArchangelsStaff"
+          ],
+          "icon": "champions/DA_Ziggs19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Ashe19",
+          "name": "艾希",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ashe19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Lulu19",
+          "name": "露璐",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lulu19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Taric19",
+          "name": "塔里克",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Taric19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Annie19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_Syndra19",
+          "name": "星朵拉",
+          "cost": 3,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Syndra19.png",
+          "row": 3,
+          "col": 3
+        }
+      ],
+      "traits": [
+        {
+          "id": "DA_OceanSong19",
+          "name": "海灘流行樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_GlitterBomb19",
+          "name": "超流行",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Arcanist19",
+          "name": "奧術大師",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Swiftstriker19",
+          "name": "迅捷先鋒",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Choreographer19",
+          "name": "編舞者",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        }
+      ],
+      "carryItems": [
+        {
+          "name": "DA_NashorsTooth",
+          "rate": 1
+        },
+        {
+          "name": "DA_SpearOfShojin",
+          "rate": 1
+        },
+        {
+          "name": "DA_ArchangelsStaff",
+          "rate": 1
+        }
+      ],
+      "itemSets": [],
+      "augments": {
+        "pattern": "未分類",
+        "entries": []
+      },
+      "transitions": [],
+      "commitNote": "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。"
+    },
+    {
       "id": "da-ziggs19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・希格斯",
       "clusterKey": "DA_Ziggs19|trait:DA_Swiftstriker19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Ziggs19",
         "name": "希格斯",
@@ -30384,7 +30596,7 @@
       "id": "da-kayn19-trait-da-mosher19",
       "name": "殺戮者・慨影",
       "clusterKey": "DA_Kayn19|trait:DA_Mosher19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Kayn19",
         "name": "慨影",
@@ -30593,7 +30805,7 @@
       "id": "da-zoe19-trait-da-arcanist19",
       "name": "奧術大師・柔依",
       "clusterKey": "DA_Zoe19|trait:DA_Arcanist19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Zoe19",
         "name": "柔依",
@@ -30804,7 +31016,7 @@
       "id": "da-zoe19-trait-da-oceansong19",
       "name": "海灘流行樂・柔依",
       "clusterKey": "DA_Zoe19|trait:DA_OceanSong19",
-      "trend": "new",
+      "trend": "steady",
       "carry": {
         "id": "DA_Zoe19",
         "name": "柔依",
