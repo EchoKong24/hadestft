@@ -17,15 +17,15 @@ export function HexBoard({ units, carryId }: { units: BoardUnit[]; carryId: stri
               return (
                 <div key={col} className="hex-slot">
                   <div className={unit ? "hex is-filled" : "hex"} data-cost={unit?.cost}>
-                    {unit && (
-                      <>
-                        <Portrait icon={unit.icon} name={unit.name} />
-                        <span className="star">{unit.stars}★</span>
-                        {unit.id === carryId && <span className="hex-carry">主C</span>}
-                        <p className="hex-name">{unit.name}</p>
-                      </>
-                    )}
+                    {unit && <Portrait icon={unit.icon} name={unit.name} />}
                   </div>
+                  {unit && (
+                    <>
+                      <span className="star">{unit.stars}★</span>
+                      {unit.id === carryId && <span className="hex-carry">主C</span>}
+                      <p className="hex-name">{unit.name}</p>
+                    </>
+                  )}
                 </div>
               );
             })}

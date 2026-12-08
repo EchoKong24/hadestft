@@ -273,13 +273,17 @@ export function boardsFromMatch(
   diamondPuuids: ReadonlySet<string>,
   catalog: GameCatalog,
   patch: PatchCutoff,
+  includeAllLobby = false,
 ): CountedBoard[] {
   const info = match.info;
   if (!info || info.queue_id !== RANKED_QUEUE) return [];
   if (typeof info.game_datetime !== "number" || !inPatchWindow(info.game_datetime, patch)) return [];
+  const participants = info.participants ?? [];
+  if (includeAllLobby && !participants.some((p) => p.puuid && diamondPuuids.has(p.puuid))) return [];
   const boards: CountedBoard[] = [];
-  for (const participant of info.participants ?? []) {
-    if (!participant.puuid || !diamondPuuids.has(participant.puuid)) continue;
+  for (const participant of participants) {
+    if (!participant.puuid) continue;
+    if (!includeAllLobby && !diamondPuuids.has(participant.puuid)) continue;
     if (typeof participant.placement !== "number") continue;
     const input = participantToCluster(participant, catalog);
     if (input.units.length === 0) continue;
@@ -506,8 +510,8 @@ function delay(ms: number): Promise<void> {
 }
 
 export const UPDATE_LIMITS = {
-  maxPlayers: positiveEnv("HADES_MAX_PLAYERS", 25),
-  matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 5),
+  maxPlayers: positiveEnv("HADES_MAX_PLAYERS", 40),
+  matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 8),
 };
 
 function positiveEnv(name: string, fallback: number): number {

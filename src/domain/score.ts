@@ -35,7 +35,7 @@ export const FORMULA_TEXT =
  * a very high win rate can push it above 100 because of the 3× term.
  */
 export function compositeScore(top4Rate: number, winRate: number): number {
-  return 100 * (0.6 * top4Rate + 0.4 * (3 * winRate));
+  return Math.min(100, 100 * (0.6 * top4Rate + 0.4 * (3 * winRate)));
 }
 
 export function serverWinRate(stats: ServerStats): number {
