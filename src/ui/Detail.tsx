@@ -8,6 +8,9 @@ import {
   formatScore,
 } from "../domain/format";
 import { compClipboard } from "../domain/clipboard";
+import { augmentPriority, compBoardToBuilderUnits, compTempo, formatBuilderUnits } from "../domain/guide";
+import type { ReferenceData } from "../domain/reference";
+import { unlockConditionFor } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
 import { LOW_SAMPLE_BELOW, SERVERS, type CalloutReport, type FilterId } from "../domain/score";
 import type { ViewComp } from "../domain/view";
@@ -78,6 +81,11 @@ export function Detail({
   }, [prev, next, filter]);
 
   const comp = view.comp;
+  const tempo = compTempo(comp);
+  const compTraitNames = comp.traits.map((t) => t.name);
+  const unlockables = comp.board
+    .map((unit) => ({ unit, info: unlockConditionFor(unit, compTraitNames) }))
+    .filter((row): row is { unit: BoardUnit; info: NonNullable<ReturnType<typeof unlockConditionFor>> } => Boolean(row.info));
   const shrunk = filter === "all" && Math.abs(view.rawScore - view.score) >= 0.4;
   const callout = view.callout.labeled;
   const suppressed = view.callout.suppressed;
@@ -111,6 +119,21 @@ export function Detail({
         >
           複製連結
         </button>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={() => {
+            void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
+              .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+              .catch(() => null)
+              .then((refData) => {
+                const encoded = formatBuilderUnits(compBoardToBuilderUnits(view.comp.board, refData));
+                window.location.hash = formatHash({ name: "builder", u: encoded });
+              });
+          }}
+        >
+          載入到模擬器
+        </button>
       </p>
       {copyState && <p className="copy-result">{copyState}</p>}
 
@@ -141,6 +164,7 @@ export function Detail({
           <h1>{comp.name}</h1>
           <p className="lede">{comp.signature.blurb}</p>
           <ul className="hero-flags">
+            <li>{tempo.label} · 難度 {tempo.difficulty}</li>
             {view.lowSample && <li>樣本不足</li>}
             {callout && (
               <li>
@@ -207,6 +231,22 @@ export function Detail({
           ) : (
             <p className="empty">這份資料還沒有推薦擺位。</p>
           )}
+          {unlockables.length > 0 && (
+            <div className="detail-unlocks">
+              <h2>需解鎖英雄</h2>
+              <ul className="unlock-list">
+                {unlockables.map(({ unit, info }) => (
+                  <li key={unit.id}>
+                    <strong>{unit.name}</strong>
+                    <span className="unlock-badge">
+                      {info.level ? `${info.level} 級` : "不限等級"}
+                    </span>
+                    <span>{info.condition}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <h2>羈絆</h2>
           {comp.traits.length === 0 ? (
             <p className="empty">沒有可顯示的羈絆。</p>
@@ -235,6 +275,20 @@ export function Detail({
         </aside>
       </section>
 
+      <section className="tempo-section">
+        <h2>
+          玩法節奏與升等時間軸 <span className="tag">推薦</span>
+        </h2>
+        <ol className="tempo-steps">
+          {tempo.steps.map((step) => (
+            <li key={step.stage}>
+              <span className="tempo-stage">{step.stage}</span>
+              <strong>{step.level}</strong>
+              <p>{step.action}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
       <section className="recommend">
         <h2>
           為什麼值得投入 <span className="tag">推薦</span>
@@ -399,6 +453,16 @@ function BoardTables({
       <p className="pattern">
         類型傾向 <strong>{comp.augments.pattern}</strong>
       </p>
+      {augmentPriority(comp.augments.entries).length > 0 && (
+        <p className="augment-prio" aria-label="符文優先順序">
+          {augmentPriority(comp.augments.entries).map((cat, idx, arr) => (
+            <span key={cat} className="prio-item">
+              <span className="tag">{cat}</span>
+              {idx < arr.length - 1 && <span className="prio-arrow" aria-hidden="true">→</span>}
+            </span>
+          ))}
+        </p>
+      )}
       <p className="section-note">
         正式版會先統計對局裡的符文，再收成這種說法。下面三顆是示範組合，出現率也是示範。
         {comp.signature.exclusive && " 右上角那顆符文是必要條件，不計進這三顆的類型。"}

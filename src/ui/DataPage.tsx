@@ -122,7 +122,15 @@ export function DataPage({
 }
 
 function Champions({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
-  const rows = useMemo(() => data.champions.filter((row) => matches(row.name)), [data.champions, matches]);
+  const [onlyUnlockable, setOnlyUnlockable] = useState(false);
+  const unlockCount = useMemo(() => data.champions.filter((row) => Boolean(row.unlock)).length, [data.champions]);
+  const rows = useMemo(
+    () =>
+      data.champions.filter(
+        (row) => matches(row.name) && (!onlyUnlockable || Boolean(row.unlock)),
+      ),
+    [data.champions, matches, onlyUnlockable],
+  );
   const groups = useMemo(() => {
     const byCost = new Map<number, typeof rows>();
     for (const row of rows) {
@@ -135,7 +143,17 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
   return (
     <>
       <p className="ref-note">{data.source.champions}</p>
-      <p className="ref-count">{rows.length} 名</p>
+      <div className="champ-filter-row">
+        <div className="filters" role="group" aria-label="角色類型篩選">
+          <button type="button" className={!onlyUnlockable ? "is-on" : ""} onClick={() => setOnlyUnlockable(false)}>
+            全部 <small>{data.champions.length}</small>
+          </button>
+          <button type="button" className={onlyUnlockable ? "is-on" : ""} onClick={() => setOnlyUnlockable(true)}>
+            可解鎖英雄 <small>{unlockCount}</small>
+          </button>
+        </div>
+        <p className="ref-count">{rows.length} 名</p>
+      </div>
       {rows.length === 0 ? (
         <p className="empty">沒有符合的名稱。</p>
       ) : (
@@ -158,6 +176,14 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
                       {row.cost} 費
                     </span>
                     <span className="ref-fact">{row.traits.length > 0 ? row.traits.join("、") : "羈絆 —"}</span>
+                    {row.unlock && (
+                      <p className="unlock-note">
+                        <span className="unlock-badge">
+                          解鎖{row.unlockLevel ? ` · ${row.unlockLevel}級` : ""}
+                        </span>{" "}
+                        {row.unlock}
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
@@ -170,6 +196,28 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
 }
 
 function Items({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const components = useMemo(
+    () => data.items.filter((row) => row.category === "散件"),
+    [data.items],
+  );
+  const compByName = useMemo(
+    () => new Map(components.map((row) => [row.name, row])),
+    [components],
+  );
+  const craftableMatches = useMemo(() => {
+    if (picked.length === 0) return [];
+    const pool = data.items.filter((row) => row.recipe.length === 2);
+    if (picked.length === 1) {
+      return pool.filter((row) => row.recipe.includes(picked[0]!));
+    }
+    const pickedSet = new Set(picked);
+    const exact = pool.filter((row) => pickedSet.has(row.recipe[0]!) && pickedSet.has(row.recipe[1]!));
+    return exact.length > 0 ? exact : pool.filter((row) => row.recipe.some((part) => pickedSet.has(part)));
+  }, [data.items, picked]);
+  const toggleComponent = (name: string) => {
+    setPicked((cur) => (cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]));
+  };
   const rows = useMemo(() => data.items.filter((row) => matches(row.name)), [data.items, matches]);
   const categories = useMemo(() => {
     const order: string[] = [];
@@ -187,6 +235,62 @@ function Items({ data, matches }: { data: ReferenceData; matches: (name: string)
   }, [rows]);
   return (
     <>
+      {components.length > 0 && (
+        <section className="cheat-sheet" aria-label="基礎組件合成速查">
+          <div className="cheat-head">
+            <h3>基礎組件合成速查</h3>
+            {picked.length > 0 && (
+              <button type="button" className="quick-chip is-clear" onClick={() => setPicked([])}>
+                清除已選（{picked.length}）
+              </button>
+            )}
+          </div>
+          <p className="ref-note">點選你手上的基礎組件，立刻查看可合成的成裝與紋章（選 2 件以上優先顯示可直接兩兩合成的項目）。</p>
+          <div className="component-picks">
+            {components.map((comp) => {
+              const on = picked.includes(comp.name);
+              return (
+                <button
+                  key={comp.id}
+                  type="button"
+                  className={on ? "component-btn is-on" : "component-btn"}
+                  aria-pressed={on}
+                  onClick={() => toggleComponent(comp.name)}
+                >
+                  <Icon icon={comp.icon} name={comp.name} />
+                  <span>{comp.name}</span>
+                </button>
+              );
+            })}
+          </div>
+          {craftableMatches.length > 0 && (
+            <ul className="cheat-results">
+              {craftableMatches.map((item) => (
+                <li key={item.id}>
+                  <Icon icon={item.icon} name={item.name} />
+                  <div>
+                    <strong>{item.name}</strong>
+                    <p className="cheat-recipe">
+                      {item.recipe.map((part, idx) => (
+                        <span key={`${part}-${idx}`} className="recipe-part">
+                          {compByName.get(part)?.icon && (
+                            <img
+                              src={`${import.meta.env.BASE_URL}icons/set19/${compByName.get(part)!.icon}`}
+                              alt=""
+                            />
+                          )}
+                          {part}
+                        </span>
+                      ))}
+                    </p>
+                    <p className="ref-desc">{item.effect ?? "—"}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
       <p className="ref-note">{data.source.items}</p>
       <p className="ref-count">{rows.length} 件</p>
       {rows.length === 0 ? (

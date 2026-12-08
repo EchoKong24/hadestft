@@ -1,7 +1,15 @@
 import { SERVER_LABEL, formatInt, formatPercent, formatPlace, formatScore } from "../domain/format";
+import { compTempo } from "../domain/guide";
+import type { CompTrend } from "../domain/types";
 import type { ViewComp } from "../domain/view";
 import { Mark } from "./Sigil";
 import { Portrait } from "./Portrait";
+
+const TREND_LABEL: Record<Exclude<CompTrend, "steady">, string> = {
+  up: "↑ 上升",
+  down: "↓ 下降",
+  new: "New",
+};
 
 export function CompCard({
   view,
@@ -14,6 +22,9 @@ export function CompCard({
 }) {
   const { comp } = view;
   const callout = view.callout.labeled;
+  const tempo = compTempo(comp);
+  const trend = comp.trend && comp.trend !== "steady" ? comp.trend : null;
+
   return (
     <a className="comp-card" href={href}>
       <div className="card-visual">
@@ -41,7 +52,12 @@ export function CompCard({
         </dl>
       </div>
       <div className="card-copy">
-        <h3>{comp.carry.name}</h3>
+        <div className="card-title-row">
+          <h3>{comp.carry.name}</h3>
+          {trend && (
+            <span className={`trend-chip is-${trend}`}>{TREND_LABEL[trend]}</span>
+          )}
+        </div>
         <p className="signature-name" title={comp.signature.name}>
           {comp.signature.name}
         </p>
@@ -49,6 +65,7 @@ export function CompCard({
           <span className="score-label">綜合分</span> {formatScore(view.score)}
           {callout && <span className="server-chip">{SERVER_LABEL[callout.server]}強勢</span>}
         </p>
+        <p className="tempo-line">{tempo.label}</p>
         {view.lowSample && <p className="low-sample">樣本不足</p>}
         {steal && (
           <p className="steal-line">

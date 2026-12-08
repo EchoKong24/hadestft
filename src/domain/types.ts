@@ -45,6 +45,8 @@ export interface DatasetMeta {
 
 export type AugmentCategory = "經濟" | "裝備" | "戰力" | "未分類";
 
+export type CompTrend = "up" | "down" | "new" | "steady";
+
 export interface AugmentEntry {
   name: string;
   category: AugmentCategory;
@@ -98,6 +100,8 @@ export interface CompRecord {
   id: string;
   name: string;
   clusterKey: string;
+  /** Optional score movement compared against the previous dataset snapshot. */
+  trend?: CompTrend;
   carry: { id: string; name: string; icon: string | null };
   signature: {
     type: "trait" | "augment";

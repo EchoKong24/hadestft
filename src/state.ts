@@ -6,7 +6,8 @@ import type { Dataset } from "./domain/types";
 export type Route =
   | { name: "home"; filter: FilterId; q?: string }
   | { name: "comp"; id: string; filter: FilterId }
-  | { name: "data"; section: DataSection; q?: string; collab?: string[] };
+  | { name: "data"; section: DataSection; q?: string; collab?: string[] }
+  | { name: "builder"; u?: string };
 
 const FILTER_KEY = "hades-filter";
 
@@ -26,6 +27,9 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   const requested = params.get("f");
   const filter: FilterId = params.has("f") ? (isFilterId(requested) ? requested : "all") : fallback;
   const q = params.get("q") ?? "";
+  if (path === "/builder" || path === "/builder/") {
+    return { name: "builder", u: params.get("u") ?? "" };
+  }
   if (path === "/data" || path === "/data/") {
     const section = params.get("s");
     return {
@@ -41,6 +45,11 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
 }
 
 export function formatHash(route: Route): string {
+  if (route.name === "builder") {
+    if (!route.u) return "#/builder";
+    const params = new URLSearchParams({ u: route.u });
+    return `#/builder?${params.toString()}`;
+  }
   if (route.name === "comp") {
     const query = route.filter === "all" ? "" : `?f=${route.filter}`;
     return `#/comp/${encodeURIComponent(route.id)}${query}`;
@@ -67,7 +76,7 @@ export function useRoute(): { route: Route; navigate: (route: Route) => void } {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   useEffect(() => {
-    if (route.name === "data") return;
+    if (route.name === "data" || route.name === "builder") return;
     try {
       localStorage.setItem(FILTER_KEY, route.filter);
     } catch {

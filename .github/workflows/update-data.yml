@@ -2,9 +2,14 @@ name: Update composition data
 
 on:
   workflow_dispatch:
+    inputs:
+      balance_cutoff:
+        description: "可選：手動覆蓋 b-patch 切點（ISO UTC，例如 2026-12-02T10:00:00.000Z）"
+        required: false
+        default: ""
   schedule:
-    # 02:00 香港時間。開發金鑰通常撑不過一天，失敗時不會改寫資料。
-    - cron: "0 18 * * *"
+    # 香港時間 02:00 與 14:00 各跑一次；開發金鑰過期時會安全中止並保留舊檔。
+    - cron: "0 6,18 * * *"
 
 permissions:
   contents: write
@@ -28,7 +33,7 @@ jobs:
           # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
           # 可選。game_version 不變的 b-patch 用這個時間切開，例如 2026-12-02T10:00:00.000Z
-          HADES_BALANCE_CUTOFF: ${{ vars.HADES_BALANCE_CUTOFF }}
+          HADES_BALANCE_CUTOFF: ${{ inputs.balance_cutoff || vars.HADES_BALANCE_CUTOFF }}
           TFT_SET_ID: ${{ vars.TFT_SET_ID }}
         run: npm run generate
 

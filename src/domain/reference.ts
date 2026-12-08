@@ -29,6 +29,8 @@ export interface ReferenceChampion {
   cost: number;
   icon: string;
   traits: string[];
+  unlock?: string;
+  unlockLevel?: number | null;
 }
 
 export interface ReferenceItem {

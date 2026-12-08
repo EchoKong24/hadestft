@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { compTrend } from "../src/domain/guide";
+import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../src/domain/score";
 import { buildSampleDataset } from "./sample";
 import {
   CatalogMissingError,
@@ -107,6 +109,12 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
   }
   const clusters = aggregateBoards(boards);
   const previous = await readPrevious();
+  const prevScores = new Map<string, number>();
+  for (const prevComp of previous?.comps ?? []) {
+    const prevTop4 = equalWeight(prevComp.servers, serverTop4Rate);
+    const prevWin = equalWeight(prevComp.servers, serverWinRate);
+    prevScores.set(prevComp.clusterKey, compositeScore(prevTop4, prevWin));
+  }
   const comps = [...clusters.values()]
     .filter((cluster) => Object.values(cluster.servers).some((stats) => stats.games > 0))
     .map((cluster) => {
@@ -115,10 +123,16 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
       const signatureTrait = catalog.traits[cluster.signatureId];
       const signatureName =
         cluster.signatureType === "trait" ? (signatureTrait?.name ?? cluster.signatureId) : cluster.signatureId;
+      const currentScore = compositeScore(
+        equalWeight(cluster.servers, serverTop4Rate),
+        equalWeight(cluster.servers, serverWinRate),
+      );
+      const trend = compTrend(currentScore, prevScores.get(cluster.key));
       return {
         id: curated?.id ?? cluster.key.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase(),
         name: curated?.name ?? `${signatureName}・${carry?.name ?? cluster.carryId}`,
         clusterKey: cluster.key,
+        trend,
         carry: {
           id: cluster.carryId,
           name: carry?.name ?? cluster.carryId,

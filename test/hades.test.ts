@@ -22,6 +22,9 @@ import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, reco
 import { compMatches, relatedComps } from "../src/domain/search";
 import { formatHash, parseHash } from "../src/state";
 import { formatCutoff } from "../src/domain/format";
+import { augmentPriority, compTempo, compTrend, compBoardToBuilderUnits,
+  computeBuilderTraits, formatBuilderUnits, parseBuilderUnits } from "../src/domain/guide";
+import { SET19_UNLOCKS, unlockConditionFor } from "../src/domain/unlocks";
 import {
   CatalogMissingError,
   RiotAuthError,
@@ -505,4 +508,86 @@ test("TW2 routes to SEA and local reference catalog resolves both DA_ and TFT19_
   );
   assert.equal(counted.length, 1);
   assert.equal(counted[0]?.carryId, "DA_Jinx19");
+});
+
+test("guide helpers derive tempo, augment priority, trend, and builder serialization", () => {
+  const jinxComp = dataset.comps.find((c) => c.id === "spark-jinx")!;
+  const tempo = compTempo(jinxComp);
+  assert.equal(tempo.label, "快速升 8");
+  assert.equal(tempo.steps.length, 4);
+  assert.ok(augmentPriority(jinxComp.augments.entries).length >= 1);
+  assert.equal(compTrend(62, 60), "up");
+  assert.equal(compTrend(58, 60), "down");
+  assert.equal(compTrend(60.5, 60), "steady");
+  assert.equal(compTrend(60, undefined), "new");
+  assert.equal(compMatches(jinxComp, "吉茵珂絲 Ionic"), true);
+  assert.equal(compMatches(jinxComp, "吉茵珂絲 不存在關鍵字"), false);
+  const encoded = formatBuilderUnits([{ id: "DA_Jinx19", row: 3, col: 0, stars: 2 }]);
+  assert.deepEqual(parseBuilderUnits(encoded), [{ id: "DA_Jinx19", row: 3, col: 0, stars: 2 }]);
+  assert.deepEqual(parseHash(`#/builder?u=${encodeURIComponent(encoded)}`), { name: "builder", u: encoded });
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof computeBuilderTraits>[1];
+  const traits = computeBuilderTraits(
+    [
+      { id: "DA_Jinx19", row: 3, col: 0, stars: 2 },
+      { id: "DA_Elise19", row: 0, col: 1, stars: 2 },
+      { id: "DA_Annie19", row: 0, col: 2, stars: 2 },
+    ],
+    ref,
+  );
+  const spark = traits.find((t) => t.name === "Ionic Spark");
+  assert.equal(spark?.count, 3);
+  assert.equal(spark?.active, true);
+});
+
+test("all 32 Set 19 unlockable champions have official conditions in reference.json and unlocks.ts", () => {
+  assert.equal(SET19_UNLOCKS.length, 32);
+  const data = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as {
+    champions: { id: string; name: string; unlock?: string; unlockLevel?: number | null }[];
+  };
+  const unlockables = data.champions.filter((c) => Boolean(c.unlock));
+  assert.equal(unlockables.length, 32);
+  const jinx = unlockConditionFor({ id: "jinx", name: "吉茵珂絲" });
+  assert.equal(jinx?.level, 7);
+  assert.match(jinx?.condition ?? "", /Ionic Spark/);
+  const tdAkali = unlockConditionFor({ id: "akali", name: "阿卡莉" }, ["True Damage"]);
+  assert.match(tdAkali?.condition ?? "", /320/);
+});
+
+test("team builder supports equipped items, emblem traits, and Collab bonus traits", () => {
+  const units = [
+    {
+      id: "DA_Jinx19",
+      row: 3,
+      col: 0,
+      stars: 2 as const,
+      items: ["DA_Deathblade", "DA_GiantSlayer", "DA_KDA19_Emblem"],
+    },
+    { id: "DA_Sona19", row: 3, col: 1, stars: 2 as const },
+    { id: "DA_Elise19", row: 0, col: 1, stars: 2 as const },
+  ];
+  const encoded = formatBuilderUnits(units);
+  assert.match(encoded, /^DA_Jinx19@3,0,2:DA_Deathblade\|DA_GiantSlayer\|DA_KDA19_Emblem;/);
+  assert.deepEqual(parseBuilderUnits(encoded), units);
+
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof computeBuilderTraits>[1];
+  const traits = computeBuilderTraits(units, ref, ["索娜", "吉茵珂絲", "伊莉絲"]);
+  const kda = traits.find((t) => t.name === "K/DA");
+  assert.equal(kda?.count, 1);
+  const collab = traits.find((t) => t.name === "合作");
+  assert.equal(collab?.count, 3);
+  assert.equal(collab?.active, true);
+});
+
+test("compBoardToBuilderUnits converts comp board and items to builder format", () => {
+  const comps = JSON.parse(readFileSync("public/data/comps.json", "utf8")) as {
+    comps: { board: Parameters<typeof compBoardToBuilderUnits>[0] }[];
+  };
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof compBoardToBuilderUnits>[1];
+  const converted = compBoardToBuilderUnits(comps.comps[0]!.board, ref);
+  assert.ok(converted.length >= 6);
+  const carry = converted.find((u) => u.id === "DA_Jinx19");
+  assert.ok(carry);
+  assert.ok((carry.items?.length ?? 0) >= 1);
+  const roundTrip = parseBuilderUnits(formatBuilderUnits(converted));
+  assert.deepEqual(roundTrip, converted);
 });

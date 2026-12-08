@@ -4,6 +4,7 @@ import { formatCutoff, formatUpdated } from "./domain/format";
 import { DataPage } from "./ui/DataPage";
 import { Detail } from "./ui/Detail";
 import { Home } from "./ui/Home";
+import { TeamBuilder } from "./ui/TeamBuilder";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
 
 export function App() {
@@ -12,17 +13,24 @@ export function App() {
   const data = useDataset();
 
   useEffect(() => {
+    if (route.name === "builder") {
+      document.title = "陣容模擬器 · Hades";
+      return;
+    }
     if (route.name === "data") {
-      document.title = "數據 · Hades";
+      document.title = route.section === "collab" ? "合作查詢 · Hades" : "數據圖鑑 · Hades";
       return;
     }
     if (data.status !== "ready" || route.name !== "comp") {
-      document.title = "Hades · 陣容強度";
+      document.title = "Hades · 聯盟戰棋 S19 陣容攻略";
       return;
     }
     const comp = data.dataset.comps.find((item) => item.id === route.id);
-    document.title = comp ? `${comp.name} · Hades` : "Hades · 陣容強度";
+    document.title = comp ? `${comp.name} · Hades` : "Hades · 聯盟戰棋 S19 陣容攻略";
   }, [data, route]);
+
+  const isCollab = route.name === "data" && route.section === "collab";
+  const isData = route.name === "data" && route.section !== "collab";
 
   return (
     <>
@@ -36,44 +44,38 @@ export function App() {
       )}
       <header className="site-header">
         <div className="brand">
-          <p className="kicker">聯盟戰棋 · 陣容強度</p>
           <a className="wordmark" href="#/">
             Hades
           </a>
-          <nav className="site-nav" aria-label="頁面">
-            <a href="#/" aria-current={route.name === "home" ? "page" : undefined}>
-              分層
-            </a>
-            <a href={formatHash({ name: "data", section: "champions" })} aria-current={route.name === "data" ? "page" : undefined}>
-              數據
-            </a>
-          </nav>
         </div>
-        {data.status === "ready" && (
-          <div className="patch">
-            <span className="ticket">{data.dataset.meta.patch.label}</span>
-            <p>
-              {data.dataset.meta.patch.setName}（圖鑑基準 19.1）
-              <span>鑽石以上 · 台服 TW2 · 韓服 KR · 美服 NA1</span>
-            </p>
-          </div>
-        )}
+        <nav className="site-nav" aria-label="主導覽">
+          <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
+            陣容攻略
+          </a>
+          <a
+            href={formatHash({ name: "data", section: "champions" })}
+            aria-current={isData ? "page" : undefined}
+          >
+            數據圖鑑
+          </a>
+          <a
+            href={formatHash({ name: "data", section: "collab" })}
+            aria-current={isCollab ? "page" : undefined}
+          >
+            合作查詢
+          </a>
+          <a
+            href={formatHash({ name: "builder" })}
+            aria-current={route.name === "builder" ? "page" : undefined}
+          >
+            陣容模擬器
+          </a>
+        </nav>
         <div className="header-tools">
           {data.status === "ready" && (
-            <>
-              <p className="updated">
-                陣容資料
-                <time dateTime={data.dataset.meta.generatedAt}>
-                  {formatUpdated(data.dataset.meta.generatedAt)}
-                </time>
-              </p>
-              <p className="updated">
-                平衡切點
-                <time dateTime={data.dataset.meta.patch.balanceCutoff}>
-                  {formatCutoff(data.dataset.meta.patch.balanceCutoff)}
-                </time>
-              </p>
-            </>
+            <span className="ticket" title="圖鑑基準 19.1">
+              {data.dataset.meta.patch.label} · {data.dataset.meta.patch.setName}
+            </span>
           )}
           <button
             type="button"
@@ -87,7 +89,12 @@ export function App() {
       </header>
 
       <div id="content">
-        {route.name === "data" ? (
+        {route.name === "builder" ? (
+          <TeamBuilder
+            encoded={route.u ?? ""}
+            onChange={(u) => navigate({ name: "builder", u })}
+          />
+        ) : route.name === "data" ? (
           <DataPage
             section={route.section}
             query={route.q ?? ""}
@@ -109,17 +116,24 @@ export function App() {
       </div>
 
       <footer className="site-footer">
-        <p>
-          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。三個伺服器先各自計算，再等權平均，不按對局數加權。
-        </p>
         {data.status === "ready" && (
-          <p>
-            {data.dataset.meta.patch.note} 手動切點 {formatCutoff(data.dataset.meta.patch.balanceCutoff)}。
-            右上角小標通常是關鍵羈絆；如果沒有某顆英雄專屬符文這條線就不成立，小標會改放那顆符文。
+          <p className="footer-meta">
+            最後更新：
+            <time dateTime={data.dataset.meta.generatedAt}>
+              {formatUpdated(data.dataset.meta.generatedAt)}
+            </time>
+            {" · "}平衡切點：
+            <time dateTime={data.dataset.meta.patch.balanceCutoff}>
+              {formatCutoff(data.dataset.meta.patch.balanceCutoff)}
+            </time>
+            {" · "}圖鑑基準 19.1
           </p>
         )}
         <p>
-          右上角小標是官方羈絆六角圖或官方符文圖。英雄頭像是 Set 19 的官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。
+          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。台服（TW2）、韓服（KR）、美服（NA1）鑽石以上各自計算比率後等權平均，不按對局數加權。
+        </p>
+        <p>
+          右上角小標是官方羈絆六角圖或必要英雄專屬符文圖。英雄頭像是 Set 19 官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。
         </p>
         <p className="legal">
           Hades isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
@@ -135,7 +149,7 @@ function Ready({
   navigate,
 }: {
   datasetView: Parameters<typeof buildView>[0];
-  route: Exclude<Route, { name: "data" }>;
+  route: Extract<Route, { name: "home" | "comp" }>;
   navigate: (route: Route) => void;
 }) {
   const view = buildView(datasetView, route.filter);
@@ -143,6 +157,7 @@ function Ready({
     return (
       <Home
         view={view}
+        meta={datasetView.meta}
         filter={route.filter}
         query={route.q ?? ""}
         onFilter={(filter) => navigate({ name: "home", filter, q: route.q })}
@@ -156,7 +171,7 @@ function Ready({
       <main className="detail">
         <p className="empty">
           這套陣容不在目前的樣本門檻裡。
-          <a href={`#/?f=${route.filter}`}> 返回分層</a>
+          <a href={`#/?f=${route.filter}`}> 返回陣容攻略</a>
         </p>
       </main>
     );

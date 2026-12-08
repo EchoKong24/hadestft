@@ -1,8 +1,12 @@
 import type { CompRecord } from "./types";
 
 export function compMatches(comp: CompRecord, needle: string): boolean {
-  const query = needle.trim().toLocaleLowerCase("zh-Hant");
-  if (!query) return true;
+  const tokens = needle
+    .trim()
+    .toLocaleLowerCase("zh-Hant")
+    .split(/[\s,、+]+/)
+    .filter(Boolean);
+  if (tokens.length === 0) return true;
   const haystack = [
     comp.name,
     comp.carry.name,
@@ -12,10 +16,11 @@ export function compMatches(comp: CompRecord, needle: string): boolean {
     ...comp.traits.map((trait) => trait.name),
     ...comp.augments.entries.map((augment) => augment.name),
     ...comp.itemSets.flatMap((set) => set.items.map((item) => item.name)),
+    ...comp.carryItems.map((item) => item.name),
   ]
     .join("\n")
     .toLocaleLowerCase("zh-Hant");
-  return haystack.includes(query);
+  return tokens.every((token) => haystack.includes(token));
 }
 
 export interface RelatedComp {
