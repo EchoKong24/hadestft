@@ -33,6 +33,8 @@ jobs:
 
       - run: npm ci
       - run: npm test
+      # generate --sample in the test suite rewrites comps.json. Put the committed file back before the site build.
+      - run: git checkout -- public/data/comps.json
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
