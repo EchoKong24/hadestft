@@ -123,7 +123,9 @@
       "traits": [
         "超流行",
         "主唱"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "裝備 1 件道具的 2 星希格斯。"
     },
     {
       "id": "DA_Olaf19",
@@ -245,7 +247,9 @@
       "traits": [
         "超流行",
         "金曲製造機"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "啟動超流行特性並取得 5 次擊殺。"
     },
     {
       "id": "DA_Lux19",
@@ -266,7 +270,9 @@
         "古典樂",
         "叛徒",
         "炫技射手"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "為古典樂、叛徒或炫技射手英雄裝備 2 件道具。"
     },
     {
       "id": "DA_Seraphine19_Indie",
@@ -275,7 +281,9 @@
       "icon": "champions/DA_Seraphine19_Indie.png",
       "traits": [
         "硬地音樂"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "在階段 2 聯合徵召前重抽 4 次。"
     },
     {
       "id": "DA_RenataGlasc19",
@@ -305,7 +313,9 @@
       "traits": [
         "海灘流行樂",
         "迅捷先鋒"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "裝備 2 件道具的海灘流行樂英雄。"
     },
     {
       "id": "DA_Jax19",
@@ -347,7 +357,9 @@
       "traits": [
         "超流行",
         "編舞者"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "讓超流行英雄在特性啟動時施放 10 次技能。"
     },
     {
       "id": "DA_Evelynn19",
@@ -357,7 +369,9 @@
       "traits": [
         "K/DA",
         "叛徒"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "部署 3 名不同的 K/DA 或叛徒英雄。"
     },
     {
       "id": "DA_Kaisa19",
@@ -458,7 +472,9 @@
       "traits": [
         "Ionic Spark",
         "保鑣"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "持有 1 件道具的 2 星安妮。"
     },
     {
       "id": "DA_Viego19",
@@ -518,7 +534,9 @@
       "icon": "champions/DA_Alistar19.png",
       "traits": [
         "鄉村音樂"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "裝備鎖子甲給法師或射手。"
     },
     {
       "id": "DA_Alune19",
@@ -529,7 +547,9 @@
         "心鋼之聲",
         "經紀人",
         "不世之才"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "部署 4 名不同的心鋼之聲或不世之才英雄。"
     },
     {
       "id": "DA_Kayle19",
@@ -539,7 +559,9 @@
       "traits": [
         "殺五社",
         "迅捷先鋒"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "部署 4 名不同的殺五社或迅捷先鋒英雄。"
     },
     {
       "id": "DA_Xayah19",
@@ -559,7 +581,9 @@
       "traits": [
         "Ionic Spark",
         "金曲製造機"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "Ionic Spark 或金曲製造機英雄裝備 3 件道具。"
     },
     {
       "id": "DA_Shyvana19",
@@ -578,7 +602,9 @@
       "icon": "champions/DA_Wukong19.png",
       "traits": [
         "古風"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "在場上派出剎雅時，友軍累計造成 25,000 傷害。"
     },
     {
       "id": "DA_Yuumi19",
@@ -598,7 +624,9 @@
       "traits": [
         "海灘流行樂",
         "重裝戰士"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "部署 5 名不同的海灘流行樂或重裝戰士英雄。"
     },
     {
       "id": "DA_Mel19",
@@ -628,7 +656,9 @@
       "traits": [
         "搖滾樂",
         "炫技射手"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "擁有 5 個不重複星等的搖滾樂或炫技射手。"
     },
     {
       "id": "DA_Locke19",
@@ -668,7 +698,9 @@
       "traits": [
         "True Damage",
         "殺戮者"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "擁有 6 個不重複星等的 True Damage 或殺戮者英雄。"
     },
     {
       "id": "DA_Thresh19",
@@ -678,7 +710,9 @@
       "traits": [
         "古典樂",
         "主唱"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "敵軍被古典樂迷倒累計 275 秒。"
     },
     {
       "id": "DA_Yorick19",
@@ -738,7 +772,9 @@
       "icon": "champions/DA_Aphelios19.png",
       "traits": [
         "心鋼之聲"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "擁有 2 星亞盧妮或犽凝。"
     },
     {
       "id": "DA_Nunu19",
@@ -758,7 +794,9 @@
       "traits": [
         "海灘流行樂",
         "要不要來首安可曲"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "各費用皆有英雄在海灘流行樂棋格上開始戰鬥。"
     },
     {
       "id": "DA_Nidalee19",
@@ -798,7 +836,9 @@
       "traits": [
         "古典樂",
         "奧術大師"
-      ]
+      ],
+      "unlockLevel": 8,
+      "unlock": "戰場前 2 排只部署 1 位英雄。"
     },
     {
       "id": "DA_Teemo19",
@@ -808,7 +848,9 @@
       "traits": [
         "超流行",
         "熱潮製造者"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "收集 900 超流行熱度。"
     },
     {
       "id": "DA_LeeSin19",
@@ -817,7 +859,9 @@
       "icon": "champions/DA_LeeSin19.png",
       "traits": [
         "古風"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "在場上派出剎雅時，對玩家累計造成 40 傷害。"
     },
     {
       "id": "DA_Pyke19",
@@ -827,7 +871,9 @@
       "traits": [
         "搖滾樂",
         "叛徒"
-      ]
+      ],
+      "unlockLevel": 7,
+      "unlock": "戰鬥結束時擁有 85 或更多金錢。"
     },
     {
       "id": "DA_Janna19",
@@ -838,7 +884,9 @@
         "古風",
         "風之女神",
         "不世之才"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "部署剎雅時累計獲得 25 利息。"
     },
     {
       "id": "DA_Vi19",
@@ -888,7 +936,9 @@
       "traits": [
         "Ionic Spark",
         "旋律之心"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "Ionic Spark 粉絲應援累計 250 次。"
     },
     {
       "id": "DA_Akali_TrueDamage19",
@@ -898,7 +948,9 @@
       "traits": [
         "True Damage",
         "自由發揮"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "尚未解鎖 K/DA 阿卡莉時，獲得 320 True Damage 閃光。"
     },
     {
       "id": "DA_AkaliKDA19",
@@ -907,7 +959,9 @@
       "icon": "champions/DA_AkaliKDA19.png",
       "traits": [
         "K/DA"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "擁有 12 個不重複星等的 K/DA，且尚未解鎖 True Damage 阿卡莉。"
     },
     {
       "id": "DA_Mordekaiser19",
@@ -916,7 +970,9 @@
       "icon": "champions/DA_Mordekaiser19.png",
       "traits": [
         "殺五社"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "擁有 9 個不重複星等的殺五社單位。"
     },
     {
       "id": "DA_BaronNashor19",
@@ -925,7 +981,9 @@
       "icon": "champions/DA_BaronNashor19.png",
       "traits": [
         "一怪樂團"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "收集全部 5 種神祕樂器，並用我方最強大的馬爾札哈造成 60,000 傷害。"
     },
     {
       "id": "DA_Smeech19",
@@ -935,7 +993,9 @@
       "traits": [
         "爵士樂",
         "殺戮者"
-      ]
+      ],
+      "unlockLevel": 9,
+      "unlock": "同時啟動 9 項以上非唯一特性。"
     },
     {
       "id": "DA_Sona19",
@@ -945,7 +1005,9 @@
       "traits": [
         "製作人",
         "合作"
-      ]
+      ],
+      "unlockLevel": 10,
+      "unlock": "合作英雄在玩家戰鬥期間累計受到 20 次鼓舞。"
     },
     {
       "id": "DA_Rakan19",
@@ -955,7 +1017,9 @@
       "traits": [
         "男團",
         "編舞者"
-      ]
+      ],
+      "unlockLevel": null,
+      "unlock": "在等級 8 以上時連贏 4 場戰鬥，或連輸 3 場戰鬥。"
     }
   ],
   "traits": [
@@ -3380,7 +3444,7 @@
       "name": "True Damage稜鏡任務",
       "icon": "items/DA_TrueDamage19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": "創作一首True Damage混音曲！",
+      "effect": "創作一首True Damage混音曲！（對應增幅任務：在 5 名 True Damage 成員位於隊伍中時，達成正確的勝負順序）",
       "category": "消耗品與任務道具",
       "recipeNote": "無法合成"
     },
