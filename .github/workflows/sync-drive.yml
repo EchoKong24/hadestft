@@ -1,0 +1,66 @@
+name: Sync Google Drive
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每 15 分鐘自動掃描 Google Drive hadestft-sync（公開倉庫免費）
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-drive
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check Google Drive secret
+        id: check
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+        run: |
+          if [ -z "$GDRIVE_SA_JSON" ]; then
+            echo "尚未設定 GDRIVE_SA_JSON Secret，略過本次同步。"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.check.outputs.ready == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.ready == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          npm ci
+          python3 -m pip install --quiet google-api-python-client google-auth
+
+      - name: Sync Drive to GitHub
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          DRIVE_FOLDER_ID: ${{ vars.DRIVE_FOLDER_ID || '1mNl0swfMO9W4Vz4epsoVC5DgoGSg6Z4E' }}
+        run: |
+          printf '%s' "$GDRIVE_SA_JSON" > /tmp/gdrive-sa.json
+          git config user.name "hades-sync"
+          git config user.email "hades-sync@users.noreply.github.com"
+          python3 pipeline/sync-drive.py --repo . --service-account /tmp/gdrive-sa.json --once
+
+      - name: Clean up credentials
+        if: always()
+        run: rm -f /tmp/gdrive-sa.json
