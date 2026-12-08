@@ -1,3 +1,6 @@
+import { useEffect, useMemo, useState } from "react";
+import { recommendCompsByOpener } from "../domain/guide";
+import type { ReferenceData } from "../domain/reference";
 import { compMatches } from "../domain/search";
 import { formatUpdated } from "../domain/format";
 import { FILTERS, type FilterId, type Tier } from "../domain/score";
@@ -36,6 +39,33 @@ export function Home({
   const ranked = view.ranked.filter(keep);
   const steal = view.steal.filter(keep);
   const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
+  const [openerOpen, setOpenerOpen] = useState(false);
+  const [openerPicks, setOpenerPicks] = useState<string[]>([]);
+  const [refData, setRefData] = useState<ReferenceData | null>(null);
+
+  useEffect(() => {
+    if (!openerOpen || refData) return;
+    let alive = true;
+    fetch(`${import.meta.env.BASE_URL}data/reference.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+      .then((data) => {
+        if (alive && data) setRefData(data);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [openerOpen, refData]);
+
+  const baseComponents = useMemo(
+    () => (refData?.items ?? []).filter((item) => item.category === "散件"),
+    [refData],
+  );
+  const openerMatches = useMemo(() => {
+    if (!refData || openerPicks.length === 0) return [];
+    const allComps = [...view.ranked, ...view.steal].map((v) => v.comp);
+    return recommendCompsByOpener(allComps, openerPicks, refData);
+  }, [refData, openerPicks, view]);
 
   const toggleTag = (tag: string) => {
     const exists = activeTokens.some((t) => t.toLocaleLowerCase("zh-Hant") === tag.toLocaleLowerCase("zh-Hant"));
@@ -54,6 +84,7 @@ export function Home({
           <a href={formatHash({ name: "data", section: "items" })}>裝備合成速查</a>
           <a href={formatHash({ name: "data", section: "collab" })}>40 套合作查詢</a>
           <a href={formatHash({ name: "builder" })}>互動陣容模擬器</a>
+          <a href={formatHash({ name: "data", section: "odds" })}>機率與刷牌計算器</a>
         </div>
         <p className="hero-updated">
           更新時間：
@@ -91,6 +122,67 @@ export function Home({
             aria-label="搜尋陣容"
             onChange={(event) => onQuery(event.target.value)}
           />
+        </div>
+
+        <div className="opener-bar">
+          <div className="opener-head">
+            <button
+              type="button"
+              className={openerOpen ? "quick-chip is-on" : "quick-chip"}
+              onClick={() => setOpenerOpen((open) => !open)}
+            >
+              {openerOpen ? "收起開局散件反查" : "開局散件反查玩咩陣"}
+            </button>
+            {openerPicks.length > 0 && (
+              <>
+                <span className="ref-note">已選：{openerPicks.join(" + ")}</span>
+                <button type="button" className="quick-chip is-clear" onClick={() => setOpenerPicks([])}>
+                  清空散件
+                </button>
+              </>
+            )}
+          </div>
+          {openerOpen && (
+            <div className="opener-body">
+              <div className="opener-components">
+                {baseComponents.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="quick-chip opener-comp-btn"
+                    onClick={() =>
+                      setOpenerPicks((prev) => (prev.length >= 4 ? [...prev.slice(1), item.name] : [...prev, item.name]))
+                    }
+                  >
+                    {item.icon ? <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt="" /> : null}
+                    <span>{item.name}</span>
+                  </button>
+                ))}
+              </div>
+              {openerPicks.length > 0 && (
+                <div className="opener-results">
+                  {openerMatches.length === 0 ? (
+                    <p className="ref-note">暫時無直接匹配嘅主 C 裝備，試下加多一件散件。</p>
+                  ) : (
+                    openerMatches.map((match) => (
+                      <a
+                        key={match.comp.id}
+                        className="opener-match-card"
+                        href={formatHash({ name: "comp", id: match.comp.id, filter })}
+                      >
+                        <strong>{match.comp.name}</strong>
+                        <span>
+                          {match.craftableCarryItems.length > 0
+                            ? `可直接合成：${match.craftableCarryItems.slice(0, 3).join("、")}`
+                            : `可起手：${match.partialCarryItems.slice(0, 3).join("、")}`}
+                        </span>
+                      </a>
+                    ))
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="window-quickbar">

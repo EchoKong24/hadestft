@@ -252,3 +252,69 @@ export function compBoardToBuilderUnits(
   }
   return out;
 }
+
+export interface OpenerCompMatch {
+  comp: CompRecord;
+  craftableCarryItems: string[];
+  partialCarryItems: string[];
+  score: number;
+}
+
+/**
+ * Given 1-4 opening components (by Traditional Chinese name, e.g. "暴風之劍", "格鬥手套"),
+ * rank comps by how many of their primary carry items can be crafted or started immediately.
+ */
+export function recommendCompsByOpener(
+  comps: readonly CompRecord[],
+  selectedComponents: readonly string[],
+  data: ReferenceData,
+): OpenerCompMatch[] {
+  if (selectedComponents.length === 0) return [];
+  const counts = new Map<string, number>();
+  for (const name of selectedComponents) {
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+
+  const recipeByItemName = new Map<string, [string, string]>();
+  for (const item of data.items) {
+    if (item.recipe && item.recipe.length === 2) {
+      recipeByItemName.set(item.name, [item.recipe[0]!, item.recipe[1]!]);
+    }
+  }
+
+  const results: OpenerCompMatch[] = [];
+  for (const comp of comps) {
+    const craftableCarryItems: string[] = [];
+    const partialCarryItems: string[] = [];
+    let score = 0;
+
+    for (const entry of comp.carryItems.slice(0, 6)) {
+      const normalized = ITEM_NAME_ALIASES[entry.name] ?? entry.name;
+      const recipe = recipeByItemName.get(normalized);
+      if (!recipe) continue;
+      const [a, b] = recipe;
+      const canCraft = a === b ? (counts.get(a) ?? 0) >= 2 : (counts.get(a) ?? 0) >= 1 && (counts.get(b) ?? 0) >= 1;
+      const hasOne = (counts.get(a) ?? 0) >= 1 || (counts.get(b) ?? 0) >= 1;
+      if (canCraft) {
+        craftableCarryItems.push(entry.name);
+        score += 3 + entry.rate * 2;
+      } else if (hasOne) {
+        partialCarryItems.push(entry.name);
+        score += 1 + entry.rate;
+      }
+    }
+
+    if (score > 0) {
+      results.push({ comp, craftableCarryItems, partialCarryItems, score });
+    }
+  }
+
+  return results
+    .sort(
+      (a, b) =>
+        b.craftableCarryItems.length - a.craftableCarryItems.length ||
+        b.score - a.score ||
+        a.comp.name.localeCompare(b.comp.name, "zh-Hant"),
+    )
+    .slice(0, 4);
+}

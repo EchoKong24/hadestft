@@ -7,6 +7,7 @@ import {
   matchingGroups,
   recommendTransitions,
 } from "../domain/collab";
+import { formatBuilderUnits, type BuilderUnit } from "../domain/guide";
 import type { ReferenceData } from "../domain/reference";
 import { formatHash } from "../state";
 import type { ViewComp } from "../domain/view";
@@ -26,9 +27,9 @@ export function CollabQuery({
   const [copied, setCopied] = useState(false);
   const picks = collabPicks(selected);
   const byName = useMemo(() => {
-    const map = new Map<string, { icon: string; cost: number; traits: string[] }>();
+    const map = new Map<string, { id: string; icon: string; cost: number; traits: string[] }>();
     for (const champion of data?.champions ?? []) {
-      map.set(champion.name, { icon: champion.icon, cost: champion.cost, traits: champion.traits });
+      map.set(champion.name, { id: champion.id, icon: champion.icon, cost: champion.cost, traits: champion.traits });
     }
     return map;
   }, [data]);
@@ -118,7 +119,31 @@ export function CollabQuery({
       ) : (
         remaining.map((group) => (
           <article key={group.id} className="collab-group">
-            <h3>第 {group.id} 組</h3>
+            <div className="collab-group-head">
+              <h3>第 {group.id} 組</h3>
+              <button
+                type="button"
+                className="theme-toggle"
+                onClick={() => {
+                  const members = [SONA_NAME, ...group.champions];
+                  const units: BuilderUnit[] = [];
+                  members.forEach((name, idx) => {
+                    const champ = byName.get(name);
+                    if (!champ) return;
+                    const row = idx < 4 ? 0 : 3;
+                    const col = idx < 4 ? idx + 1 : idx - 3;
+                    units.push({ id: champ.id, row, col, stars: 2 });
+                  });
+                  window.location.hash = formatHash({
+                    name: "builder",
+                    u: formatBuilderUnits(units),
+                    collab: group.champions.slice(0, 2),
+                  });
+                }}
+              >
+                載入到模擬器
+              </button>
+            </div>
             <ul className="collab-line">
               {group.champions.map((name) => {
                 const row = byName.get(name);

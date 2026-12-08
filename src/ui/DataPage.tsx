@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { DATA_SECTIONS, type DataSection, type ReferenceData } from "../domain/reference";
 import type { ViewComp } from "../domain/view";
 import { formatHash } from "../state";
+import { SET19_LEVEL_XP, SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../domain/odds";
 import { CollabQuery } from "./CollabQuery";
 
 type LoadState =
@@ -115,6 +116,7 @@ export function DataPage({
           {section === "augment-rewards" && <RewardSections table={state.data.augmentRewards} />}
           {section === "trait-rewards" && state.data.traitRewards && <RewardSections table={state.data.traitRewards} />}
           {section === "true-damage" && <TrueDamage table={state.data.trueDamageRewards} />}
+          {section === "odds" && <OddsSection />}
         </section>
       )}
     </main>
@@ -523,5 +525,146 @@ function Icon({ icon, name, hex = false }: { icon: string; name: string; hex?: b
       draggable={false}
       onError={() => setFailed(true)}
     />
+  );
+}
+
+function OddsSection() {
+  const [level, setLevel] = useState(8);
+  const [cost, setCost] = useState<1 | 2 | 3 | 4 | 5>(4);
+  const [copiesNeeded, setCopiesNeeded] = useState(3);
+  const [gold, setGold] = useState(50);
+  const [copiesTaken, setCopiesTaken] = useState(0);
+
+  const result = useMemo(
+    () => rollHitProbability({ level, cost, copiesNeeded, gold, copiesTaken }),
+    [level, cost, copiesNeeded, gold, copiesTaken],
+  );
+
+  return (
+    <div className="odds-page">
+      <section className="odds-calc-card">
+        <h3>S19 互動刷牌機率計算器</h3>
+        <p className="ref-note">依 Set 19 官方商店機率與牌庫張數，精算花指定金幣刷出目標張數的成功機率。</p>
+        <div className="odds-controls">
+          <label>
+            <span>玩家等級</span>
+            <select value={level} onChange={(e) => setLevel(Number(e.target.value))}>
+              {SET19_SHOP_ODDS.filter((r) => r.level >= 3).map((r) => (
+                <option key={r.level} value={r.level}>
+                  Lv.{r.level}{r.note ? `（${r.note}）` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>目標英雄費用</span>
+            <select value={cost} onChange={(e) => setCost(Number(e.target.value) as 1 | 2 | 3 | 4 | 5)}>
+              {[1, 2, 3, 4, 5].map((c) => (
+                <option key={c} value={c}>{c} 費</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>需要張數</span>
+            <input type="number" min={1} max={9} value={copiesNeeded} onChange={(e) => setCopiesNeeded(Number(e.target.value) || 1)} />
+          </label>
+          <label>
+            <span>預算金幣</span>
+            <input type="number" min={2} max={160} step={2} value={gold} onChange={(e) => setGold(Number(e.target.value) || 0)} />
+          </label>
+          <label>
+            <span>場上已抽走同卡</span>
+            <input type="number" min={0} max={29} value={copiesTaken} onChange={(e) => setCopiesTaken(Number(e.target.value) || 0)} />
+          </label>
+        </div>
+        <div className="odds-results">
+          <div>
+            <small>刷出至少 {copiesNeeded} 張機率</small>
+            <strong>{(result.hitAtLeastTarget * 100).toFixed(1)}%</strong>
+          </div>
+          <div>
+            <small>可刷新次數</small>
+            <strong>{result.rolls} 次（{result.slots} 格）</strong>
+          </div>
+          <div>
+            <small>期望抽到張數</small>
+            <strong>{result.expectedCopies.toFixed(2)} 張</strong>
+          </div>
+          <div>
+            <small>平均每張花費</small>
+            <strong>{result.expectedGoldPerCopy ? `${result.expectedGoldPerCopy.toFixed(1)} 金` : "—"}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="odds-tables-grid">
+        <div className="odds-table-box">
+          <h3>Set 19 商店各費機率（Lv.1–11）</h3>
+          <table className="odds-table">
+            <thead>
+              <tr>
+                <th>等級</th>
+                <th>1 費</th>
+                <th>2 費</th>
+                <th>3 費</th>
+                <th>4 費</th>
+                <th>5 費</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SET19_SHOP_ODDS.map((row) => (
+                <tr key={row.level} className={row.level === level ? "is-highlight" : ""}>
+                  <td>Lv.{row.level}</td>
+                  {row.odds.map((pct, i) => (
+                    <td key={i}>{pct > 0 ? `${pct}%` : "—"}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="odds-table-box">
+          <h3>牌庫張數（含 7 費）與升等經驗</h3>
+          <table className="odds-table">
+            <thead>
+              <tr>
+                <th>費用</th>
+                <th>單卡張數</th>
+                <th>英雄數</th>
+                <th>牌庫總數</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SET19_POOL_SIZES.map((row) => (
+                <tr key={row.cost} className={row.cost === cost ? "is-highlight" : ""}>
+                  <td>{row.cost} 費</td>
+                  <td>{row.bagSize}</td>
+                  <td>{row.uniqueChampions}</td>
+                  <td>{row.totalInPool}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <table className="odds-table" style={{ marginTop: 12 }}>
+            <thead>
+              <tr>
+                <th>升等階段</th>
+                <th>所需經驗</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SET19_LEVEL_XP.map((row) => (
+                <tr key={row.from}>
+                  <td>Lv.{row.from} → Lv.{row.to}</td>
+                  <td>{row.xp} XP</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   );
 }

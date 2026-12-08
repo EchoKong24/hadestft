@@ -2355,3 +2355,179 @@ img.ref-icon {
   height: 34px;
   border-radius: 8px;
 }
+
+/* Feature 1, 3, 4, 5: Collab-to-builder, Opener Finder, Shop Odds & Calculator, Planner Code Import */
+.collab-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.collab-group-head h3 {
+  margin: 0;
+}
+
+.opener-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+
+.opener-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.opener-body {
+  display: grid;
+  gap: 10px;
+}
+
+.opener-components {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.opener-comp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opener-comp-btn img {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+}
+
+.opener-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+}
+
+.opener-match-card {
+  display: grid;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.14s ease, transform 0.14s ease;
+}
+
+.opener-match-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.opener-match-card span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.planner-import-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+}
+
+.planner-import-bar .ref-search {
+  flex: 1;
+  min-width: 220px;
+}
+
+.odds-page {
+  display: grid;
+  gap: 18px;
+}
+
+.odds-calc-card,
+.odds-table-box {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+}
+
+.odds-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.odds-controls label {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.odds-controls select,
+.odds-controls input {
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated, var(--bg));
+  color: var(--ink);
+  font-size: 13.5px;
+}
+
+.odds-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.odds-results small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.odds-results strong {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.odds-tables-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.odds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.odds-table th,
+.odds-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.odds-table tr.is-highlight {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  font-weight: 650;
+}

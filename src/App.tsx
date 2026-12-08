@@ -92,7 +92,8 @@ export function App() {
         {route.name === "builder" ? (
           <TeamBuilder
             encoded={route.u ?? ""}
-            onChange={(u) => navigate({ name: "builder", u })}
+            collab={route.collab ?? []}
+            onChange={(u, collab) => navigate({ name: "builder", u, collab })}
           />
         ) : route.name === "data" ? (
           <DataPage

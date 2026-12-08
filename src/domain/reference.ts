@@ -6,7 +6,8 @@ export type DataSection =
   | "augments"
   | "augment-rewards"
   | "trait-rewards"
-  | "true-damage";
+  | "true-damage"
+  | "odds";
 
 export const DATA_SECTIONS: { id: DataSection; label: string }[] = [
   { id: "champions", label: "角色" },
@@ -17,6 +18,7 @@ export const DATA_SECTIONS: { id: DataSection; label: string }[] = [
   { id: "augment-rewards", label: "符文獎勵表" },
   { id: "trait-rewards", label: "羈絆獎勵" },
   { id: "true-damage", label: "真實傷害獎勵表" },
+  { id: "odds", label: "機率與刷牌" },
 ];
 
 export function isDataSection(value: string | null): value is DataSection {

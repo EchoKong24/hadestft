@@ -23,8 +23,10 @@ import { compMatches, relatedComps } from "../src/domain/search";
 import { formatHash, parseHash } from "../src/state";
 import { formatCutoff } from "../src/domain/format";
 import { augmentPriority, compTempo, compTrend, compBoardToBuilderUnits,
-  computeBuilderTraits, formatBuilderUnits, parseBuilderUnits } from "../src/domain/guide";
+  computeBuilderTraits, formatBuilderUnits, parseBuilderUnits, recommendCompsByOpener } from "../src/domain/guide";
 import { SET19_UNLOCKS, unlockConditionFor } from "../src/domain/unlocks";
+import { SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../src/domain/odds";
+import { decodePlannerCode, encodeHadesCode } from "../src/domain/plannerCode";
 import {
   CatalogMissingError,
   RiotAuthError,
@@ -524,7 +526,7 @@ test("guide helpers derive tempo, augment priority, trend, and builder serializa
   assert.equal(compMatches(jinxComp, "吉茵珂絲 不存在關鍵字"), false);
   const encoded = formatBuilderUnits([{ id: "DA_Jinx19", row: 3, col: 0, stars: 2 }]);
   assert.deepEqual(parseBuilderUnits(encoded), [{ id: "DA_Jinx19", row: 3, col: 0, stars: 2 }]);
-  assert.deepEqual(parseHash(`#/builder?u=${encodeURIComponent(encoded)}`), { name: "builder", u: encoded });
+  assert.deepEqual(parseHash(`#/builder?u=${encodeURIComponent(encoded)}`), { name: "builder", u: encoded, collab: [] });
   const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof computeBuilderTraits>[1];
   const traits = computeBuilderTraits(
     [
@@ -590,4 +592,26 @@ test("compBoardToBuilderUnits converts comp board and items to builder format", 
   assert.ok((carry.items?.length ?? 0) >= 1);
   const roundTrip = parseBuilderUnits(formatBuilderUnits(converted));
   assert.deepEqual(roundTrip, converted);
+});
+
+test("Set 19 shop odds, rolling calculator, opener finder, and planner code codec work", () => {
+  assert.equal(SET19_SHOP_ODDS.length, 11);
+  assert.ok(SET19_POOL_SIZES.some((r) => r.cost === 7 && r.bagSize === 9));
+  const roll = rollHitProbability({ level: 8, cost: 4, copiesNeeded: 1, gold: 40, copiesTaken: 0 });
+  assert.ok(roll.hitAtLeastTarget > 0.5 && roll.hitAtLeastTarget < 1);
+  assert.equal(roll.rolls, 20);
+
+  const code = encodeHadesCode(
+    [{ id: "DA_Jinx19", row: 3, col: 0, stars: 2, items: ["DA_InfinityEdge"] }],
+    ["塔里克", "卡蜜兒"],
+  );
+  const decoded = decodePlannerCode(code);
+  assert.equal(decoded?.format, "hades");
+  assert.equal(decoded?.units[0]?.id, "DA_Jinx19");
+  assert.deepEqual(decoded?.collab, ["塔里克", "卡蜜兒"]);
+
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof recommendCompsByOpener>[2];
+  const matches = recommendCompsByOpener(dataset.comps, ["暴風之劍", "格鬥手套"], ref);
+  assert.ok(matches.length > 0);
+  assert.ok(matches[0]!.craftableCarryItems.includes("無盡之刃"));
 });

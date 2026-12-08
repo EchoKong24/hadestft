@@ -9,6 +9,7 @@ import {
 } from "../domain/format";
 import { compClipboard } from "../domain/clipboard";
 import { augmentPriority, compBoardToBuilderUnits, compTempo, formatBuilderUnits } from "../domain/guide";
+import { encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
 import type { ReferenceData } from "../domain/reference";
 import { unlockConditionFor } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
@@ -133,6 +134,25 @@ export function Detail({
           }}
         >
           載入到模擬器
+        </button>
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={() => {
+            void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
+              .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+              .catch(() => null)
+              .then((refData) => {
+                const units = compBoardToBuilderUnits(view.comp.board, refData);
+                const code = encodeRiotPlannerCode(units.map((u) => u.id)) ?? encodeHadesCode(units);
+                return navigator.clipboard.writeText(code).then(
+                  () => setCopyState("已複製陣容代碼（可於模擬器直接匯入）"),
+                  () => setCopyState(code),
+                );
+              });
+          }}
+        >
+          複製陣容代碼
         </button>
       </p>
       {copyState && <p className="copy-result">{copyState}</p>}

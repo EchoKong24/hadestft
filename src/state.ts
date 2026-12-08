@@ -7,7 +7,7 @@ export type Route =
   | { name: "home"; filter: FilterId; q?: string }
   | { name: "comp"; id: string; filter: FilterId }
   | { name: "data"; section: DataSection; q?: string; collab?: string[] }
-  | { name: "builder"; u?: string };
+  | { name: "builder"; u?: string; collab?: string[] };
 
 const FILTER_KEY = "hades-filter";
 
@@ -28,7 +28,11 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   const filter: FilterId = params.has("f") ? (isFilterId(requested) ? requested : "all") : fallback;
   const q = params.get("q") ?? "";
   if (path === "/builder" || path === "/builder/") {
-    return { name: "builder", u: params.get("u") ?? "" };
+    return {
+      name: "builder",
+      u: params.get("u") ?? "",
+      collab: params.getAll("c").map((name) => name.trim()).filter(Boolean),
+    };
   }
   if (path === "/data" || path === "/data/") {
     const section = params.get("s");
@@ -46,9 +50,11 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
 
 export function formatHash(route: Route): string {
   if (route.name === "builder") {
-    if (!route.u) return "#/builder";
-    const params = new URLSearchParams({ u: route.u });
-    return `#/builder?${params.toString()}`;
+    const params = new URLSearchParams();
+    if (route.u) params.set("u", route.u);
+    for (const name of route.collab ?? []) params.append("c", name);
+    const qs = params.toString();
+    return qs ? `#/builder?${qs}` : "#/builder";
   }
   if (route.name === "comp") {
     const query = route.filter === "all" ? "" : `?f=${route.filter}`;

@@ -13,6 +13,7 @@ import {
   type BuilderUnit,
 } from "../domain/guide";
 import type { ReferenceData } from "../domain/reference";
+import { decodePlannerCode, encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
 import { formatHash } from "../state";
 import { Portrait } from "./Portrait";
 
@@ -28,17 +29,27 @@ type LoadState =
 
 export function TeamBuilder({
   encoded,
+  collab = [],
   onChange,
 }: {
   encoded: string;
-  onChange: (nextEncoded: string) => void;
+  collab?: string[];
+  onChange: (nextEncoded: string, nextCollab?: string[]) => void;
 }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [selectedCell, setSelectedCell] = useState<{ row: number; col: number } | null>(null);
   const [panelTab, setPanelTab] = useState<"champions" | "items">("champions");
   const [query, setQuery] = useState("");
   const [costFilter, setCostFilter] = useState<number | "collab" | null>(null);
-  const [collabSelected, setCollabSelected] = useState<string[]>([]);
+  const [collabSelected, setCollabSelected] = useState<string[]>(collab);
+  const [codeCopied, setCodeCopied] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importText, setImportText] = useState("");
+  const [importError, setImportError] = useState("");
+
+  useEffect(() => {
+    if (collab.length > 0) setCollabSelected(collab);
+  }, [collab.join(",")]);
   const [itemCat, setItemCat] = useState<string>("普通裝備");
   const [copied, setCopied] = useState(false);
 
@@ -220,6 +231,24 @@ export function TeamBuilder({
               {lockedGroup ? ` · 合作第 ${lockedGroup.id} 組` : picks.length > 0 ? ` · 合作剩 ${remainingGroups.length} 組` : ""}
             </span>
             <div className="builder-actions">
+              <button
+                type="button"
+                className="theme-toggle"
+                disabled={placed.length === 0}
+                onClick={() => {
+                  const riotCode = encodeRiotPlannerCode(placed.map((u) => u.id));
+                  const code = riotCode ?? encodeHadesCode(placed, picks);
+                  void navigator.clipboard.writeText(code).then(() => {
+                    setCodeCopied(true);
+                    window.setTimeout(() => setCodeCopied(false), 1800);
+                  });
+                }}
+              >
+                {codeCopied ? "已複製陣容代碼" : "複製陣容代碼"}
+              </button>
+              <button type="button" className="theme-toggle" onClick={() => setImportOpen((v) => !v)}>
+                {importOpen ? "關閉匯入" : "匯入代碼"}
+              </button>
               <button type="button" className="theme-toggle" onClick={() => void copyShareUrl()}>
                 {copied ? "已複製分享連結" : "複製分享連結"}
               </button>
@@ -236,6 +265,39 @@ export function TeamBuilder({
               </button>
             </div>
           </div>
+
+          {importOpen && (
+            <div className="planner-import-bar">
+              <input
+                className="ref-search"
+                type="text"
+                value={importText}
+                placeholder="貼上 HADES19:... 或遊戲規劃器代碼（02...TFTSet19）"
+                onChange={(e) => {
+                  setImportText(e.target.value);
+                  setImportError("");
+                }}
+              />
+              <button
+                type="button"
+                className="theme-toggle"
+                onClick={() => {
+                  const parsed = decodePlannerCode(importText);
+                  if (!parsed) {
+                    setImportError("無法識別代碼格式，請確認是否為 Hades 陣容代碼或已支援的 Set 19 規劃碼。");
+                    return;
+                  }
+                  onChange(formatBuilderUnits(parsed.units), parsed.collab);
+                  if (parsed.collab.length > 0) setCollabSelected(parsed.collab);
+                  setImportText("");
+                  setImportOpen(false);
+                }}
+              >
+                套用代碼
+              </button>
+              {importError && <p className="ref-note" style={{ color: "#ef4444", margin: 0 }}>{importError}</p>}
+            </div>
+          )}
 
           <p className="hex-facing">敵方方向 ▲</p>
           <div className="hex-board" role="grid" aria-label="互動 4x7 六角棋盤">
