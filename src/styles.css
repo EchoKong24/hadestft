@@ -2531,3 +2531,136 @@ img.ref-icon {
   background: color-mix(in srgb, var(--accent) 14%, transparent);
   font-weight: 650;
 }
+
+/* HexBoard & TeamBuilder: Unclipped badges/names & proportional 68x78 hex sizing */
+.hex-board {
+  padding: 6px 8px 12px;
+}
+
+.hex-row {
+  gap: 4px;
+  margin-top: -17px;
+}
+
+.hex-row.is-offset {
+  margin-left: 36px;
+}
+
+.hex-slot {
+  width: 68px;
+  height: 78px;
+  overflow: visible;
+}
+
+.hex {
+  width: 68px;
+  height: 78px;
+}
+
+.hex img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hex-slot > .star {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(10, 14, 22, 0.88);
+  color: #fbbf24;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.hex-slot > .hex-carry {
+  position: absolute;
+  top: 15px;
+  right: -3px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hex-slot > .hex-name {
+  position: absolute;
+  left: 50%;
+  right: auto;
+  bottom: 9px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(10, 14, 22, 0.88);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 74px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hex-slot > .hex-mini-items {
+  bottom: -5px;
+  z-index: 5;
+}
+
+.hex-slot > .hex-mini-items img {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 640px) {
+  .hex-row {
+    gap: 3px;
+    margin-top: -13px;
+  }
+  .hex-row.is-offset {
+    margin-left: 29px;
+  }
+  .hex-slot,
+  .hex {
+    width: 54px;
+    height: 62px;
+  }
+  .hex-slot > .hex-name {
+    font-size: 9.5px;
+    max-width: 60px;
+    bottom: 6px;
+    padding: 1px 4px;
+  }
+  .hex-slot > .star {
+    font-size: 9px;
+    padding: 0 4px;
+  }
+  .hex-slot > .hex-carry {
+    top: 12px;
+    right: -2px;
+    font-size: 8.5px;
+    padding: 0 4px;
+  }
+}

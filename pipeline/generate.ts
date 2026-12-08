@@ -101,13 +101,19 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
         const match = await client.getJson<{ info?: MatchInfo }>(
           `https://${host}/tft/match/v1/matches/${matchId}`,
         );
-        const counted = boardsFromMatch(match, server, diamond, catalog, patch);
+        const counted = boardsFromMatch(match, server, diamond, catalog, patch, true);
         observed[server] += counted.length;
         boards.push(...counted);
       }
     }
   }
   const clusters = aggregateBoards(boards);
+  const boardsByCluster = new Map<string, CountedBoard[]>();
+  for (const b of boards) {
+    const list = boardsByCluster.get(b.clusterKey) ?? [];
+    list.push(b);
+    boardsByCluster.set(b.clusterKey, list);
+  }
   const previous = await readPrevious();
   const prevScores = new Map<string, number>();
   for (const prevComp of previous?.comps ?? []) {
@@ -147,9 +153,14 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
           icon: signatureTrait?.icon ?? "",
         },
         servers: cluster.servers,
-        board: curated?.board ?? [],
-        traits: curated?.traits ?? [],
-        carryItems: curated?.carryItems ?? [],
+        ...(() => {
+          const synth = synthesizeLiveCompDetails(boardsByCluster.get(cluster.key) ?? [], cluster.carryId, catalog);
+          return {
+            board: curated && curated.board.length > 0 ? curated.board : synth.board,
+            traits: curated && curated.traits.length > 0 ? curated.traits : synth.traits,
+            carryItems: curated && curated.carryItems.length > 0 ? curated.carryItems : synth.carryItems,
+          };
+        })(),
         itemSets: curated?.itemSets ?? [],
         augments: curated?.augments ?? { pattern: "未分類", entries: [] },
         transitions: curated?.transitions ?? [],
@@ -204,3 +215,78 @@ async function exists(file: string): Promise<boolean> {
 }
 
 void main();
+
+function synthesizeLiveCompDetails(
+  clusterBoards: readonly CountedBoard[],
+  carryId: string,
+  catalog: Awaited<ReturnType<typeof loadCatalog>>,
+) {
+  const total = Math.max(1, clusterBoards.length);
+  const unitCounts = new Map<string, { count: number; cost: number; starsSum: number }>();
+  const itemCounts = new Map<string, number>();
+
+  for (const b of clusterBoards) {
+    const seenUnits = new Set<string>();
+    for (const u of b.units) {
+      if (seenUnits.has(u.id)) continue;
+      seenUnits.add(u.id);
+      const cur = unitCounts.get(u.id) ?? { count: 0, cost: u.cost, starsSum: 0 };
+      cur.count += 1;
+      cur.starsSum += u.stars || 2;
+      unitCounts.set(u.id, cur);
+    }
+    for (const itemName of b.carryItemNames) {
+      itemCounts.set(itemName, (itemCounts.get(itemName) ?? 0) + 1);
+    }
+  }
+
+  const carryItems = [...itemCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6)
+    .map(([name, cnt]) => ({ name, rate: Number((cnt / total).toFixed(2)) }));
+
+  const topUnits = [...unitCounts.entries()]
+    .sort((a, b) => (a[0] === carryId ? -1 : b[0] === carryId ? 1 : b[1].count - a[1].count))
+    .slice(0, 8);
+
+  const board = topUnits.map(([id, stats], idx) => {
+    const meta = catalog.units[id];
+    const isCarry = id === carryId;
+    const row = isCarry ? 3 : idx < 4 ? 0 : 3;
+    const col = isCarry ? 0 : idx < 4 ? idx + 1 : Math.min(6, idx - 2);
+    return {
+      id,
+      name: meta?.name ?? id,
+      cost: meta?.cost ?? stats.cost,
+      stars: Math.max(1, Math.min(3, Math.round(stats.starsSum / stats.count))) as 1 | 2 | 3,
+      items: isCarry ? carryItems.slice(0, 3).map((x) => x.name) : [],
+      icon: meta?.icon ?? null,
+      row,
+      col,
+    };
+  });
+
+  const traitCounts = new Map<string, number>();
+  for (const [id] of topUnits) {
+    const meta = catalog.units[id];
+    for (const tId of meta?.traits ?? []) {
+      traitCounts.set(tId, (traitCounts.get(tId) ?? 0) + 1);
+    }
+  }
+  const traits = [...traitCounts.entries()]
+    .map(([tId, count]) => {
+      const meta = catalog.traits[tId];
+      return {
+        id: tId,
+        name: meta?.name ?? tId,
+        count,
+        countMode: "units" as const,
+        breakpoints: meta?.breakpoints ?? [],
+        unique: Boolean(meta?.unique),
+      };
+    })
+    .filter((t) => t.breakpoints.length === 0 || t.count >= t.breakpoints[0]!)
+    .sort((a, b) => b.count - a.count);
+
+  return { board, traits, carryItems };
+}
