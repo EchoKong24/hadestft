@@ -319,15 +319,15 @@ export function TeamBuilder({
                         removeHex(row, col);
                       }}
                     >
-                      <div className={champ ? "hex is-filled" : "hex"}>
-                        {champ && (
-                          <>
-                            <Portrait icon={champ.icon} name={champ.name} />
-                            <span className="star">{unit!.stars}★</span>
-                            <p className="hex-name">{champ.name}</p>
-                          </>
-                        )}
+                      <div className={champ ? "hex is-filled" : "hex"} data-cost={champ?.cost}>
+                        {champ && <Portrait icon={champ.icon} name={champ.name} />}
                       </div>
+                      {champ && (
+                        <>
+                          <span className="star">{unit!.stars}★</span>
+                          <p className="hex-name">{champ.name}</p>
+                        </>
+                      )}
                       {unit?.items && unit.items.length > 0 && (
                         <span className="hex-mini-items" aria-hidden="true">
                           {unit.items.map((itemId, idx) => {
