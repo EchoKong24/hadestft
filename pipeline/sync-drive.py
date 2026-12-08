@@ -8,9 +8,12 @@ Fixes the 3 common reasons Drive sync bots miss updates:
    archived and re-created with a new `fileId`).
 2. Compares Google Drive `md5Checksum` against local file MD5 so every real
    content change is detected with zero false negatives.
-3. Runs JSON validation + `npm test && npm run build` when code files change,
-   and runs `git pull --rebase origin main` before `git push` to avoid collisions
-   with GitHub Actions (`Update composition data`).
+3. Runs JSON validation + `npm test && npm run build` when code files change.
+   After that gate, puts `public/data/comps.json` back before `git add`: the
+   Drive download from this cycle wins, otherwise `git checkout --` discards
+   the sample dataset the tests write. Then `git pull --rebase origin main`
+   before `git push` to avoid collisions with GitHub Actions
+   (`Update composition data`).
 
 Requirements:
   pip install google-api-python-client google-auth google-auth-oauthlib
@@ -52,6 +55,8 @@ SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
 SKIP_DIRS = {"_archive", ".git", "node_modules", "dist"}
 ALLOWED_TOP_DIRS = {"src", "pipeline", "public", "test", ".github"}
 ALLOWED_ROOT_FILES = {"package.json", "tsconfig.json", "vite.config.ts", "index.html"}
+# `npm test` runs `pipeline/generate.ts --sample`, which rewrites this file.
+COMPS_REL = "public/data/comps.json"
 
 
 def build_drive_service(token_path: Path | None, sa_path: Path | None):
@@ -159,6 +164,29 @@ def run_cmd(cmd: List[str], cwd: Path, check: bool = True) -> subprocess.Complet
     return subprocess.run(cmd, cwd=str(cwd), check=check, text=True, capture_output=True)
 
 
+def restore_comps_after_tests(repo_dir: Path, changed: List[str], drive_bytes: bytes | None) -> None:
+    """Put public/data/comps.json back after the test/build gate, before git add.
+
+    The suite's `generate --sample` overwrites comps.json with demo data. If this
+    cycle downloaded that file from Drive, those bytes are written back and win.
+    Otherwise the committed file is checked out (same idea as pages.yml) and any
+    staged sample copy is dropped. `git commit` records the whole index, not only
+    the paths just passed to `git add`.
+    """
+    if COMPS_REL in changed:
+        if drive_bytes is None:
+            raise RuntimeError(f"Missing pre-test Drive snapshot for {COMPS_REL}")
+        dest = repo_dir / COMPS_REL
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(drive_bytes)
+        print(f"[sync] Restored Drive copy of {COMPS_REL} after tests.", flush=True)
+        return
+
+    print(f"[sync] Discarding test edits to {COMPS_REL}.", flush=True)
+    run_cmd(["git", "reset", "-q", "--", COMPS_REL], repo_dir)
+    run_cmd(["git", "checkout", "--", COMPS_REL], repo_dir)
+
+
 def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) -> bool:
     print(f"[sync] Scanning Drive folder {folder_id} ...", flush=True)
     remote_files = walk_drive_tree(service, folder_id)
@@ -187,6 +215,13 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
         if rel.endswith(".json"):
             json.loads((repo_dir / rel).read_text(encoding="utf-8"))
 
+    # Snapshot before tests. npm test rewrites comps.json with sample data, and a
+    # later `git add` of this path would otherwise commit that sample over Drive.
+    drive_comps: bytes | None = None
+    if COMPS_REL in changed:
+        drive_comps = (repo_dir / COMPS_REL).read_bytes()
+        print(f"[sync] Saved Drive copy of {COMPS_REL} before tests.", flush=True)
+
     # If code/workflow/test files changed, verify tests + build pass before pushing
     code_changed = any(
         rel.startswith(("src/", "pipeline/", "test/")) or rel in ALLOWED_ROOT_FILES
@@ -196,8 +231,21 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
         for step in (["npm", "test"], ["npm", "run", "build"]):
             proc = run_cmd(step, repo_dir, check=False)
             if proc.returncode != 0:
-                print(f"[error] {' '.join(step)} failed; aborting push:\n{proc.stdout}\n{proc.stderr}", file=sys.stderr)
+                print(
+                    f"[error] {' '.join(step)} failed; aborting push:\n{proc.stdout}\n{proc.stderr}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                restore_comps_after_tests(repo_dir, changed, drive_comps)
                 return False
+
+    restore_comps_after_tests(repo_dir, changed, drive_comps)
+    if COMPS_REL in changed and (repo_dir / COMPS_REL).read_bytes() != drive_comps:
+        print(
+            f"[error] {COMPS_REL} does not match the Drive download after tests; aborting commit.",
+            file=sys.stderr,
+        )
+        return False
 
     status = run_cmd(["git", "status", "--porcelain"], repo_dir).stdout.strip()
     if not status:

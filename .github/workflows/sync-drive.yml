@@ -59,6 +59,7 @@ jobs:
           printf '%s' "$GDRIVE_SA_JSON" > /tmp/gdrive-sa.json
           git config user.name "hades-sync"
           git config user.email "hades-sync@users.noreply.github.com"
+          # sync-drive.py restores comps.json after npm test so sample data is never committed.
           python3 pipeline/sync-drive.py --repo . --service-account /tmp/gdrive-sa.json --once
 
       - name: Clean up credentials
