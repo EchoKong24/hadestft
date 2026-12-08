@@ -3,8 +3,8 @@
     "patch": "16.23.1",
     "locale": "zh_TW",
     "champions": "名稱、費用和圖示來自 Data Dragon。",
-    "traits": "名稱和圖示來自 Data Dragon。神祕樂器沒有斷點表，所以那一列留空。缺圖示的屬性只保留看得到的數字。",
-    "items": "名稱和圖示來自 Data Dragon。沒有合成式的列標成無法合成。部分效果的屬性圖示沒有文字名稱，只留下看得到的數字。",
+    "traits": "名稱和圖示來自 Data Dragon。神祕樂器屬於馬爾札哈「作曲家」的商店收集物，本身沒有斷點表。",
+    "items": "名稱和圖示來自 Data Dragon。沒有合成式的列標成無法合成，消耗品與稜鏡任務道具已依官方繁體說明補齊。",
     "augments": "圖示來自 Data Dragon。",
     "datatft": {
       "version": "19.1",
@@ -1556,7 +1556,7 @@
       "name": "神祕樂器",
       "icon": "traits/DA_MysticInstrument19.png",
       "breakpoints": null,
-      "effect": null
+      "effect": "無斷點表。馬爾札哈「作曲家」特性在商店刷出的 5 種收集物，每持有 1 種全隊獲得 3% 魔攻（馬爾札哈雙倍），集齊 5 種並達傷害門檻後解鎖巴龍納什。"
     },
     {
       "id": "DA_Rell19_UniqueTrait",
@@ -1934,7 +1934,7 @@
         "暴風之劍",
         "反曲弓"
       ],
-      "effect": "+15% +15% +15% +15%（圖示未全部標名；可見四段 +15%）\n目標為坦克時，額外獲得15%傷害增幅。",
+      "effect": "物攻 +15%；魔攻 +15%；攻速 +15%；傷害增幅 +15%\n目標為坦克時，額外獲得15%傷害增幅。",
       "recipeNote": "",
       "category": "普通裝備"
     },
@@ -3362,176 +3362,198 @@
       "name": "Ionic Spark稜鏡任務",
       "icon": "items/DA_IonicSpark19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "成為離子星火的頭號粉絲！（對應增幅任務：啟動 (7) Ionic Spark 時，持續 10 回合收集專輯簽名，然後部署 (10) Ionic Spark）",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_KDA19_PrismaticQuestItem",
       "name": "K/DA稜鏡任務",
       "icon": "items/DA_KDA19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "達到21★K/DA星等！",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_TrueDamage19_PrismaticQuestItem",
       "name": "True Damage稜鏡任務",
       "icon": "items/DA_TrueDamage19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "創作一首True Damage混音曲！",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_MasterworkUpgrade",
       "name": "傑作升級道具",
       "icon": "items/DA_MasterworkUpgrade.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一位英雄使用，選擇其可製作完整道具其一的聖光版本。將所選道具升級為聖光版本並解除裝備。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Consumable_LesserChampionDuplicator",
       "name": "初級英雄複製裝置",
       "icon": "items/DA_Consumable_LesserChampionDuplicator.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一名3費以下的英雄使用，即可在我方備戰區生成一個1星複製體。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_SmallCritConsumable",
       "name": "吉運護符",
       "icon": "items/DA_IonicSpark19_SmallCritConsumable.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對Ionic Spark英雄使用，可賦予該英雄10%暴擊率。消耗品：此道具使用後會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_ScissorSalvager",
       "name": "回收工具",
       "icon": "items/DA_ScissorSalvager.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "用在英雄身上即可解除其所有道具，並將完整道具分解為組件。消耗品：此道具在使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_LargeHPConsumable",
       "name": "大份切碎芹菜",
       "icon": "items/DA_IonicSpark19_LargeHPConsumable.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對Ionic Spark單位使用，可賦予該單位50%最大生命。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_LargeAPConsumable",
       "name": "大型海克斯混搭",
       "icon": "items/DA_IonicSpark19_LargeAPConsumable.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對Ionic Spark單位使用，可賦予該單位50%魔攻。消耗品：此道具使用後會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_LargeCritConsumable",
       "name": "大型貓咪捲餅禮包",
       "icon": "items/DA_IonicSpark19_LargeCritConsumable.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對Ionic Spark單位使用，可賦予該單位50%暴擊率。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_LargeASConsumable",
       "name": "大型鯊鯊碎片",
       "icon": "items/DA_IonicSpark19_LargeASConsumable.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "用在Ionic Spark單位身上，可賦予該單位50%攻速。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_GreaterEncore",
       "name": "安可安可",
       "icon": "items/DA_IonicSpark19_GreaterEncore.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一名英雄使用，即可在我方備戰區生成一個1星複製體。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_IonicSpark19_LesserEncore",
       "name": "小型安可",
       "icon": "items/DA_IonicSpark19_LesserEncore.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一名3費以下的Ionic Spark英雄使用，即可在我方備戰區生成一個1星複製體。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "TFT_Consumable_ChampionDuplicator_I",
       "name": "小小英雄複製裝置",
       "icon": "items/TFT_Consumable_ChampionDuplicator_I.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一名1費英雄使用，即可在你的備戰區生成一個1星複製體。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_LuckyItemChest",
       "name": "幸運道具寶箱",
       "icon": "items/DA_LuckyItemChest.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "用在一名英雄身上可開啟道具軍火庫，內含適合該英雄的道具。出現道具皆為該英雄的推薦道具。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Heartsteel19_PrismaticQuestItem",
       "name": "心鋼之聲稜鏡任務",
       "icon": "items/DA_Heartsteel19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "幫助心鋼之聲成員準備下一次回歸！（對應增幅任務：啟動 (7) 心鋼之聲時，使用心鋼之聲友軍造成傷害、格擋傷害和回復生命）",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Pentakill19_PrismaticQuestItem",
       "name": "殺五社稜鏡任務",
       "icon": "items/DA_Pentakill19_PrismaticQuestItem.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "拿下1個五連殺！（對應增幅任務：啟動 7 殺五社特性時，讓光之使者取得多次擊殺並達到等級 10）",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_RadiantLuckyItemChest",
       "name": "聖光幸運道具寶箱",
       "icon": "items/DA_RadiantLuckyItemChest.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "用在一名英雄身上可開啟聖光道具軍火庫，內含適合該英雄的道具。出現道具皆為該英雄的推薦道具。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Consumable_ChampionDuplicator",
       "name": "英雄複製裝置",
       "icon": "items/DA_Consumable_ChampionDuplicator.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "對一名英雄使用，即可在我方備戰區生成一個1星複製體。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Consumable_ItemRemover",
       "name": "裝備移除器",
       "icon": "items/DA_Consumable_ItemRemover.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "用在一名英雄身上即可解除其所有裝備。無法對戰鬥中的英雄使用。消耗品：此道具在使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Reforger",
       "name": "重鑄器",
       "icon": "items/DA_Reforger.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "卸除所有道具，並將它們轉變為類型與品質類似的隨機新道具。消耗品：此道具使用後就會消失。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     },
     {
       "id": "DA_Consumable_GoldenItemRemover",
       "name": "黃金裝備移除器",
       "icon": "items/DA_Consumable_GoldenItemRemover.png",
       "recipe": [],
-      "effect": null,
-      "category": "沒有合成與效果"
+      "effect": "使用在英雄身上可解除裝備所有道具，不限使用次數。未來取得的裝備移除器都將轉化為重鑄器。可重複：此道具可無限重複使用。",
+      "category": "消耗品與任務道具",
+      "recipeNote": "無法合成"
     }
   ],
   "augments": [
@@ -6769,7 +6791,7 @@
             "rows": [
               [
                 "100%",
-                "1 Gold, Reforger"
+                "1 金錢, 重鑄器"
               ]
             ]
           },
@@ -6782,7 +6804,7 @@
             "rows": [
               [
                 "100%",
-                "3 Gold"
+                "3 金錢"
               ]
             ]
           },
@@ -6795,7 +6817,7 @@
             "rows": [
               [
                 "100%",
-                "5 Gold"
+                "5 金錢"
               ]
             ]
           },
@@ -6808,7 +6830,7 @@
             "rows": [
               [
                 "100%",
-                "Component"
+                "基礎組件"
               ]
             ]
           },
@@ -6821,11 +6843,11 @@
             "rows": [
               [
                 "50%",
-                "7 Gold"
+                "7 金錢"
               ],
               [
                 "50%",
-                "x2 3-Cost"
+                "x2 3 費英雄"
               ]
             ]
           },
@@ -6838,7 +6860,7 @@
             "rows": [
               [
                 "100%",
-                "x3 Component Anvil, 2 Gold"
+                "x3 組件鐵砧, 2 金錢"
               ]
             ]
           },
@@ -6851,11 +6873,11 @@
             "rows": [
               [
                 "57.1%",
-                "x2 Component"
+                "x2 基礎組件"
               ],
               [
                 "42.9%",
-                "Completed Item Anvil"
+                "完整道具鐵砧"
               ]
             ]
           },
@@ -6868,7 +6890,7 @@
             "rows": [
               [
                 "100%",
-                "x2 5-Cost, 10 Gold, 幸運道具寶箱"
+                "x2 5 費英雄, 10 金錢, 幸運道具寶箱"
               ]
             ]
           },
@@ -6881,7 +6903,7 @@
             "rows": [
               [
                 "100%",
-                "15 Gold, 聖光竊賊手套, Champion Duplicator, Magnetic Remover"
+                "15 金錢, 聖光竊賊手套, 英雄複製裝置, 裝備移除器"
               ]
             ]
           },
@@ -6894,7 +6916,7 @@
             "rows": [
               [
                 "100%",
-                "Masterwork Upgrade, 10 Gold"
+                "傑作升級道具, 10 金錢"
               ]
             ]
           }
@@ -7006,33 +7028,33 @@
             "rows": [
               [
                 "2",
-                "Component",
-                "Component, 3 Gold",
-                "Component, 6 Gold"
+                "基礎組件",
+                "基礎組件, 3 金錢",
+                "基礎組件, 6 金錢"
               ],
               [
                 "3",
-                "4 Gold, x2 3-Cost",
-                "3 Gold, x3 3-Cost",
-                "x3 3-Cost, 6 Gold"
+                "4 金錢, x2 3 費英雄",
+                "3 金錢, x3 3 費英雄",
+                "x3 3 費英雄, 6 金錢"
               ],
               [
                 "4",
-                "5 Gold, x2 4-Cost",
-                "4 Gold, x3 4-Cost",
-                "x5 4-Cost"
+                "5 金錢, x2 4 費英雄",
+                "4 金錢, x3 4 費英雄",
+                "x5 4 費英雄"
               ],
               [
                 "5",
-                "12 Gold, x2 5-Cost",
-                "10 Gold, x3 5-Cost",
-                "10 Gold, x4 5-Cost"
+                "12 金錢, x2 5 費英雄",
+                "10 金錢, x3 5 費英雄",
+                "10 金錢, x4 5 費英雄"
               ],
               [
                 "6+",
-                "20 Gold",
-                "23 Gold",
-                "28 Gold"
+                "20 金錢",
+                "23 金錢",
+                "28 金錢"
               ]
             ]
           }
@@ -7066,7 +7088,7 @@
             "rows": [
               [
                 "75%",
-                "1 Gold"
+                "1 金錢"
               ],
               [
                 "10%",
@@ -7091,7 +7113,7 @@
             "rows": [
               [
                 "65%",
-                "1 Gold"
+                "1 金錢"
               ],
               [
                 "10%",
@@ -7103,11 +7125,11 @@
               ],
               [
                 "10%",
-                "2 Gold"
+                "2 金錢"
               ],
               [
                 "5%",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ]
             ]
           },
@@ -7120,7 +7142,7 @@
             "rows": [
               [
                 "100%",
-                "Component"
+                "基礎組件"
               ]
             ]
           },
@@ -7133,15 +7155,15 @@
             "rows": [
               [
                 "50%",
-                "1 Gold"
+                "1 金錢"
               ],
               [
                 "20%",
-                "2 Gold"
+                "2 金錢"
               ],
               [
                 "15%",
-                "2-Cost"
+                "2 費英雄"
               ],
               [
                 "5%",
@@ -7149,11 +7171,11 @@
               ],
               [
                 "5%",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ],
               [
                 "5%",
-                "3-Cost"
+                "3 費英雄"
               ]
             ]
           },
@@ -7166,7 +7188,7 @@
             "rows": [
               [
                 "40%",
-                "Component"
+                "基礎組件"
               ],
               [
                 "40%",
@@ -7174,7 +7196,7 @@
               ],
               [
                 "20%",
-                "4-Cost"
+                "4 費英雄"
               ]
             ]
           },
@@ -7187,15 +7209,15 @@
             "rows": [
               [
                 "40%",
-                "2 Gold"
+                "2 金錢"
               ],
               [
                 "20%",
-                "1 Gold"
+                "1 金錢"
               ],
               [
                 "15%",
-                "3-Cost"
+                "3 費英雄"
               ],
               [
                 "10%",
@@ -7203,11 +7225,11 @@
               ],
               [
                 "10%",
-                "4-Cost"
+                "4 費英雄"
               ],
               [
                 "5%",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ]
             ]
           },
@@ -7220,23 +7242,23 @@
             "rows": [
               [
                 "44.44%",
-                "Component"
+                "基礎組件"
               ],
               [
                 "16.67%",
-                "Component Anvil"
+                "組件鐵砧"
               ],
               [
                 "16.67%",
-                "5-Cost"
+                "5 費英雄"
               ],
               [
                 "11.11%",
-                "Champion Duplicator"
+                "英雄複製裝置"
               ],
               [
                 "11.11%",
-                "5 Gold"
+                "5 金錢"
               ]
             ]
           },
@@ -7249,11 +7271,11 @@
             "rows": [
               [
                 "50%",
-                "2 Gold"
+                "2 金錢"
               ],
               [
                 "15%",
-                "3 Gold"
+                "3 金錢"
               ],
               [
                 "10%",
@@ -7261,15 +7283,15 @@
               ],
               [
                 "10%",
-                "1 Gold"
+                "1 金錢"
               ],
               [
                 "10%",
-                "4-Cost"
+                "4 費英雄"
               ],
               [
                 "5%",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ]
             ]
           },
@@ -7282,19 +7304,19 @@
             "rows": [
               [
                 "40%",
-                "Component Anvil"
+                "組件鐵砧"
               ],
               [
                 "20%",
-                "Component"
+                "基礎組件"
               ],
               [
                 "20%",
-                "5-Cost"
+                "5 費英雄"
               ],
               [
                 "20%",
-                "8 Gold"
+                "8 金錢"
               ]
             ]
           }
@@ -7315,7 +7337,7 @@
             "rows": [
               [
                 "100%",
-                "15 Gold, 5-Cost, 5-Cost, Component Anvil, Masterwork Upgrade"
+                "15 金錢, 5 費英雄, 5 費英雄, 組件鐵砧, 傑作升級道具"
               ]
             ]
           }
@@ -7336,11 +7358,11 @@
             "rows": [
               [
                 "選取強化",
-                "2-Cost"
+                "2 費英雄"
               ],
               [
                 "造成80點玩家傷害",
-                "x3 5-Cost, Completed Item Anvil, Completed Item Anvil, 4-Cost"
+                "x3 5 費英雄, 完整道具鐵砧, 完整道具鐵砧, 4 費英雄"
               ]
             ]
           }
@@ -7361,19 +7383,19 @@
             "rows": [
               [
                 "1",
-                "x6 6 Shop Refreshes"
+                "6 次免費刷新"
               ],
               [
                 "2",
-                "10 Gold"
+                "10 金錢"
               ],
               [
                 "3",
-                "3 Gold, 2-Cost"
+                "3 金錢, 2 費英雄"
               ],
               [
                 "4",
-                "Full Item, Reforger"
+                "完整道具, 重鑄器"
               ],
               [
                 "5",
@@ -7381,7 +7403,7 @@
               ],
               [
                 "6",
-                "Random Emblem"
+                "隨機徽章"
               ]
             ]
           }
@@ -7404,22 +7426,22 @@
               [
                 "36.1%",
                 "9/10/11",
-                "1-Cost, 3-Cost, 2-Cost, 2-Cost"
+                "1 費英雄, 3 費英雄, 2 費英雄, 2 費英雄"
               ],
               [
                 "31.5%",
                 "12/13/14/15",
-                "x4 Same Component, Reforger"
+                "x4 相同基礎組件, 重鑄器"
               ],
               [
                 "25%",
                 "4/5/6/7/8",
-                "Units Gain 250 HP"
+                "所有單位獲得 250 生命"
               ],
               [
                 "4.2%",
                 "16/17",
-                "平底鍋, Component, Component"
+                "平底鍋, 基礎組件, 基礎組件"
               ],
               [
                 "1.4%",
@@ -7429,12 +7451,12 @@
               [
                 "1.4%",
                 "111,222,333",
-                "x4–6 4–6 Gold, Lesser Champion Duplicator, Lesser Champion Duplicator, Lesser Champion Duplicator"
+                "4–6 金錢, 初級英雄複製裝置, 初級英雄複製裝置, 初級英雄複製裝置"
               ],
               [
                 "0.5%",
                 "626",
-                "Small Golden Egg"
+                "小型黃金蛋"
               ]
             ]
           }
@@ -7545,19 +7567,19 @@
             "rows": [
               [
                 "36.1%",
-                "4-Cost, 4-Cost"
+                "4 費英雄, 4 費英雄"
               ],
               [
                 "31.9%",
-                "Component Anvil, Component Anvil, x3 Reforger"
+                "組件鐵砧, 組件鐵砧, x3 重鑄器"
               ],
               [
                 "25%",
-                "9 Gold"
+                "9 金錢"
               ],
               [
                 "4.2%",
-                "Artifact Item Anvil"
+                "神器鐵砧"
               ],
               [
                 "2.8%",
@@ -7574,23 +7596,23 @@
             "rows": [
               [
                 "36.1%",
-                "5 Gold, Lesser Champion Duplicator, Lesser Champion Duplicator"
+                "5 金錢, 初級英雄複製裝置, 初級英雄複製裝置"
               ],
               [
                 "31.9%",
-                "3 Gold, Completed Item Anvil"
+                "3 金錢, 完整道具鐵砧"
               ],
               [
                 "25%",
-                "15 Gold"
+                "15 金錢"
               ],
               [
                 "4.2%",
-                "Component, Component, Component"
+                "基礎組件, 基礎組件, 基礎組件"
               ],
               [
                 "2.8%",
-                "Random Emblem, Random Emblem"
+                "隨機徽章, 隨機徽章"
               ]
             ]
           },
@@ -7603,23 +7625,23 @@
             "rows": [
               [
                 "36.1%",
-                "5-Cost, 5-Cost, 3 Gold"
+                "5 費英雄, 5 費英雄, 3 金錢"
               ],
               [
                 "31.9%",
-                "5 Gold, 幸運道具寶箱"
+                "5 金錢, 幸運道具寶箱"
               ],
               [
                 "25%",
-                "18 Gold"
+                "18 金錢"
               ],
               [
                 "4.2%",
-                "Full Item, Component, Component"
+                "完整道具, 基礎組件, 基礎組件"
               ],
               [
                 "2.8%",
-                "5-Cost, 5-Cost, 5-Cost, Champion Duplicator"
+                "5 費英雄, 5 費英雄, 5 費英雄, 英雄複製裝置"
               ]
             ]
           }
@@ -7640,35 +7662,35 @@
             "rows": [
               [
                 "15%",
-                "棋手皇冠, 88 Gold"
+                "棋手皇冠, 88 金錢"
               ],
               [
                 "15%",
-                "棋手皇冠, 棋手皇冠, 竊賊手套, 30 Gold"
+                "棋手皇冠, 棋手皇冠, 竊賊手套, 30 金錢"
               ],
               [
                 "15%",
-                "棋手皇冠, 聖光竊賊手套, 竊賊手套, 25 Gold"
+                "棋手皇冠, 聖光竊賊手套, 竊賊手套, 25 金錢"
               ],
               [
                 "15%",
-                "棋手皇冠, Radiant Item, Radiant Item, 10 Gold"
+                "棋手皇冠, 聖光道具, 聖光道具, 10 金錢"
               ],
               [
                 "10%",
-                "棋手皇冠, x2 Champion Duplicator, x4 5-Cost, 30 Gold"
+                "棋手皇冠, x2 英雄複製裝置, x4 5 費英雄, 30 金錢"
               ],
               [
                 "10%",
-                "Champion Duplicator, 無盡之力, 中婭悖論之鐘, 不屈鬥魂, 25 Gold, x2 Magnetic Remover"
+                "英雄複製裝置, 無盡之力, 中婭悖論之鐘, 不屈鬥魂, 25 金錢, x2 裝備移除器"
               ],
               [
                 "10%",
-                "棋手皇冠, 無盡之刃, 寶石手套, 打手連枷, 正義手套, 水銀兜帽, 10 Gold, Magnetic Remover"
+                "棋手皇冠, 無盡之刃, 寶石手套, 打手連枷, 正義手套, 水銀兜帽, 10 金錢, 裝備移除器"
               ],
               [
                 "10%",
-                "Full Item, Artifact Item, 10 Gold, 棋手皇冠, Radiant Item, Magnetic Remover"
+                "完整道具, 神器, 10 金錢, 棋手皇冠, 聖光道具, 裝備移除器"
               ]
             ]
           }
@@ -7689,39 +7711,39 @@
             "rows": [
               [
                 "11.1%",
-                "58 Gold"
+                "58 金錢"
               ],
               [
                 "11.1%",
-                "64 exp"
+                "64 經驗值"
               ],
               [
                 "11.1%",
-                "x40 40 Shop Refreshes"
+                "40 次免費刷新"
               ],
               [
                 "11.1%",
-                "竊賊手套, 竊賊手套, 竊賊手套, Magnetic Remover"
+                "竊賊手套, 竊賊手套, 竊賊手套, 裝備移除器"
               ],
               [
                 "11.1%",
-                "幸運道具寶箱, 幸運道具寶箱, 幸運道具寶箱, Magnetic Remover"
+                "幸運道具寶箱, 幸運道具寶箱, 幸運道具寶箱, 裝備移除器"
               ],
               [
                 "11.1%",
-                "x6 Component"
+                "x6 基礎組件"
               ],
               [
                 "11.1%",
-                "鍋鏟, 平底鍋, x2 Component Anvil"
+                "鍋鏟, 平底鍋, x2 組件鐵砧"
               ],
               [
                 "11.1%",
-                "Golden Egg, Completed Item Anvil"
+                "黃金蛋, 完整道具鐵砧"
               ],
               [
                 "11.1%",
-                "x3 聖光幸運道具寶箱, 8 Gold, Magnetic Remover"
+                "x3 聖光幸運道具寶箱, 8 金錢, 裝備移除器"
               ]
             ]
           }
@@ -7742,43 +7764,43 @@
             "rows": [
               [
                 "13.5%",
-                "1-Cost, 2-Cost, x3 3-Cost"
+                "1 費英雄, 2 費英雄, x3 3 費英雄"
               ],
               [
                 "13.5%",
-                "x2 1-Cost, x2 2-Cost, 3-Cost, 1-Cost"
+                "x2 1 費英雄, x2 2 費英雄, 3 費英雄, 1 費英雄"
               ],
               [
                 "13.5%",
-                "x2 1-Cost, x2 2-Cost, 3-Cost, 3-Cost"
+                "x2 1 費英雄, x2 2 費英雄, 3 費英雄, 3 費英雄"
               ],
               [
                 "13.5%",
-                "x3 1-Cost, x2 3-Cost, 1-Cost"
+                "x3 1 費英雄, x2 3 費英雄, 1 費英雄"
               ],
               [
                 "13.5%",
-                "x2 1-Cost, x2 2-Cost, x2 3-Cost"
+                "x2 1 費英雄, x2 2 費英雄, x2 3 費英雄"
               ],
               [
                 "13.5%",
-                "1-Cost, 2-Cost, 3-Cost, x2 1-Cost"
+                "1 費英雄, 2 費英雄, 3 費英雄, x2 1 費英雄"
               ],
               [
                 "8%",
-                "1-Cost, 2-Cost, 3-Cost, 2-Cost"
+                "1 費英雄, 2 費英雄, 3 費英雄, 2 費英雄"
               ],
               [
                 "8%",
-                "1-Cost, 2-Cost, 3-Cost, 2-Cost"
+                "1 費英雄, 2 費英雄, 3 費英雄, 2 費英雄"
               ],
               [
                 "1.5%",
-                "1-Cost, 2-Cost, 3-Cost"
+                "1 費英雄, 2 費英雄, 3 費英雄"
               ],
               [
                 "1.5%",
-                "x3 1-Cost, 2-Cost, 3-Cost, 4-Cost"
+                "x3 1 費英雄, 2 費英雄, 3 費英雄, 4 費英雄"
               ]
             ]
           },
@@ -7791,47 +7813,47 @@
             "rows": [
               [
                 "11%",
-                "x2 2-Cost, x2 4-Cost, 2-Cost"
+                "x2 2 費英雄, x2 4 費英雄, 2 費英雄"
               ],
               [
                 "11%",
-                "2-Cost, x2 3-Cost, 4-Cost, 2-Cost"
+                "2 費英雄, x2 3 費英雄, 4 費英雄, 2 費英雄"
               ],
               [
                 "11%",
-                "2-Cost, 4-Cost, x4 1-Cost"
+                "2 費英雄, 4 費英雄, x4 1 費英雄"
               ],
               [
                 "11%",
-                "1-Cost, x3 3-Cost, x2 4-Cost"
+                "1 費英雄, x3 3 費英雄, x2 4 費英雄"
               ],
               [
                 "11%",
-                "x2 2-Cost, x2 4-Cost, x2 1-Cost"
+                "x2 2 費英雄, x2 4 費英雄, x2 1 費英雄"
               ],
               [
                 "11%",
-                "2-Cost, x2 3-Cost, 4-Cost, 2-Cost"
+                "2 費英雄, x2 3 費英雄, 4 費英雄, 2 費英雄"
               ],
               [
                 "10%",
-                "2-Cost, 3-Cost, 4-Cost, 1-Cost"
+                "2 費英雄, 3 費英雄, 4 費英雄, 1 費英雄"
               ],
               [
                 "8%",
-                "2-Cost, 3-Cost, 4-Cost, 3-Cost"
+                "2 費英雄, 3 費英雄, 4 費英雄, 3 費英雄"
               ],
               [
                 "8%",
-                "1-Cost, x2 2-Cost, 4-Cost, 3-Cost"
+                "1 費英雄, x2 2 費英雄, 4 費英雄, 3 費英雄"
               ],
               [
                 "5%",
-                "x3 2-Cost, x3 4-Cost"
+                "x3 2 費英雄, x3 4 費英雄"
               ],
               [
                 "3%",
-                "x3 3-Cost, 4-Cost, 5-Cost"
+                "x3 3 費英雄, 4 費英雄, 5 費英雄"
               ]
             ]
           },
@@ -7844,51 +7866,51 @@
             "rows": [
               [
                 "12%",
-                "3-Cost, 5-Cost, 2-Cost"
+                "3 費英雄, 5 費英雄, 2 費英雄"
               ],
               [
                 "12%",
-                "1-Cost, 2-Cost, 5-Cost, x2 3-Cost"
+                "1 費英雄, 2 費英雄, 5 費英雄, x2 3 費英雄"
               ],
               [
                 "12%",
-                "5-Cost, x2 1-Cost, 2-Cost, 3-Cost"
+                "5 費英雄, x2 1 費英雄, 2 費英雄, 3 費英雄"
               ],
               [
                 "12%",
-                "4-Cost, x2 5-Cost, x2 2-Cost"
+                "4 費英雄, x2 5 費英雄, x2 2 費英雄"
               ],
               [
                 "12%",
-                "x4 4-Cost, x2 5-Cost"
+                "x4 4 費英雄, x2 5 費英雄"
               ],
               [
                 "12%",
-                "x3 4-Cost, 5-Cost, 1-Cost, 2-Cost"
+                "x3 4 費英雄, 5 費英雄, 1 費英雄, 2 費英雄"
               ],
               [
                 "12%",
-                "1-Cost, x2 3-Cost, x2 5-Cost, 1-Cost"
+                "1 費英雄, x2 3 費英雄, x2 5 費英雄, 1 費英雄"
               ],
               [
                 "4%",
-                "x2 3-Cost, x4 5-Cost"
+                "x2 3 費英雄, x4 5 費英雄"
               ],
               [
                 "4%",
-                "3-Cost, 5-Cost, x2 1-Cost, 2-Cost"
+                "3 費英雄, 5 費英雄, x2 1 費英雄, 2 費英雄"
               ],
               [
                 "4%",
-                "5-Cost, 3-Cost, 4-Cost"
+                "5 費英雄, 3 費英雄, 4 費英雄"
               ],
               [
                 "3%",
-                "3-Cost, 5-Cost, 2-Cost, 4-Cost"
+                "3 費英雄, 5 費英雄, 2 費英雄, 4 費英雄"
               ],
               [
                 "1%",
-                "1-Cost, x2 3-Cost, 4-Cost, 5-Cost"
+                "1 費英雄, x2 3 費英雄, 4 費英雄, 5 費英雄"
               ]
             ]
           }
@@ -8040,22 +8062,22 @@
       [
         "0",
         "50%",
-        "Magnetic Remover"
+        "裝備移除器"
       ],
       [
         "0",
         "50%",
-        "Reforger"
+        "重鑄器"
       ],
       [
         "30",
         "33.3%",
-        "2 Gold"
+        "2 金錢"
       ],
       [
         "30",
         "33.3%",
-        "2-Cost"
+        "2 費英雄"
       ],
       [
         "30",
@@ -8065,187 +8087,187 @@
       [
         "60",
         "33.3%",
-        "2-Cost, 3-Cost"
+        "2 費英雄, 3 費英雄"
       ],
       [
         "60",
         "33.3%",
-        "5 Gold"
+        "5 金錢"
       ],
       [
         "60",
         "33.3%",
-        "Lesser Champion Duplicator"
+        "初級英雄複製裝置"
       ],
       [
         "100",
         "25%",
-        "Component"
+        "基礎組件"
       ],
       [
         "100",
         "25%",
-        "9 Gold"
+        "9 金錢"
       ],
       [
         "100",
         "25%",
-        "x3 3-Cost"
+        "x3 3 費英雄"
       ],
       [
         "100",
         "25%",
-        "3 Gold, x2 3-Cost（真實傷害）"
+        "3 金錢, x2 3 費英雄（真實傷害）"
       ],
       [
         "150",
         "25%",
-        "6 Gold, x2 3-Cost"
+        "6 金錢, x2 3 費英雄"
       ],
       [
         "150",
         "25%",
-        "5 Gold, Lesser Champion Duplicator"
+        "5 金錢, 初級英雄複製裝置"
       ],
       [
         "150",
         "25%",
-        "Component, 4 Gold"
+        "基礎組件, 4 金錢"
       ],
       [
         "150",
         "25%",
-        "姬亞娜, 艾克, Component"
+        "姬亞娜, 艾克, 基礎組件"
       ],
       [
         "225",
         "25%",
-        "2 Gold, Random Emblem"
+        "2 金錢, 隨機徽章"
       ],
       [
         "225",
         "25%",
-        "Component, 4-Cost, 4 Gold"
+        "基礎組件, 4 費英雄, 4 金錢"
       ],
       [
         "225",
         "25%",
-        "x2 Component"
+        "x2 基礎組件"
       ],
       [
         "225",
         "25%",
-        "Component, 12 Gold"
+        "基礎組件, 12 金錢"
       ],
       [
         "300",
         "25%",
-        "x2 Component, 10 Gold"
+        "x2 基礎組件, 10 金錢"
       ],
       [
         "300",
         "25%",
-        "x2 4-Cost, 1 Gold, Component"
+        "x2 4 費英雄, 1 金錢, 基礎組件"
       ],
       [
         "300",
         "25%",
-        "Full Item, 10 Gold, Reforger"
+        "完整道具, 10 金錢, 重鑄器"
       ],
       [
         "300",
         "25%",
-        "True Damage徽章, 2 Gold, Component"
+        "True Damage徽章, 2 金錢, 基礎組件"
       ],
       [
         "400",
         "20%",
-        "x4 Component, 8 Gold"
+        "x4 基礎組件, 8 金錢"
       ],
       [
         "400",
         "20%",
-        "x2 4-Cost, 幸運道具寶箱, Full Item"
+        "x2 4 費英雄, 幸運道具寶箱, 完整道具"
       ],
       [
         "400",
         "20%",
-        "鍋鏟, 平底鍋, 15 Gold"
+        "鍋鏟, 平底鍋, 15 金錢"
       ],
       [
         "400",
         "20%",
-        "True Damage徽章, x2 Component, x2 5-Cost"
+        "True Damage徽章, x2 基礎組件, x2 5 費英雄"
       ],
       [
         "400",
         "20%",
-        "Artifact Item Anvil, Full Item, 4 Gold"
+        "神器鐵砧, 完整道具, 4 金錢"
       ],
       [
         "500",
         "25%",
-        "55 Gold, 聖光幸運道具寶箱"
+        "55 金錢, 聖光幸運道具寶箱"
       ],
       [
         "500",
         "25%",
-        "棋手皇冠, 10 Gold, 聖光幸運道具寶箱"
+        "棋手皇冠, 10 金錢, 聖光幸運道具寶箱"
       ],
       [
         "500",
         "25%",
-        "x2 5-Cost, 聖光幸運道具寶箱, Radiant Item, Reforger"
+        "x2 5 費英雄, 聖光幸運道具寶箱, 聖光道具, 重鑄器"
       ],
       [
         "500",
         "25%",
-        "x2 Completed Item Anvil, 8 Gold, 聖光幸運道具寶箱"
+        "x2 完整道具鐵砧, 8 金錢, 聖光幸運道具寶箱"
       ],
       [
         "600",
         "25%",
-        "棋手皇冠, 25 Gold, 幸運道具寶箱, 聖光幸運道具寶箱, Magnetic Remover"
+        "棋手皇冠, 25 金錢, 幸運道具寶箱, 聖光幸運道具寶箱, 裝備移除器"
       ],
       [
         "600",
         "25%",
-        "5-Cost, 10 Gold, 聖光幸運道具寶箱, x3 Full Item, Magnetic Remover"
+        "5 費英雄, 10 金錢, 聖光幸運道具寶箱, x3 完整道具, 裝備移除器"
       ],
       [
         "600",
         "25%",
-        "正義手套, 聖光史特拉克手套, 20 Gold, 犽宿, 犽凝, 水銀兜帽, x2 Magnetic Remover"
+        "正義手套, 聖光史特拉克手套, 20 金錢, 犽宿, 犽凝, 水銀兜帽, x2 裝備移除器"
       ],
       [
         "600",
         "25%",
-        "30 Gold, x2 Completed Item Anvil, 阿卡莉, 聖光無盡之刃, Magnetic Remover"
+        "30 金錢, x2 完整道具鐵砧, 阿卡莉, 聖光無盡之刃, 裝備移除器"
       ],
       [
         "800",
         "33.3%",
-        "努努和威朗普, 小手套, 昇華護符, x2 棋手皇冠, x2 聖光幸運道具寶箱, 50 Gold"
+        "努努和威朗普, 小手套, 昇華護符, x2 棋手皇冠, x2 聖光幸運道具寶箱, 50 金錢"
       ],
       [
         "800",
         "33.3%",
-        "x5 Radiant Item, 30 Gold, 5-Cost, Golden Item Remover, x5 Magnetic Remover"
+        "x5 聖光道具, 30 金錢, 5 費英雄, 黃金裝備移除器, x5 裝備移除器"
       ],
       [
         "800",
         "33.3%",
-        "菲艾, 聖光無盡之刃, 聖光正義手套, 聖光夜色緣界, 阿卡莉, 45 Gold, 棋手皇冠"
+        "菲艾, 聖光無盡之刃, 聖光正義手套, 聖光夜色緣界, 阿卡莉, 45 金錢, 棋手皇冠"
       ],
       [
         "1000",
         "50%",
-        "100 Gold, x8 Champion Duplicator, x3 Radiant Item, 冠冕類裝備"
+        "100 金錢, x8 英雄複製裝置, x3 聖光道具, 冠冕類裝備"
       ],
       [
         "1000",
         "50%",
-        "5-Cost, 冠冕類裝備, 聖光藍Buff"
+        "5 費英雄, 冠冕類裝備, 聖光藍Buff"
       ]
     ]
   },
@@ -8267,15 +8289,15 @@
             "rows": [
               [
                 "50000",
-                "4 Gold"
+                "4 金錢"
               ],
               [
                 "80000",
-                "Lesser Champion Duplicator, 4 Gold"
+                "初級英雄複製裝置, 4 金錢"
               ],
               [
                 "125000",
-                "5-Cost, 4-Cost"
+                "5 費英雄, 4 費英雄"
               ],
               [
                 "175000",
@@ -8283,19 +8305,19 @@
               ],
               [
                 "275000",
-                "Full Item, x2 Reforger"
+                "完整道具, x2 重鑄器"
               ],
               [
                 "500000",
-                "Artifact Item Anvil"
+                "神器鐵砧"
               ],
               [
                 "700000",
-                "聖光精進之矛, 聖光無盡之刃, 聖光死神之刃, Golden Item Remover"
+                "聖光精進之矛, 聖光無盡之刃, 聖光死神之刃, 黃金裝備移除器"
               ],
               [
                 "1000000",
-                "x9 Champion Duplicator"
+                "x9 英雄複製裝置"
               ]
             ]
           }
@@ -8316,7 +8338,7 @@
             "rows": [
               [
                 "100%",
-                "1 Gold"
+                "1 金錢"
               ]
             ]
           },
@@ -8342,7 +8364,7 @@
             "rows": [
               [
                 "100%",
-                "2 Gold"
+                "2 金錢"
               ]
             ]
           },
@@ -8355,7 +8377,7 @@
             "rows": [
               [
                 "100%",
-                "3 Gold"
+                "3 金錢"
               ]
             ]
           },
@@ -8368,7 +8390,7 @@
             "rows": [
               [
                 "100%",
-                "微型複製器, 1 Gold"
+                "微型複製器, 1 金錢"
               ]
             ]
           },
@@ -8422,7 +8444,7 @@
             "rows": [
               [
                 "100%",
-                "2 Gold, x2 Magnetic Remover"
+                "2 金錢, x2 裝備移除器"
               ]
             ]
           },
@@ -8435,7 +8457,7 @@
             "rows": [
               [
                 "100%",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ]
             ]
           },
@@ -8448,7 +8470,7 @@
             "rows": [
               [
                 "100%",
-                "Component"
+                "基礎組件"
               ]
             ]
           },
@@ -8461,7 +8483,7 @@
             "rows": [
               [
                 "100%",
-                "9 Gold"
+                "9 金錢"
               ]
             ]
           },
@@ -8474,7 +8496,7 @@
             "rows": [
               [
                 "100%",
-                "4-Cost"
+                "4 費英雄"
               ]
             ]
           },
@@ -8487,7 +8509,7 @@
             "rows": [
               [
                 "100%",
-                "3 Gold, Component Anvil"
+                "3 金錢, 組件鐵砧"
               ]
             ]
           },
@@ -8500,7 +8522,7 @@
             "rows": [
               [
                 "100%",
-                "4-Cost, 5-Cost"
+                "4 費英雄, 5 費英雄"
               ]
             ]
           },
@@ -8513,7 +8535,7 @@
             "rows": [
               [
                 "100%",
-                "x2 Component"
+                "x2 基礎組件"
               ]
             ]
           },
@@ -8555,7 +8577,7 @@
             "rows": [
               [
                 "100%",
-                "x2 5-Cost"
+                "x2 5 費英雄"
               ]
             ]
           },
@@ -8568,7 +8590,7 @@
             "rows": [
               [
                 "100%",
-                "Artifact Item Anvil"
+                "神器鐵砧"
               ]
             ]
           },
@@ -8581,7 +8603,7 @@
             "rows": [
               [
                 "100%",
-                "50 Gold"
+                "50 金錢"
               ]
             ]
           },
@@ -8594,7 +8616,7 @@
             "rows": [
               [
                 "100%",
-                "Radiant Conversion, 80 Gold, x2 棋手皇冠"
+                "聖光轉換, 80 金錢, x2 棋手皇冠"
               ]
             ]
           }
@@ -8615,15 +8637,15 @@
             "rows": [
               [
                 "75%",
-                "3-Cost"
+                "3 費英雄"
               ],
               [
                 "20%",
-                "4-Cost"
+                "4 費英雄"
               ],
               [
                 "5%",
-                "5-Cost"
+                "5 費英雄"
               ]
             ]
           },
@@ -8636,15 +8658,15 @@
             "rows": [
               [
                 "33.33%",
-                "x2 4-Cost"
+                "x2 4 費英雄"
               ],
               [
                 "33.33%",
-                "8 Gold"
+                "8 金錢"
               ],
               [
                 "33.33%",
-                "Component"
+                "基礎組件"
               ]
             ]
           },
@@ -8657,11 +8679,11 @@
             "rows": [
               [
                 "50%",
-                "Completed Item Anvil, 12 Gold"
+                "完整道具鐵砧, 12 金錢"
               ],
               [
                 "50%",
-                "幸運道具寶箱, 10 Gold"
+                "幸運道具寶箱, 10 金錢"
               ]
             ]
           },
@@ -8674,15 +8696,15 @@
             "rows": [
               [
                 "33.33%",
-                "Completed Item Anvil, 12 Gold"
+                "完整道具鐵砧, 12 金錢"
               ],
               [
                 "33.33%",
-                "Component Anvil, x2 逆命, 5 Gold"
+                "組件鐵砧, x2 逆命, 5 金錢"
               ],
               [
                 "33.33%",
-                "幸運道具寶箱, 10 Gold"
+                "幸運道具寶箱, 10 金錢"
               ]
             ]
           },
@@ -8695,15 +8717,15 @@
             "rows": [
               [
                 "33.33%",
-                "4-Cost, 3-Cost, 2-Cost, 1-Cost"
+                "4 費英雄, 3 費英雄, 2 費英雄, 1 費英雄"
               ],
               [
                 "33.33%",
-                "12 Gold"
+                "12 金錢"
               ],
               [
                 "33.33%",
-                "5-Cost, 6 Gold"
+                "5 費英雄, 6 金錢"
               ]
             ]
           },
@@ -8716,19 +8738,19 @@
             "rows": [
               [
                 "fire started · 集齊4名K/DA成員",
-                "獄火手斧, Reforger"
+                "獄火手斧, 重鑄器"
               ],
               [
                 "FOUR! · 恰好4個燼",
-                "x4 暴風之劍, x4 免費刷新, 4 Gold"
+                "x4 暴風之劍, x4 免費刷新, 4 金錢"
               ],
               [
                 "Partner in Crime · 至少4個葛雷夫",
-                "葛雷夫, 海灘流行樂徽章, 永恆契約, Reforger"
+                "葛雷夫, 海灘流行樂徽章, 永恆契約, 重鑄器"
               ],
               [
                 "Lucky 7s · 連續3 張7費弈子",
-                "40 Gold"
+                "40 金錢"
               ],
               [
                 "Royal Flush · 5種不同的王室弈子",
@@ -8740,7 +8762,7 @@
               ],
               [
                 "Perfect 5 of a Kind · 5個同名弈子",
-                "x9 同名弈子, Full Item"
+                "x9 同名弈子, 完整道具"
               ]
             ]
           }
@@ -8761,11 +8783,11 @@
             "rows": [
               [
                 "硬地音樂 → 閃耀新星",
-                "Lesser Champion Duplicator"
+                "初級英雄複製裝置"
               ],
               [
                 "閃耀新星 → 超級巨星",
-                "Component Anvil, 5 Gold"
+                "組件鐵砧, 5 金錢"
               ]
             ]
           }
