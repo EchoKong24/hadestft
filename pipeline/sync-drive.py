@@ -9,10 +9,10 @@ Fixes the 3 common reasons Drive sync bots miss updates:
 2. Compares Google Drive `md5Checksum` against local file MD5 so every real
    content change is detected with zero false negatives.
 3. Runs JSON validation + `npm test && npm run build` when code files change.
-   After that gate, puts `public/data/comps.json` back before `git add`: the
-   Drive download from this cycle wins, otherwise `git checkout --` discards
-   the sample dataset the tests write. Then `git pull --rebase origin main`
-   before `git push` to avoid collisions with GitHub Actions
+   A failed test or build exits non-zero (`SyncGateError`) after restoring
+   `public/data/comps.json`, so GitHub Actions does not stay green. A clean
+   tree or an already up-to-date folder still exits 0. Then `git pull --rebase
+   origin main` before `git push` to avoid collisions with GitHub Actions
    (`Update composition data`).
 
 Requirements:
@@ -51,12 +51,16 @@ from googleapiclient.http import MediaIoBaseDownload
 
 DEFAULT_FOLDER_ID = "1mNl0swfMO9W4Vz4epsoVC5DgoGSg6Z4E"  # hadestft-sync
 FOLDER_MIME = "application/vnd.google-apps.folder"
-SCOPES = ["https://www.googleapis.com/auth/drive.readonly"]
+SCOPES = ["https://www.googleapis.com/auth/drive"]
 SKIP_DIRS = {"_archive", ".git", "node_modules", "dist"}
 ALLOWED_TOP_DIRS = {"src", "pipeline", "public", "test", ".github"}
 ALLOWED_ROOT_FILES = {"package.json", "tsconfig.json", "vite.config.ts", "index.html"}
 # `npm test` runs `pipeline/generate.ts --sample`, which rewrites this file.
 COMPS_REL = "public/data/comps.json"
+
+
+class SyncGateError(RuntimeError):
+    """npm test/build failed, or comps.json was not restored. Not a no-op."""
 
 
 def build_drive_service(token_path: Path | None, sa_path: Path | None):
@@ -100,12 +104,14 @@ def list_folder_children(service, folder_id: str) -> List[dict]:
     return items
 
 
-def walk_drive_tree(service, root_id: str) -> Dict[str, dict]:
+def walk_drive_tree(service, root_id: str) -> Tuple[Dict[str, dict], List[Tuple[str, str]]]:
     """
-    Returns {relative_posix_path: file_metadata} for all syncable files under root_id.
-    If duplicate filenames somehow exist in the same folder, keeps the newest modifiedTime.
+    Returns ({relative_posix_path: newest_file_metadata}, [(rel, older_file_id), ...]).
+    When several files share a path, the newest modifiedTime is the one that syncs.
+    Older copies are listed so they can be moved to Drive trash after a successful sync.
     """
     result: Dict[str, dict] = {}
+    older_dups: List[Tuple[str, str]] = []
     stack: List[Tuple[str, str]] = [(root_id, "")]
 
     while stack:
@@ -130,10 +136,34 @@ def walk_drive_tree(service, root_id: str) -> Dict[str, dict]:
                 continue
 
             prev = result.get(rel)
-            if not prev or entry.get("modifiedTime", "") > prev.get("modifiedTime", ""):
+            if not prev:
                 result[rel] = entry
+            elif entry.get("modifiedTime", "") > prev.get("modifiedTime", ""):
+                older_dups.append((rel, prev["id"]))
+                result[rel] = entry
+            else:
+                older_dups.append((rel, entry["id"]))
 
-    return result
+    return result, older_dups
+
+
+def cleanup_older_duplicates(service, older_dups: List[Tuple[str, str]]) -> None:
+    """Trash superseded Drive copies. Failure here must not fail the GitHub sync."""
+    if not older_dups:
+        return
+    for rel, file_id in older_dups:
+        try:
+            service.files().update(
+                fileId=file_id,
+                body={"trashed": True},
+                supportsAllDrives=True,
+            ).execute()
+            print(f"[cleanup] Trashed superseded duplicate {rel} (id={file_id})", flush=True)
+        except Exception as exc:
+            print(
+                f"[cleanup-skip] Could not trash {rel} (id={file_id}): {exc}",
+                flush=True,
+            )
 
 
 def local_md5(path: Path) -> str | None:
@@ -189,7 +219,7 @@ def restore_comps_after_tests(repo_dir: Path, changed: List[str], drive_bytes: b
 
 def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) -> bool:
     print(f"[sync] Scanning Drive folder {folder_id} ...", flush=True)
-    remote_files = walk_drive_tree(service, folder_id)
+    remote_files, older_dups = walk_drive_tree(service, folder_id)
     changed: List[str] = []
 
     for rel, meta in sorted(remote_files.items()):
@@ -203,6 +233,8 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
             download_file(service, meta["id"], dest)
 
     if not changed:
+        if not dry_run:
+            cleanup_older_duplicates(service, older_dups)
         print("[sync] Up to date (0 files changed).", flush=True)
         return False
 
@@ -237,18 +269,16 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
                     flush=True,
                 )
                 restore_comps_after_tests(repo_dir, changed, drive_comps)
-                return False
+                raise SyncGateError(f"{' '.join(step)} failed with exit code {proc.returncode}")
 
     restore_comps_after_tests(repo_dir, changed, drive_comps)
     if COMPS_REL in changed and (repo_dir / COMPS_REL).read_bytes() != drive_comps:
-        print(
-            f"[error] {COMPS_REL} does not match the Drive download after tests; aborting commit.",
-            file=sys.stderr,
-        )
-        return False
+        raise SyncGateError(f"{COMPS_REL} does not match the Drive download after tests; aborting commit.")
 
     status = run_cmd(["git", "status", "--porcelain"], repo_dir).stdout.strip()
     if not status:
+        if not dry_run:
+            cleanup_older_duplicates(service, older_dups)
         print("[sync] Git working tree clean after download; nothing to commit.", flush=True)
         return False
 
@@ -257,6 +287,7 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
     run_cmd(["git", "commit", "-m", msg], repo_dir)
     run_cmd(["git", "pull", "--rebase", "-X", "theirs", "origin", "main"], repo_dir)
     run_cmd(["git", "push", "origin", "main"], repo_dir)
+    cleanup_older_duplicates(service, older_dups)
     print(f"[done] Pushed to GitHub: {msg}", flush=True)
     return True
 
@@ -284,11 +315,17 @@ def main() -> None:
         while True:
             try:
                 sync_once(service, args.folder_id, args.repo, dry_run=args.dry_run)
+            except SyncGateError as exc:
+                print(f"[error] {exc}", file=sys.stderr, flush=True)
             except Exception as exc:
                 print(f"[warn] Sync cycle error: {exc}", file=sys.stderr, flush=True)
             time.sleep(args.watch)
     else:
-        sync_once(service, args.folder_id, args.repo, dry_run=args.dry_run)
+        try:
+            sync_once(service, args.folder_id, args.repo, dry_run=args.dry_run)
+        except SyncGateError as exc:
+            print(f"[error] {exc}", file=sys.stderr, flush=True)
+            sys.exit(1)
 
 
 if __name__ == "__main__":

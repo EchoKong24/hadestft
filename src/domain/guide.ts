@@ -1,3 +1,4 @@
+import { itemLabelMap, resolveItem } from "./liveBoard";
 import type { ReferenceData } from "./reference";
 import type { AugmentCategory, AugmentEntry, CompRecord, CompTrend } from "./types";
 
@@ -220,16 +221,13 @@ export function computeBuilderTraits(
     .sort((a, b) => Number(b.active) - Number(a.active) || b.count - a.count || a.name.localeCompare(b.name, "zh-Hant"));
 }
 
-const ITEM_NAME_ALIASES: Record<string, string> = {
-  藍霸符: "藍Buff",
-};
-
 export function compBoardToBuilderUnits(
   board: readonly { id: string; name: string; icon?: string | null; row: number | null; col: number | null; stars?: number; items?: readonly string[] }[],
   data?: ReferenceData | null,
 ): BuilderUnit[] {
   const champByName = new Map((data?.champions ?? []).map((c) => [c.name, c.id]));
   const itemByName = new Map((data?.items ?? []).map((i) => [i.name, i.id]));
+  const labels = itemLabelMap(data?.items ?? []);
   const used = new Set<string>();
   const out: BuilderUnit[] = [];
 
@@ -244,7 +242,7 @@ export function compBoardToBuilderUnits(
 
     const stars = (unit.stars === 1 || unit.stars === 3 ? unit.stars : 2) as 1 | 2 | 3;
     const items = (unit.items ?? [])
-      .map((name) => itemByName.get(ITEM_NAME_ALIASES[name] ?? name))
+      .map((name) => itemByName.get(resolveItem(name, labels).name))
       .filter((itemId): itemId is string => Boolean(itemId))
       .slice(0, 3);
 
@@ -282,6 +280,7 @@ export function recommendCompsByOpener(
     }
   }
 
+  const labels = itemLabelMap(data.items);
   const results: OpenerCompMatch[] = [];
   for (const comp of comps) {
     const craftableCarryItems: string[] = [];
@@ -289,17 +288,17 @@ export function recommendCompsByOpener(
     let score = 0;
 
     for (const entry of comp.carryItems.slice(0, 6)) {
-      const normalized = ITEM_NAME_ALIASES[entry.name] ?? entry.name;
+      const normalized = resolveItem(entry.name, labels).name;
       const recipe = recipeByItemName.get(normalized);
       if (!recipe) continue;
       const [a, b] = recipe;
       const canCraft = a === b ? (counts.get(a) ?? 0) >= 2 : (counts.get(a) ?? 0) >= 1 && (counts.get(b) ?? 0) >= 1;
       const hasOne = (counts.get(a) ?? 0) >= 1 || (counts.get(b) ?? 0) >= 1;
       if (canCraft) {
-        craftableCarryItems.push(entry.name);
+        craftableCarryItems.push(normalized);
         score += 3 + entry.rate * 2;
       } else if (hasOne) {
-        partialCarryItems.push(entry.name);
+        partialCarryItems.push(normalized);
         score += 1 + entry.rate;
       }
     }

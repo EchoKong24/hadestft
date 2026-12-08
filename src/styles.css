@@ -823,7 +823,8 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: -0.03em;
 }
 
-.note {
+.note,
+.positioning-note {
   background: var(--bg-raise);
   border: 1px solid var(--line);
   border-left: 3px solid var(--accent);
@@ -1203,6 +1204,18 @@ th.is-hot, td.is-hot { color: var(--accent); font-weight: 600; }
 .hex-gear li { margin: 2px 0; }
 
 .hex-gear strong { margin-right: 6px; }
+
+.hex-gear-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 10px;
+}
+
+.hex-gear-item img {
+  width: 22px;
+  height: 22px;
+}
 
 .role-heading {
   margin: 14px 0 4px;

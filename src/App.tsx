@@ -168,11 +168,12 @@ function Ready({
   }
   const current = view.ranked.find((comp) => comp.comp.id === route.id);
   if (!current) {
+    const known = datasetView.comps.some((comp) => comp.id === route.id);
     return (
       <main className="detail">
         <p className="empty">
-          這套陣容不在目前的樣本門檻裡。
-          <a href={`#/?f=${route.filter}`}> 返回陣容攻略</a>
+          {known ? "這套陣容不在目前的樣本門檻裡。" : "找不到這套陣容。網址可能不完整。"}
+          <a href={formatHash({ name: "home", filter: route.filter })}> 返回陣容攻略</a>
         </p>
       </main>
     );
