@@ -1,4 +1,4 @@
-import { clusterBoard, type ClusterInput, type ClusterUnit } from "../src/domain/cluster";
+import { clusterBoard, type ClusterInput, type ClusterUnit, scoreItemForCarry } from "../src/domain/cluster";
 import type { ServerId, ServerStats } from "../src/domain/types";
 
 export const PLATFORMS: Record<ServerId, { platform: string; regional: string }> = {
@@ -316,11 +316,14 @@ function participantToCluster(participant: MatchParticipant, catalog: GameCatalo
     if (!unit.character_id) continue;
     const known = resolveUnit(catalog, unit.character_id);
     if (!known) continue;
+    const equipped = unit.itemNames ?? [];
+    const carryScore = equipped.reduce((sum, itemName) => sum + scoreItemForCarry(itemName), 0);
     units.push({
       id: known.id,
       cost: known.cost,
       stars: unit.tier ?? 1,
-      itemCount: unit.itemNames?.length ?? 0,
+      itemCount: equipped.length,
+      carryScore,
       traitIds: known.traits,
     });
   }

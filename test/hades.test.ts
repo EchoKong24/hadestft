@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { activeTraits, UNITS } from "../src/domain/catalog";
-import { clusterBoard, pickCarry } from "../src/domain/cluster";
+import { clusterBoard, pickCarry, scoreItemForCarry } from "../src/domain/cluster";
 import { LOW_SAMPLE_BELOW } from "../src/domain/score";
 import {
   compositeScore,
@@ -614,4 +614,20 @@ test("Set 19 shop odds, rolling calculator, opener finder, and planner code code
   const matches = recommendCompsByOpener(dataset.comps, ["暴風之劍", "格鬥手套"], ref);
   assert.ok(matches.length > 0);
   assert.ok(matches[0]!.craftableCarryItems.includes("無盡之刃"));
+});
+
+test("pickCarry prefers offensive carry items over higher-cost tank/utility holders", () => {
+  const rakanScore = ["TFT_Item_WarmogsArmor", "TFT_Item_GargoyleStoneplate", "TFT_Item_DragonsClaw"].reduce(
+    (s, it) => s + scoreItemForCarry(it),
+    0,
+  );
+  const ahriScore = ["TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet", "TFT_Item_NashorsTooth"].reduce(
+    (s, it) => s + scoreItemForCarry(it),
+    0,
+  );
+  const chosen = pickCarry([
+    { id: "DA_Rakan19", cost: 7, stars: 2, itemCount: 3, carryScore: rakanScore, traitIds: ["choreographer"] },
+    { id: "DA_19_Ahri", cost: 4, stars: 2, itemCount: 3, carryScore: ahriScore, traitIds: ["choreographer", "kda"] },
+  ]);
+  assert.equal(chosen.id, "DA_19_Ahri");
 });

@@ -3,6 +3,8 @@ export interface ClusterUnit {
   cost: number;
   stars: number;
   itemCount: number;
+  /** Weighted carry-item score (offensive items > tank/utility/thief's gloves/emblems). */
+  carryScore?: number;
   traitIds: string[];
 }
 
@@ -45,14 +47,36 @@ export interface ClusterResult {
  * The key ignores flex units so two boards with the same carry and the same
  * necessary trait or augment stay one comp.
  */
+const TANK_UTILITY_RE =
+  /(warmog|bramble|dragonclaw|dragonsclaw|gargoyle|sunfire|steadfast|protector|vow|redemption|evenshroud|ionicspark|crownguard|adaptivehelm|spiritvisage|frozenheart|locket|zeke|chalice|shroud|zephyr|banshee|randuin|aegis|eternalwinter|animavisage|hullcrusher|mogul|unendingdespair|狂徒|棘刺|龍之爪|石像鬼|日炎|堅定之心|保衛者|薄暮|離子火花|皇冠守衛|贖罪|適性|振奮)/i;
+
+const GLOVES_RE = /(thiefsgloves|rascalsgloves|blacksmithsgloves|竊賊手套)/i;
+const EMBLEM_RE = /(emblem|spatula|fryingpan|徽章|紋章)/i;
+
+/**
+ * Scores an equipped item by how strongly it indicates a primary damage carry:
+ * offensive carry items (2.0) >> emblems (0.5) > thief's gloves (0.4) > pure tank/support (0.35).
+ */
+export function scoreItemForCarry(itemName: string): number {
+  const clean = itemName.replace(/[^a-zA-Z0-9一-鿿]/g, "");
+  if (!clean) return 0;
+  if (GLOVES_RE.test(clean)) return 0.4;
+  if (EMBLEM_RE.test(clean)) return 0.5;
+  if (TANK_UTILITY_RE.test(clean)) return 0.35;
+  return 2.0;
+}
+
 export function pickCarry(units: ClusterUnit[]): ClusterUnit {
   if (units.length === 0) {
     throw new Error("無法聚類：棋盤沒有單位");
   }
   return [...units].sort((a, b) => {
+    const scoreA = a.carryScore ?? a.itemCount;
+    const scoreB = b.carryScore ?? b.itemCount;
+    if (Math.abs(scoreB - scoreA) > 1e-6) return scoreB - scoreA;
     if (b.itemCount !== a.itemCount) return b.itemCount - a.itemCount;
-    if (b.cost !== a.cost) return b.cost - a.cost;
     if (b.stars !== a.stars) return b.stars - a.stars;
+    if (b.cost !== a.cost) return b.cost - a.cost;
     return a.id.localeCompare(b.id);
   })[0]!;
 }
