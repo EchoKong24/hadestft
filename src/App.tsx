@@ -89,7 +89,15 @@ export function App() {
       </header>
 
       <div id="content">
-        {route.name === "builder" ? (
+        {route.name === "not-found" ? (
+          <main className="detail">
+            <h1>找不到這個頁面（404）</h1>
+            <p className="empty">
+              網址 <code>{route.path}</code> 不存在。
+              <a href="#/"> 返回陣容攻略首頁</a>
+            </p>
+          </main>
+        ) : route.name === "builder" ? (
           <TeamBuilder
             encoded={route.u ?? ""}
             collab={route.collab ?? []}
@@ -127,7 +135,7 @@ export function App() {
             <time dateTime={data.dataset.meta.patch.balanceCutoff}>
               {formatCutoff(data.dataset.meta.patch.balanceCutoff)}
             </time>
-            {" · "}圖鑑基準 19.1
+            {" · "}對局窗 {data.dataset.meta.patch.label} · 圖鑑基準 19.1（Data Dragon 16.23.1）
           </p>
         )}
         <p>
@@ -140,7 +148,7 @@ export function App() {
           右上角小標是官方羈絆六角圖或必要英雄專屬符文圖。英雄頭像是 Set 19 官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。
         </p>
         <p className="legal">
-          Hades isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+          本站為非官方攻略工具，未獲 Riot Games 背書，亦不代表 Riot Games 或任何《英雄聯盟》／《聯盟戰棋》官方人員立場。Hades isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
         </p>
       </footer>
     </>
@@ -171,12 +179,30 @@ function Ready({
   }
   const current = view.ranked.find((comp) => comp.comp.id === route.id);
   if (!current) {
-    const known = datasetView.comps.some((comp) => comp.id === route.id);
+    const existsInDataset = datasetView.comps.some((comp) => comp.id === route.id);
     return (
       <main className="detail">
+        <h1>{existsInDataset ? "樣本不足" : "找不到這套陣容"}</h1>
         <p className="empty">
-          {known ? "這套陣容不在目前的樣本門檻裡。" : "找不到這套陣容。網址可能不完整。"}
-          <a href={formatHash({ name: "home", filter: route.filter })}> 返回陣容攻略</a>
+          {existsInDataset ? (
+            <>
+              這套陣容在目前的樣本門檻下場數不足。
+              <a
+                href="#/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate({ name: "comp", id: route.id, filter: "all" });
+                }}
+              >
+                {" "}切換至「全部」檢視
+              </a>
+            </>
+          ) : (
+            <>
+              找不到代號為「{route.id}」的陣容，可能已隨版本調整或網址有誤。
+              <a href="#/"> 返回陣容攻略</a>
+            </>
+          )}
         </p>
       </main>
     );

@@ -636,7 +636,6 @@ export async function listEmeraldPlusCohorts(
     if (error instanceof RiotRateLimitError) stopped = "rate";
     else throw error;
   }
-
   if (stopped === "complete" && hitCap) stopped = "cap";
   return { cohorts: [...cohorts.values()], stopped, requests };
 }
