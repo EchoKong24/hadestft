@@ -385,6 +385,76 @@ def check_test_failure_raises_gate_error(root: Path) -> None:
         raise AssertionError("sample comps.json left on disk after a gate error")
 
 
+def check_drive_cannot_replace_sync_gate(root: Path) -> None:
+    repo = make_repo(root)
+    gate = repo / "pipeline" / "sync-drive.py"
+    workflow = repo / ".github" / "workflows" / "sync-drive.yml"
+    gate.parent.mkdir(parents=True)
+    workflow.parent.mkdir(parents=True)
+    gate.write_text("# github gate\n", encoding="utf-8")
+    workflow.write_text("name: Sync Google Drive\n", encoding="utf-8")
+    git(repo, "add", "pipeline/sync-drive.py", ".github/workflows/sync-drive.yml")
+    git(repo, "commit", "-m", "gate")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+
+    def on_cmd(cmd, cwd: Path):
+        if cmd == ["npm", "test"]:
+            # The gate files on disk are what npm test would load.
+            if (cwd / "pipeline" / "sync-drive.py").read_text(encoding="utf-8") != "# github gate\n":
+                raise AssertionError("npm test would load a Drive copy of sync-drive.py")
+            if (cwd / ".github" / "workflows" / "sync-drive.yml").read_text(encoding="utf-8") != "name: Sync Google Drive\n":
+                raise AssertionError("npm test would load a Drive copy of sync-drive.yml")
+        return 0
+
+    ok = run_sync(
+        repo,
+        {
+            "pipeline/sync-drive.py": {"id": "gate", "md5Checksum": "drive-gate", "modifiedTime": "9"},
+            ".github/workflows/sync-drive.yml": {"id": "yml", "md5Checksum": "drive-yml", "modifiedTime": "9"},
+            "src/main.ts": {"id": "src", "md5Checksum": "drive-src", "modifiedTime": "9"},
+        },
+        {"gate": b"# drive gate\n", "yml": b"name: from drive\n", "src": SRC_V2.encode()},
+        on_cmd,
+    )
+    if not ok:
+        raise AssertionError("a src change must still commit when Drive also has a different sync gate")
+    names = git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").stdout.split()
+    if names != ["src/main.ts"]:
+        raise AssertionError(f"sync gate files must not be committed: {names}")
+    if gate.read_text(encoding="utf-8") != "# github gate\n":
+        raise AssertionError("Drive replaced pipeline/sync-drive.py")
+    if workflow.read_text(encoding="utf-8") != "name: Sync Google Drive\n":
+        raise AssertionError("Drive replaced sync-drive.yml")
+    if git(repo, "rev-parse", "HEAD~1").stdout.strip() != base:
+        raise AssertionError("the src commit was not made on top of the GitHub gate")
+
+
+def check_drive_gate_alone_does_not_commit(root: Path) -> None:
+    repo = make_repo(root)
+    gate = repo / "pipeline" / "sync-drive.py"
+    gate.parent.mkdir(parents=True)
+    gate.write_text("# github gate\n", encoding="utf-8")
+    git(repo, "add", "pipeline/sync-drive.py")
+    git(repo, "commit", "-m", "gate")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+
+    def on_cmd(cmd, cwd: Path):
+        raise AssertionError(f"a Drive-only sync gate change must not run {cmd}")
+
+    ok = run_sync(
+        repo,
+        {"pipeline/sync-drive.py": {"id": "gate", "md5Checksum": "drive-gate", "modifiedTime": "9"}},
+        {"gate": b"# drive gate\n"},
+        on_cmd,
+    )
+    if ok:
+        raise AssertionError("a Drive-only sync gate change must not commit")
+    if git(repo, "rev-parse", "HEAD").stdout.strip() != base:
+        raise AssertionError("a Drive-only sync gate change created a commit")
+    if gate.read_text(encoding="utf-8") != "# github gate\n":
+        raise AssertionError("Drive replaced pipeline/sync-drive.py")
+
+
 def check_noop_is_false_not_an_error(root: Path) -> None:
     repo = make_repo(root)
     digest = hashlib.md5(LIVE).hexdigest()
@@ -412,6 +482,8 @@ def main() -> None:
         check_invalid_json_aborts_before_tests,
         check_other_json_checkout_does_not_touch_comps,
         check_test_failure_raises_gate_error,
+        check_drive_cannot_replace_sync_gate,
+        check_drive_gate_alone_does_not_commit,
         check_noop_is_false_not_an_error,
     ]
     for check in checks:
