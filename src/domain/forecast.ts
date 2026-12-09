@@ -242,6 +242,18 @@ export function forecastComp(comp: CompRecord, notes: readonly PatchNote[] = PAT
 
   for (const note of notes) {
     if (note.unassigned) continue;
+    if (note.uncertain) {
+      if (note.traits?.includes(comp.signature.name) && comp.signature.type === "trait") {
+        reasons.push({
+          noteId: note.id,
+          direction: note.direction,
+          summary: note.summary,
+          because: `標記 ${comp.signature.name}`,
+        });
+        score += signed(note.direction, 1);
+      }
+      continue;
+    }
     let best: { weight: number; because: string } | null = null;
     const consider = (weight: number, because: string) => {
       const used = note.uncertain ? 1 : weight;
