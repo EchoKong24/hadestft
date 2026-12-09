@@ -24,6 +24,7 @@ import { formatHash, parseHash } from "../src/state";
 import { formatCutoff } from "../src/domain/format";
 import { augmentPriority, compTempo, compTrend, compBoardToBuilderUnits,
   computeBuilderTraits, formatBuilderUnits, parseBuilderUnits, recommendCompsByOpener } from "../src/domain/guide";
+import { findCuratedGuide, itemLabelMap, layoutBoard, localizeItem } from "../src/domain/liveBoard";
 import { SET19_UNLOCKS, unlockConditionFor } from "../src/domain/unlocks";
 import { SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../src/domain/odds";
 import { decodePlannerCode, encodeHadesCode } from "../src/domain/plannerCode";
@@ -630,4 +631,81 @@ test("pickCarry prefers offensive carry items over higher-cost tank/utility hold
     { id: "DA_19_Ahri", cost: 4, stars: 2, itemCount: 3, carryScore: ahriScore, traitIds: ["choreographer", "kda"] },
   ]);
   assert.equal(chosen.id, "DA_19_Ahri");
+});
+
+test("DA_ item ids localize and swiftshot tanks stand on the front row", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof recommendCompsByOpener>[2];
+  const map = itemLabelMap(ref.items);
+  assert.equal(localizeItem("DA_InfinityEdge", map), "無盡之刃");
+  assert.equal(localizeItem("DA_SpearOfShojin", map), "精進之矛");
+  assert.equal(localizeItem("DA_LastWhisper", map), "最後耳語");
+  assert.equal(localizeItem("TFT_Item_InfinityEdge", map), "無盡之刃");
+  assert.equal(localizeItem("石像鬼盤核", map), "石像鬼磐核");
+  assert.equal(localizeItem("無盡之刃", map), "無盡之刃");
+
+  const placed = layoutBoard(
+    [
+      { id: "DA_Zeri19", name: "婕莉" },
+      { id: "DA_Galio19", name: "加里歐" },
+      { id: "DA_Bard19", name: "巴德" },
+      { id: "DA_Leona19", name: "雷歐娜" },
+      { id: "DA_Jax19", name: "賈克斯" },
+      { id: "DA_Vi19", name: "菲艾" },
+      { id: "DA_DrMundo19", name: "蒙多醫生" },
+      { id: "DA_Nunu19", name: "努努和威朗普" },
+    ],
+    "DA_Zeri19",
+  );
+  assert.deepEqual(
+    placed.filter((unit) => unit.row === 0).map((unit) => unit.name).sort(),
+    ["加里歐", "努努和威朗普", "菲艾", "蒙多醫生", "賈克斯", "雷歐娜"].sort(),
+  );
+  assert.deepEqual(
+    placed.filter((unit) => unit.row === 3).map((unit) => unit.name).sort(),
+    ["巴德", "婕莉"].sort(),
+  );
+
+  const converted = compBoardToBuilderUnits(
+    [
+      {
+        id: "DA_Zeri19",
+        name: "婕莉",
+        icon: "champions/DA_Zeri19.png",
+        row: 3,
+        col: 0,
+        stars: 2,
+        items: ["DA_InfinityEdge", "DA_SpearOfShojin", "DA_LastWhisper"],
+      },
+    ],
+    ref,
+  );
+  assert.deepEqual(converted[0]?.items, ["DA_InfinityEdge", "DA_SpearOfShojin", "DA_LastWhisper"]);
+
+  const dataset = buildSampleDataset();
+  const renamed = dataset.comps.map((comp) => ({
+    ...comp,
+    carryItems: comp.carryItems.map((item) =>
+      item.name === "無盡之刃" ? { ...item, name: "DA_InfinityEdge" } : item,
+    ),
+  }));
+  const matches = recommendCompsByOpener(renamed, ["暴風之劍", "格鬥手套"], ref);
+  assert.ok(matches.some((match) => match.craftableCarryItems.includes("無盡之刃")));
+  const tagged = {
+    ...dataset.comps[0]!,
+    board: dataset.comps[0]!.board.map((unit) => ({ ...unit, items: ["DA_SpearOfShojin"] })),
+    itemSets: [],
+    carryItems: [{ name: "DA_SpearOfShojin", rate: 0.3 }],
+  };
+  assert.equal(compMatches(tagged, "精進之矛", map), true);
+  assert.equal(compMatches(tagged, "精進之矛"), false);
+
+  const guides = [
+    {
+      carryNames: ["婕莉"],
+      signatureNames: ["Ionic Spark"],
+      board: [{ id: "wrong", name: "錯", cost: 1, stars: 1 as const, items: [], icon: null, row: 0, col: 0 }],
+    },
+  ];
+  assert.equal(findCuratedGuide(guides, "婕莉", "迅捷先鋒"), undefined);
+  assert.equal(findCuratedGuide(guides, "婕莉", "Ionic Spark")?.board?.[0]?.name, "錯");
 });

@@ -127,6 +127,8 @@ export interface CompRecord {
     entries: AugmentEntry[];
   };
   transitions: TransitionBoard[];
+  /** Hand-written stance note. When set, the board coordinates are kept as stored. */
+  positioningNote?: string;
   /** Recommendation, not a match-timeline statistic. */
   commitNote: string;
 }

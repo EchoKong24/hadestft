@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import json
 import subprocess
@@ -111,7 +112,14 @@ def patched(**replacements):
             setattr(sync, name, value)
 
 
-def run_sync(repo: Path, remote: dict[str, dict], payloads: dict[str, bytes], on_cmd) -> bool:
+def run_sync(
+    repo: Path,
+    remote: dict[str, dict],
+    payloads: dict[str, bytes],
+    on_cmd,
+    *,
+    reraise_gate: bool = False,
+) -> bool:
     real_run = sync.run_cmd
 
     def wrapped(cmd, cwd, check=True):
@@ -121,7 +129,7 @@ def run_sync(repo: Path, remote: dict[str, dict], payloads: dict[str, bytes], on
         return real_run(cmd, cwd, check=check)
 
     def fake_walk(service, folder_id):
-        return remote
+        return remote, []
 
     def fake_download(service, file_id, dest: Path):
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -130,6 +138,10 @@ def run_sync(repo: Path, remote: dict[str, dict], payloads: dict[str, bytes], on
     with patched(run_cmd=wrapped, walk_drive_tree=fake_walk, download_file=fake_download):
         try:
             return sync.sync_once(object(), "folder", repo, dry_run=False)
+        except sync.SyncGateError:
+            if reraise_gate:
+                raise
+            return False
         except subprocess.CalledProcessError as exc:
             raise RuntimeError(f"{exc.cmd} failed\n{exc.stdout}\n{exc.stderr}") from exc
 
@@ -340,6 +352,56 @@ def check_other_json_checkout_does_not_touch_comps(root: Path) -> None:
     assert_bytes((repo / COMPS).read_bytes(), LIVE, "checkout must not rewrite a clean comps.json")
 
 
+def check_test_failure_raises_gate_error(root: Path) -> None:
+    repo = make_repo(root)
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+
+    def on_cmd(cmd, cwd: Path):
+        if cmd == ["npm", "test"]:
+            (cwd / COMPS).write_bytes(SAMPLE)
+            return 1
+        return 0
+
+    try:
+        run_sync(
+            repo,
+            {
+                COMPS: {"id": "comps", "md5Checksum": "drive-comps", "modifiedTime": "2"},
+                "src/main.ts": {"id": "src", "md5Checksum": "drive-src", "modifiedTime": "2"},
+            },
+            {"comps": DRIVE, "src": SRC_V2.encode()},
+            on_cmd,
+            reraise_gate=True,
+        )
+    except sync.SyncGateError as exc:
+        if "npm test" not in str(exc):
+            raise AssertionError(f"gate error should name the failed step: {exc}") from exc
+    else:
+        raise AssertionError("a failed npm test must raise SyncGateError, not return False")
+    assert_bytes((repo / COMPS).read_bytes(), DRIVE, "gate error still restores the Drive comps.json")
+    if git(repo, "rev-parse", "HEAD").stdout.strip() != base:
+        raise AssertionError("gate error must not create a commit")
+    if b'"isSample": true' in (repo / COMPS).read_bytes():
+        raise AssertionError("sample comps.json left on disk after a gate error")
+
+
+def check_noop_is_false_not_an_error(root: Path) -> None:
+    repo = make_repo(root)
+    digest = hashlib.md5(LIVE).hexdigest()
+
+    def on_cmd(cmd, cwd: Path):
+        raise AssertionError(f"up-to-date sync must not run {cmd}")
+
+    ok = run_sync(
+        repo,
+        {COMPS: {"id": "comps", "md5Checksum": digest, "modifiedTime": "9"}},
+        {"comps": LIVE},
+        on_cmd,
+    )
+    if ok:
+        raise AssertionError("a matching Drive checksum is a no-op and must return False")
+
+
 def main() -> None:
     checks = [
         check_drive_bytes_survive_sample_rewrite,
@@ -349,6 +411,8 @@ def main() -> None:
         check_data_only_update_skips_tests_and_keeps_drive_comps,
         check_invalid_json_aborts_before_tests,
         check_other_json_checkout_does_not_touch_comps,
+        check_test_failure_raises_gate_error,
+        check_noop_is_false_not_an_error,
     ]
     for check in checks:
         with tempfile.TemporaryDirectory(prefix="sync-comps-") as tmp:

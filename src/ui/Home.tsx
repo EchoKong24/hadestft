@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { recommendCompsByOpener } from "../domain/guide";
+import { itemLabelMap } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
 import { compMatches } from "../domain/search";
 import { formatUpdated } from "../domain/format";
@@ -35,16 +36,16 @@ export function Home({
   onFilter: (filter: FilterId) => void;
   onQuery: (query: string) => void;
 }) {
-  const keep = (comp: ViewComp) => compMatches(comp.comp, query);
-  const ranked = view.ranked.filter(keep);
-  const steal = view.steal.filter(keep);
-  const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
   const [openerOpen, setOpenerOpen] = useState(false);
   const [openerPicks, setOpenerPicks] = useState<string[]>([]);
   const [refData, setRefData] = useState<ReferenceData | null>(null);
+  const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
+  const keep = (comp: ViewComp) => compMatches(comp.comp, query, itemMap);
+  const ranked = view.ranked.filter(keep);
+  const steal = view.steal.filter(keep);
+  const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
 
   useEffect(() => {
-    if (!openerOpen || refData) return;
     let alive = true;
     fetch(`${import.meta.env.BASE_URL}data/reference.json`)
       .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
@@ -55,7 +56,7 @@ export function Home({
     return () => {
       alive = false;
     };
-  }, [openerOpen, refData]);
+  }, []);
 
   const baseComponents = useMemo(
     () => (refData?.items ?? []).filter((item) => item.category === "散件"),

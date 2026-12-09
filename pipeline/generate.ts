@@ -2,6 +2,15 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compTrend } from "../src/domain/guide";
+import {
+  findCuratedGuide,
+  itemLabelMap,
+  layoutBoard,
+  localizeItem,
+  normItemCode,
+  type CuratedGuide,
+  type ItemLabel,
+} from "../src/domain/liveBoard";
 import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../src/domain/score";
 import { buildSampleDataset } from "./sample";
 import {
@@ -26,6 +35,7 @@ import type { Dataset, ServerId } from "../src/domain/types";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
 const referencePath = path.join(root, "public", "data", "reference.json");
+const curatedGuidesPath = path.join(root, "public", "data", "curated-guides.json");
 
 const CDRAGON_TFT = "https://raw.communitydragon.org/latest/cdragon/tft/zh_tw.json";
 
@@ -82,6 +92,9 @@ async function loadCatalog(setId: string): Promise<GameCatalog> {
 async function buildRiotDataset(apiKey: string): Promise<Dataset> {
   const setId = process.env.TFT_SET_ID?.trim() || "TFTSet19";
   const catalog = await loadCatalog(setId);
+  const itemLabels = await loadItemLabelMap();
+  const augmentNameMap = await loadAugmentNameMap();
+  const curatedGuides = await loadCuratedGuides();
   const client = createRiotClient(apiKey);
   const patch = {
     balanceCutoff: process.env.HADES_BALANCE_CUTOFF?.trim() || null,
@@ -126,9 +139,11 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
     .map((cluster) => {
       const curated = previous?.comps.find((comp) => comp.clusterKey === cluster.key);
       const carry = catalog.units[cluster.carryId];
+      const carryName = carry?.name ?? cluster.carryId;
       const signatureTrait = catalog.traits[cluster.signatureId];
       const signatureName =
         cluster.signatureType === "trait" ? (signatureTrait?.name ?? cluster.signatureId) : cluster.signatureId;
+      const guide = findCuratedGuide(curatedGuides, carryName, signatureName);
       const currentScore = compositeScore(
         equalWeight(cluster.servers, serverTop4Rate),
         equalWeight(cluster.servers, serverWinRate),
@@ -136,7 +151,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
       const trend = compTrend(currentScore, prevScores.get(cluster.key));
       return {
         id: curated?.id ?? cluster.key.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase(),
-        name: curated?.name ?? `${signatureName}・${carry?.name ?? cluster.carryId}`,
+        name: curated?.name ?? `${signatureName}・${carryName}`,
         clusterKey: cluster.key,
         trend,
         carry: {
@@ -154,17 +169,25 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
         },
         servers: cluster.servers,
         ...(() => {
-          const synth = synthesizeLiveCompDetails(boardsByCluster.get(cluster.key) ?? [], cluster.carryId, catalog);
+          const synth = synthesizeLiveCompDetails(
+            boardsByCluster.get(cluster.key) ?? [],
+            cluster.carryId,
+            catalog,
+            itemLabels,
+            augmentNameMap,
+          );
           return {
-            board: curated && curated.board.length > 0 ? curated.board : synth.board,
-            traits: curated && curated.traits.length > 0 ? curated.traits : synth.traits,
-            carryItems: curated && curated.carryItems.length > 0 ? curated.carryItems : synth.carryItems,
+            board: guide?.board?.length ? guide.board : synth.board.length > 0 ? synth.board : (curated?.board ?? []),
+            traits: synth.traits.length > 0 ? synth.traits : (curated?.traits ?? []),
+            carryItems: synth.carryItems.length > 0 ? synth.carryItems : (curated?.carryItems ?? []),
+            augments: curated && curated.augments.entries.length > 0 ? curated.augments : synth.augments,
+            transitions: guide?.transitions?.length ? guide.transitions : (curated?.transitions ?? []),
+            positioningNote: guide?.positioningNote ?? curated?.positioningNote,
           };
         })(),
         itemSets: curated?.itemSets ?? [],
-        augments: curated?.augments ?? { pattern: "未分類", entries: [] },
-        transitions: curated?.transitions ?? [],
         commitNote:
+          guide?.commitNote ??
           curated?.commitNote ??
           "自動聚類結果。過渡棋盤和投入理由是推薦，官方對局 API 只有最終棋盤，這裡還沒有人工撰寫。",
       };
@@ -216,77 +239,149 @@ async function exists(file: string): Promise<boolean> {
 
 void main();
 
+async function loadItemLabelMap(): Promise<Map<string, ItemLabel>> {
+  try {
+    const ref = JSON.parse(await readFile(referencePath, "utf8")) as { items?: ItemLabelSource[] };
+    return itemLabelMap(ref.items ?? []);
+  } catch {
+    return new Map();
+  }
+}
+
+interface ItemLabelSource {
+  id?: string;
+  name?: string;
+  icon?: string | null;
+}
+
+async function loadAugmentNameMap(): Promise<Map<string, { name: string; icon: string | null }>> {
+  const map = new Map<string, { name: string; icon: string | null }>();
+  try {
+    const ref = JSON.parse(await readFile(referencePath, "utf8")) as {
+      augments?: { id?: string; name?: string; icon?: string | null }[];
+    };
+    for (const augment of ref.augments ?? []) {
+      if (!augment.id || !augment.name) continue;
+      const entry = { name: augment.name, icon: augment.icon ?? null };
+      map.set(augment.id, entry);
+      map.set(normItemCode(augment.id), entry);
+    }
+  } catch {
+    // Reference augments are optional; raw ids stay visible until the file is present.
+  }
+  return map;
+}
+
+async function loadCuratedGuides(): Promise<CuratedGuide[]> {
+  try {
+    const parsed = JSON.parse(await readFile(curatedGuidesPath, "utf8")) as { guides?: CuratedGuide[] };
+    return parsed.guides ?? [];
+  } catch {
+    return [];
+  }
+}
+
 function synthesizeLiveCompDetails(
   clusterBoards: readonly CountedBoard[],
   carryId: string,
   catalog: Awaited<ReturnType<typeof loadCatalog>>,
+  itemLabels: ReadonlyMap<string, ItemLabel>,
+  augmentNameMap: ReadonlyMap<string, { name: string; icon: string | null }>,
 ) {
   const total = Math.max(1, clusterBoards.length);
   const unitCounts = new Map<string, { count: number; cost: number; starsSum: number }>();
   const itemCounts = new Map<string, number>();
+  const augmentCounts = new Map<string, number>();
 
-  for (const b of clusterBoards) {
+  for (const board of clusterBoards) {
     const seenUnits = new Set<string>();
-    for (const u of b.units) {
-      if (seenUnits.has(u.id)) continue;
-      seenUnits.add(u.id);
-      const cur = unitCounts.get(u.id) ?? { count: 0, cost: u.cost, starsSum: 0 };
+    for (const unit of board.units) {
+      if (seenUnits.has(unit.id)) continue;
+      seenUnits.add(unit.id);
+      const cur = unitCounts.get(unit.id) ?? { count: 0, cost: unit.cost, starsSum: 0 };
       cur.count += 1;
-      cur.starsSum += u.stars || 2;
-      unitCounts.set(u.id, cur);
+      cur.starsSum += unit.stars || 2;
+      unitCounts.set(unit.id, cur);
     }
-    for (const itemName of b.carryItemNames) {
-      itemCounts.set(itemName, (itemCounts.get(itemName) ?? 0) + 1);
+    for (const rawItem of board.carryItemNames) {
+      const label = localizeItem(rawItem, itemLabels);
+      itemCounts.set(label, (itemCounts.get(label) ?? 0) + 1);
+    }
+    for (const augmentId of board.augmentIds) {
+      augmentCounts.set(augmentId, (augmentCounts.get(augmentId) ?? 0) + 1);
     }
   }
 
   const carryItems = [...itemCounts.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6)
-    .map(([name, cnt]) => ({ name, rate: Number((cnt / total).toFixed(2)) }));
+    .map(([name, count]) => ({ name, rate: Number((count / total).toFixed(2)) }));
 
   const topUnits = [...unitCounts.entries()]
     .sort((a, b) => (a[0] === carryId ? -1 : b[0] === carryId ? 1 : b[1].count - a[1].count))
     .slice(0, 8);
 
-  const board = topUnits.map(([id, stats], idx) => {
+  const traitNamesOf = new Map<string, string[]>();
+  const draft = topUnits.map(([id, stats]) => {
     const meta = catalog.units[id];
-    const isCarry = id === carryId;
-    const row = isCarry ? 3 : idx < 4 ? 0 : 3;
-    const col = isCarry ? 0 : idx < 4 ? idx + 1 : Math.min(6, idx - 2);
+    const name = meta?.name ?? id;
+    traitNamesOf.set(
+      id,
+      (meta?.traits ?? []).map((traitId) => catalog.traits[traitId]?.name ?? traitId),
+    );
     return {
       id,
-      name: meta?.name ?? id,
+      name,
       cost: meta?.cost ?? stats.cost,
       stars: Math.max(1, Math.min(3, Math.round(stats.starsSum / stats.count))) as 1 | 2 | 3,
-      items: isCarry ? carryItems.slice(0, 3).map((x) => x.name) : [],
+      items: id === carryId ? carryItems.slice(0, 3).map((item) => item.name) : [],
       icon: meta?.icon ?? null,
-      row,
-      col,
     };
   });
+  const board = layoutBoard(draft, carryId, (unit) => traitNamesOf.get(unit.id) ?? []);
 
   const traitCounts = new Map<string, number>();
   for (const [id] of topUnits) {
     const meta = catalog.units[id];
-    for (const tId of meta?.traits ?? []) {
-      traitCounts.set(tId, (traitCounts.get(tId) ?? 0) + 1);
+    for (const traitId of meta?.traits ?? []) {
+      traitCounts.set(traitId, (traitCounts.get(traitId) ?? 0) + 1);
     }
   }
   const traits = [...traitCounts.entries()]
-    .map(([tId, count]) => {
-      const meta = catalog.traits[tId];
+    .map(([traitId, count]) => {
+      const meta = catalog.traits[traitId];
       return {
-        id: tId,
-        name: meta?.name ?? tId,
+        id: traitId,
+        name: meta?.name ?? traitId,
         count,
         countMode: "units" as const,
         breakpoints: meta?.breakpoints ?? [],
         unique: Boolean(meta?.unique),
       };
     })
-    .filter((t) => t.breakpoints.length === 0 || t.count >= t.breakpoints[0]!)
+    .filter((trait) => trait.breakpoints.length === 0 || trait.count >= trait.breakpoints[0]!)
     .sort((a, b) => b.count - a.count);
 
-  return { board, traits, carryItems };
+  const topAugments = [...augmentCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 4)
+    .map(([rawId, count]) => {
+      const meta = augmentNameMap.get(rawId) ?? augmentNameMap.get(normItemCode(rawId));
+      return {
+        name: meta?.name ?? rawId.replace(/^(DA_|TFT\d*_Augment_)/i, ""),
+        category: "戰力" as const,
+        rate: Number((count / total).toFixed(2)),
+        icon: meta?.icon ?? null,
+      };
+    });
+
+  return {
+    board,
+    traits,
+    carryItems,
+    augments: {
+      pattern: topAugments.length > 0 ? "對局高頻符文" : "未分類",
+      entries: topAugments,
+    },
+  };
 }

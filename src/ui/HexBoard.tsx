@@ -4,7 +4,15 @@ import { Portrait } from "./Portrait";
 const ROWS = 4;
 const COLS = 7;
 
-export function HexBoard({ units, carryId }: { units: BoardUnit[]; carryId: string }) {
+export function HexBoard({
+  units,
+  carryId,
+  itemIcons,
+}: {
+  units: BoardUnit[];
+  carryId: string;
+  itemIcons?: ReadonlyMap<string, string>;
+}) {
   const placed = units.filter((unit) => unit.row !== null && unit.col !== null);
   return (
     <div className="hex-wrap">
@@ -39,7 +47,17 @@ export function HexBoard({ units, carryId }: { units: BoardUnit[]; carryId: stri
             .map((unit) => (
               <li key={unit.id}>
                 <strong>{unit.name}</strong>
-                {unit.items.join("、")}
+                {unit.items.map((item) => {
+                  const icon = itemIcons?.get(item);
+                  return (
+                    <span key={item} className="hex-gear-item">
+                      {icon ? (
+                        <img src={`${import.meta.env.BASE_URL}icons/set19/${icon}`} alt="" />
+                      ) : null}
+                      {item}
+                    </span>
+                  );
+                })}
               </li>
             ))}
         </ul>

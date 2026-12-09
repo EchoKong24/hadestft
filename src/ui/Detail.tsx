@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   SERVER_LABEL,
   formatInt,
@@ -10,6 +10,7 @@ import {
 import { compClipboard } from "../domain/clipboard";
 import { augmentPriority, compBoardToBuilderUnits, compTempo, formatBuilderUnits } from "../domain/guide";
 import { encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
+import { itemLabelMap, mergeDisplayedComp, type ItemLabel } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
 import { unlockConditionFor } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
@@ -81,7 +82,11 @@ export function Detail({
     };
   }, [prev, next, filter]);
 
-  const comp = view.comp;
+  const { itemMap, guides } = useCuratedAndItemMap();
+  const comp = useMemo(
+    () => mergeDisplayedComp(view.comp, guides, itemMap),
+    [view.comp, guides, itemMap],
+  );
   const tempo = compTempo(comp);
   const compTraitNames = comp.traits.map((t) => t.name);
   const unlockables = comp.board
@@ -99,7 +104,7 @@ export function Detail({
           type="button"
           className="theme-toggle"
           onClick={() => {
-            const text = compClipboard(view.comp);
+            const text = compClipboard(comp);
             void navigator.clipboard.writeText(text).then(
               () => setCopyState("已複製陣容"),
               () => setCopyState(text),
@@ -128,7 +133,7 @@ export function Detail({
               .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
               .catch(() => null)
               .then((refData) => {
-                const encoded = formatBuilderUnits(compBoardToBuilderUnits(view.comp.board, refData));
+                const encoded = formatBuilderUnits(compBoardToBuilderUnits(comp.board, refData));
                 window.location.hash = formatHash({ name: "builder", u: encoded });
               });
           }}
@@ -143,7 +148,7 @@ export function Detail({
               .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
               .catch(() => null)
               .then((refData) => {
-                const units = compBoardToBuilderUnits(view.comp.board, refData);
+                const units = compBoardToBuilderUnits(comp.board, refData);
                 const code = encodeRiotPlannerCode(units.map((u) => u.id)) ?? encodeHadesCode(units);
                 return navigator.clipboard.writeText(code).then(
                   () => setCopyState("已複製陣容代碼（可於模擬器直接匯入）"),
@@ -246,8 +251,9 @@ export function Detail({
           <p className="section-note">
             官方對局資料只有最終棋盤的英雄、星級和裝備，沒有格子座標，所以這裡不能做成出場統計。下面是推薦站位，上方朝向敵人。星級在頭像上。
           </p>
+          {comp.positioningNote && <p className="note positioning-note">{comp.positioningNote}</p>}
           {comp.board.some((unit) => unit.row !== null) ? (
-            <HexBoard units={comp.board} carryId={comp.carry.id} />
+            <HexBoard units={comp.board} carryId={comp.carry.id} itemIcons={iconByName(itemMap)} />
           ) : (
             <p className="empty">這份資料還沒有推薦擺位。</p>
           )}
@@ -454,22 +460,32 @@ function BoardTables({
         </p>
       )}
       <h2>推薦出裝</h2>
-      <p className="section-note">
-        勝率是這隻英雄在這套陣容裡穿上這一整套裝備時的冠軍率，不是單件裝備的出現率。示範數字。
-      </p>
-      {(["主C", "主坦", "副C"] as ItemRole[]).map((role) => (
-        <div key={role}>
-          <h3 className="role-heading">{role}</h3>
-          <ul className="item-sets">
-            {comp.itemSets
-              .filter((itemSet) => itemSet.role === role)
-              .map((itemSet) => (
-                <ItemSetRow key={`${itemSet.unitId}-${itemSet.items.map((item) => item.name).join()}`} comp={comp} itemSet={itemSet} />
-              ))}
-          </ul>
-        </div>
-      ))}
+      {comp.itemSets.length === 0 ? (
+        <p className="empty">這份資料還沒有推薦出裝。</p>
+      ) : (
+        <>
+          <p className="section-note">
+            勝率是這隻英雄在這套陣容裡穿上這一整套裝備時的冠軍率，不是單件裝備的出現率。
+          </p>
+          {(["主C", "主坦", "副C"] as ItemRole[]).map((role) => (
+            <div key={role}>
+              <h3 className="role-heading">{role}</h3>
+              <ul className="item-sets">
+                {comp.itemSets
+                  .filter((itemSet) => itemSet.role === role)
+                  .map((itemSet) => (
+                    <ItemSetRow key={`${itemSet.unitId}-${itemSet.items.map((item) => item.name).join()}`} comp={comp} itemSet={itemSet} />
+                  ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      )}
       <h2>強化符文</h2>
+      {comp.augments.entries.length === 0 ? (
+        <p className="empty">這份資料還沒有推薦符文。</p>
+      ) : (
+        <>
       <p className="pattern">
         類型傾向 <strong>{comp.augments.pattern}</strong>
       </p>
@@ -484,13 +500,12 @@ function BoardTables({
         </p>
       )}
       <p className="section-note">
-        正式版會先統計對局裡的符文，再收成這種說法。下面三顆是示範組合，出現率也是示範。
+        出現率是這套陣容的對局裡帶過這顆符文的比例。
         {comp.signature.exclusive && " 右上角那顆符文是必要條件，不計進這三顆的類型。"}
       </p>
       {comp.signature.exclusive && (
         <p className="exclusive">
           必要條件 · {comp.signature.name}
-          <span className="tag">示範</span>
         </p>
       )}
       <ul className="augments">
@@ -509,6 +524,8 @@ function BoardTables({
           </li>
         ))}
       </ul>
+        </>
+      )}
     </>
   );
 }
@@ -583,4 +600,41 @@ function TraitRow({ trait }: { trait: TraitLine }) {
 function rate(part: number, games: number): string {
   if (games === 0) return "—";
   return formatPercent(part / games);
+}
+
+function iconByName(map: ReadonlyMap<string, ItemLabel>): Map<string, string> {
+  const icons = new Map<string, string>();
+  for (const label of map.values()) {
+    if (label.icon) icons.set(label.name, label.icon);
+  }
+  return icons;
+}
+
+function useCuratedAndItemMap() {
+  const [itemMap, setItemMap] = useState<Map<string, ItemLabel>>(new Map());
+  const [guides, setGuides] = useState<Parameters<typeof mergeDisplayedComp>[1]>([]);
+
+  useEffect(() => {
+    let alive = true;
+    void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+      .then((ref) => {
+        if (!alive || !ref) return;
+        setItemMap(itemLabelMap(ref.items));
+      })
+      .catch(() => {});
+
+    void fetch(`${import.meta.env.BASE_URL}data/curated-guides.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<{ guides?: Parameters<typeof mergeDisplayedComp>[1] }>) : null))
+      .then((doc) => {
+        if (alive && doc?.guides) setGuides(doc.guides);
+      })
+      .catch(() => {});
+
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  return { itemMap, guides };
 }

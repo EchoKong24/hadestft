@@ -1,22 +1,29 @@
+import { localizeItem, type ItemLabel } from "./liveBoard";
 import type { CompRecord } from "./types";
 
-export function compMatches(comp: CompRecord, needle: string): boolean {
+export function compMatches(
+  comp: CompRecord,
+  needle: string,
+  itemMap?: ReadonlyMap<string, ItemLabel>,
+): boolean {
   const tokens = needle
     .trim()
     .toLocaleLowerCase("zh-Hant")
     .split(/[\s,、+]+/)
     .filter(Boolean);
   if (tokens.length === 0) return true;
+  const label = (raw: string) => (itemMap ? localizeItem(raw, itemMap) : raw);
   const haystack = [
     comp.name,
     comp.carry.name,
     comp.signature.name,
     comp.augments.pattern,
     ...comp.board.map((unit) => unit.name),
+    ...comp.board.flatMap((unit) => unit.items.map(label)),
     ...comp.traits.map((trait) => trait.name),
     ...comp.augments.entries.map((augment) => augment.name),
-    ...comp.itemSets.flatMap((set) => set.items.map((item) => item.name)),
-    ...comp.carryItems.map((item) => item.name),
+    ...comp.itemSets.flatMap((set) => set.items.map((item) => label(item.name))),
+    ...comp.carryItems.map((item) => label(item.name)),
   ]
     .join("\n")
     .toLocaleLowerCase("zh-Hant");
