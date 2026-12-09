@@ -12,12 +12,13 @@ import {
   type ItemLabel,
 } from "../src/domain/liveBoard";
 import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../src/domain/score";
+import { readProgress, recordBoard, syncClusters, writeProgress, progressToClusters } from "./collection-progress";
 import { buildSampleDataset } from "./sample";
 import {
+  COLLECTION_SERVERS,
   CatalogMissingError,
   RiotAuthError,
   UPDATE_LIMITS,
-  aggregateBoards,
   boardsFromMatch,
   catalogFromCdragon,
   catalogFromReference,
@@ -36,6 +37,7 @@ import type { Dataset, ServerId } from "../src/domain/types";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
+const progressPath = path.join(root, "public", "data", "collection-progress.json");
 const collectionCompletePath = path.join(root, "public", "data", ".collection-complete");
 const referencePath = path.join(root, "public", "data", "reference.json");
 const curatedGuidesPath = path.join(root, "public", "data", "curated-guides.json");
@@ -63,6 +65,7 @@ async function main(): Promise<void> {
     const dataset = await buildRiotDataset(apiKey);
     if (!dataset) return;
     await writeDataset(dataset);
+    await rm(progressPath, { force: true });
     await writeFile(collectionCompletePath, "complete\n", "utf8");
     console.log(`已用 Riot 對局更新 ${outputPath}`);
   } catch (error) {
@@ -106,51 +109,74 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     balanceCutoff: process.env.HADES_BALANCE_CUTOFF?.trim() || null,
     windowEnd: process.env.HADES_WINDOW_END?.trim() || null,
   };
-  const boards: CountedBoard[] = [];
+  const progress = await readProgress(progressPath);
   const observed: Record<ServerId, number> = { TW2: 0, KR: 0, NA1: 0 };
   const startedAt = Date.now();
   const deadline = startedAt + UPDATE_LIMITS.runBudgetMs;
   const listingDeadline = startedAt + UPDATE_LIMITS.listingBudgetMs;
-  const servers = ["TW2", "KR", "NA1"] as const;
-  const listed = await listEmeraldPlusCohorts(client, servers, {
-    maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
-    shouldContinue: () => Date.now() < listingDeadline,
-  });
-  console.log(
-    `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
-  );
-  if (!isCompleteCollection(listed.stopped, "complete")) {
+  if (!progress.listingComplete) {
+    const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
+      maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
+      shouldContinue: () => Date.now() < listingDeadline,
+      seedCohorts: progress.cohorts,
+      resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
+    });
+    progress.cohorts = listed.cohorts;
+    progress.openCursors = listed.openCursors;
+    progress.listingComplete = isCompleteCollection(listed.stopped, "complete") && listed.openCursors.length === 0;
     console.log(
-      `名單未完成（${listed.stopped}）。保留現有的 public/data/comps.json，不用未完成的結果覆蓋。`,
+      `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
     );
-    return null;
+    if (!progress.listingComplete) {
+      await writeProgress(progressPath, progress);
+      console.log("名單未完成。已記住目前頁面，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
+      return null;
+    }
+    await writeProgress(progressPath, progress);
   }
+  const order = planSampleOrder(progress.cohorts);
   const puuidsByServer: Record<ServerId, Set<string>> = {
     TW2: new Set(),
     KR: new Set(),
     NA1: new Set(),
   };
-  for (const cohort of listed.cohorts) {
+  for (const cohort of progress.cohorts) {
+    if (cohort.server === "KR") continue;
     for (const puuid of cohort.puuids) puuidsByServer[cohort.server].add(puuid);
   }
-  const stats = await fetchRecentMatches(client, planSampleOrder(listed.cohorts), UPDATE_LIMITS.matchesPerPlayer, {
-    shouldContinue: () => Date.now() < deadline,
-    onMatch: (player, match) => {
-      const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, true);
-      observed[player.server] += counted.length;
-      boards.push(...counted);
+  const clusters = progressToClusters(progress);
+  const sampleBoards = progress.sampleBoards;
+  const stats = await fetchRecentMatches(
+    client,
+    order.slice(progress.nextPlayer),
+    UPDATE_LIMITS.matchesPerPlayer,
+    {
+      shouldContinue: () => Date.now() < deadline,
+      onMatch: (player, match) => {
+        const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, false);
+        for (const board of counted) recordBoard(clusters, sampleBoards, board);
+      },
     },
-  });
-  console.log(
-    `對局（${stats.stop}，${stats.requests} 次請求）：已抓 ${stats.playersFetched} 名，${formatTierCounts(stats.playersByTier)}。`,
+    progress.seenMatchIds,
   );
-  if (!isCompleteCollection("complete", stats.stop)) {
-    console.log(
-      `對局未完成（${stats.stop}）。保留現有的 public/data/comps.json，不用未完成的結果覆蓋。`,
-    );
+  progress.nextPlayer += stats.playersFetched;
+  progress.seenMatchIds = { TW2: stats.seenMatchIds.TW2, NA1: stats.seenMatchIds.NA1 };
+  progress.sampleBoards = sampleBoards;
+  syncClusters(progress, clusters);
+  console.log(
+    `對局（${stats.stop}，${stats.requests} 次請求）：本輪 ${stats.playersFetched} 名，累計 ${progress.nextPlayer}/${order.length}，${formatTierCounts(stats.playersByTier)}。`,
+  );
+  const matchesComplete = stats.stop === "complete" && progress.nextPlayer >= order.length;
+  if (!matchesComplete) {
+    await writeProgress(progressPath, progress);
+    console.log("對局未完成。已記住已收集的玩家，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
     return null;
   }
-  const clusters = aggregateBoards(boards);
+  for (const cluster of clusters.values()) {
+    for (const server of COLLECTION_SERVERS) observed[server] += cluster.servers[server].games;
+  }
+  const emeraldPlayers = order.filter((player) => player.tier === "EMERALD").length;
+  const boards = sampleBoards;
   const boardsByCluster = new Map<string, CountedBoard[]>();
   for (const b of boards) {
     const list = boardsByCluster.get(b.clusterKey) ?? [];
@@ -233,7 +259,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
       disclaimer: "",
       generatedAt: new Date().toISOString(),
       source: "riot",
-      rankFilter: rankFilterForCollectedPlayers(stats.playersByTier.EMERALD),
+      rankFilter: rankFilterForCollectedPlayers(emeraldPlayers),
       observedGames: observed,
       patch: {
         ...sample.meta.patch,

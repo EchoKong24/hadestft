@@ -41,15 +41,19 @@ jobs:
 
       - name: Commit dataset when it changed
         run: |
-          if [ ! -f public/data/.collection-complete ]; then
-            echo "取樣未完成，還原 public/data/comps.json，不提交。"
-            git checkout -- public/data/comps.json || true
-            exit 0
-          fi
-          git diff --quiet -- public/data/comps.json && exit 0
           git config user.name "hades-data"
           git config user.email "hades-data@users.noreply.github.com"
-          git add public/data/comps.json
+          if [ ! -f public/data/.collection-complete ]; then
+            echo "取樣未完成，還原 public/data/comps.json。只提交收集進度，不把半套結果當全部翡翠以上。"
+            git checkout -- public/data/comps.json || true
+            if [ -f public/data/collection-progress.json ]; then
+              git add public/data/collection-progress.json
+            fi
+          else
+            git add public/data/comps.json
+            git rm -f --ignore-unmatch public/data/collection-progress.json
+          fi
+          git diff --cached --quiet && exit 0
           git commit -m "Update composition dataset"
           git pull --rebase -X theirs origin main
           git push

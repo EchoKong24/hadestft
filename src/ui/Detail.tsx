@@ -399,7 +399,7 @@ function BoardTables({
 }) {
   return (
     <>
-      <h2>三個伺服器</h2>
+      <h2>台服與美服</h2>
       <div className="table-wrap">
         <table>
           <caption>比率先在各伺服器內計算，再等權平均。對局數只用來判斷樣本夠不夠。</caption>

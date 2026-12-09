@@ -474,6 +474,8 @@ export function createRiotClient(
   };
 }
 
+export const COLLECTION_SERVERS = ["TW2", "NA1"] as const;
+
 export const RANK_TIERS = ["CHALLENGER", "GRANDMASTER", "MASTER", "DIAMOND", "EMERALD"] as const;
 export type RankTier = (typeof RANK_TIERS)[number];
 
@@ -492,10 +494,19 @@ export interface RankedCohort {
   puuids: string[];
 }
 
+export interface LadderCursor {
+  server: ServerId;
+  tier: "DIAMOND" | "EMERALD";
+  division: "I" | "II" | "III" | "IV";
+  page: number;
+}
+
 export interface ListRankedResult {
   cohorts: RankedCohort[];
   stopped: "complete" | "time" | "rate" | "cap";
   requests: number;
+  /** Pages that still have players. Empty once every division has ended. */
+  openCursors: LadderCursor[];
 }
 
 export interface SampledPlayer {
@@ -520,6 +531,9 @@ export async function listEmeraldPlusCohorts(
   options: {
     maxPlayersPerServer?: number;
     shouldContinue?: () => boolean;
+    seedCohorts?: readonly RankedCohort[];
+    /** When set, apex ladders are already stored and these pages continue. */
+    resumeCursors?: readonly LadderCursor[];
   } = {},
 ): Promise<ListRankedResult> {
   const shouldContinue = options.shouldContinue ?? (() => true);
@@ -530,6 +544,13 @@ export async function listEmeraldPlusCohorts(
   let requests = 0;
   let stopped: ListRankedResult["stopped"] = "complete";
   let hitCap = false;
+  const cursors: {
+    server: ServerId;
+    tier: (typeof PAGINATED_TIERS)[number];
+    division: (typeof DIVISIONS)[number];
+    page: number;
+    done: boolean;
+  }[] = (options.resumeCursors ?? []).map((cursor) => ({ ...cursor, done: false }));
 
   const reachedCap = (server: ServerId): boolean => limited && (seen.get(server)?.size ?? 0) >= (maxPlayers ?? 0);
 
@@ -557,8 +578,12 @@ export async function listEmeraldPlusCohorts(
     requests += 1;
     return client.getJson<T>(url);
   };
+  for (const cohort of options.seedCohorts ?? []) {
+    push(cohort.server, cohort.tier, cohort.puuids.map((puuid) => ({ puuid })));
+  }
 
   try {
+    if (!options.resumeCursors) {
     for (const ladder of APEX_LADDERS) {
       for (const server of servers) {
         if (reachedCap(server)) {
@@ -577,15 +602,9 @@ export async function listEmeraldPlusCohorts(
       }
       if (stopped === "time") break;
     }
+    }
 
-    if (stopped !== "time") {
-      const cursors: {
-        server: ServerId;
-        tier: (typeof PAGINATED_TIERS)[number];
-        division: (typeof DIVISIONS)[number];
-        page: number;
-        done: boolean;
-      }[] = [];
+    if (stopped !== "time" && cursors.length === 0 && !options.resumeCursors) {
       for (const division of DIVISIONS) {
         for (const tier of PAGINATED_TIERS) {
           for (const server of servers) {
@@ -593,6 +612,8 @@ export async function listEmeraldPlusCohorts(
           }
         }
       }
+    }
+    if (stopped !== "time") {
       let stopPaging = false;
       while (cursors.some((cursor) => !cursor.done) && !stopPaging) {
         for (const cursor of cursors) {
@@ -637,13 +658,16 @@ export async function listEmeraldPlusCohorts(
     else throw error;
   }
   if (stopped === "complete" && hitCap) stopped = "cap";
-  return { cohorts: [...cohorts.values()], stopped, requests };
+  const openCursors: LadderCursor[] = cursors
+    .filter((cursor) => !cursor.done)
+    .map(({ server, tier, division, page }) => ({ server, tier, division, page }));
+  return { cohorts: [...cohorts.values()], stopped, requests, openCursors };
 }
 
 /** One player from each server and tier, then the next, so a short run still reaches Emerald. */
 export function planSampleOrder(cohorts: readonly RankedCohort[]): SampledPlayer[] {
   const groups: SampledPlayer[][] = [];
-  for (const server of ["TW2", "KR", "NA1"] as const) {
+  for (const server of COLLECTION_SERVERS) {
     for (const tier of RANK_TIERS) {
       const cohort = cohorts.find((item) => item.server === server && item.tier === tier);
       if (!cohort || cohort.puuids.length === 0) continue;
@@ -706,6 +730,7 @@ export interface MatchFetchStats {
   playersFetched: number;
   playersByTier: Record<RankTier, number>;
   requests: number;
+  seenMatchIds: Record<ServerId, string[]>;
 }
 
 function emptyTierCounts(): Record<RankTier, number> {
@@ -726,8 +751,13 @@ export async function fetchRecentMatches(
     shouldContinue: () => boolean;
     onMatch: (player: SampledPlayer, match: { info?: MatchInfo }) => void;
   },
+  initialSeen?: Partial<Record<ServerId, readonly string[]>>,
 ): Promise<MatchFetchStats> {
-  const seen: Record<ServerId, Set<string>> = { TW2: new Set(), KR: new Set(), NA1: new Set() };
+  const seen: Record<ServerId, Set<string>> = {
+    TW2: new Set(initialSeen?.TW2 ?? []),
+    KR: new Set(initialSeen?.KR ?? []),
+    NA1: new Set(initialSeen?.NA1 ?? []),
+  };
   const playersByTier = emptyTierCounts();
   let playersFetched = 0;
   let requests = 0;
@@ -742,6 +772,11 @@ export async function fetchRecentMatches(
     playersFetched,
     playersByTier,
     requests,
+    seenMatchIds: {
+      TW2: [...seen.TW2],
+      KR: [...seen.KR],
+      NA1: [...seen.NA1],
+    },
   });
 
   for (const player of order) {

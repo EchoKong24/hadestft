@@ -141,7 +141,7 @@ export function App() {
         <p>
           綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。
           {data.status === "ready"
-            ? `台服（TW2）、韓服（KR）、美服（NA1）${rankFloorLabel(data.dataset.meta.rankFilter)}各自計算比率後等權平均，不按對局數加權。`
+            ? `台服（TW2）、美服（NA1）${rankFloorLabel(data.dataset.meta.rankFilter)}各自計算比率後等權平均，不按對局數加權。韓服不計入。`
             : null}
         </p>
         <p>

@@ -29,6 +29,7 @@ import { SET19_UNLOCKS, unlockConditionFor } from "../src/domain/unlocks";
 import { SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../src/domain/odds";
 import { decodePlannerCode, encodeHadesCode } from "../src/domain/plannerCode";
 import {
+  COLLECTION_SERVERS,
   CatalogMissingError,
   DEFAULT_LISTING_BUDGET_MS,
   DEFAULT_RUN_BUDGET_MS,
@@ -73,7 +74,7 @@ test("server rates are equal-weighted, not pooled by games", () => {
     KR: { games: 1000, wins: 0, top4: 0, placementSum: 8000, uniquePlayers: 1 },
     NA1: { games: 10, wins: 5, top4: 5, placementSum: 40, uniquePlayers: 1 },
   } satisfies Record<ServerId, ServerStats>;
-  assert.equal(equalWeight(servers, serverWinRate), 0.5);
+  assert.equal(equalWeight(servers, serverWinRate), 0.75);
   const pooled = 15 / 1020;
   assert.notEqual(equalWeight(servers, serverWinRate), pooled);
 });
@@ -112,7 +113,7 @@ test("sample data is labeled and internally consistent", () => {
   assert.equal(rankFloorLabel("EMERALD+"), "翡翠以上");
   assert.equal(rankFloorLabel("DIAMOND+"), "鑽石以上");
   assert.match(dataset.meta.disclaimer, /示範數據/);
-  assert.equal(dataset.meta.servers.join(","), "TW2,KR,NA1");
+  assert.equal(dataset.meta.servers.join(","), "TW2,NA1");
   assert.equal(dataset.meta.patch.gameVersionUnchanged, true);
   assert.ok(dataset.meta.patch.balanceCutoff);
   for (const comp of dataset.comps) {
@@ -162,7 +163,7 @@ test("tiers are relative and the lucky sample is kept out of S", () => {
   }
   const seraphine = byId("indie-seraphine");
   assert.equal(seraphine.lowSample, true);
-  assert.equal(rawTier(dataset, "indie-seraphine", "all"), "S");
+  assert.equal(rawTier(dataset, "indie-seraphine", "all"), "A");
   assert.notEqual(seraphine.tier, "S");
   assert.equal(buildView(dataset, "loose").ranked.some((comp) => comp.comp.id === "indie-seraphine"), false);
   assert.equal(all.ranked.some((comp) => comp.comp.id === "mariachi-nidalee"), false);
@@ -182,8 +183,8 @@ test("two Jinx lines differ by trait versus exclusive augment", () => {
 });
 
 test("server callouts need an 8 point gap and enough games on both sides", () => {
-  assert.equal(byId("spark-jinx").callout.labeled?.server, "KR");
-  assert.equal(byId("pentakill-kayle").callout.labeled?.server, "TW2");
+  assert.equal(byId("spark-jinx").callout.labeled, null);
+  assert.equal(byId("pentakill-kayle").callout.labeled, null);
   assert.equal(byId("truedmg-yasuo").callout.labeled, null);
   assert.equal(byId("beach-syndra").callout.labeled, null);
   assert.ok((byId("beach-syndra").callout.suppressed?.gap ?? 0) > 0.08);
@@ -197,7 +198,7 @@ test("server callouts need an 8 point gap and enough games on both sides", () =>
 
 test("steal section is low pick, high score, and at least 50 games", () => {
   const ids = all.steal.map((comp) => comp.comp.id).sort();
-  assert.deepEqual(ids, ["edm-vi", "rb-mel"]);
+  assert.deepEqual(ids, ["rb-mel"]);
   for (const comp of all.steal) {
     assert.ok(comp.pickRate < 0.01);
     assert.ok(comp.games >= 50);
@@ -211,7 +212,7 @@ test("pick rate is the equal-weight of per-server rates", () => {
   const comp = dataset.comps.find((item) => item.id === "edm-vi");
   assert.ok(comp);
   const manual =
-    (comp.servers.TW2.games / 8400 + comp.servers.KR.games / 10200 + comp.servers.NA1.games / 7200) / 3;
+    (comp.servers.TW2.games / 8400 + comp.servers.NA1.games / 7200) / 2;
   assert.equal(pickRate(comp.servers, dataset.meta.observedGames), manual);
   assert.ok(manual < 0.01);
 });
@@ -736,6 +737,7 @@ test("an unfinished collection does not replace comps.json, and the commit step 
   const commitStep = workflow.slice(workflow.indexOf("Commit dataset when it changed"));
   assert.match(commitStep, /public\/data\/\.collection-complete/);
   assert.match(commitStep, /git checkout -- public\/data\/comps\.json/);
+  assert.match(commitStep, /collection-progress\.json/);
   assert.ok(commitStep.indexOf("public/data/.collection-complete") < commitStep.indexOf("git add public/data/comps.json"));
 });
 
@@ -743,6 +745,43 @@ test("the saved rank label is emerald only when emerald players were collected",
   assert.equal(rankFilterForCollectedPlayers(0), "DIAMOND+");
   assert.equal(rankFilterForCollectedPlayers(1), "EMERALD+");
   assert.equal(rankFilterForCollectedPlayers(40), "EMERALD+");
+});
+
+test("collection is Taiwan and North America only, and other lobby ranks are not counted", () => {
+  assert.deepEqual([...COLLECTION_SERVERS], ["TW2", "NA1"]);
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof catalogFromReference>[0];
+  const catalog = catalogFromReference(ref, "TFTSet19");
+  const patch = { balanceCutoff: null, windowEnd: null };
+  const counted = boardsFromMatch(
+    {
+      info: {
+        game_datetime: Date.parse("2026-12-03T12:00:00.000Z"),
+        queue_id: 1100,
+        participants: [
+          {
+            puuid: "emerald",
+            placement: 1,
+            augments: [],
+            traits: [{ name: "TFT19_IonicSpark", num_units: 3, tier_current: 1 }],
+            units: [{ character_id: "TFT19_Jinx", itemNames: ["a", "b", "c"], tier: 2 }],
+          },
+          {
+            puuid: "iron",
+            placement: 8,
+            augments: [],
+            traits: [{ name: "TFT19_IonicSpark", num_units: 3, tier_current: 1 }],
+            units: [{ character_id: "TFT19_Jinx", itemNames: ["a", "b", "c"], tier: 2 }],
+          },
+        ],
+      },
+    },
+    "NA1",
+    new Set(["emerald"]),
+    catalog,
+    patch,
+    false,
+  );
+  assert.deepEqual(counted.map((board) => board.puuid), ["emerald"]);
 });
 
 test("sampling has no fixed player cap and leaves time to write the dataset", () => {
@@ -785,6 +824,32 @@ test("league pages continue past page 4 until an empty page and include emerald"
   assert.equal(calls.filter((url) => url.includes("page=7")).length, 0);
   assert.ok(calls.some((url) => url.includes("/EMERALD/")));
   assert.ok(calls.some((url) => url.includes("/DIAMOND/")));
+});
+
+test("an open ladder page resumes without fetching apex again", async () => {
+  const calls: string[] = [];
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      calls.push(url);
+      if (!url.includes("/entries/")) return { entries: [{ puuid: `apex-${calls.length}` }] } as T;
+      const page = Number(new URL(url).searchParams.get("page"));
+      if (page >= 2) return [] as T;
+      return [{ puuid: `page-${calls.length}` }] as T;
+    },
+  };
+  const first = await listEmeraldPlusCohorts(client, ["TW2"], {
+    shouldContinue: () => calls.length < 4,
+  });
+  assert.equal(first.stopped, "time");
+  assert.ok(first.openCursors.length > 0);
+  const before = calls.length;
+  await listEmeraldPlusCohorts(client, ["TW2"], {
+    seedCohorts: first.cohorts,
+    resumeCursors: first.openCursors,
+  });
+  const resumed = calls.slice(before);
+  assert.equal(resumed.some((url) => url.includes("/challenger")), false);
+  assert.ok(resumed.some((url) => url.includes("/EMERALD/")));
 });
 
 test("a short listing budget still records emerald on every server", async () => {
@@ -861,8 +926,8 @@ test("match fetches rotate through emerald before apex players are exhausted", a
   };
   let budget = 2;
   const order = planSampleOrder([
-    { server: "KR", tier: "CHALLENGER", puuids: ["c1", "c2", "c3", "c4"] },
-    { server: "KR", tier: "EMERALD", puuids: ["e1", "e2", "e3", "e4"] },
+    { server: "NA1", tier: "CHALLENGER", puuids: ["c1", "c2", "c3", "c4"] },
+    { server: "NA1", tier: "EMERALD", puuids: ["e1", "e2", "e3", "e4"] },
   ]);
   const stats = await fetchRecentMatches(client, order, 8, {
     shouldContinue: () => {

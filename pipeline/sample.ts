@@ -1206,7 +1206,7 @@ export function buildSampleDataset(generatedAt = SAMPLE_GENERATED_AT): Dataset {
       generatedAt,
       source: "sample",
       rankFilter: "EMERALD+",
-      servers: ["TW2", "KR", "NA1"],
+      servers: ["TW2", "NA1"],
       observedGames: OBSERVED,
       patch: {
         label: "19.1b",
