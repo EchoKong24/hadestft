@@ -1205,7 +1205,7 @@ export function buildSampleDataset(generatedAt = SAMPLE_GENERATED_AT): Dataset {
       disclaimer: "此為示範數據，並非即時對局統計",
       generatedAt,
       source: "sample",
-      rankFilter: "DIAMOND+",
+      rankFilter: "EMERALD+",
       servers: ["TW2", "KR", "NA1"],
       observedGames: OBSERVED,
       patch: {

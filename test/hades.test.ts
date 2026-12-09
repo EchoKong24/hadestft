@@ -21,7 +21,7 @@ import { buildSampleDataset } from "../pipeline/sample";
 import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
 import { compMatches, relatedComps } from "../src/domain/search";
 import { formatHash, parseHash } from "../src/state";
-import { formatCutoff } from "../src/domain/format";
+import { formatCutoff, rankFloorLabel } from "../src/domain/format";
 import { augmentPriority, compTempo, compTrend, compBoardToBuilderUnits,
   computeBuilderTraits, formatBuilderUnits, parseBuilderUnits, recommendCompsByOpener } from "../src/domain/guide";
 import { findCuratedGuide, itemLabelMap, layoutBoard, localizeItem } from "../src/domain/liveBoard";
@@ -30,16 +30,25 @@ import { SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../src/do
 import { decodePlannerCode, encodeHadesCode } from "../src/domain/plannerCode";
 import {
   CatalogMissingError,
+  DEFAULT_LISTING_BUDGET_MS,
+  DEFAULT_RUN_BUDGET_MS,
+  GITHUB_ACTIONS_JOB_LIMIT_MS,
   RiotAuthError,
+  RiotRateLimitError,
   aggregateBoards,
   boardsFromMatch,
+  fetchRecentMatches,
+  listEmeraldPlusCohorts,
+  planSampleOrder,
   PLATFORMS,
   catalogFromCdragon,
   catalogFromReference,
   createRiotClient,
   inPatchWindow,
+  resolveMaxPlayers,
   takeNew,
   type GameCatalog,
+  type RiotClient,
 } from "../pipeline/riot";
 
 const dataset = buildSampleDataset();
@@ -97,6 +106,9 @@ test("shrink pulls a tiny sample harder than a large one", () => {
 
 test("sample data is labeled and internally consistent", () => {
   assert.equal(dataset.meta.isSample, true);
+  assert.equal(dataset.meta.rankFilter, "EMERALD+");
+  assert.equal(rankFloorLabel("EMERALD+"), "翡翠以上");
+  assert.equal(rankFloorLabel("DIAMOND+"), "鑽石以上");
   assert.match(dataset.meta.disclaimer, /示範數據/);
   assert.equal(dataset.meta.servers.join(","), "TW2,KR,NA1");
   assert.equal(dataset.meta.patch.gameVersionUnchanged, true);
@@ -708,4 +720,156 @@ test("DA_ item ids localize and swiftshot tanks stand on the front row", () => {
   ];
   assert.equal(findCuratedGuide(guides, "婕莉", "迅捷先鋒"), undefined);
   assert.equal(findCuratedGuide(guides, "婕莉", "Ionic Spark")?.board?.[0]?.name, "錯");
+});
+
+test("sampling has no fixed player cap and leaves time to write the dataset", () => {
+  assert.equal(resolveMaxPlayers(undefined), undefined);
+  assert.equal(resolveMaxPlayers(""), undefined);
+  assert.equal(resolveMaxPlayers("0"), undefined);
+  assert.equal(resolveMaxPlayers("40"), 40);
+  assert.ok(DEFAULT_RUN_BUDGET_MS < GITHUB_ACTIONS_JOB_LIMIT_MS);
+  assert.ok(GITHUB_ACTIONS_JOB_LIMIT_MS - DEFAULT_RUN_BUDGET_MS >= 45 * 60 * 1000);
+  assert.ok(DEFAULT_LISTING_BUDGET_MS < DEFAULT_RUN_BUDGET_MS);
+});
+
+function leagueFixture(url: string): unknown {
+  if (url.includes("/challenger")) return { entries: [{ puuid: "c1" }] };
+  if (url.includes("/grandmaster")) return { entries: [{ puuid: "g1" }] };
+  if (url.includes("/master")) return { entries: [{ puuid: "m1" }] };
+  const match = url.match(/entries\/(DIAMOND|EMERALD)\/(I|II|III|IV)\?page=(\d+)/);
+  assert.ok(match, url);
+  const page = Number(match[3]);
+  if (page > 5) return [];
+  return [{ puuid: `${match[1]}-${match[2]}-${page}` }];
+}
+
+test("league pages continue past page 4 until an empty page and include emerald", async () => {
+  const calls: string[] = [];
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      calls.push(url);
+      return leagueFixture(url) as T;
+    },
+  };
+  const listed = await listEmeraldPlusCohorts(client, ["KR"]);
+  assert.equal(listed.stopped, "complete");
+  const players = listed.cohorts.reduce((sum, cohort) => sum + cohort.puuids.length, 0);
+  assert.ok(players > 40, `expected more than 40 players, got ${players}`);
+  assert.equal(listed.cohorts.find((cohort) => cohort.tier === "EMERALD")?.puuids.length, 20);
+  assert.equal(listed.cohorts.find((cohort) => cohort.tier === "DIAMOND")?.puuids.length, 20);
+  assert.equal(calls.filter((url) => url.includes("page=5")).length, 8);
+  assert.equal(calls.filter((url) => url.includes("page=6")).length, 8);
+  assert.equal(calls.filter((url) => url.includes("page=7")).length, 0);
+  assert.ok(calls.some((url) => url.includes("/EMERALD/")));
+  assert.ok(calls.some((url) => url.includes("/DIAMOND/")));
+});
+
+test("a short listing budget still records emerald on every server", async () => {
+  const calls: string[] = [];
+  let checks = 0;
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      calls.push(url);
+      return leagueFixture(url) as T;
+    },
+  };
+  const listed = await listEmeraldPlusCohorts(client, ["KR", "NA1"], {
+    shouldContinue: () => {
+      checks += 1;
+      return checks <= 10;
+    },
+  });
+  assert.equal(listed.stopped, "time");
+  assert.equal(calls.filter((url) => url.includes("page=2")).length, 0);
+  for (const server of ["KR", "NA1"] as const) {
+    const emerald = listed.cohorts.find((cohort) => cohort.server === server && cohort.tier === "EMERALD");
+    assert.equal(emerald?.puuids.length, 1, server);
+  }
+});
+
+test("repeated league pages stop once they add no new players", async () => {
+  const calls: string[] = [];
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      calls.push(url);
+      if (url.includes("/entries/")) {
+        const tier = url.includes("/EMERALD/") ? "e" : "d";
+        const division = url.match(/\/(IV|III|II|I)\?/)?.[1] ?? "x";
+        return [{ puuid: `${tier}-${division}` }] as T;
+      }
+      return { entries: [] } as T;
+    },
+  };
+  await listEmeraldPlusCohorts(client, ["TW2"]);
+  const emeraldPages = calls.filter((url) => url.includes("/EMERALD/I?"));
+  assert.deepEqual(
+    emeraldPages.map((url) => new URL(url).searchParams.get("page")),
+    ["1", "2"],
+  );
+  assert.equal(calls.some((url) => url.includes("page=3")), false);
+});
+
+test("an explicit player cap stops that server before lower tiers", async () => {
+  const calls: string[] = [];
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      calls.push(url);
+      if (url.includes("/challenger")) {
+        return { entries: [{ puuid: "c1" }, { puuid: "c2" }, { puuid: "c3" }] } as T;
+      }
+      return { entries: [{ puuid: "other" }] } as T;
+    },
+  };
+  const listed = await listEmeraldPlusCohorts(client, ["KR"], { maxPlayersPerServer: 2 });
+  assert.equal(listed.stopped, "cap");
+  assert.deepEqual(listed.cohorts.find((cohort) => cohort.tier === "CHALLENGER")?.puuids, ["c1", "c2"]);
+  assert.equal(calls.some((url) => url.includes("/grandmaster")), false);
+  assert.equal(calls.some((url) => url.includes("/EMERALD/")), false);
+});
+
+test("match fetches rotate through emerald before apex players are exhausted", async () => {
+  const fetched: string[] = [];
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      const puuid = decodeURIComponent(url.split("/by-puuid/")[1]?.split("/")[0] ?? "");
+      fetched.push(puuid);
+      return [] as T;
+    },
+  };
+  let budget = 2;
+  const order = planSampleOrder([
+    { server: "KR", tier: "CHALLENGER", puuids: ["c1", "c2", "c3", "c4"] },
+    { server: "KR", tier: "EMERALD", puuids: ["e1", "e2", "e3", "e4"] },
+  ]);
+  const stats = await fetchRecentMatches(client, order, 8, {
+    shouldContinue: () => {
+      if (budget <= 0) return false;
+      budget -= 1;
+      return true;
+    },
+    onMatch: () => {},
+  });
+  assert.deepEqual(fetched, ["c1", "e1"]);
+  assert.equal(stats.stop, "time");
+  assert.equal(stats.playersByTier.CHALLENGER, 1);
+  assert.equal(stats.playersByTier.EMERALD, 1);
+  assert.equal(stats.playersByTier.DIAMOND, 0);
+});
+
+test("a persistent rate limit stops the client without echoing the key", async () => {
+  const secret = "RGAPI-test-secret-value";
+  const client = createRiotClient(
+    secret,
+    async () => new Response("slow", { status: 429, headers: { "Retry-After": "0.001" } }),
+    0,
+  );
+  await assert.rejects(
+    () => client.getJson("https://kr.api.riotgames.com/tft/league/v1/master"),
+    (error: unknown) => {
+      assert.ok(error instanceof RiotRateLimitError);
+      assert.equal(String(error).includes(secret), false);
+      assert.equal(JSON.stringify(error).includes(secret), false);
+      return true;
+    },
+  );
 });

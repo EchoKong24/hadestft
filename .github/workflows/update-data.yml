@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
 
       - name: Refresh static JSON
+        # generate stops itself after 5 hours (HADES_TIME_BUDGET_MS) so this step can
+        # return and the commit step can still run inside the 6-hour job limit.
         env:
           # 倉庫設定 → Secrets → Actions → RIOT_API_KEY
           # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。

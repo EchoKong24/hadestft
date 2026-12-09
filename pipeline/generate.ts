@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compTrend } from "../src/domain/guide";
@@ -15,7 +15,6 @@ import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../s
 import { buildSampleDataset } from "./sample";
 import {
   CatalogMissingError,
-  PLATFORMS,
   RiotAuthError,
   UPDATE_LIMITS,
   aggregateBoards,
@@ -23,12 +22,13 @@ import {
   catalogFromCdragon,
   catalogFromReference,
   createRiotClient,
-  listDiamondPlusPuuids,
-  recentMatchIds,
-  takeNew,
+  fetchRecentMatches,
+  formatCohortCounts,
+  formatTierCounts,
+  listEmeraldPlusCohorts,
+  planSampleOrder,
   type CountedBoard,
   type GameCatalog,
-  type MatchInfo,
 } from "./riot";
 import type { Dataset, ServerId } from "../src/domain/types";
 
@@ -102,23 +102,38 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
   };
   const boards: CountedBoard[] = [];
   const observed: Record<ServerId, number> = { TW2: 0, KR: 0, NA1: 0 };
-  for (const server of ["TW2", "KR", "NA1"] as const) {
-    const puuids = await listDiamondPlusPuuids(client, server, UPDATE_LIMITS.maxPlayers);
-    const diamond = new Set(puuids);
-    const seenMatches = new Set<string>();
-    const host = PLATFORMS[server].regional;
-    for (const puuid of puuids) {
-      const ids = await recentMatchIds(client, server, puuid, UPDATE_LIMITS.matchesPerPlayer);
-      for (const matchId of ids) {
-        if (!takeNew(seenMatches, matchId)) continue;
-        const match = await client.getJson<{ info?: MatchInfo }>(
-          `https://${host}/tft/match/v1/matches/${matchId}`,
-        );
-        const counted = boardsFromMatch(match, server, diamond, catalog, patch, true);
-        observed[server] += counted.length;
-        boards.push(...counted);
-      }
-    }
+  const startedAt = Date.now();
+  const deadline = startedAt + UPDATE_LIMITS.runBudgetMs;
+  const listingDeadline = startedAt + UPDATE_LIMITS.listingBudgetMs;
+  const servers = ["TW2", "KR", "NA1"] as const;
+  const listed = await listEmeraldPlusCohorts(client, servers, {
+    maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
+    shouldContinue: () => Date.now() < listingDeadline,
+  });
+  const puuidsByServer: Record<ServerId, Set<string>> = {
+    TW2: new Set(),
+    KR: new Set(),
+    NA1: new Set(),
+  };
+  for (const cohort of listed.cohorts) {
+    for (const puuid of cohort.puuids) puuidsByServer[cohort.server].add(puuid);
+  }
+  const stats = await fetchRecentMatches(client, planSampleOrder(listed.cohorts), UPDATE_LIMITS.matchesPerPlayer, {
+    shouldContinue: () => Date.now() < deadline,
+    onMatch: (player, match) => {
+      const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, true);
+      observed[player.server] += counted.length;
+      boards.push(...counted);
+    },
+  });
+  console.log(
+    `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
+  );
+  console.log(
+    `對局（${stats.stop}，${stats.requests} 次請求）：已抓 ${stats.playersFetched} 名，${formatTierCounts(stats.playersByTier)}。`,
+  );
+  if (listed.stopped !== "complete" || stats.stop !== "complete") {
+    console.log("時間或速率限制已到，寫入目前收集到的棋盤，避免工作被中斷後沒有輸出。");
   }
   const clusters = aggregateBoards(boards);
   const boardsByCluster = new Map<string, CountedBoard[]>();
@@ -225,7 +240,9 @@ async function readPrevious(): Promise<Dataset | null> {
 
 async function writeDataset(dataset: Dataset): Promise<void> {
   await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
+  const temporary = `${outputPath}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
+  await rename(temporary, outputPath);
 }
 
 async function exists(file: string): Promise<boolean> {

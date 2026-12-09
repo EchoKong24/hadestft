@@ -18,6 +18,13 @@ export class RiotAuthError extends Error {
   }
 }
 
+export class RiotRateLimitError extends Error {
+  constructor() {
+    super("Riot API 速率限制持續觸發，已停止抓取並保留目前收集到的對局。");
+    this.name = "RiotRateLimitError";
+  }
+}
+
 export class CatalogMissingError extends Error {
   constructor(setId: string, available: string[]) {
     super(
@@ -430,16 +437,21 @@ export function createRiotClient(
   minIntervalMs = fetchImpl === fetch ? 1250 : 0,
 ): RiotClient {
   const lastByHost = new Map<string, number>();
+  // Development keys allow 100 requests per 2 minutes for the whole key, not per host.
+  // 1250ms between any two calls stays under that (96 per 2 minutes) when tiers and servers alternate.
+  let lastGlobal = 0;
   return {
     async getJson<T>(url: string): Promise<T> {
       const host = new URL(url).host;
       let attempt = 0;
       while (true) {
         if (minIntervalMs > 0) {
-          const prev = lastByHost.get(host) ?? 0;
+          const prev = Math.max(lastByHost.get(host) ?? 0, lastGlobal);
           const wait = prev + minIntervalMs - Date.now();
           if (wait > 0) await delay(wait);
-          lastByHost.set(host, Date.now());
+          const now = Date.now();
+          lastByHost.set(host, now);
+          lastGlobal = now;
         }
         const response = await fetchImpl(url, {
           headers: { "X-Riot-Token": apiKey },
@@ -447,10 +459,12 @@ export function createRiotClient(
         if (response.status === 401 || response.status === 403) throw new RiotAuthError();
         if (response.status === 429 && attempt < 6) {
           const retryAfter = Number(response.headers.get("Retry-After") ?? "2");
-          await delay((Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 2) * 1000);
+          const seconds = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 2;
+          await delay(Math.min(seconds, 60) * 1000);
           attempt += 1;
           continue;
         }
+        if (response.status === 429) throw new RiotRateLimitError();
         if (!response.ok) {
           throw new Error(`Riot API ${response.status} ${url.split("?")[0]}`);
         }
@@ -460,40 +474,293 @@ export function createRiotClient(
   };
 }
 
-export async function listDiamondPlusPuuids(
+export const RANK_TIERS = ["CHALLENGER", "GRANDMASTER", "MASTER", "DIAMOND", "EMERALD"] as const;
+export type RankTier = (typeof RANK_TIERS)[number];
+
+const APEX_LADDERS: readonly { league: string; tier: RankTier }[] = [
+  { league: "challenger", tier: "CHALLENGER" },
+  { league: "grandmaster", tier: "GRANDMASTER" },
+  { league: "master", tier: "MASTER" },
+];
+/** Diamond stays. Emerald is paginated with it; diamond alone is too thin a sample. */
+const PAGINATED_TIERS = ["DIAMOND", "EMERALD"] as const;
+const DIVISIONS = ["I", "II", "III", "IV"] as const;
+
+export interface RankedCohort {
+  server: ServerId;
+  tier: RankTier;
+  puuids: string[];
+}
+
+export interface ListRankedResult {
+  cohorts: RankedCohort[];
+  stopped: "complete" | "time" | "rate" | "cap";
+  requests: number;
+}
+
+export interface SampledPlayer {
+  server: ServerId;
+  tier: RankTier;
+  puuid: string;
+}
+
+function platformUrl(server: ServerId, pathAndQuery: string): string {
+  return `https://${PLATFORMS[server].platform}${pathAndQuery}`;
+}
+
+/**
+ * Lists Challenger through Emerald.
+ * No player cap and no page cap unless maxPlayersPerServer is set.
+ * Diamond and Emerald pages rotate together, and stop only on an empty page,
+ * a page that adds nobody new, the optional cap, or shouldContinue() === false.
+ */
+export async function listEmeraldPlusCohorts(
   client: RiotClient,
-  server: ServerId,
-  maxPlayers: number,
-): Promise<string[]> {
-  const host = PLATFORMS[server].platform;
-  const puuids: string[] = [];
-  const seen = new Set<string>();
-  const push = (entries: { puuid?: string }[]) => {
+  servers: readonly ServerId[],
+  options: {
+    maxPlayersPerServer?: number;
+    shouldContinue?: () => boolean;
+  } = {},
+): Promise<ListRankedResult> {
+  const shouldContinue = options.shouldContinue ?? (() => true);
+  const maxPlayers = options.maxPlayersPerServer;
+  const limited = maxPlayers != null && Number.isFinite(maxPlayers) && maxPlayers > 0;
+  const cohorts = new Map<string, RankedCohort>();
+  const seen = new Map<ServerId, Set<string>>();
+  let requests = 0;
+  let stopped: ListRankedResult["stopped"] = "complete";
+  let hitCap = false;
+
+  const reachedCap = (server: ServerId): boolean => limited && (seen.get(server)?.size ?? 0) >= (maxPlayers ?? 0);
+
+  const push = (server: ServerId, tier: RankTier, entries: readonly { puuid?: string }[]) => {
+    let bag = seen.get(server);
+    if (!bag) {
+      bag = new Set();
+      seen.set(server, bag);
+    }
     for (const entry of entries) {
-      if (!entry.puuid || seen.has(entry.puuid)) continue;
-      seen.add(entry.puuid);
-      puuids.push(entry.puuid);
-      if (puuids.length >= maxPlayers) return;
+      if (reachedCap(server)) return;
+      if (!entry.puuid || bag.has(entry.puuid)) continue;
+      bag.add(entry.puuid);
+      const key = `${server}:${tier}`;
+      let cohort = cohorts.get(key);
+      if (!cohort) {
+        cohort = { server, tier, puuids: [] };
+        cohorts.set(key, cohort);
+      }
+      cohort.puuids.push(entry.puuid);
     }
   };
-  for (const league of ["challenger", "grandmaster", "master"]) {
-    if (puuids.length >= maxPlayers) break;
-    const body = await client.getJson<{ entries?: { puuid?: string }[] }>(
-      `https://${host}/tft/league/v1/${league}`,
-    );
-    push(body.entries ?? []);
+
+  const read = async <T,>(url: string): Promise<T> => {
+    requests += 1;
+    return client.getJson<T>(url);
+  };
+
+  try {
+    for (const ladder of APEX_LADDERS) {
+      for (const server of servers) {
+        if (reachedCap(server)) {
+          hitCap = true;
+          continue;
+        }
+        if (!shouldContinue()) {
+          stopped = "time";
+          break;
+        }
+        const body = await read<{ entries?: { puuid?: string }[] }>(
+          platformUrl(server, `/tft/league/v1/${ladder.league}`),
+        );
+        push(server, ladder.tier, body.entries ?? []);
+        if (reachedCap(server)) hitCap = true;
+      }
+      if (stopped === "time") break;
+    }
+
+    if (stopped !== "time") {
+      const cursors: {
+        server: ServerId;
+        tier: (typeof PAGINATED_TIERS)[number];
+        division: (typeof DIVISIONS)[number];
+        page: number;
+        done: boolean;
+      }[] = [];
+      for (const division of DIVISIONS) {
+        for (const tier of PAGINATED_TIERS) {
+          for (const server of servers) {
+            cursors.push({ server, tier, division, page: 1, done: reachedCap(server) });
+          }
+        }
+      }
+      let stopPaging = false;
+      while (cursors.some((cursor) => !cursor.done) && !stopPaging) {
+        for (const cursor of cursors) {
+          if (cursor.done) continue;
+          if (reachedCap(cursor.server)) {
+            cursor.done = true;
+            hitCap = true;
+            continue;
+          }
+          if (!shouldContinue()) {
+            stopped = "time";
+            stopPaging = true;
+            break;
+          }
+          const entries = await read<unknown>(
+            platformUrl(
+              cursor.server,
+              `/tft/league/v1/entries/${cursor.tier}/${cursor.division}?page=${cursor.page}`,
+            ),
+          );
+          if (!Array.isArray(entries)) {
+            throw new Error(`Riot league entries 不是陣列：${cursor.tier} ${cursor.division} page ${cursor.page}`);
+          }
+          if (entries.length === 0) {
+            cursor.done = true;
+            continue;
+          }
+          const before = seen.get(cursor.server)?.size ?? 0;
+          push(cursor.server, cursor.tier, entries as { puuid?: string }[]);
+          const after = seen.get(cursor.server)?.size ?? 0;
+          if (after === before || reachedCap(cursor.server)) {
+            if (reachedCap(cursor.server)) hitCap = true;
+            cursor.done = true;
+            continue;
+          }
+          cursor.page += 1;
+        }
+      }
+    }
+  } catch (error) {
+    if (error instanceof RiotRateLimitError) stopped = "rate";
+    else throw error;
   }
-  for (const division of ["I", "II", "III", "IV"]) {
-    if (puuids.length >= maxPlayers) break;
-    for (let page = 1; page <= 4 && puuids.length < maxPlayers; page += 1) {
-      const entries = await client.getJson<{ puuid?: string }[]>(
-        `https://${host}/tft/league/v1/entries/DIAMOND/${division}?page=${page}`,
-      );
-      if (entries.length === 0) break;
-      push(entries);
+
+  if (stopped === "complete" && hitCap) stopped = "cap";
+  return { cohorts: [...cohorts.values()], stopped, requests };
+}
+
+/** One player from each server and tier, then the next, so a short run still reaches Emerald. */
+export function planSampleOrder(cohorts: readonly RankedCohort[]): SampledPlayer[] {
+  const groups: SampledPlayer[][] = [];
+  for (const server of ["TW2", "KR", "NA1"] as const) {
+    for (const tier of RANK_TIERS) {
+      const cohort = cohorts.find((item) => item.server === server && item.tier === tier);
+      if (!cohort || cohort.puuids.length === 0) continue;
+      groups.push(cohort.puuids.map((puuid) => ({ server, tier, puuid })));
     }
   }
-  return puuids.slice(0, maxPlayers);
+  return roundRobin(groups);
+}
+
+export function roundRobin<T>(groups: readonly (readonly T[])[]): T[] {
+  const cursors = groups.map(() => 0);
+  const total = groups.reduce((sum, group) => sum + group.length, 0);
+  const result: T[] = [];
+  while (result.length < total) {
+    for (let index = 0; index < groups.length; index += 1) {
+      const cursor = cursors[index] ?? 0;
+      const group = groups[index] ?? [];
+      if (cursor >= group.length) continue;
+      const item = group[cursor];
+      if (item !== undefined) result.push(item);
+      cursors[index] = cursor + 1;
+    }
+  }
+  return result;
+}
+
+export function formatCohortCounts(cohorts: readonly RankedCohort[]): string {
+  const parts: string[] = [];
+  for (const server of ["TW2", "KR", "NA1"] as const) {
+    const bits: string[] = [];
+    for (const tier of RANK_TIERS) {
+      const count = cohorts.find((cohort) => cohort.server === server && cohort.tier === tier)?.puuids.length ?? 0;
+      if (count === 0) continue;
+      bits.push(`${tier} ${count}`);
+    }
+    if (bits.length > 0) parts.push(`${server} ${bits.join(", ")}`);
+  }
+  return parts.join("；") || "無";
+}
+
+export function formatTierCounts(counts: Readonly<Record<RankTier, number>>): string {
+  return RANK_TIERS.map((tier) => `${tier} ${counts[tier]}`).join(", ");
+}
+
+export interface MatchFetchStats {
+  stop: "complete" | "time" | "rate" | "error";
+  playersFetched: number;
+  playersByTier: Record<RankTier, number>;
+  requests: number;
+}
+
+function emptyTierCounts(): Record<RankTier, number> {
+  return { CHALLENGER: 0, GRANDMASTER: 0, MASTER: 0, DIAMOND: 0, EMERALD: 0 };
+}
+
+function safeErrorText(error: unknown): string {
+  const message = error instanceof Error ? error.message : "未知錯誤";
+  return message.replace(/RGAPI[-_A-Za-z0-9]+/gi, "[redacted]").slice(0, 300);
+}
+
+/** Walks planSampleOrder. Stops on the time budget or a persistent rate limit and keeps earlier matches. */
+export async function fetchRecentMatches(
+  client: RiotClient,
+  order: readonly SampledPlayer[],
+  matchesPerPlayer: number,
+  hooks: {
+    shouldContinue: () => boolean;
+    onMatch: (player: SampledPlayer, match: { info?: MatchInfo }) => void;
+  },
+): Promise<MatchFetchStats> {
+  const seen: Record<ServerId, Set<string>> = { TW2: new Set(), KR: new Set(), NA1: new Set() };
+  const playersByTier = emptyTierCounts();
+  let playersFetched = 0;
+  let requests = 0;
+  const counted: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      requests += 1;
+      return client.getJson<T>(url);
+    },
+  };
+  const finish = (stop: MatchFetchStats["stop"]): MatchFetchStats => ({
+    stop,
+    playersFetched,
+    playersByTier,
+    requests,
+  });
+
+  for (const player of order) {
+    if (!hooks.shouldContinue()) return finish("time");
+    let ids: string[];
+    try {
+      ids = await recentMatchIds(counted, player.server, player.puuid, matchesPerPlayer);
+    } catch (error) {
+      if (error instanceof RiotRateLimitError) return finish("rate");
+      if (playersFetched === 0) throw error;
+      console.error(`抓取中斷，保留已收集的對局：${safeErrorText(error)}`);
+      return finish("error");
+    }
+    playersFetched += 1;
+    playersByTier[player.tier] += 1;
+    try {
+      for (const matchId of ids) {
+        if (!hooks.shouldContinue()) return finish("time");
+        if (!takeNew(seen[player.server], matchId)) continue;
+        const match = await counted.getJson<{ info?: MatchInfo }>(
+          `https://${PLATFORMS[player.server].regional}/tft/match/v1/matches/${matchId}`,
+        );
+        hooks.onMatch(player, match);
+      }
+    } catch (error) {
+      if (error instanceof RiotRateLimitError) return finish("rate");
+      console.error(`抓取中斷，保留已收集的對局：${safeErrorText(error)}`);
+      return finish("error");
+    }
+  }
+  return finish("complete");
 }
 
 export async function recentMatchIds(
@@ -512,10 +779,34 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+/** GitHub-hosted runners kill the job at 6 hours. */
+export const GITHUB_ACTIONS_JOB_LIMIT_MS = 6 * 60 * 60 * 1000;
+/**
+ * Stop fetching this long after generate starts.
+ * Checkout and npm ci already used part of the 6 hours, and the next step still has to write and commit.
+ */
+export const DEFAULT_RUN_BUDGET_MS = 5 * 60 * 60 * 1000;
+/** League listing stops here so match downloads still have most of the run. */
+export const DEFAULT_LISTING_BUDGET_MS = 60 * 60 * 1000;
+
+const runBudgetMs = positiveEnv("HADES_TIME_BUDGET_MS", DEFAULT_RUN_BUDGET_MS);
+const listingBudgetMs = Math.min(positiveEnv("HADES_LISTING_BUDGET_MS", DEFAULT_LISTING_BUDGET_MS), runBudgetMs);
+
 export const UPDATE_LIMITS = {
-  maxPlayers: positiveEnv("HADES_MAX_PLAYERS", 40),
+  /** Unset means no player cap. Set HADES_MAX_PLAYERS only to force a smaller local run. */
+  maxPlayers: resolveMaxPlayers(process.env.HADES_MAX_PLAYERS),
   matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 8),
+  runBudgetMs,
+  listingBudgetMs,
 };
+
+/** Blank or non-positive means unlimited. There is no default player cap. */
+export function resolveMaxPlayers(raw: string | undefined): number | undefined {
+  if (raw == null || raw.trim() === "") return undefined;
+  const parsed = Number(raw);
+  if (!Number.isFinite(parsed) || parsed <= 0) return undefined;
+  return Math.floor(parsed);
+}
 
 function positiveEnv(name: string, fallback: number): number {
   const parsed = Number(process.env[name] ?? "");

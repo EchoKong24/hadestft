@@ -3,7 +3,7 @@ import { recommendCompsByOpener } from "../domain/guide";
 import { itemLabelMap } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
 import { compMatches } from "../domain/search";
-import { formatUpdated } from "../domain/format";
+import { formatUpdated, rankFloorLabel } from "../domain/format";
 import { FILTERS, type FilterId, type Tier } from "../domain/score";
 import type { Dataset } from "../domain/types";
 import type { CompView, ViewComp } from "../domain/view";
@@ -81,7 +81,7 @@ export function Home({
       <section className="home-hero">
         <h1>聯盟戰棋 S19 陣容攻略。</h1>
         <div className="hero-chips">
-          <span>TW2 · KR · NA1 鑽石以上</span>
+          <span>TW2 · KR · NA1 {rankFloorLabel(meta.rankFilter)}</span>
           <a href={formatHash({ name: "data", section: "items" })}>裝備合成速查</a>
           <a href={formatHash({ name: "data", section: "collab" })}>40 套合作查詢</a>
           <a href={formatHash({ name: "builder" })}>互動陣容模擬器</a>
