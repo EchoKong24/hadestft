@@ -38,8 +38,10 @@ import {
   aggregateBoards,
   boardsFromMatch,
   fetchRecentMatches,
+  isCompleteCollection,
   listEmeraldPlusCohorts,
   planSampleOrder,
+  rankFilterForCollectedPlayers,
   PLATFORMS,
   catalogFromCdragon,
   catalogFromReference,
@@ -720,6 +722,27 @@ test("DA_ item ids localize and swiftshot tanks stand on the front row", () => {
   ];
   assert.equal(findCuratedGuide(guides, "婕莉", "迅捷先鋒"), undefined);
   assert.equal(findCuratedGuide(guides, "婕莉", "Ionic Spark")?.board?.[0]?.name, "錯");
+});
+
+test("an unfinished collection does not replace comps.json, and the commit step restores it", () => {
+  assert.equal(isCompleteCollection("complete", "complete"), true);
+  for (const listing of ["time", "rate", "cap"] as const) {
+    assert.equal(isCompleteCollection(listing, "complete"), false, listing);
+  }
+  for (const matches of ["time", "rate", "error"] as const) {
+    assert.equal(isCompleteCollection("complete", matches), false, matches);
+  }
+  const workflow = readFileSync(".github/workflows/update-data.yml", "utf8");
+  const commitStep = workflow.slice(workflow.indexOf("Commit dataset when it changed"));
+  assert.match(commitStep, /public\/data\/\.collection-complete/);
+  assert.match(commitStep, /git checkout -- public\/data\/comps\.json/);
+  assert.ok(commitStep.indexOf("public/data/.collection-complete") < commitStep.indexOf("git add public/data/comps.json"));
+});
+
+test("the saved rank label is emerald only when emerald players were collected", () => {
+  assert.equal(rankFilterForCollectedPlayers(0), "DIAMOND+");
+  assert.equal(rankFilterForCollectedPlayers(1), "EMERALD+");
+  assert.equal(rankFilterForCollectedPlayers(40), "EMERALD+");
 });
 
 test("sampling has no fixed player cap and leaves time to write the dataset", () => {

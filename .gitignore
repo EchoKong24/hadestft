@@ -6,3 +6,4 @@ dist
 !.env.example
 *.local
 .vite
+public/data/.collection-complete

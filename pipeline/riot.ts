@@ -689,6 +689,19 @@ export function formatTierCounts(counts: Readonly<Record<RankTier, number>>): st
   return RANK_TIERS.map((tier) => `${tier} ${counts[tier]}`).join(", ");
 }
 
+/** Only a finished ladder and a finished match pass may replace comps.json. */
+export function isCompleteCollection(
+  listingStopped: ListRankedResult["stopped"],
+  matchStop: MatchFetchStats["stop"],
+): boolean {
+  return listingStopped === "complete" && matchStop === "complete";
+}
+
+/** Emerald+ only when this run actually fetched Emerald players. Otherwise the label stays Diamond+. */
+export function rankFilterForCollectedPlayers(emeraldPlayersFetched: number): "DIAMOND+" | "EMERALD+" {
+  return emeraldPlayersFetched > 0 ? "EMERALD+" : "DIAMOND+";
+}
+
 export interface MatchFetchStats {
   stop: "complete" | "time" | "rate" | "error";
   playersFetched: number;

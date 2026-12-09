@@ -1,4 +1,4 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compTrend } from "../src/domain/guide";
@@ -25,8 +25,10 @@ import {
   fetchRecentMatches,
   formatCohortCounts,
   formatTierCounts,
+  isCompleteCollection,
   listEmeraldPlusCohorts,
   planSampleOrder,
+  rankFilterForCollectedPlayers,
   type CountedBoard,
   type GameCatalog,
 } from "./riot";
@@ -34,6 +36,7 @@ import type { Dataset, ServerId } from "../src/domain/types";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
+const collectionCompletePath = path.join(root, "public", "data", ".collection-complete");
 const referencePath = path.join(root, "public", "data", "reference.json");
 const curatedGuidesPath = path.join(root, "public", "data", "curated-guides.json");
 
@@ -56,8 +59,11 @@ async function main(): Promise<void> {
   }
 
   try {
+    await rm(collectionCompletePath, { force: true });
     const dataset = await buildRiotDataset(apiKey);
+    if (!dataset) return;
     await writeDataset(dataset);
+    await writeFile(collectionCompletePath, "complete\n", "utf8");
     console.log(`已用 Riot 對局更新 ${outputPath}`);
   } catch (error) {
     if (error instanceof RiotAuthError || error instanceof CatalogMissingError) {
@@ -89,7 +95,7 @@ async function loadCatalog(setId: string): Promise<GameCatalog> {
   return catalogFromReference(refDoc, setId);
 }
 
-async function buildRiotDataset(apiKey: string): Promise<Dataset> {
+async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const setId = process.env.TFT_SET_ID?.trim() || "TFTSet19";
   const catalog = await loadCatalog(setId);
   const itemLabels = await loadItemLabelMap();
@@ -110,6 +116,15 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
     maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
     shouldContinue: () => Date.now() < listingDeadline,
   });
+  console.log(
+    `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
+  );
+  if (!isCompleteCollection(listed.stopped, "complete")) {
+    console.log(
+      `名單未完成（${listed.stopped}）。保留現有的 public/data/comps.json，不用未完成的結果覆蓋。`,
+    );
+    return null;
+  }
   const puuidsByServer: Record<ServerId, Set<string>> = {
     TW2: new Set(),
     KR: new Set(),
@@ -127,13 +142,13 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
     },
   });
   console.log(
-    `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
-  );
-  console.log(
     `對局（${stats.stop}，${stats.requests} 次請求）：已抓 ${stats.playersFetched} 名，${formatTierCounts(stats.playersByTier)}。`,
   );
-  if (listed.stopped !== "complete" || stats.stop !== "complete") {
-    console.log("時間或速率限制已到，寫入目前收集到的棋盤，避免工作被中斷後沒有輸出。");
+  if (!isCompleteCollection("complete", stats.stop)) {
+    console.log(
+      `對局未完成（${stats.stop}）。保留現有的 public/data/comps.json，不用未完成的結果覆蓋。`,
+    );
+    return null;
   }
   const clusters = aggregateBoards(boards);
   const boardsByCluster = new Map<string, CountedBoard[]>();
@@ -218,6 +233,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
       disclaimer: "",
       generatedAt: new Date().toISOString(),
       source: "riot",
+      rankFilter: rankFilterForCollectedPlayers(stats.playersByTier.EMERALD),
       observedGames: observed,
       patch: {
         ...sample.meta.patch,
