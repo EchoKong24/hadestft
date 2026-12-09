@@ -16,6 +16,7 @@ import { unlockConditionFor } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
 import { LOW_SAMPLE_BELOW, SERVERS, type CalloutReport, type FilterId } from "../domain/score";
 import type { ViewComp } from "../domain/view";
+import { FORECAST_CALL_LABEL, FORECAST_PATCH, forecastComp } from "../domain/forecast";
 import { formatHash } from "../state";
 import type { BoardUnit, CompRecord, ItemRole, ItemSet, ServerId, TraitLine } from "../domain/types";
 import { HexBoard } from "./HexBoard";
@@ -188,6 +189,7 @@ export function Detail({
           <p className="kicker">{comp.signature.type === "augment" ? "專屬符文線" : "羈絆線"}</p>
           <h1>{comp.name}</h1>
           <p className="lede">{comp.signature.blurb}</p>
+          <ForecastLine comp={comp} />
           <ul className="hero-flags">
             <li>{tempo.label} · 難度 {tempo.difficulty}</li>
             {view.lowSample && <li>樣本不足</li>}
@@ -637,6 +639,21 @@ function useCuratedAndItemMap() {
   }, []);
 
   return { itemMap, guides };
+}
+
+function ForecastLine({ comp }: { comp: CompRecord }) {
+  const forecast = forecastComp(comp);
+  const noted = forecast.reasons.filter((reason) => reason.noteId !== "none");
+  return (
+    <p className="forecast-note">
+      {FORECAST_PATCH} 預測，不是實測：{FORECAST_CALL_LABEL[forecast.call]}。
+      {noted
+        .slice(0, 2)
+        .map((reason) => reason.summary)
+        .join("")}
+      <a href="#/forecast"> 看全部版本預測</a>
+    </p>
+  );
 }
 
 

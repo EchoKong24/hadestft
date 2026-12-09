@@ -3,6 +3,7 @@ import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated } from "./domain/format";
 import { DataPage } from "./ui/DataPage";
 import { Detail } from "./ui/Detail";
+import { ForecastPage } from "./ui/ForecastPage";
 import { Home } from "./ui/Home";
 import { TeamBuilder } from "./ui/TeamBuilder";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
@@ -13,6 +14,10 @@ export function App() {
   const data = useDataset();
 
   useEffect(() => {
+    if (route.name === "forecast") {
+      document.title = "版本預測 · Hades";
+      return;
+    }
     if (route.name === "builder") {
       document.title = "陣容模擬器 · Hades";
       return;
@@ -51,6 +56,9 @@ export function App() {
         <nav className="site-nav" aria-label="主導覽">
           <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
             陣容攻略
+          </a>
+          <a href="#/forecast" aria-current={route.name === "forecast" ? "page" : undefined}>
+            版本預測
           </a>
           <a
             href={formatHash({ name: "data", section: "champions" })}
@@ -103,6 +111,14 @@ export function App() {
             collab={route.collab ?? []}
             onChange={(u, collab) => navigate({ name: "builder", u, collab })}
           />
+        ) : route.name === "forecast" ? (
+          data.status === "ready" ? (
+            <ForecastPage dataset={data.dataset} />
+          ) : data.status === "error" ? (
+            <p className="empty">{data.message}</p>
+          ) : (
+            <p className="empty">正在讀取陣容資料。</p>
+          )
         ) : route.name === "data" ? (
           <DataPage
             section={route.section}

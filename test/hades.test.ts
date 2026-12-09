@@ -18,6 +18,7 @@ import {
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
 import { buildSampleDataset } from "../pipeline/sample";
+import { PATCH_19_1C, forecastComp } from "../src/domain/forecast";
 import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
 import { compMatches, relatedComps } from "../src/domain/search";
 import { formatHash, parseHash } from "../src/state";
@@ -350,6 +351,8 @@ test("the data page route stays on one hash", () => {
   assert.deepEqual(parseHash("#/?f=strict"), { name: "home", filter: "strict", q: "" });
   assert.deepEqual(parseHash("#/", "loose"), { name: "home", filter: "loose", q: "" });
   assert.equal(formatHash({ name: "comp", id: "spark-jinx", filter: "loose" }), "#/comp/spark-jinx?f=loose");
+  assert.deepEqual(parseHash("#/forecast"), { name: "forecast" });
+  assert.equal(formatHash({ name: "forecast" }), "#/forecast");
   const collabHash = formatHash({ name: "data", section: "collab", collab: ["塔里克", "卡蜜兒"] });
   const collabRoute = parseHash(collabHash);
   assert.equal(collabRoute.name, "data");
@@ -708,4 +711,79 @@ test("DA_ item ids localize and swiftshot tanks stand on the front row", () => {
   ];
   assert.equal(findCuratedGuide(guides, "婕莉", "迅捷先鋒"), undefined);
   assert.equal(findCuratedGuide(guides, "婕莉", "Ionic Spark")?.board?.[0]?.name, "錯");
+});
+
+test("19.1c synthwave shield nerf is Garen, the only 4-cost synthwave champion", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as {
+    champions: { name: string; cost: number; traits?: string[] }[];
+  };
+  const synthwave = ref.champions.filter((champ) => champ.cost === 4 && champ.traits?.includes("合成波"));
+  assert.deepEqual(synthwave.map((champ) => champ.name), ["蓋倫"]);
+  const note = PATCH_19_1C.find((item) => item.id === "garen-synthwave");
+  assert.deepEqual(note?.champions, ["蓋倫"]);
+  assert.equal(note?.direction, "nerf");
+});
+
+test("version forecast follows the bulletin and does not invent win rates", () => {
+  const ionic = dataset.comps.find((comp) => comp.id === "spark-jinx");
+  const kayle = dataset.comps.find((comp) => comp.id === "pentakill-kayle");
+  const vayne = dataset.comps.find((comp) => comp.id === "rock-vayne");
+  const draven = dataset.comps.find((comp) => comp.id === "illbeats-draven");
+  assert.ok(ionic && kayle && vayne && draven);
+  const ionicCall = forecastComp(ionic);
+  assert.equal(ionicCall.call, "up");
+  assert.ok(ionicCall.reasons.some((reason) => reason.noteId === "ionic" && reason.because.includes("Ionic Spark")));
+  assert.equal(forecastComp(kayle).call, "up");
+  assert.equal(forecastComp(vayne).call, "down");
+  assert.ok(forecastComp(vayne).reasons.some((reason) => reason.summary.includes("汎")));
+  const illbeats = forecastComp(draven);
+  assert.equal(illbeats.call, "down");
+  assert.ok(illbeats.reasons.some((reason) => reason.noteId === "illbeats"));
+  assert.ok(illbeats.reasons.some((reason) => reason.noteId === "illaoi"));
+
+  const smeech = {
+    ...ionic,
+    id: "smeech",
+    carry: { ...ionic.carry, id: "DA_Smeech19", name: "斯米奇" },
+    signature: { ...ionic.signature, type: "trait" as const, name: "爵士樂" },
+    traits: [{ ...ionic.traits[0]!, name: "爵士樂" }],
+    board: [{ ...ionic.board[0]!, id: "DA_Smeech19", name: "斯米奇" }],
+  };
+  assert.equal(forecastComp(smeech).call, "down");
+
+  const kdaAkali = {
+    ...ionic,
+    id: "kda-akali",
+    carry: { ...ionic.carry, id: "DA_AkaliKDA19", name: "阿卡莉" },
+    signature: { ...ionic.signature, type: "trait" as const, name: "K/DA" },
+    traits: [{ ...ionic.traits[0]!, name: "K/DA" }],
+    board: [{ ...ionic.board[0]!, id: "DA_AkaliKDA19", name: "阿卡莉" }],
+  };
+  const tdAkali = {
+    ...kdaAkali,
+    id: "td-akali",
+    carry: { ...kdaAkali.carry, id: "DA_Akali_TrueDamage19" },
+    signature: { ...kdaAkali.signature, name: "True Damage" },
+    traits: [{ ...kdaAkali.traits[0]!, name: "True Damage" }],
+    board: [{ ...kdaAkali.board[0]!, id: "DA_Akali_TrueDamage19" }],
+  };
+  assert.equal(forecastComp(kdaAkali).reasons.some((reason) => reason.noteId === "akali-td"), false);
+  assert.equal(forecastComp(tdAkali).call, "up");
+  assert.ok(forecastComp(tdAkali).reasons.some((reason) => reason.noteId === "akali-td"));
+
+  const quiet = {
+    ...ionic,
+    id: "quiet",
+    carry: { ...ionic.carry, id: "DA_Lulu19", name: "露璐" },
+    signature: { ...ionic.signature, type: "trait" as const, name: "超流行" },
+    traits: [{ ...ionic.traits[0]!, name: "超流行" }],
+    board: [{ ...ionic.board[0]!, id: "DA_Lulu19", name: "露璐", items: [] }],
+    carryItems: [],
+    itemSets: [],
+    augments: { pattern: "未分類", entries: [] },
+  };
+  const quietCall = forecastComp(quiet);
+  assert.equal(quietCall.call, "unchanged");
+  assert.equal(JSON.stringify(quietCall).includes("winRate"), false);
+  assert.equal(JSON.stringify(quietCall).includes("前四"), false);
 });

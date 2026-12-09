@@ -8,6 +8,7 @@ export type Route =
   | { name: "comp"; id: string; filter: FilterId }
   | { name: "data"; section: DataSection; q?: string; collab?: string[] }
   | { name: "builder"; u?: string; collab?: string[] }
+  | { name: "forecast" }
   | { name: "not-found"; path: string };
 
 const FILTER_KEY = "hades-filter";
@@ -46,11 +47,13 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   }
   const comp = path.match(/^\/comp\/([^/]+)\/?$/);
   if (comp?.[1]) return { name: "comp", id: decodeURIComponent(comp[1]), filter };
+  if (path === "/forecast" || path === "/forecast/") return { name: "forecast" };
   if (path === "/" || path === "") return { name: "home", filter, q };
   return { name: "not-found", path };
 }
 
 export function formatHash(route: Route): string {
+  if (route.name === "forecast") return "#/forecast";
   if (route.name === "not-found") return `#${route.path}`;
   if (route.name === "builder") {
     const params = new URLSearchParams();

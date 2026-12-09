@@ -82,6 +82,7 @@ export function Home({
         <h1>聯盟戰棋 S19 陣容攻略。</h1>
         <div className="hero-chips">
           <span>TW2 · KR · NA1 翡翠以上</span>
+          <a href="#/forecast">19.1c 版本預測</a>
           <a href={formatHash({ name: "data", section: "items" })}>裝備合成速查</a>
           <a href={formatHash({ name: "data", section: "collab" })}>40 套合作查詢</a>
           <a href={formatHash({ name: "builder" })}>互動陣容模擬器</a>
