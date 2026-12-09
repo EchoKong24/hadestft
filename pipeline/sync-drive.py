@@ -2,7 +2,7 @@
 """
 Reliable Google Drive (`hadestft-sync`) -> Local Git Repo -> GitHub sync daemon.
 
-Fixes the 3 common reasons Drive sync bots miss updates:
+Fixes the common reasons Drive sync bots miss updates:
 1. Recursively walks all subfolders (skipping `_archive`) instead of relying on
    root-folder `modifiedTime` or cached `fileId`s (which breaks when files are
    archived and re-created with a new `fileId`).
@@ -14,6 +14,10 @@ Fixes the 3 common reasons Drive sync bots miss updates:
    tree or an already up-to-date folder still exits 0. Then `git pull --rebase
    origin main` before `git push` to avoid collisions with GitHub Actions
    (`Update composition data`).
+4. Does not download or commit Drive copies of the sync gate itself
+   (`pipeline/sync-drive.py`, its tests, or `sync-drive.yml`). `npm test`
+   loads that script from disk, so a Drive copy would replace the GitHub
+   version before the gate runs.
 
 Requirements:
   pip install google-api-python-client google-auth google-auth-oauthlib
@@ -57,6 +61,14 @@ ALLOWED_TOP_DIRS = {"src", "pipeline", "public", "test", ".github"}
 ALLOWED_ROOT_FILES = {"package.json", "tsconfig.json", "vite.config.ts", "index.html"}
 # `npm test` runs `pipeline/generate.ts --sample`, which rewrites this file.
 COMPS_REL = "public/data/comps.json"
+# `npm test` loads these from the working tree. A Drive copy must not replace
+# them before the gate, and must not be pushed over the GitHub versions.
+GATE_FILES = {
+    "pipeline/sync-drive.py",
+    "test/sync_drive_comps.py",
+    "test/sync-drive-comps.test.ts",
+    ".github/workflows/sync-drive.yml",
+}
 
 
 class SyncGateError(RuntimeError):
@@ -220,12 +232,19 @@ def restore_comps_after_tests(repo_dir: Path, changed: List[str], drive_bytes: b
 def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) -> bool:
     print(f"[sync] Scanning Drive folder {folder_id} ...", flush=True)
     remote_files, older_dups = walk_drive_tree(service, folder_id)
+    older_dups = [(rel, file_id) for rel, file_id in older_dups if rel not in GATE_FILES]
     changed: List[str] = []
 
     for rel, meta in sorted(remote_files.items()):
         dest = repo_dir / rel
         remote_hash = meta.get("md5Checksum")
         if remote_hash and local_md5(dest) == remote_hash:
+            continue
+        if rel in GATE_FILES:
+            print(
+                f"[sync] Keeping GitHub copy of {rel} (Drive id={meta['id']} is not applied).",
+                flush=True,
+            )
             continue
         changed.append(rel)
         if not dry_run:
