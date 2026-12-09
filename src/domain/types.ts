@@ -27,7 +27,7 @@ export interface DatasetMeta {
   disclaimer: string;
   generatedAt: string;
   source: "sample" | "riot";
-  rankFilter: "DIAMOND+";
+  rankFilter: "DIAMOND+" | "EMERALD+";
   servers: ServerId[];
   observedGames: Record<ServerId, number>;
   patch: PatchWindow;

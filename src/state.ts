@@ -7,7 +7,8 @@ export type Route =
   | { name: "home"; filter: FilterId; q?: string }
   | { name: "comp"; id: string; filter: FilterId }
   | { name: "data"; section: DataSection; q?: string; collab?: string[] }
-  | { name: "builder"; u?: string; collab?: string[] };
+  | { name: "builder"; u?: string; collab?: string[] }
+  | { name: "not-found"; path: string };
 
 const FILTER_KEY = "hades-filter";
 
@@ -45,10 +46,12 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   }
   const comp = path.match(/^\/comp\/([^/]+)\/?$/);
   if (comp?.[1]) return { name: "comp", id: decodeURIComponent(comp[1]), filter };
-  return { name: "home", filter, q };
+  if (path === "/" || path === "") return { name: "home", filter, q };
+  return { name: "not-found", path };
 }
 
 export function formatHash(route: Route): string {
+  if (route.name === "not-found") return `#${route.path}`;
   if (route.name === "builder") {
     const params = new URLSearchParams();
     if (route.u) params.set("u", route.u);
@@ -82,7 +85,7 @@ export function useRoute(): { route: Route; navigate: (route: Route) => void } {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   useEffect(() => {
-    if (route.name === "data" || route.name === "builder") return;
+    if (route.name !== "home" && route.name !== "comp") return;
     try {
       localStorage.setItem(FILTER_KEY, route.filter);
     } catch {
@@ -90,6 +93,13 @@ export function useRoute(): { route: Route; navigate: (route: Route) => void } {
     }
   }, [route]);
   const navigate = (next: Route) => {
+    if (next.name === "home" || next.name === "comp") {
+      try {
+        localStorage.setItem(FILTER_KEY, next.filter);
+      } catch {
+        // Ignore storage errors in private mode.
+      }
+    }
     const hash = formatHash(next);
     if (`#${window.location.hash.replace(/^#/, "")}` === hash || window.location.hash === hash) {
       setRoute(next);

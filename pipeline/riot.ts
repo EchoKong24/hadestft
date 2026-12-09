@@ -483,14 +483,17 @@ export async function listDiamondPlusPuuids(
     );
     push(body.entries ?? []);
   }
-  for (const division of ["I", "II", "III", "IV"]) {
+  for (const tier of ["DIAMOND", "EMERALD"] as const) {
     if (puuids.length >= maxPlayers) break;
-    for (let page = 1; page <= 4 && puuids.length < maxPlayers; page += 1) {
-      const entries = await client.getJson<{ puuid?: string }[]>(
-        `https://${host}/tft/league/v1/entries/DIAMOND/${division}?page=${page}`,
-      );
-      if (entries.length === 0) break;
-      push(entries);
+    for (const division of ["I", "II", "III", "IV"]) {
+      if (puuids.length >= maxPlayers) break;
+      for (let page = 1; page <= 4 && puuids.length < maxPlayers; page += 1) {
+        const entries = await client.getJson<{ puuid?: string }[]>(
+          `https://${host}/tft/league/v1/entries/${tier}/${division}?page=${page}`,
+        );
+        if (entries.length === 0) break;
+        push(entries);
+      }
     }
   }
   return puuids.slice(0, maxPlayers);

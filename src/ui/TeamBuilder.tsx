@@ -18,6 +18,12 @@ import { formatHash } from "../state";
 import { Portrait } from "./Portrait";
 
 const ROWS = [0, 1, 2, 3];
+function champLabel(champ: { id: string; name: string; traits: string[] }): string {
+  if (champ.name !== "阿卡莉") return champ.name;
+  if (champ.id.includes("TrueDamage") || champ.traits.includes("True Damage")) return "阿卡莉 (TD)";
+  if (champ.id.includes("KDA") || champ.traits.includes("K/DA")) return "阿卡莉 (K/DA)";
+  return champ.name;
+}
 const COLS = [0, 1, 2, 3, 4, 5, 6];
 const COSTS = [1, 2, 3, 4, 5, 7];
 const ITEM_CATS = ["普通裝備", "轉職紋章", "奧恩神器與特殊裝備", "光明裝備"] as const;
@@ -575,7 +581,7 @@ export function TeamBuilder({
                   title={`${champ.name}（${champ.cost}費 · ${champ.traits.join(" / ")}${isCollabMember ? " / 合作" : ""}）`}
                 >
                   <Portrait icon={champ.icon} name={champ.name} />
-                  <span>{champ.name}</span>
+                  <span>{champLabel(champ)}</span>
                 </button>
               );
             })}
