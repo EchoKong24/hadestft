@@ -131,7 +131,10 @@ export function App() {
           </p>
         )}
         <p>
-          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。台服（TW2）、韓服（KR）、美服（NA1）{data.status === "ready" ? rankFloorLabel(data.dataset.meta.rankFilter) : ""}各自計算比率後等權平均，不按對局數加權。
+          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。
+          {data.status === "ready"
+            ? `台服（TW2）、韓服（KR）、美服（NA1）${rankFloorLabel(data.dataset.meta.rankFilter)}各自計算比率後等權平均，不按對局數加權。`
+            : null}
         </p>
         <p>
           右上角小標是官方羈絆六角圖或必要英雄專屬符文圖。英雄頭像是 Set 19 官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。
