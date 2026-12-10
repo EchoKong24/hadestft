@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { buildView } from "./domain/view";
-import { formatCutoff, formatUpdated } from "./domain/format";
+import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
 import { DataPage } from "./ui/DataPage";
 import { Detail } from "./ui/Detail";
+import { ForecastPage } from "./ui/ForecastPage";
 import { Home } from "./ui/Home";
 import { TeamBuilder } from "./ui/TeamBuilder";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
@@ -13,6 +14,10 @@ export function App() {
   const data = useDataset();
 
   useEffect(() => {
+    if (route.name === "forecast") {
+      document.title = "版本預測 · Hades";
+      return;
+    }
     if (route.name === "builder") {
       document.title = "陣容模擬器 · Hades";
       return;
@@ -51,6 +56,9 @@ export function App() {
         <nav className="site-nav" aria-label="主導覽">
           <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
             陣容攻略
+          </a>
+          <a href="#/forecast" aria-current={route.name === "forecast" ? "page" : undefined}>
+            版本預測
           </a>
           <a
             href={formatHash({ name: "data", section: "champions" })}
@@ -103,6 +111,14 @@ export function App() {
             collab={route.collab ?? []}
             onChange={(u, collab) => navigate({ name: "builder", u, collab })}
           />
+        ) : route.name === "forecast" ? (
+          data.status === "ready" ? (
+            <ForecastPage dataset={data.dataset} />
+          ) : data.status === "error" ? (
+            <p className="empty">{data.message}</p>
+          ) : (
+            <p className="empty">正在讀取陣容資料。</p>
+          )
         ) : route.name === "data" ? (
           <DataPage
             section={route.section}
@@ -139,7 +155,10 @@ export function App() {
           </p>
         )}
         <p>
-          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。台服（TW2）、韓服（KR）、美服（NA1）翡翠以上各自計算比率後等權平均，不按對局數加權。
+          綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。
+          {data.status === "ready"
+            ? `台服（TW2）、美服（NA1）${rankFloorLabel(data.dataset.meta.rankFilter)}各自計算比率後等權平均，不按對局數加權。韓服不計入。`
+            : null}
         </p>
         <p>
           右上角小標是官方羈絆六角圖或必要英雄專屬符文圖。英雄頭像是 Set 19 官方商店圖。中國伺服器不在官方 API 內，這裡不提供國服數據。

@@ -1,0 +1,124 @@
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { emptyServers, type ClusterTotals, type CountedBoard, type LadderCursor, type RankedCohort } from "./riot";
+import type { ServerId, ServerStats } from "../src/domain/types";
+
+export const PROGRESS_VERSION = 1;
+export const SAMPLE_BOARDS_PER_CLUSTER = 24;
+
+export interface SavedCluster {
+  key: string;
+  carryId: string;
+  signatureType: "trait" | "augment";
+  signatureId: string;
+  servers: Record<ServerId, ServerStats>;
+  players: Record<ServerId, string[]>;
+}
+
+/** Resume state for an Emerald+ collect. This is not the published dataset. */
+export interface CollectionProgress {
+  version: 1;
+  servers: ["TW2", "NA1"];
+  balanceCutoff?: string | null;
+  listingComplete: boolean;
+  openCursors: LadderCursor[];
+  cohorts: RankedCohort[];
+  nextPlayer: number;
+  seenMatchIds: { TW2: string[]; NA1: string[] };
+  clusters: SavedCluster[];
+  sampleBoards: CountedBoard[];
+}
+
+export function emptyProgress(balanceCutoff: string | null = null): CollectionProgress {
+  return {
+    version: 1,
+    servers: ["TW2", "NA1"],
+    balanceCutoff,
+    listingComplete: false,
+    openCursors: [],
+    cohorts: [],
+    nextPlayer: 0,
+    seenMatchIds: { TW2: [], NA1: [] },
+    clusters: [],
+    sampleBoards: [],
+  };
+}
+
+export async function readProgress(file: string, balanceCutoff: string | null = null): Promise<CollectionProgress> {
+  try {
+    const parsed = JSON.parse(await readFile(file, "utf8")) as CollectionProgress;
+    if (parsed.version !== PROGRESS_VERSION) return emptyProgress(balanceCutoff);
+    if (parsed.servers.join(",") !== "TW2,NA1") return emptyProgress(balanceCutoff);
+    if ((parsed.balanceCutoff ?? null) !== (balanceCutoff ?? null)) return emptyProgress(balanceCutoff);
+    return parsed;
+  } catch {
+    return emptyProgress(balanceCutoff);
+  }
+}
+
+export async function writeProgress(file: string, progress: CollectionProgress): Promise<void> {
+  await mkdir(path.dirname(file), { recursive: true });
+  const temporary = `${file}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(progress)}\n`, "utf8");
+  await rename(temporary, file);
+}
+
+export function progressToClusters(progress: CollectionProgress): Map<string, ClusterTotals> {
+  const map = new Map<string, ClusterTotals>();
+  for (const cluster of progress.clusters) {
+    map.set(cluster.key, {
+      key: cluster.key,
+      carryId: cluster.carryId,
+      signatureType: cluster.signatureType,
+      signatureId: cluster.signatureId,
+      servers: {
+        TW2: { ...emptyServers().TW2, ...cluster.servers.TW2 },
+        KR: { ...emptyServers().KR, ...cluster.servers.KR },
+        NA1: { ...emptyServers().NA1, ...cluster.servers.NA1 },
+      },
+      players: {
+        TW2: new Set(cluster.players.TW2 ?? []),
+        KR: new Set(cluster.players.KR ?? []),
+        NA1: new Set(cluster.players.NA1 ?? []),
+      },
+    });
+  }
+  return map;
+}
+
+export function syncClusters(progress: CollectionProgress, clusters: Map<string, ClusterTotals>): void {
+  progress.clusters = [...clusters.values()].map((cluster) => ({
+    key: cluster.key,
+    carryId: cluster.carryId,
+    signatureType: cluster.signatureType,
+    signatureId: cluster.signatureId,
+    servers: cluster.servers,
+    players: {
+      TW2: [...cluster.players.TW2],
+      KR: [...cluster.players.KR],
+      NA1: [...cluster.players.NA1],
+    },
+  }));
+}
+
+/** Updates exact placement stats. Keeps only a small board sample for item and augment text. */
+export function recordBoard(clusters: Map<string, ClusterTotals>, sample: CountedBoard[], board: CountedBoard): void {
+  const existing = clusters.get(board.clusterKey) ?? {
+    key: board.clusterKey,
+    carryId: board.carryId,
+    signatureType: board.signatureType,
+    signatureId: board.signatureId,
+    servers: emptyServers(),
+    players: { TW2: new Set<string>(), KR: new Set<string>(), NA1: new Set<string>() },
+  };
+  const stats = existing.servers[board.server];
+  stats.games += 1;
+  stats.placementSum += board.placement;
+  if (board.placement === 1) stats.wins += 1;
+  if (board.placement <= 4) stats.top4 += 1;
+  existing.players[board.server].add(board.puuid);
+  stats.uniquePlayers = existing.players[board.server].size;
+  clusters.set(board.clusterKey, existing);
+  const kept = sample.reduce((count, item) => count + (item.clusterKey === board.clusterKey ? 1 : 0), 0);
+  if (kept < SAMPLE_BOARDS_PER_CLUSTER) sample.push(board);
+}

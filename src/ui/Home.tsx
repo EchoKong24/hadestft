@@ -3,7 +3,7 @@ import { recommendCompsByOpener } from "../domain/guide";
 import { itemLabelMap } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
 import { compMatches } from "../domain/search";
-import { formatUpdated } from "../domain/format";
+import { formatUpdated, rankFloorLabel } from "../domain/format";
 import { FILTERS, type FilterId, type Tier } from "../domain/score";
 import type { Dataset } from "../domain/types";
 import type { CompView, ViewComp } from "../domain/view";
@@ -81,7 +81,8 @@ export function Home({
       <section className="home-hero">
         <h1>聯盟戰棋 S19 陣容攻略。</h1>
         <div className="hero-chips">
-          <span>TW2 · KR · NA1 翡翠以上</span>
+          <span>TW2 · NA1 {rankFloorLabel(meta.rankFilter)}</span>
+          <a href="#/forecast">19.1c 版本預測</a>
           <a href={formatHash({ name: "data", section: "items" })}>裝備合成速查</a>
           <a href={formatHash({ name: "data", section: "collab" })}>40 套合作查詢</a>
           <a href={formatHash({ name: "builder" })}>互動陣容模擬器</a>
@@ -246,7 +247,7 @@ export function Home({
         <header>
           <h2 id="steal-title">偷分區</h2>
           <p>
-            出場率低於 1%，綜合分或前四率明顯高過這批平均，而且至少 50 場。用來看看有沒有人已經在偷分，不是叫你無腦跟。玩家數是三個伺服器的不重複人數相加。
+            出場率低於 1%，綜合分或前四率明顯高過這批平均，而且至少 50 場。用來看看有沒有人已經在偷分，不是叫你無腦跟。玩家數是台服與美服的不重複人數相加。
           </p>
         </header>
         {steal.length === 0 ? (

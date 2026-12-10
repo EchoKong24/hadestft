@@ -1033,6 +1033,52 @@ th.is-hot, td.is-hot { color: var(--accent); font-weight: 600; }
 
 .empty { color: var(--muted); padding: 24px 0; }
 
+.forecast-banner,
+.forecast-note {
+  max-width: 78ch;
+  color: var(--muted);
+}
+
+.forecast-banner {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.forecast-notes,
+.forecast-list {
+  margin: 20px 0 28px;
+}
+
+.forecast-card {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.forecast-card h2 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 20px;
+}
+
+.forecast-pill {
+  font-size: 13px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+
+.forecast-pill.is-up { color: var(--up, #7dcea0); }
+.forecast-pill.is-down { color: var(--down, #e07a7a); }
+.forecast-card ul { margin: 8px 0 0; padding-left: 1.1em; }
+.forecast-card li { margin: 4px 0; }
+
 .site-footer {
   margin-top: 36px;
   padding: 20px 0 48px;

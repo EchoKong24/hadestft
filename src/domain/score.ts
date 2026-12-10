@@ -1,6 +1,7 @@
 import type { AugmentCategory, ServerId, ServerStats } from "./types";
 
-export const SERVERS: ServerId[] = ["TW2", "KR", "NA1"];
+/** Scored and shown servers. KR is no longer collected and must not move the score. */
+export const SERVERS: ServerId[] = ["TW2", "NA1"];
 
 /** Games of a fictional average comp mixed into a small sample. */
 export const SHRINK_PRIOR_GAMES = 24;
@@ -27,7 +28,7 @@ export const TIER_CUTS = { S: 0.18, A: 0.45, B: 0.78 } as const;
 export type Tier = "S" | "A" | "B" | "C";
 
 export const FORMULA_TEXT =
-  "綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。三個伺服器先各自計比率，再等權平均。";
+  "綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。台服與美服先各自計比率，再等權平均。沒有對局的伺服器不計入。";
 
 /**
  * Rates are fractions from 0 to 1. The returned score is on a 0–100 scale

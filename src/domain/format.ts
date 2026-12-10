@@ -1,4 +1,4 @@
-import type { ServerId } from "./types";
+import type { DatasetMeta, ServerId } from "./types";
 
 export const SERVER_LABEL: Record<ServerId, string> = {
   TW2: "台服",
@@ -11,6 +11,15 @@ export const SERVER_CODE: Record<ServerId, string> = {
   KR: "KR",
   NA1: "NA1",
 };
+
+export function rankFloorLabel(rankFilter: DatasetMeta["rankFilter"]): string {
+  switch (rankFilter) {
+    case "EMERALD+":
+      return "翡翠以上";
+    case "DIAMOND+":
+      return "鑽石以上";
+  }
+}
 
 export function formatPercent(rate: number): string {
   return `${(rate * 100).toFixed(1)}%`;

@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { compTrend } from "../src/domain/guide";
@@ -12,28 +12,33 @@ import {
   type ItemLabel,
 } from "../src/domain/liveBoard";
 import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../src/domain/score";
+import { emptyProgress, readProgress, recordBoard, syncClusters, writeProgress, progressToClusters } from "./collection-progress";
 import { buildSampleDataset } from "./sample";
 import {
+  COLLECTION_SERVERS,
   CatalogMissingError,
-  PLATFORMS,
   RiotAuthError,
   UPDATE_LIMITS,
-  aggregateBoards,
   boardsFromMatch,
   catalogFromCdragon,
   catalogFromReference,
   createRiotClient,
-  listDiamondPlusPuuids,
-  recentMatchIds,
-  takeNew,
+  fetchRecentMatches,
+  formatCohortCounts,
+  formatTierCounts,
+  isCompleteCollection,
+  listEmeraldPlusCohorts,
+  planSampleOrder,
+  rankFilterForCollectedPlayers,
   type CountedBoard,
   type GameCatalog,
-  type MatchInfo,
 } from "./riot";
 import type { Dataset, ServerId } from "../src/domain/types";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
+const progressPath = path.join(root, ".cache", "collection-progress.json");
+const collectionCompletePath = path.join(root, ".cache", ".collection-complete");
 const referencePath = path.join(root, "public", "data", "reference.json");
 const curatedGuidesPath = path.join(root, "public", "data", "curated-guides.json");
 
@@ -56,8 +61,13 @@ async function main(): Promise<void> {
   }
 
   try {
+    await rm(collectionCompletePath, { force: true });
     const dataset = await buildRiotDataset(apiKey);
+    if (!dataset) return;
     await writeDataset(dataset);
+    await writeProgress(progressPath, emptyProgress());
+    await mkdir(path.dirname(collectionCompletePath), { recursive: true });
+    await writeFile(collectionCompletePath, "complete\n", "utf8");
     console.log(`已用 Riot 對局更新 ${outputPath}`);
   } catch (error) {
     if (error instanceof RiotAuthError || error instanceof CatalogMissingError) {
@@ -89,7 +99,7 @@ async function loadCatalog(setId: string): Promise<GameCatalog> {
   return catalogFromReference(refDoc, setId);
 }
 
-async function buildRiotDataset(apiKey: string): Promise<Dataset> {
+async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const setId = process.env.TFT_SET_ID?.trim() || "TFTSet19";
   const catalog = await loadCatalog(setId);
   const itemLabels = await loadItemLabelMap();
@@ -100,27 +110,74 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
     balanceCutoff: process.env.HADES_BALANCE_CUTOFF?.trim() || null,
     windowEnd: process.env.HADES_WINDOW_END?.trim() || null,
   };
-  const boards: CountedBoard[] = [];
+  const progress = await readProgress(progressPath, patch.balanceCutoff);
   const observed: Record<ServerId, number> = { TW2: 0, KR: 0, NA1: 0 };
-  for (const server of ["TW2", "KR", "NA1"] as const) {
-    const puuids = await listDiamondPlusPuuids(client, server, UPDATE_LIMITS.maxPlayers);
-    const diamond = new Set(puuids);
-    const seenMatches = new Set<string>();
-    const host = PLATFORMS[server].regional;
-    for (const puuid of puuids) {
-      const ids = await recentMatchIds(client, server, puuid, UPDATE_LIMITS.matchesPerPlayer);
-      for (const matchId of ids) {
-        if (!takeNew(seenMatches, matchId)) continue;
-        const match = await client.getJson<{ info?: MatchInfo }>(
-          `https://${host}/tft/match/v1/matches/${matchId}`,
-        );
-        const counted = boardsFromMatch(match, server, diamond, catalog, patch, true);
-        observed[server] += counted.length;
-        boards.push(...counted);
-      }
+  const startedAt = Date.now();
+  const deadline = startedAt + UPDATE_LIMITS.runBudgetMs;
+  const listingDeadline = startedAt + UPDATE_LIMITS.listingBudgetMs;
+  if (!progress.listingComplete) {
+    const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
+      maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
+      shouldContinue: () => Date.now() < listingDeadline,
+      seedCohorts: progress.cohorts,
+      resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
+    });
+    progress.cohorts = listed.cohorts;
+    progress.openCursors = listed.openCursors;
+    progress.listingComplete = isCompleteCollection(listed.stopped, "complete") && listed.openCursors.length === 0;
+    console.log(
+      `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
+    );
+    if (!progress.listingComplete) {
+      await writeProgress(progressPath, progress);
+      console.log("名單未完成。已記住目前頁面，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
+      return null;
     }
+    await writeProgress(progressPath, progress);
   }
-  const clusters = aggregateBoards(boards);
+  const order = planSampleOrder(progress.cohorts);
+  const puuidsByServer: Record<ServerId, Set<string>> = {
+    TW2: new Set(),
+    KR: new Set(),
+    NA1: new Set(),
+  };
+  for (const cohort of progress.cohorts) {
+    if (cohort.server === "KR") continue;
+    for (const puuid of cohort.puuids) puuidsByServer[cohort.server].add(puuid);
+  }
+  const clusters = progressToClusters(progress);
+  const sampleBoards = progress.sampleBoards;
+  const stats = await fetchRecentMatches(
+    client,
+    order.slice(progress.nextPlayer),
+    UPDATE_LIMITS.matchesPerPlayer,
+    {
+      shouldContinue: () => Date.now() < deadline,
+      onMatch: (player, match) => {
+        const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, false);
+        for (const board of counted) recordBoard(clusters, sampleBoards, board);
+      },
+    },
+    progress.seenMatchIds,
+  );
+  progress.nextPlayer += stats.playersFetched;
+  progress.seenMatchIds = { TW2: stats.seenMatchIds.TW2, NA1: stats.seenMatchIds.NA1 };
+  progress.sampleBoards = sampleBoards;
+  syncClusters(progress, clusters);
+  console.log(
+    `對局（${stats.stop}，${stats.requests} 次請求）：本輪 ${stats.playersFetched} 名，累計 ${progress.nextPlayer}/${order.length}，${formatTierCounts(stats.playersByTier)}。`,
+  );
+  const matchesComplete = stats.stop === "complete" && progress.nextPlayer >= order.length;
+  if (!matchesComplete) {
+    await writeProgress(progressPath, progress);
+    console.log("對局未完成。已記住已收集的玩家，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
+    return null;
+  }
+  for (const cluster of clusters.values()) {
+    for (const server of COLLECTION_SERVERS) observed[server] += cluster.servers[server].games;
+  }
+  const emeraldPlayers = order.filter((player) => player.tier === "EMERALD").length;
+  const boards = sampleBoards;
   const boardsByCluster = new Map<string, CountedBoard[]>();
   for (const b of boards) {
     const list = boardsByCluster.get(b.clusterKey) ?? [];
@@ -203,6 +260,8 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset> {
       disclaimer: "",
       generatedAt: new Date().toISOString(),
       source: "riot",
+      servers: [...COLLECTION_SERVERS],
+      rankFilter: rankFilterForCollectedPlayers(emeraldPlayers),
       observedGames: observed,
       patch: {
         ...sample.meta.patch,
@@ -225,7 +284,9 @@ async function readPrevious(): Promise<Dataset | null> {
 
 async function writeDataset(dataset: Dataset): Promise<void> {
   await mkdir(path.dirname(outputPath), { recursive: true });
-  await writeFile(outputPath, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
+  const temporary = `${outputPath}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
+  await rename(temporary, outputPath);
 }
 
 async function exists(file: string): Promise<boolean> {

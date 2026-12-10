@@ -27,7 +27,17 @@ jobs:
 
       - run: npm ci
 
+      - name: Restore private collection resume cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/collection-progress.json
+          key: hades-collection-progress-${{ github.run_id }}
+          restore-keys: |
+            hades-collection-progress-
+
       - name: Refresh static JSON
+        # An unfinished run (time budget, rate limit, or fetch error) does not write
+        # comps.json and does not leave .cache/.collection-complete.
         env:
           # 倉庫設定 → Secrets → Actions → RIOT_API_KEY
           # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。
@@ -39,10 +49,16 @@ jobs:
 
       - name: Commit dataset when it changed
         run: |
-          git diff --quiet -- public/data/comps.json && exit 0
           git config user.name "hades-data"
           git config user.email "hades-data@users.noreply.github.com"
+          if [ ! -f .cache/.collection-complete ]; then
+            echo "取樣未完成，還原 public/data/comps.json。進度只留在私有 Actions Cache，不提交含 PUUID 的檔案。"
+            git checkout -- public/data/comps.json || true
+            exit 0
+          fi
           git add public/data/comps.json
+          git rm -f --ignore-unmatch public/data/collection-progress.json
+          git diff --cached --quiet && exit 0
           git commit -m "Update composition dataset"
-          git pull --rebase -X theirs origin main
+          git pull --rebase origin main
           git push
