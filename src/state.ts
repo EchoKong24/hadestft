@@ -119,7 +119,11 @@ export function useTheme(): { theme: "dark" | "light"; toggle: () => void } {
   );
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("hades-theme", theme);
+    try {
+      localStorage.setItem("hades-theme", theme);
+    } catch {
+      // Private mode can reject storage.
+    }
   }, [theme]);
   return {
     theme,

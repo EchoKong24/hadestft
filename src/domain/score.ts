@@ -21,6 +21,13 @@ export const STEAL_MAX_PICK_RATE = 0.01;
 export const STEAL_MIN_GAMES = 50;
 export const STEAL_ABOVE_SD = 0.45;
 export const LOW_SAMPLE_BELOW = 50;
+export const WEAK_AVG_PLACEMENT = 5.2;
+export const WEAK_TOP4_BELOW = 0.35;
+
+/** Comps significantly underperforming in the current patch are hidden from the Home tier list. */
+export function isWeakComp(avgPlacement: number, top4Rate: number): boolean {
+  return avgPlacement > WEAK_AVG_PLACEMENT || top4Rate < WEAK_TOP4_BELOW;
+}
 
 /** Cumulative rank cutoffs. Index 0 is the strongest comp. */
 export const TIER_CUTS = { S: 0.18, A: 0.45, B: 0.78 } as const;

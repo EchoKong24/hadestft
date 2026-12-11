@@ -64,7 +64,7 @@ export function Home({
   );
   const openerMatches = useMemo(() => {
     if (!refData || openerPicks.length === 0) return [];
-    const allComps = [...view.ranked, ...view.steal].map((v) => v.comp);
+    const allComps = view.ranked.map((v) => v.comp);
     return recommendCompsByOpener(allComps, openerPicks, refData);
   }, [refData, openerPicks, view]);
 
@@ -133,7 +133,7 @@ export function Home({
               className={openerOpen ? "quick-chip is-on" : "quick-chip"}
               onClick={() => setOpenerOpen((open) => !open)}
             >
-              {openerOpen ? "收起開局散件反查" : "開局散件反查玩咩陣"}
+              {openerOpen ? "收起開局散件反查" : "開局散件反查陣容"}
             </button>
             {openerPicks.length > 0 && (
               <>
@@ -164,7 +164,7 @@ export function Home({
               {openerPicks.length > 0 && (
                 <div className="opener-results">
                   {openerMatches.length === 0 ? (
-                    <p className="ref-note">暫時無直接匹配嘅主 C 裝備，試下加多一件散件。</p>
+                    <p className="ref-note">暫時沒有直接匹配的主 C 裝備，請嘗試多選一件散件。</p>
                   ) : (
                     openerMatches.map((match) => (
                       <a

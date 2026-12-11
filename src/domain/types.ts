@@ -90,7 +90,7 @@ export interface TraitLine {
 }
 
 export interface TransitionBoard {
-  stage: "前期" | "中期";
+  stage: "前期" | "中期" | "後期";
   level: string;
   note: string;
   units: BoardUnit[];

@@ -1,3 +1,4 @@
+import { localizeItem, normItemCode, type ItemLabel } from "./liveBoard";
 import type { CompRecord } from "./types";
 
 export const FORECAST_PATCH = "19.1c";
@@ -15,6 +16,8 @@ export interface PatchNote {
   championIds?: string[];
   traits?: string[];
   items?: string[];
+  /** Match raw Riot item ids (e.g. DA_Artifact_GoldCollector) even before reference.json loads. */
+  itemIds?: string[];
   augments?: string[];
   /** The bulletin did not name a champion. Mention it, but do not treat it as a confirmed unit change. */
   uncertain?: boolean;
@@ -161,12 +164,14 @@ export const PATCH_19_1C: PatchNote[] = [
     id: "collector",
     direction: "nerf",
     items: ["金幣蒐集者"],
+    itemIds: ["DA_Artifact_GoldCollector", "TFT9_Item_OrnnGoldCollector"],
     summary: "金幣蒐集者掉錢機率從 33% 降到 25%。",
   },
   {
     id: "prodigy-emblem",
     direction: "buff",
     items: ["不世之才徽章"],
+    itemIds: ["DA_Prodigy19_Emblem"],
     summary: "不世之才徽章每 1% 生命的法力從 10 提到 15。",
   },
   {
@@ -227,15 +232,23 @@ function championHit(note: PatchNote, comp: CompRecord, unit: { id: string; name
   return Boolean(note.champions?.includes(unit.name));
 }
 
-export function forecastComp(comp: CompRecord, notes: readonly PatchNote[] = PATCH_19_1C): CompForecast {
+export function forecastComp(
+  comp: CompRecord,
+  notes: readonly PatchNote[] = PATCH_19_1C,
+  itemMap?: ReadonlyMap<string, ItemLabel>,
+): CompForecast {
   const reasons: ForecastReason[] = [];
   let score = 0;
   const traits = traitNames(comp);
-  const itemNames = new Set<string>([
+  const rawItems = [
     ...comp.carryItems.map((item) => item.name),
     ...comp.itemSets.flatMap((set) => set.items.map((item) => item.name)),
     ...comp.board.flatMap((unit) => unit.items),
-  ]);
+  ];
+  const itemNames = new Set<string>(
+    rawItems.map((raw) => (itemMap ? localizeItem(raw, itemMap) : raw)),
+  );
+  const itemCodes = new Set<string>(rawItems.map((raw) => normItemCode(raw)));
   const augmentNames = new Set(comp.augments.entries.map((entry) => entry.name));
 
   for (const note of notes) {
@@ -271,7 +284,8 @@ export function forecastComp(comp: CompRecord, notes: readonly PatchNote[] = PAT
       if (traits.includes(trait)) best = consider(WEIGHT.trait, `羈絆 ${trait}`);
     }
     for (const item of note.items ?? []) {
-      if (itemNames.has(item)) best = consider(WEIGHT.item, `裝備 ${item}`);
+      const hitById = note.itemIds?.some((id) => itemCodes.has(normItemCode(id)));
+      if (itemNames.has(item) || hitById) best = consider(WEIGHT.item, `裝備 ${item}`);
     }
     for (const augment of note.augments ?? []) {
       if (augmentNames.has(augment)) best = consider(WEIGHT.augment, `符文 ${augment}`);
@@ -298,8 +312,12 @@ export function forecastComp(comp: CompRecord, notes: readonly PatchNote[] = PAT
   return { compId: comp.id, call, reasons };
 }
 
-export function forecastComps(comps: readonly CompRecord[], notes: readonly PatchNote[] = PATCH_19_1C): CompForecast[] {
-  return comps.map((comp) => forecastComp(comp, notes));
+export function forecastComps(
+  comps: readonly CompRecord[],
+  notes: readonly PatchNote[] = PATCH_19_1C,
+  itemMap?: ReadonlyMap<string, ItemLabel>,
+): CompForecast[] {
+  return comps.map((comp) => forecastComp(comp, notes, itemMap));
 }
 
 export const FORECAST_CALL_LABEL: Record<ForecastCall, string> = {

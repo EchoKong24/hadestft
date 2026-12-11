@@ -225,6 +225,7 @@ export function compBoardToBuilderUnits(
   board: readonly { id: string; name: string; icon?: string | null; row: number | null; col: number | null; stars?: number; items?: readonly string[] }[],
   data?: ReferenceData | null,
 ): BuilderUnit[] {
+  const champById = new Set((data?.champions ?? []).map((c) => c.id));
   const champByName = new Map((data?.champions ?? []).map((c) => [c.name, c.id]));
   const itemByName = new Map((data?.items ?? []).map((i) => [i.name, i.id]));
   const labels = itemLabelMap(data?.items ?? []);
@@ -233,7 +234,11 @@ export function compBoardToBuilderUnits(
 
   for (const unit of board) {
     const iconMatch = unit.icon?.match(/^champions\/([A-Za-z0-9_]+)\./);
-    const id = iconMatch?.[1] ?? champByName.get(unit.name) ?? unit.id;
+    const id =
+      (champById.has(unit.id) ? unit.id : undefined) ??
+      iconMatch?.[1] ??
+      champByName.get(unit.name) ??
+      unit.id;
     const row = unit.row ?? 0;
     const col = unit.col ?? 0;
     const cell = `${row}:${col}`;

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
 import { DataPage } from "./ui/DataPage";
@@ -33,6 +33,11 @@ export function App() {
     const comp = data.dataset.comps.find((item) => item.id === route.id);
     document.title = comp ? `${comp.name} · Hades` : "Hades · 聯盟戰棋 S19 陣容攻略";
   }, [data, route]);
+
+  const dataRanked = useMemo(
+    () => (data.status === "ready" ? buildView(data.dataset, readStoredFilter()).ranked : null),
+    [data],
+  );
 
   const isCollab = route.name === "data" && route.section === "collab";
   const isData = route.name === "data" && route.section !== "collab";
@@ -124,7 +129,7 @@ export function App() {
             section={route.section}
             query={route.q ?? ""}
             collab={route.collab ?? []}
-            ranked={data.status === "ready" ? buildView(data.dataset, readStoredFilter()).ranked : null}
+            ranked={dataRanked}
             onSection={(section) => navigate({ name: "data", section, q: "", collab: route.collab })}
             onQuery={(q) => navigate({ name: "data", section: route.section, q, collab: route.collab })}
             onCollab={(collab) => navigate({ name: "data", section: "collab", collab })}
@@ -180,7 +185,7 @@ function Ready({
   route: Extract<Route, { name: "home" | "comp" }>;
   navigate: (route: Route) => void;
 }) {
-  const view = buildView(datasetView, route.filter);
+  const view = useMemo(() => buildView(datasetView, route.filter), [datasetView, route.filter]);
   if (route.name === "home") {
     return (
       <Home
@@ -193,7 +198,9 @@ function Ready({
       />
     );
   }
-  const current = view.ranked.find((comp) => comp.comp.id === route.id);
+  const current =
+    view.ranked.find((comp) => comp.comp.id === route.id) ??
+    view.weakHidden.find((comp) => comp.comp.id === route.id);
   if (!current) {
     const existsInDataset = datasetView.comps.some((comp) => comp.id === route.id);
     return (

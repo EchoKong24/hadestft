@@ -4,6 +4,7 @@ import type { ViewComp } from "../domain/view";
 import { formatHash } from "../state";
 import { SET19_LEVEL_XP, SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../domain/odds";
 import { CollabQuery } from "./CollabQuery";
+import { UnlockText } from "./UnlockText";
 
 type LoadState =
   | { status: "loading" }
@@ -183,7 +184,7 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
                         <span className="unlock-badge">
                           解鎖{row.unlockLevel ? ` · ${row.unlockLevel}級` : ""}
                         </span>{" "}
-                        {row.unlock}
+                        <UnlockText text={row.unlock} champions={data.champions} />
                       </p>
                     )}
                   </div>
@@ -516,6 +517,9 @@ function RewardSections({ table }: { table: ReferenceData["augmentRewards"] }) {
 
 function Icon({ icon, name, hex = false }: { icon: string; name: string; hex?: boolean }) {
   const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setFailed(false);
+  }, [icon]);
   if (!icon || failed) return <span className={hex ? "ref-icon hex" : "ref-icon"}>{name.slice(0, 1)}</span>;
   return (
     <img

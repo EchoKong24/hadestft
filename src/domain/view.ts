@@ -7,6 +7,7 @@ import {
   compositeScore,
   equalWeight,
   filterById,
+  isWeakComp,
   mean,
   pickRate,
   serverAvgPlacement,
@@ -35,6 +36,7 @@ export interface ViewComp {
   rawScore: number;
   score: number;
   lowSample: boolean;
+  weakHidden?: boolean;
   callout: CalloutReport;
   tier: Tier;
 }
@@ -42,6 +44,7 @@ export interface ViewComp {
 export interface CompView {
   filter: (typeof FILTERS)[number];
   ranked: ViewComp[];
+  weakHidden: ViewComp[];
   tiers: Record<Tier, ViewComp[]>;
   steal: ViewComp[];
   meanRaw: number;
@@ -50,7 +53,8 @@ export interface CompView {
 export function buildView(dataset: Dataset, filterId: FilterId): CompView {
   const filter = filterById(filterId);
   const measured = dataset.comps.map((comp) => measure(comp, dataset));
-  const eligible = measured.filter((comp) => comp.games >= filter.minGames);
+  const enoughGames = measured.filter((comp) => comp.games >= filter.minGames);
+  const eligible = enoughGames.filter((comp) => !isWeakComp(comp.avgPlacement, comp.top4Rate));
   const meanRaw = mean(eligible.map((comp) => comp.rawScore));
   const ranked = eligible
     .map((comp) => ({
@@ -60,6 +64,17 @@ export function buildView(dataset: Dataset, filterId: FilterId): CompView {
     }))
     .sort((a, b) => b.score - a.score || a.comp.id.localeCompare(b.comp.id))
     .map((comp, index, list) => ({ ...comp, tier: tierForRank(index, list.length) }));
+
+  const weakHidden: ViewComp[] = enoughGames
+    .filter((comp) => isWeakComp(comp.avgPlacement, comp.top4Rate))
+    .map((comp) => ({
+      ...comp,
+      score: filter.shrink ? shrinkScore(comp.rawScore, comp.games, meanRaw) : comp.rawScore,
+      lowSample: comp.games < LOW_SAMPLE_BELOW,
+      weakHidden: true,
+      tier: "C" as Tier,
+    }))
+    .sort((a, b) => b.score - a.score || a.comp.id.localeCompare(b.comp.id));
 
   const tiers: Record<Tier, ViewComp[]> = { S: [], A: [], B: [], C: [] };
   for (const comp of ranked) tiers[comp.tier].push(comp);
@@ -75,7 +90,7 @@ export function buildView(dataset: Dataset, filterId: FilterId): CompView {
       (comp.rawScore >= scoreBar || comp.top4Rate >= top4Bar),
   );
 
-  return { filter, ranked, tiers, steal, meanRaw };
+  return { filter, ranked, weakHidden, tiers, steal, meanRaw };
 }
 
 export function measure(

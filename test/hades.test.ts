@@ -25,7 +25,14 @@ import { formatHash, parseHash } from "../src/state";
 import { formatCutoff, rankFloorLabel } from "../src/domain/format";
 import { augmentPriority, compTempo, compTrend, compBoardToBuilderUnits,
   computeBuilderTraits, formatBuilderUnits, parseBuilderUnits, recommendCompsByOpener } from "../src/domain/guide";
-import { findCuratedGuide, itemLabelMap, layoutBoard, localizeItem } from "../src/domain/liveBoard";
+import {
+  deriveRoleItemRecommendations,
+  findCuratedGuide,
+  itemLabelMap,
+  layoutBoard,
+  localizeItem,
+  mergeDisplayedComp,
+} from "../src/domain/liveBoard";
 import { SET19_UNLOCKS, unlockConditionFor } from "../src/domain/unlocks";
 import { SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../src/domain/odds";
 import { decodePlannerCode, encodeHadesCode } from "../src/domain/plannerCode";
@@ -1172,4 +1179,86 @@ test("sample dataset keeps DIAMOND+ rankFilter and TW2/KR/NA1 servers", () => {
   assert.equal(sample.meta.isSample, true);
   assert.equal(sample.meta.rankFilter, "DIAMOND+");
   assert.deepEqual(sample.meta.servers, ["TW2", "KR", "NA1"]);
+});
+
+test("buildView hides ultra-weak comps from ranked list while exposing weakHidden for direct links", () => {
+  const sample = buildSampleDataset();
+  const weakComp = {
+    ...sample.comps[0]!,
+    id: "ultra-weak-test",
+    name: "弱勢測試陣",
+    servers: {
+      TW2: { games: 40, wins: 0, top4: 10, placementSum: 240, uniquePlayers: 30 },
+      KR: { games: 0, wins: 0, top4: 0, placementSum: 0, uniquePlayers: 0 },
+      NA1: { games: 40, wins: 1, top4: 12, placementSum: 232, uniquePlayers: 30 },
+    },
+  };
+  const next = buildView({ ...sample, comps: [...sample.comps, weakComp] }, "all");
+  assert.equal(next.ranked.some((c) => c.comp.id === "ultra-weak-test"), false);
+  assert.equal(next.steal.some((c) => c.comp.id === "ultra-weak-test"), false);
+  const hidden = next.weakHidden.find((c) => c.comp.id === "ultra-weak-test");
+  assert.ok(hidden);
+  assert.equal(hidden.weakHidden, true);
+});
+
+test("forecastComp matches raw DA_* item codes identically to localized item names", () => {
+  const sample = buildSampleDataset();
+  const base = {
+    ...sample.comps[0]!,
+    carry: { id: "DA_Test19", name: "測試英雄", icon: null },
+    signature: { ...sample.comps[0]!.signature, name: "測試羈絆" },
+    traits: [],
+    board: [],
+    itemSets: [],
+    augments: { pattern: "未分類", entries: [] },
+    carryItems: [{ name: "DA_Artifact_GoldCollector", rate: 0.4 }],
+  };
+  const res = forecastComp(base, PATCH_19_1C);
+  assert.equal(res.call, "down");
+  assert.ok(res.reasons.some((r) => r.noteId === "collector"));
+});
+
+test("ranged mages Neeko and Vladimir default to back row, transition items localize, and role item loadouts derive 主C/主坦/副C", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as Parameters<typeof recommendCompsByOpener>[2];
+  const map = itemLabelMap(ref.items);
+  const placed = layoutBoard(
+    [
+      { id: "DA_Neeko19", name: "妮可" },
+      { id: "DA_Vladimir19", name: "弗拉迪米爾" },
+      { id: "DA_Galio19", name: "加里歐" },
+    ],
+    "DA_Neeko19",
+  );
+  assert.equal(placed.find((u) => u.name === "妮可")?.row, 3);
+  assert.equal(placed.find((u) => u.name === "弗拉迪米爾")?.row, 3);
+  assert.equal(placed.find((u) => u.name === "加里歐")?.row, 0);
+
+  const sample = buildSampleDataset();
+  const withRawTrans = {
+    ...sample.comps[0]!,
+    itemSets: [],
+    board: [
+      { id: "DA_Smeech19", name: "斯米奇", cost: 5, stars: 2, items: ["DA_SteraksGage", "DA_Bloodthirster"], icon: null, row: 1, col: 5 },
+      { id: "DA_Galio19", name: "加里歐", cost: 4, stars: 2, items: ["DA_GargoyleStoneplate", "DA_WarmogsArmor"], icon: null, row: 0, col: 3 },
+      { id: "DA_Mel19", name: "梅爾", cost: 5, stars: 2, items: ["DA_SpearOfShojin", "DA_JeweledGauntlet"], icon: null, row: 3, col: 0 },
+    ],
+    carry: { id: "DA_Smeech19", name: "斯米奇", icon: null },
+    transitions: [
+      {
+        stage: "前期" as const,
+        level: "4等",
+        note: "測試",
+        units: [{ id: "DA_Galio19", name: "加里歐", cost: 4, stars: 2, items: ["DA_WarmogsArmor"], icon: null, row: 0, col: 3 }],
+      },
+    ],
+  };
+  const merged = mergeDisplayedComp(withRawTrans, [], map);
+  assert.equal(merged.transitions[0]?.units[0]?.items[0], "好戰者鎧甲");
+
+  const roles = deriveRoleItemRecommendations(merged, map);
+  assert.deepEqual(roles.map((r) => r.role), ["主C", "主坦", "副C"]);
+  assert.equal(roles[0]?.unitName, "斯米奇");
+  assert.equal(roles[1]?.unitName, "加里歐");
+  assert.equal(roles[2]?.unitName, "梅爾");
+  assert.ok(roles[0]?.items.every((it) => Boolean(it.icon)));
 });

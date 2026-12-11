@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FORECAST_CALL_LABEL,
   FORECAST_PATCH,
@@ -7,6 +7,8 @@ import {
   forecastComps,
   type ForecastCall,
 } from "../domain/forecast";
+import { itemLabelMap, type ItemLabel } from "../domain/liveBoard";
+import type { ReferenceData } from "../domain/reference";
 import type { Dataset } from "../domain/types";
 import { formatHash } from "../state";
 
@@ -14,7 +16,22 @@ const ORDER: ForecastCall[] = ["up", "down", "unchanged"];
 
 export function ForecastPage({ dataset }: { dataset: Dataset }) {
   const [call, setCall] = useState<ForecastCall | "all">("all");
-  const forecasts = useMemo(() => forecastComps(dataset.comps), [dataset]);
+  const [itemMap, setItemMap] = useState<Map<string, ItemLabel>>(new Map());
+
+  useEffect(() => {
+    let alive = true;
+    void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
+      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+      .then((ref) => {
+        if (alive && ref) setItemMap(itemLabelMap(ref.items));
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const forecasts = useMemo(() => forecastComps(dataset.comps, PATCH_19_1C, itemMap), [dataset, itemMap]);
   const byId = useMemo(() => new Map(dataset.comps.map((comp) => [comp.id, comp])), [dataset]);
   const visible = forecasts.filter((item) => call === "all" || item.call === call);
   const unassigned = PATCH_19_1C.filter((note) => note.unassigned);

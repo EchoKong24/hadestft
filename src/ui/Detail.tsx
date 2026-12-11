@@ -10,18 +10,27 @@ import {
 import { compClipboard } from "../domain/clipboard";
 import { augmentPriority, compBoardToBuilderUnits, compTempo, formatBuilderUnits } from "../domain/guide";
 import { encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
-import { itemLabelMap, mergeDisplayedComp, type ItemLabel } from "../domain/liveBoard";
+import {
+  deriveRoleItemRecommendations,
+  itemLabelMap,
+  mergeDisplayedComp,
+  resolveItem,
+  type ItemLabel,
+  type RecommendedRoleLoadout,
+} from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
-import { unlockConditionFor } from "../domain/unlocks";
+import { unlockConditionFor, type UnlockCondition } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
 import { LOW_SAMPLE_BELOW, SERVERS, type CalloutReport, type FilterId } from "../domain/score";
 import type { ViewComp } from "../domain/view";
-import { FORECAST_CALL_LABEL, FORECAST_PATCH, forecastComp } from "../domain/forecast";
+import { FORECAST_CALL_LABEL, FORECAST_PATCH, PATCH_19_1C, forecastComp } from "../domain/forecast";
 import { formatHash } from "../state";
-import type { BoardUnit, CompRecord, ItemRole, ItemSet, ServerId, TraitLine } from "../domain/types";
+import type { BoardUnit, CompRecord, ItemRole, ItemSet, ServerId } from "../domain/types";
 import { HexBoard } from "./HexBoard";
 import { Mark } from "./Sigil";
 import { Portrait } from "./Portrait";
+import { TraitColumn, type TraitColumnItem } from "./TraitColumn";
+import { UnlockText } from "./UnlockText";
 
 export function Detail({
   view,
@@ -38,6 +47,10 @@ export function Detail({
   const strip = useRef<HTMLElement>(null);
   const [tablesOpen, setTablesOpen] = useState(true);
   const [copyState, setCopyState] = useState("");
+
+  useEffect(() => {
+    setCopyState("");
+  }, [view.comp.id]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -83,16 +96,47 @@ export function Detail({
     };
   }, [prev, next, filter]);
 
-  const { itemMap, guides } = useCuratedAndItemMap();
+  const { refData, itemMap, traitIconByName, guides } = useCuratedAndRef();
   const comp = useMemo(
     () => mergeDisplayedComp(view.comp, guides, itemMap),
     [view.comp, guides, itemMap],
   );
   const tempo = compTempo(comp);
   const compTraitNames = comp.traits.map((t) => t.name);
-  const unlockables = comp.board
-    .map((unit) => ({ unit, info: unlockConditionFor(unit, compTraitNames) }))
-    .filter((row): row is { unit: BoardUnit; info: NonNullable<ReturnType<typeof unlockConditionFor>> } => Boolean(row.info));
+  const unlockables = useMemo(() => {
+    const seen = new Set<string>();
+    const list: { unit: BoardUnit; info: UnlockCondition }[] = [];
+    for (const unit of comp.board) {
+      if (seen.has(unit.id)) continue;
+      const info = unlockConditionFor(unit, compTraitNames);
+      if (!info) continue;
+      seen.add(unit.id);
+      list.push({ unit, info });
+    }
+    return list;
+  }, [comp.board, compTraitNames.join(",")]);
+
+  const unlockMap = useMemo(() => {
+    const map = new Map<string, UnlockCondition>();
+    for (const { unit, info } of unlockables) map.set(unit.id, info);
+    return map;
+  }, [unlockables]);
+
+  const traitItems = useMemo<TraitColumnItem[]>(
+    () =>
+      comp.traits.map((trait) => ({
+        id: trait.id,
+        name: trait.name,
+        icon: traitIconByName.get(trait.name) ?? null,
+        count: trait.count,
+        countMode: trait.countMode,
+        breakpoints: trait.breakpoints,
+        unique: trait.unique,
+        active: trait.breakpoints.length === 0 ? trait.count > 0 : trait.count >= trait.breakpoints[0]!,
+      })),
+    [comp.traits, traitIconByName],
+  );
+
   const shrunk = filter === "all" && Math.abs(view.rawScore - view.score) >= 0.4;
   const callout = view.callout.labeled;
   const suppressed = view.callout.suppressed;
@@ -130,13 +174,8 @@ export function Detail({
           type="button"
           className="theme-toggle"
           onClick={() => {
-            void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
-              .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
-              .catch(() => null)
-              .then((refData) => {
-                const encoded = formatBuilderUnits(compBoardToBuilderUnits(comp.board, refData));
-                window.location.hash = formatHash({ name: "builder", u: encoded });
-              });
+            const encoded = formatBuilderUnits(compBoardToBuilderUnits(comp.board, refData));
+            window.location.hash = formatHash({ name: "builder", u: encoded });
           }}
         >
           載入到模擬器
@@ -145,17 +184,12 @@ export function Detail({
           type="button"
           className="theme-toggle"
           onClick={() => {
-            void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
-              .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
-              .catch(() => null)
-              .then((refData) => {
-                const units = compBoardToBuilderUnits(comp.board, refData);
-                const code = encodeRiotPlannerCode(units.map((u) => u.id)) ?? encodeHadesCode(units);
-                return navigator.clipboard.writeText(code).then(
-                  () => setCopyState("已複製陣容代碼（可於模擬器直接匯入）"),
-                  () => setCopyState(code),
-                );
-              });
+            const units = compBoardToBuilderUnits(comp.board, refData);
+            const code = encodeRiotPlannerCode(units.map((u) => u.id)) ?? encodeHadesCode(units);
+            void navigator.clipboard.writeText(code).then(
+              () => setCopyState("已複製陣容代碼（可於模擬器直接匯入）"),
+              () => setCopyState(code),
+            );
           }}
         >
           複製陣容代碼
@@ -163,22 +197,32 @@ export function Detail({
       </p>
       {copyState && <p className="copy-result">{copyState}</p>}
 
-      <nav className="switcher" aria-label="切換陣容" ref={strip}>
-        {prev ? (
-          <a href={formatHash({ name: "comp", id: prev.comp.id, filter })}>← {prev.comp.name}</a>
-        ) : (
-          <span className="switch-end">已經是第一套</span>
-        )}
-        <span className="switch-count">
-          {index + 1} / {ordered.length}
-        </span>
-        {next ? (
-          <a href={formatHash({ name: "comp", id: next.comp.id, filter })}>{next.comp.name} →</a>
-        ) : (
-          <span className="switch-end">已經是最後一套</span>
-        )}
-      </nav>
-      <p className="switch-hint">左右鍵或在這條上橫向滑動，即可換下一套。順序跟目前的樣本篩選一致。</p>
+      {view.weakHidden && (
+        <p className="note weak-hidden-note" role="status">
+          目前版本表現偏弱（平均名次高於 5.2 或前四率低於 35%），已從首頁排行榜隱藏，僅供直接連結查閱。
+        </p>
+      )}
+
+      {index >= 0 && (
+        <>
+          <nav className="switcher" aria-label="切換陣容" ref={strip}>
+            {prev ? (
+              <a href={formatHash({ name: "comp", id: prev.comp.id, filter })}>← {prev.comp.name}</a>
+            ) : (
+              <span className="switch-end">已經是第一套</span>
+            )}
+            <span className="switch-count">
+              {index + 1} / {ordered.length}
+            </span>
+            {next ? (
+              <a href={formatHash({ name: "comp", id: next.comp.id, filter })}>{next.comp.name} →</a>
+            ) : (
+              <span className="switch-end">已經是最後一套</span>
+            )}
+          </nav>
+          <p className="switch-hint">左右鍵或在這條上橫向滑動，即可換下一套。順序跟目前的樣本篩選一致。</p>
+        </>
+      )}
 
       <header className="hero">
         <div className="portrait-frame hero-portrait">
@@ -189,9 +233,10 @@ export function Detail({
           <p className="kicker">{comp.signature.type === "augment" ? "專屬符文線" : "羈絆線"}</p>
           <h1>{comp.name}</h1>
           <p className="lede">{comp.signature.blurb}</p>
-          <ForecastLine comp={comp} />
+          <ForecastLine comp={comp} itemMap={itemMap} />
           <ul className="hero-flags">
             <li>{tempo.label} · 難度 {tempo.difficulty}</li>
+            {view.weakHidden && <li>目前版本偏弱</li>}
             {view.lowSample && <li>樣本不足</li>}
             {callout && (
               <li>
@@ -251,11 +296,19 @@ export function Detail({
             陣容擺位 <span className="tag">推薦</span>
           </h2>
           <p className="section-note">
-            官方對局資料只有最終棋盤的英雄、星級和裝備，沒有格子座標，所以這裡不能做成出場統計。下面是推薦站位，上方朝向敵人。星級在頭像上。
+            官方對局資料只有最終棋盤的英雄、星級和裝備，沒有格子座標，所以這裡不能做成出場統計。下面是推薦站位，上方朝向敵人，裝備在角色下方，左上帶鎖頭像可懸停查看解鎖條件。
           </p>
           {comp.positioningNote && <p className="note positioning-note">{comp.positioningNote}</p>}
           {comp.board.some((unit) => unit.row !== null) ? (
-            <HexBoard units={comp.board} carryId={comp.carry.id} itemIcons={iconByName(itemMap)} />
+            <div className="board-with-traits">
+              <TraitColumn traits={traitItems} />
+              <HexBoard
+                units={comp.board}
+                carryId={comp.carry.id}
+                itemIcons={iconByName(itemMap)}
+                unlocks={unlockMap}
+              />
+            </div>
           ) : (
             <p className="empty">這份資料還沒有推薦擺位。</p>
           )}
@@ -265,25 +318,21 @@ export function Detail({
               <ul className="unlock-list">
                 {unlockables.map(({ unit, info }) => (
                   <li key={unit.id}>
-                    <strong>{unit.name}</strong>
+                    <span
+                      className="unlock-unit-avatar"
+                      data-cost={unit.cost}
+                      title={`${unit.name}（${unit.cost} 費）`}
+                    >
+                      <Portrait icon={unit.icon} name={unit.name} />
+                    </span>
                     <span className="unlock-badge">
                       {info.level ? `${info.level} 級` : "不限等級"}
                     </span>
-                    <span>{info.condition}</span>
+                    <UnlockText text={info.condition} champions={refData?.champions} />
                   </li>
                 ))}
               </ul>
             </div>
-          )}
-          <h2>羈絆</h2>
-          {comp.traits.length === 0 ? (
-            <p className="empty">沒有可顯示的羈絆。</p>
-          ) : (
-            <ul className="traits">
-              {comp.traits.map((trait) => (
-                <TraitRow key={trait.id} trait={trait} />
-              ))}
-            </ul>
           )}
         </div>
         <aside className="stage-tables">
@@ -297,7 +346,12 @@ export function Detail({
           </button>
           {tablesOpen && (
             <div className="table-stack">
-              <BoardTables comp={comp} calloutServer={callout?.server} suppressed={suppressed} />
+              <BoardTables
+                comp={comp}
+                itemMap={itemMap}
+                calloutServer={callout?.server}
+                suppressed={suppressed}
+              />
             </div>
           )}
         </aside>
@@ -334,8 +388,8 @@ export function Detail({
           <p className="empty">這份資料還沒有推薦過渡。</p>
         ) : (
           <div className="transitions">
-            {comp.transitions.map((transition) => (
-              <article key={transition.stage}>
+            {comp.transitions.map((transition, tIdx) => (
+              <article key={`${transition.stage}-${tIdx}`}>
                 <h3>
                   {transition.stage}
                   <small>{transition.level}</small>
@@ -343,8 +397,8 @@ export function Detail({
                 <p>{transition.note}</p>
                 <TransitionLinks units={transition.units.map((unit) => unit.name)} ordered={ordered} currentId={comp.id} filter={filter} />
                 <div className="board compact">
-                  {transition.units.map((unit) => (
-                    <UnitTile key={`${transition.stage}-${unit.id}`} unit={unit} carry={false} />
+                  {transition.units.map((unit, uIdx) => (
+                    <UnitTile key={`${transition.stage}-${unit.id}-${uIdx}`} unit={unit} carry={false} />
                   ))}
                 </div>
               </article>
@@ -355,7 +409,6 @@ export function Detail({
     </main>
   );
 }
-
 
 function TransitionLinks({
   units,
@@ -392,13 +445,23 @@ function TransitionLinks({
 
 function BoardTables({
   comp,
+  itemMap,
   calloutServer,
   suppressed,
 }: {
   comp: CompRecord;
+  itemMap: ReadonlyMap<string, ItemLabel>;
   calloutServer: ServerId | undefined;
   suppressed: CalloutReport["suppressed"];
 }) {
+  const derivedLoadouts = useMemo(
+    () => deriveRoleItemRecommendations(comp, itemMap),
+    [comp, itemMap],
+  );
+  const roles: ItemRole[] = ["主C", "主坦", "副C"];
+  const hasAnyEquipment =
+    comp.itemSets.length > 0 || derivedLoadouts.length > 0 || comp.carryItems.length > 0;
+
   return (
     <>
       <h2>台服與美服</h2>
@@ -461,26 +524,69 @@ function BoardTables({
           場，少於 80 場，所以不標成強勢。
         </p>
       )}
-      <h2>推薦出裝</h2>
-      {comp.itemSets.length === 0 ? (
+      <h2>主C / 主坦 / 副C 裝備數據</h2>
+      {!hasAnyEquipment ? (
         <p className="empty">這份資料還沒有推薦出裝。</p>
       ) : (
         <>
           <p className="section-note">
-            勝率是這隻英雄在這套陣容裡穿上這一整套裝備時的冠軍率，不是單件裝備的出現率。
+            {comp.itemSets.length > 0
+              ? "勝率是這隻英雄在這套陣容裡穿上這一整套裝備時的冠軍率；若尚未累積三件套勝率則顯示攻略推薦出裝與主 C 實測出場率。"
+              : "核心三角色為攻略推薦成裝；主 C 下方同時附上 Riot 對局實測單件裝備出場率。"}
           </p>
-          {(["主C", "主坦", "副C"] as ItemRole[]).map((role) => (
-            <div key={role}>
-              <h3 className="role-heading">{role}</h3>
-              <ul className="item-sets">
-                {comp.itemSets
-                  .filter((itemSet) => itemSet.role === role)
-                  .map((itemSet) => (
-                    <ItemSetRow key={`${itemSet.unitId}-${itemSet.items.map((item) => item.name).join()}`} comp={comp} itemSet={itemSet} />
-                  ))}
-              </ul>
-            </div>
-          ))}
+          {roles.map((role) => {
+            const roleSets = comp.itemSets.filter((itemSet) => itemSet.role === role);
+            const roleRecommended = derivedLoadouts.filter((row) => row.role === role);
+            const showCarryRates = role === "主C" && comp.carryItems.length > 0;
+            if (roleSets.length === 0 && roleRecommended.length === 0 && !showCarryRates) {
+              return null;
+            }
+            return (
+              <div key={role} className="role-block">
+                <h3 className="role-heading">{role}</h3>
+                {roleSets.length > 0 ? (
+                  <ul className="item-sets">
+                    {roleSets.map((itemSet, sIdx) => (
+                      <ItemSetRow
+                        key={`${itemSet.unitId}-${itemSet.items.map((item) => item.name).join()}-${sIdx}`}
+                        comp={comp}
+                        itemSet={itemSet}
+                      />
+                    ))}
+                  </ul>
+                ) : roleRecommended.length > 0 ? (
+                  <ul className="item-sets">
+                    {roleRecommended.map((row) => (
+                      <RecommendedLoadoutRow key={`${row.role}-${row.unitId}`} row={row} />
+                    ))}
+                  </ul>
+                ) : null}
+                {showCarryRates && (
+                  <div className="carry-item-rates" aria-label="主C對局常見裝備出場率">
+                    <p className="carry-rates-label">對局常見單件（實測出場率）</p>
+                    <ul className="carry-rates-list">
+                      {comp.carryItems.slice(0, 6).map((entry, idx) => {
+                        const label = resolveItem(entry.name, itemMap);
+                        return (
+                          <li key={`${label.name}-${idx}`} title={`${label.name} · 出場率 ${formatPercent(entry.rate)}`}>
+                            {label.icon && (
+                              <img
+                                src={`${import.meta.env.BASE_URL}icons/set19/${label.icon}`}
+                                alt={label.name}
+                                draggable={false}
+                              />
+                            )}
+                            <span className="carry-rate-name">{label.name}</span>
+                            <span className="carry-rate-val">{formatPercent(entry.rate)}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </>
       )}
       <h2>強化符文</h2>
@@ -488,47 +594,83 @@ function BoardTables({
         <p className="empty">這份資料還沒有推薦符文。</p>
       ) : (
         <>
-      <p className="pattern">
-        類型傾向 <strong>{comp.augments.pattern}</strong>
-      </p>
-      {augmentPriority(comp.augments.entries).length > 0 && (
-        <p className="augment-prio" aria-label="符文優先順序">
-          {augmentPriority(comp.augments.entries).map((cat, idx, arr) => (
-            <span key={cat} className="prio-item">
-              <span className="tag">{cat}</span>
-              {idx < arr.length - 1 && <span className="prio-arrow" aria-hidden="true">→</span>}
-            </span>
-          ))}
-        </p>
-      )}
-      <p className="section-note">
-        出現率是這套陣容的對局裡帶過這顆符文的比例。
-        {comp.signature.exclusive && " 右上角那顆符文是必要條件，不計進這三顆的類型。"}
-      </p>
-      {comp.signature.exclusive && (
-        <p className="exclusive">
-          必要條件 · {comp.signature.name}
-        </p>
-      )}
-      <ul className="augments">
-        {comp.augments.entries.map((augment) => (
-          <li key={augment.name}>
-            {augment.icon && (
-              <img
-                className="augment-icon"
-                src={`${import.meta.env.BASE_URL}icons/set19/${augment.icon}`}
-                alt=""
-              />
-            )}
-            <span className="tag">{augment.category}</span>
-            <strong>{augment.name}</strong>
-            <span>{formatPercent(augment.rate)}</span>
-          </li>
-        ))}
-      </ul>
+          <p className="pattern">
+            類型傾向 <strong>{comp.augments.pattern}</strong>
+          </p>
+          {augmentPriority(comp.augments.entries).length > 0 && (
+            <p className="augment-prio" aria-label="符文優先順序">
+              {augmentPriority(comp.augments.entries).map((cat, idx, arr) => (
+                <span key={cat} className="prio-item">
+                  <span className="tag">{cat}</span>
+                  {idx < arr.length - 1 && <span className="prio-arrow" aria-hidden="true">→</span>}
+                </span>
+              ))}
+            </p>
+          )}
+          <p className="section-note">
+            出現率是這套陣容的對局裡帶過這顆符文的比例。
+            {comp.signature.exclusive && " 右上角那顆符文是必要條件，不計進這三顆的類型。"}
+          </p>
+          {comp.signature.exclusive && (
+            <p className="exclusive">
+              必要條件 · {comp.signature.name}
+            </p>
+          )}
+          <ul className="augments">
+            {comp.augments.entries.map((augment, aIdx) => (
+              <li key={`${augment.name}-${aIdx}`}>
+                {augment.icon && (
+                  <img
+                    className="augment-icon"
+                    src={`${import.meta.env.BASE_URL}icons/set19/${augment.icon}`}
+                    alt=""
+                  />
+                )}
+                <span className="tag">{augment.category}</span>
+                <strong>{augment.name}</strong>
+                <span>{formatPercent(augment.rate)}</span>
+              </li>
+            ))}
+          </ul>
         </>
       )}
     </>
+  );
+}
+
+function RecommendedLoadoutRow({ row }: { row: RecommendedRoleLoadout }) {
+  return (
+    <li className="item-set is-recommended">
+      <div className="set-portrait" title={row.unitName}>
+        <Portrait icon={row.unitIcon} name={row.unitName} />
+      </div>
+      <div className="item-set-body">
+        <div className="item-icons">
+          {row.items.map((item, idx) =>
+            item.icon ? (
+              <img
+                key={`${item.name}-${idx}`}
+                src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
+                alt={item.name}
+                title={item.name}
+                draggable={false}
+              />
+            ) : (
+              <span key={`${item.name}-${idx}`} className="item-icon-text" title={item.name}>
+                {item.name}
+              </span>
+            ),
+          )}
+        </div>
+        <p className="item-set-names">
+          <strong>{row.unitName}</strong>
+          <span>{row.items.map((it) => it.name).join(" · ")}</span>
+        </p>
+      </div>
+      <p className="item-set-rate">
+        <span className="tag">推薦</span>
+      </p>
+    </li>
   );
 }
 
@@ -538,13 +680,13 @@ function ItemSetRow({ comp, itemSet }: { comp: CompRecord; itemSet: ItemSet }) {
   const lowSample = itemSet.games < LOW_SAMPLE_BELOW;
   return (
     <li className="item-set">
-      <div className="set-portrait">
+      <div className="set-portrait" title={unit?.name ?? itemSet.unitId}>
         <Portrait icon={unit?.icon ?? null} name={unit?.name ?? itemSet.unitId} />
       </div>
       <div className="item-icons">
-        {itemSet.items.map((item) => (
+        {itemSet.items.map((item, idx) => (
           <img
-            key={item.name}
+            key={`${item.name}-${idx}`}
             src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
             alt={item.name}
             title={item.name}
@@ -571,31 +713,12 @@ function UnitTile({ unit, carry }: { unit: BoardUnit; carry: boolean }) {
       <span className="cost">{unit.cost} 費</span>
       {unit.items.length > 0 && (
         <ul className="unit-items">
-          {unit.items.map((item) => (
-            <li key={item}>{item}</li>
+          {unit.items.map((item, idx) => (
+            <li key={`${item}-${idx}`}>{item}</li>
           ))}
         </ul>
       )}
     </article>
-  );
-}
-
-function TraitRow({ trait }: { trait: TraitLine }) {
-  return (
-    <li>
-      <span className="trait-name">{trait.name}</span>
-      <span className="trait-count">
-        {trait.countMode === "stars" ? `星級 ${trait.count}` : trait.count}
-      </span>
-      <span className="pips">
-        {trait.breakpoints.map((breakpoint) => (
-          <span key={breakpoint} className={trait.count >= breakpoint ? "is-on" : ""}>
-            {breakpoint}
-          </span>
-        ))}
-      </span>
-      {trait.countMode === "stars" && <span className="trait-mode">以星級合計計算</span>}
-    </li>
   );
 }
 
@@ -612,8 +735,8 @@ function iconByName(map: ReadonlyMap<string, ItemLabel>): Map<string, string> {
   return icons;
 }
 
-function useCuratedAndItemMap() {
-  const [itemMap, setItemMap] = useState<Map<string, ItemLabel>>(new Map());
+function useCuratedAndRef() {
+  const [refData, setRefData] = useState<ReferenceData | null>(null);
   const [guides, setGuides] = useState<Parameters<typeof mergeDisplayedComp>[1]>([]);
 
   useEffect(() => {
@@ -622,7 +745,7 @@ function useCuratedAndItemMap() {
       .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
       .then((ref) => {
         if (!alive || !ref) return;
-        setItemMap(itemLabelMap(ref.items));
+        setRefData(ref);
       })
       .catch(() => {});
 
@@ -638,11 +761,26 @@ function useCuratedAndItemMap() {
     };
   }, []);
 
-  return { itemMap, guides };
+  const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
+  const traitIconByName = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const trait of refData?.traits ?? []) {
+      if (trait.name && trait.icon) map.set(trait.name, trait.icon);
+    }
+    return map;
+  }, [refData]);
+
+  return { refData, itemMap, traitIconByName, guides };
 }
 
-function ForecastLine({ comp }: { comp: CompRecord }) {
-  const forecast = forecastComp(comp);
+function ForecastLine({
+  comp,
+  itemMap,
+}: {
+  comp: CompRecord;
+  itemMap: ReadonlyMap<string, ItemLabel>;
+}) {
+  const forecast = forecastComp(comp, PATCH_19_1C, itemMap);
   const noted = forecast.reasons.filter((reason) => reason.noteId !== "none");
   return (
     <p className="forecast-note">

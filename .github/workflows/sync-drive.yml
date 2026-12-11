@@ -2,9 +2,9 @@ name: Sync Google Drive
 
 on:
   workflow_dispatch:
-  schedule:
-    # 每 15 分鐘自動掃描 Google Drive hadestft-sync（公開倉庫免費）
-    - cron: "*/15 * * * *"
+  # 已改由 GitHub main 作為唯一真理來源，停用每 15 分鐘自動拉取 Drive（保留手動觸發與 PR #14 同步閘門備用）
+  # schedule:
+  #   - cron: "*/15 * * * *"
 
 permissions:
   contents: write

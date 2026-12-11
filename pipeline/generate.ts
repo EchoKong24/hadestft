@@ -315,15 +315,32 @@ interface ItemLabelSource {
   icon?: string | null;
 }
 
-async function loadAugmentNameMap(): Promise<Map<string, { name: string; icon: string | null }>> {
-  const map = new Map<string, { name: string; icon: string | null }>();
+function classifyAugment(name: string, description = ""): "經濟" | "裝備" | "戰力" {
+  const text = `${name} ${description}`;
+  if (/(金幣|經驗|利息|刷新|重抽|升級|等級|經濟|連勝|連敗|商店|回合開始時獲得.*金)/.test(text)) {
+    return "經濟";
+  }
+  if (/(裝備|組件|散件|鍛造器|紋章|徽章|神器|光明|竊賊手套|鍋鏟|煎鍋|成裝|道具)/.test(text)) {
+    return "裝備";
+  }
+  return "戰力";
+}
+
+async function loadAugmentNameMap(): Promise<
+  Map<string, { name: string; icon: string | null; category: "經濟" | "裝備" | "戰力" }>
+> {
+  const map = new Map<string, { name: string; icon: string | null; category: "經濟" | "裝備" | "戰力" }>();
   try {
     const ref = JSON.parse(await readFile(referencePath, "utf8")) as {
-      augments?: { id?: string; name?: string; icon?: string | null }[];
+      augments?: { id?: string; name?: string; icon?: string | null; description?: string }[];
     };
     for (const augment of ref.augments ?? []) {
       if (!augment.id || !augment.name) continue;
-      const entry = { name: augment.name, icon: augment.icon ?? null };
+      const entry = {
+        name: augment.name,
+        icon: augment.icon ?? null,
+        category: classifyAugment(augment.name, augment.description ?? ""),
+      };
       map.set(augment.id, entry);
       map.set(normItemCode(augment.id), entry);
     }
@@ -347,7 +364,7 @@ function synthesizeLiveCompDetails(
   carryId: string,
   catalog: Awaited<ReturnType<typeof loadCatalog>>,
   itemLabels: ReadonlyMap<string, ItemLabel>,
-  augmentNameMap: ReadonlyMap<string, { name: string; icon: string | null }>,
+  augmentNameMap: ReadonlyMap<string, { name: string; icon: string | null; category: "經濟" | "裝備" | "戰力" }>,
 ) {
   const total = Math.max(1, clusterBoards.length);
   const unitCounts = new Map<string, { count: number; cost: number; starsSum: number }>();
@@ -430,7 +447,7 @@ function synthesizeLiveCompDetails(
       const meta = augmentNameMap.get(rawId) ?? augmentNameMap.get(normItemCode(rawId));
       return {
         name: meta?.name ?? rawId.replace(/^(DA_|TFT\d*_Augment_)/i, ""),
-        category: "戰力" as const,
+        category: meta?.category ?? ("戰力" as const),
         rate: Number((count / total).toFixed(2)),
         icon: meta?.icon ?? null,
       };

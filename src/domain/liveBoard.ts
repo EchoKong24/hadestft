@@ -59,12 +59,16 @@ type Row = 0 | 1 | 3;
 
 /** Front line. Row 0 is the enemy side of the 4-row board. */
 const FRONT_TANKS = new Set([
-  "伊莉絲", "凱能", "塔里克", "妮可", "柯布柯", "歐拉夫", "莉莉亞", "賽特",
+  "伊莉絲", "凱能", "塔里克", "柯布柯", "歐拉夫", "莉莉亞", "賽特",
   "伊羅旖", "古拉格斯", "納瑟斯", "賈克斯", "雷尼克頓", "加里歐", "卡桑帝",
   "布郎姆", "斯溫", "泰貝爾", "艾克", "阿姆姆", "亞歷斯塔", "希瓦娜", "悟空",
-  "札克", "瑟雷西", "約瑞科", "蓋倫", "雷歐娜", "努努和威朗普", "弗拉迪米爾",
+  "札克", "瑟雷西", "約瑞科", "蓋倫", "雷歐娜", "努努和威朗普",
   "李星", "菲艾", "蒙多醫生", "銳兒", "魔鬥凱薩", "巴龍納什", "銳空", "安妮",
 ]);
+
+export function isFrontTank(name: string): boolean {
+  return FRONT_TANKS.has(name);
+}
 
 const MID_FIGHTERS = new Set([
   "卡特蓮娜", "慨影", "卡蜜兒", "姬亞娜", "伊芙琳", "布蕾爾", "維爾戈",
@@ -145,6 +149,80 @@ function localizeItemSet(set: ItemSet, map: ReadonlyMap<string, ItemLabel>): Ite
   };
 }
 
+export interface RecommendedRoleLoadout {
+  role: "主C" | "主坦" | "副C";
+  unitId: string;
+  unitName: string;
+  unitIcon: string | null;
+  items: ItemLabel[];
+}
+
+/**
+ * Derive 主C / 主坦 / 副C equipment recommendations from the displayed board
+ * (and fallback carryItems) when exact 3-item set stats (itemSets) are absent.
+ */
+export function deriveRoleItemRecommendations(
+  comp: CompRecord,
+  map: ReadonlyMap<string, ItemLabel>,
+): RecommendedRoleLoadout[] {
+  const out: RecommendedRoleLoadout[] = [];
+  const usedIds = new Set<string>();
+
+  const carryUnit =
+    comp.board.find((u) => u.id === comp.carry.id) ??
+    comp.board.find((u) => u.name === comp.carry.name);
+  const carryRawItems =
+    carryUnit && carryUnit.items.length > 0
+      ? carryUnit.items
+      : comp.carryItems.slice(0, 3).map((item) => item.name);
+
+  if (carryRawItems.length > 0) {
+    const unitId = carryUnit?.id ?? comp.carry.id;
+    usedIds.add(unitId);
+    out.push({
+      role: "主C",
+      unitId,
+      unitName: carryUnit?.name ?? comp.carry.name,
+      unitIcon: carryUnit?.icon ?? comp.carry.icon,
+      items: carryRawItems.slice(0, 3).map((raw) => resolveItem(raw, map)),
+    });
+  }
+
+  const othersWithItems = comp.board
+    .filter((u) => !usedIds.has(u.id) && u.items.length > 0)
+    .sort((a, b) => b.items.length - a.items.length || b.cost - a.cost || a.name.localeCompare(b.name, "zh-Hant"));
+
+  const tankUnit =
+    othersWithItems.find((u) => isFrontTank(u.name)) ??
+    othersWithItems.find((u) => u.row === 0);
+
+  if (tankUnit) {
+    usedIds.add(tankUnit.id);
+    out.push({
+      role: "主坦",
+      unitId: tankUnit.id,
+      unitName: tankUnit.name,
+      unitIcon: tankUnit.icon,
+      items: tankUnit.items.slice(0, 3).map((raw) => resolveItem(raw, map)),
+    });
+  }
+
+  for (const subUnit of othersWithItems) {
+    if (usedIds.has(subUnit.id)) continue;
+    usedIds.add(subUnit.id);
+    out.push({
+      role: "副C",
+      unitId: subUnit.id,
+      unitName: subUnit.name,
+      unitIcon: subUnit.icon,
+      items: subUnit.items.slice(0, 3).map((raw) => resolveItem(raw, map)),
+    });
+    if (out.filter((r) => r.role === "副C").length >= 2) break;
+  }
+
+  return out;
+}
+
 /**
  * Show catalog names for DA_* item ids, and use a matching curated guide's
  * board when this comp has no hand-written positioning of its own.
@@ -162,6 +240,14 @@ export function mergeDisplayedComp(
     items: unit.items.map((item) => localizeItem(item, map)),
   }));
   const board = useCuratedBoard || base.positioningNote ? localized : layoutBoard(localized, base.carry.id);
+  const rawTransitions = base.transitions.length > 0 ? base.transitions : (guide?.transitions ?? []);
+  const transitions = rawTransitions.map((transition) => ({
+    ...transition,
+    units: transition.units.map((unit) => ({
+      ...unit,
+      items: unit.items.map((item) => localizeItem(item, map)),
+    })),
+  }));
 
   return {
     ...base,
@@ -169,7 +255,7 @@ export function mergeDisplayedComp(
     carryItems: base.carryItems.map((item) => ({ ...item, name: localizeItem(item.name, map) })),
     itemSets: base.itemSets.map((set) => localizeItemSet(set, map)),
     positioningNote: base.positioningNote ?? guide?.positioningNote,
-    transitions: base.transitions.length > 0 ? base.transitions : (guide?.transitions ?? []),
+    transitions,
     commitNote:
       base.commitNote.startsWith("自動聚類結果") && guide?.commitNote ? guide.commitNote : base.commitNote,
   };

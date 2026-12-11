@@ -16,6 +16,7 @@ import type { ReferenceData } from "../domain/reference";
 import { decodePlannerCode, encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
 import { formatHash } from "../state";
 import { Portrait } from "./Portrait";
+import { TraitColumn } from "./TraitColumn";
 
 const ROWS = [0, 1, 2, 3];
 function champLabel(champ: { id: string; name: string; traits: string[] }): string {
@@ -54,7 +55,7 @@ export function TeamBuilder({
   const [importError, setImportError] = useState("");
 
   useEffect(() => {
-    if (collab.length > 0) setCollabSelected(collab);
+    setCollabSelected(collab);
   }, [collab.join(",")]);
   const [itemCat, setItemCat] = useState<string>("普通裝備");
   const [copied, setCopied] = useState(false);
@@ -95,9 +96,9 @@ export function TeamBuilder({
 
   const selectedUnit = selectedCell ? byCell.get(`${selectedCell.row}:${selectedCell.col}`) : undefined;
 
-  const updateUnits = (next: BuilderUnit[]) => {
+  const updateUnits = (next: BuilderUnit[], nextCollab: string[] = collabSelected) => {
     setCopied(false);
-    onChange(formatBuilderUnits(next));
+    onChange(formatBuilderUnits(next), nextCollab);
   };
 
   const placeChampion = (champId: string) => {
@@ -166,12 +167,21 @@ export function TeamBuilder({
   };
 
   const toggleCollabPick = (name: string) => {
-    setCollabSelected((cur) => (cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]));
+    const next = collabSelected.includes(name)
+      ? collabSelected.filter((x) => x !== name)
+      : [...collabSelected, name];
+    setCollabSelected(next);
+    updateUnits(placed, next);
+  };
+
+  const resetCollabPicks = () => {
+    setCollabSelected([]);
+    updateUnits(placed, []);
   };
 
   const copyShareUrl = async () => {
     const url = new URL(window.location.href);
-    url.hash = formatHash({ name: "builder", u: formatBuilderUnits(placed) });
+    url.hash = formatHash({ name: "builder", u: formatBuilderUnits(placed), collab: picks });
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
@@ -229,7 +239,7 @@ export function TeamBuilder({
         <p>點選下方英雄放上六角棋盤；點擊已上場英雄可裝裝備（最多 3 件）、切星級或移除，右鍵可直接移除。費用篩選旁可切換「合作」鎖定當局 40 組之一並即時算進合作羈絆。</p>
       </header>
 
-      <div className="builder-layout">
+      <div className="builder-layout is-single">
         <section className="stage-board">
           <div className="builder-toolbar">
             <span className="ref-count">
@@ -244,10 +254,15 @@ export function TeamBuilder({
                 onClick={() => {
                   const riotCode = encodeRiotPlannerCode(placed.map((u) => u.id));
                   const code = riotCode ?? encodeHadesCode(placed, picks);
-                  void navigator.clipboard.writeText(code).then(() => {
-                    setCodeCopied(true);
-                    window.setTimeout(() => setCodeCopied(false), 1800);
-                  });
+                  void navigator.clipboard.writeText(code).then(
+                    () => {
+                      setCodeCopied(true);
+                      window.setTimeout(() => setCodeCopied(false), 1800);
+                    },
+                    () => {
+                      window.prompt("複製陣容代碼", code);
+                    },
+                  );
                 }}
               >
                 {codeCopied ? "已複製陣容代碼" : "複製陣容代碼"}
@@ -294,7 +309,7 @@ export function TeamBuilder({
                     return;
                   }
                   onChange(formatBuilderUnits(parsed.units), parsed.collab);
-                  if (parsed.collab.length > 0) setCollabSelected(parsed.collab);
+                  setCollabSelected(parsed.collab);
                   setImportText("");
                   setImportOpen(false);
                 }}
@@ -305,54 +320,65 @@ export function TeamBuilder({
             </div>
           )}
 
-          <p className="hex-facing">敵方方向 ▲</p>
-          <div className="hex-board" role="grid" aria-label="互動 4x7 六角棋盤">
-            {ROWS.map((row) => (
-              <div key={row} className={row % 2 === 1 ? "hex-row is-offset" : "hex-row"}>
-                {COLS.map((col) => {
-                  const unit = byCell.get(`${row}:${col}`);
-                  const champ = unit ? champById.get(unit.id) : undefined;
-                  const isTarget = selectedCell?.row === row && selectedCell?.col === col;
-                  return (
-                    <button
-                      key={`${row}:${col}`}
-                      type="button"
-                      className={`hex-slot hex-btn${isTarget ? " is-target" : ""}`}
-                      aria-label={champ ? `${champ.name} ${unit!.stars}星，點擊選取裝裝備或調整` : `第${row + 1}排第${col + 1}格`}
-                      onClick={() => clickHex(row, col)}
-                      onContextMenu={(event) => {
-                        event.preventDefault();
-                        removeHex(row, col);
-                      }}
-                    >
-                      <div className={champ ? "hex is-filled" : "hex"} data-cost={champ?.cost}>
-                        {champ && <Portrait icon={champ.icon} name={champ.name} />}
-                      </div>
-                      {champ && (
-                        <>
-                          <span className="star">{unit!.stars}★</span>
-                          <p className="hex-name">{champ.name}</p>
-                        </>
-                      )}
-                      {unit?.items && unit.items.length > 0 && (
-                        <span className="hex-mini-items" aria-hidden="true">
-                          {unit.items.map((itemId, idx) => {
-                            const item = itemById.get(itemId);
-                            return item?.icon ? (
-                              <img
-                                key={`${itemId}-${idx}`}
-                                src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
-                                alt=""
-                              />
-                            ) : null;
-                          })}
-                        </span>
-                      )}
-                    </button>
-                  );
-                })}
+          <div className="board-with-traits">
+            <TraitColumn
+              traits={traits}
+              emptyText="放上英雄後會即時顯示羈絆（含轉職紋章與合作組）。"
+            />
+            <div className="hex-wrap">
+              <p className="hex-facing">敵方方向 ▲</p>
+              <div className="hex-board" role="grid" aria-label="互動 4x7 六角棋盤">
+                {ROWS.map((row) => (
+                  <div key={row} className={row % 2 === 1 ? "hex-row is-offset" : "hex-row"}>
+                    {COLS.map((col) => {
+                      const unit = byCell.get(`${row}:${col}`);
+                      const champ = unit ? champById.get(unit.id) : undefined;
+                      const isTarget = selectedCell?.row === row && selectedCell?.col === col;
+                      const unitItemsText = (unit?.items ?? [])
+                        .map((id) => itemById.get(id)?.name ?? id)
+                        .join("、");
+                      const cellTitle = champ
+                        ? `${champLabel(champ)} ${unit!.stars}★${unitItemsText ? ` · ${unitItemsText}` : ""}`
+                        : `第${row + 1}排第${col + 1}格`;
+                      return (
+                        <button
+                          key={`${row}:${col}`}
+                          type="button"
+                          className={`hex-slot hex-btn${isTarget ? " is-target" : ""}`}
+                          title={cellTitle}
+                          aria-label={champ ? `${champLabel(champ)} ${unit!.stars}星，點擊選取裝裝備或調整` : `第${row + 1}排第${col + 1}格`}
+                          onClick={() => clickHex(row, col)}
+                          onContextMenu={(event) => {
+                            event.preventDefault();
+                            removeHex(row, col);
+                          }}
+                        >
+                          <div className={champ ? "hex is-filled" : "hex"} data-cost={champ?.cost}>
+                            {champ && <Portrait icon={champ.icon} name={champ.name} />}
+                          </div>
+                          {champ && <span className="star">{unit!.stars}★</span>}
+                          {unit?.items && unit.items.length > 0 && (
+                            <span className="hex-mini-items">
+                              {unit.items.map((itemId, idx) => {
+                                const item = itemById.get(itemId);
+                                return item?.icon ? (
+                                  <img
+                                    key={`${itemId}-${idx}`}
+                                    src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
+                                    alt={item.name}
+                                    title={item.name}
+                                  />
+                                ) : null;
+                              })}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
 
           {selectedUnit && selectedChamp ? (
@@ -362,7 +388,7 @@ export function TeamBuilder({
                   <Portrait icon={selectedChamp.icon} name={selectedChamp.name} />
                 </div>
                 <div>
-                  <strong>{selectedChamp.name}</strong>
+                  <strong>{champLabel(selectedChamp)}</strong>
                   <span className="ref-fact"> {selectedUnit.stars}★ · 裝備 {(selectedUnit.items ?? []).length}/3</span>
                 </div>
               </div>
@@ -421,29 +447,6 @@ export function TeamBuilder({
             <p className="builder-hint">點擊棋盤上的英雄即可裝裝備（最多 3 件）或切換星級。</p>
           )}
         </section>
-
-        <aside className="stage-tables">
-          <h2>已啟動羈絆</h2>
-          {traits.length === 0 ? (
-            <p className="empty">放上英雄後會即時計算羈絆斷點（裝備轉職紋章與鎖定合作組亦會自動計入）。</p>
-          ) : (
-            <ul className="traits">
-              {traits.map((trait) => (
-                <li key={trait.id} className={trait.active ? "is-active-trait" : "is-inactive-trait"}>
-                  <span className="trait-name">{trait.name}</span>
-                  <span className="trait-count">{trait.count}</span>
-                  <span className="pips">
-                    {trait.breakpoints.map((bp) => (
-                      <span key={bp} className={trait.count >= bp ? "is-on" : ""}>
-                        {bp}
-                      </span>
-                    ))}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </aside>
       </div>
 
       <section className="builder-roster">
@@ -538,7 +541,7 @@ export function TeamBuilder({
                     : `點選這局商店看過的合作英雄縮小範圍（還有 ${remainingGroups.length} 組；索娜固定有合作，不能當線索）。`}
               </p>
               {picks.length > 0 && (
-                <button type="button" className="quick-chip is-clear" onClick={() => setCollabSelected([])}>
+                <button type="button" className="quick-chip is-clear" onClick={resetCollabPicks}>
                   重設合作
                 </button>
               )}
