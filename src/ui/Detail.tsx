@@ -835,6 +835,14 @@ function ScoreSummaryPopover({
             {formatScore(view.score)}。場數越少，拉得越多。
           </p>
         )}
+        {comp.mergedVariants && comp.mergedVariants.length > 0 && (
+          <p className="score-popover-merged">
+            已合併同陣容副C對局：
+            {comp.mergedVariants
+              .map((variant) => `${variant.carryName}（${formatInt(variant.games)} 場）`)
+              .join("、")}
+          </p>
+        )}
         <div className="score-popover-forecast">
           <div className="score-popover-forecast-head">
             <span>{FORECAST_PATCH} 版本改動影響</span>

@@ -131,6 +131,16 @@ export interface CompRecord {
   positioningNote?: string;
   /** Recommendation, not a match-timeline statistic. */
   commitNote: string;
+  /** Secondary carry clusters merged into this primary comp at view time. */
+  mergedVariants?: MergedVariant[];
+}
+
+export interface MergedVariant {
+  id: string;
+  name: string;
+  carryId: string;
+  carryName: string;
+  games: number;
 }
 
 export interface Dataset {

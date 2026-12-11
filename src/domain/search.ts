@@ -24,6 +24,7 @@ export function compMatches(
     ...comp.augments.entries.map((augment) => augment.name),
     ...comp.itemSets.flatMap((set) => set.items.map((item) => label(item.name))),
     ...comp.carryItems.map((item) => label(item.name)),
+    ...(comp.mergedVariants?.map((variant) => variant.carryName) ?? []),
   ]
     .join("\n")
     .toLocaleLowerCase("zh-Hant");

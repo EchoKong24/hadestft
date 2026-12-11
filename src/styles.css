@@ -3266,7 +3266,8 @@ img.ref-icon {
   line-height: 1.15;
 }
 
-.score-popover-shrink {
+.score-popover-shrink,
+.score-popover-merged {
   margin: 8px 0 0;
   padding: 6px 9px;
   border-radius: 10px;
@@ -3275,6 +3276,10 @@ img.ref-icon {
   font-size: 11.5px;
   color: var(--muted);
   line-height: 1.45;
+}
+
+.score-popover-merged {
+  border-left-color: var(--line-strong);
 }
 
 .score-popover-forecast {

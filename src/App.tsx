@@ -1,4 +1,5 @@
 import { useEffect, useMemo } from "react";
+import { mergeSameSignatureComps } from "./domain/mergeComps";
 import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
 import { DataPage } from "./ui/DataPage";
@@ -13,6 +14,11 @@ export function App() {
   const theme = useTheme();
   const data = useDataset();
 
+  const merged = useMemo(
+    () => (data.status === "ready" ? mergeSameSignatureComps(data.dataset) : null),
+    [data],
+  );
+
   useEffect(() => {
     if (route.name === "forecast") {
       document.title = "版本預測 · Hades";
@@ -26,17 +32,18 @@ export function App() {
       document.title = route.section === "collab" ? "合作查詢 · Hades" : "數據圖鑑 · Hades";
       return;
     }
-    if (data.status !== "ready" || route.name !== "comp") {
+    if (!merged || route.name !== "comp") {
       document.title = "Hades · 聯盟戰棋 S19 陣容攻略";
       return;
     }
-    const comp = data.dataset.comps.find((item) => item.id === route.id);
+    const resolvedId = merged.aliases.get(route.id) ?? route.id;
+    const comp = merged.dataset.comps.find((item) => item.id === resolvedId);
     document.title = comp ? `${comp.name} · Hades` : "Hades · 聯盟戰棋 S19 陣容攻略";
-  }, [data, route]);
+  }, [merged, route]);
 
   const dataRanked = useMemo(
-    () => (data.status === "ready" ? buildView(data.dataset, readStoredFilter()).ranked : null),
-    [data],
+    () => (merged ? buildView(merged.dataset, readStoredFilter()).ranked : null),
+    [merged],
   );
 
   const isCollab = route.name === "data" && route.section === "collab";
@@ -117,8 +124,8 @@ export function App() {
             onChange={(u, collab) => navigate({ name: "builder", u, collab })}
           />
         ) : route.name === "forecast" ? (
-          data.status === "ready" ? (
-            <ForecastPage dataset={data.dataset} />
+          merged ? (
+            <ForecastPage dataset={merged.dataset} />
           ) : data.status === "error" ? (
             <p className="empty">{data.message}</p>
           ) : (
@@ -138,8 +145,13 @@ export function App() {
           <>
             {data.status === "loading" && <p className="empty">正在讀取陣容資料。</p>}
             {data.status === "error" && <p className="empty">{data.message}</p>}
-            {data.status === "ready" && (
-              <Ready datasetView={data.dataset} route={route} navigate={navigate} />
+            {merged && (
+              <Ready
+                datasetView={merged.dataset}
+                aliases={merged.aliases}
+                route={route}
+                navigate={navigate}
+              />
             )}
           </>
         )}
@@ -178,10 +190,12 @@ export function App() {
 
 function Ready({
   datasetView,
+  aliases,
   route,
   navigate,
 }: {
   datasetView: Parameters<typeof buildView>[0];
+  aliases: ReadonlyMap<string, string>;
   route: Extract<Route, { name: "home" | "comp" }>;
   navigate: (route: Route) => void;
 }) {
@@ -198,11 +212,12 @@ function Ready({
       />
     );
   }
+  const resolvedId = aliases.get(route.id) ?? route.id;
   const current =
-    view.ranked.find((comp) => comp.comp.id === route.id) ??
-    view.weakHidden.find((comp) => comp.comp.id === route.id);
+    view.ranked.find((comp) => comp.comp.id === resolvedId) ??
+    view.weakHidden.find((comp) => comp.comp.id === resolvedId);
   if (!current) {
-    const existsInDataset = datasetView.comps.some((comp) => comp.id === route.id);
+    const existsInDataset = datasetView.comps.some((comp) => comp.id === resolvedId);
     return (
       <main className="detail">
         <h1>{existsInDataset ? "樣本不足" : "找不到這套陣容"}</h1>
@@ -214,7 +229,7 @@ function Ready({
                 href="#/"
                 onClick={(e) => {
                   e.preventDefault();
-                  navigate({ name: "comp", id: route.id, filter: "all" });
+                  navigate({ name: "comp", id: resolvedId, filter: "all" });
                 }}
               >
                 {" "}切換至「全部」檢視

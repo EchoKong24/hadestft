@@ -17,6 +17,7 @@ import {
 } from "../src/domain/score";
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
+import { mergeSameSignatureComps } from "../src/domain/mergeComps";
 import { buildSampleDataset } from "../pipeline/sample";
 import { PATCH_19_1C, forecastComp } from "../src/domain/forecast";
 import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
@@ -1318,3 +1319,98 @@ test("parseTierQuotas and listStratifiedCohorts sample across Diamond+ tiers wit
   assert.equal(res.knownPuuidsByServer.TW2.length, 11);
   assert.ok(res.knownPuuidsByServer.TW2.includes("d4"));
 });
+
+test("mergeSameSignatureComps merges high-overlap secondary carries into most-played carry within the same signature", () => {
+  const base = dataset.comps[0]!;
+  const makeUnit = (id: string, name: string) => ({
+    ...base.board[0]!,
+    id,
+    name,
+    items: [] as string[],
+  });
+  const sharedBoard = [
+    makeUnit("DA_19_Ahri", "阿璃"),
+    makeUnit("DA_Alune19", "亞盧妮"),
+    makeUnit("DA_Malzahar19", "馬爾札哈"),
+    makeUnit("DA_Leona19", "雷歐娜"),
+    makeUnit("DA_Garen19", "蓋倫"),
+    makeUnit("DA_KSante19", "卡桑帝"),
+    makeUnit("DA_DrMundo19", "蒙多醫生"),
+    makeUnit("DA_Rakan19", "銳空"),
+  ];
+  const nidaleeBoard = [
+    ...sharedBoard.slice(0, 6),
+    makeUnit("DA_Nidalee19", "奈德麗"),
+    makeUnit("DA_Yone19", "犽凝"),
+  ];
+  const luluBoard = [
+    makeUnit("DA_Lulu19", "露璐"),
+    makeUnit("DA_Ziggs19", "希格斯"),
+    makeUnit("DA_Kennen19", "凱能"),
+    makeUnit("DA_Poppy19", "波比"),
+    makeUnit("DA_Bard19", "巴德"),
+    makeUnit("DA_Veigar19", "維迦"),
+    makeUnit("DA_Kobuko19", "柯布柯"),
+    makeUnit("DA_Gnar19", "吶兒"),
+  ];
+  const stats = (twGames: number, twTop4: number, twWins: number, naGames: number, naTop4: number, naWins: number) => ({
+    TW2: { games: twGames, wins: twWins, top4: twTop4, placementSum: twGames * 4, uniquePlayers: twGames },
+    KR: { games: 0, wins: 0, top4: 0, placementSum: 0, uniquePlayers: 0 },
+    NA1: { games: naGames, wins: naWins, top4: naTop4, placementSum: naGames * 4, uniquePlayers: naGames },
+  });
+
+  const ahri = {
+    ...base,
+    id: "choreo-ahri",
+    name: "編舞者・阿璃",
+    carry: { id: "DA_19_Ahri", name: "阿璃", icon: "champions/DA_19_Ahri.png" },
+    signature: { ...base.signature, type: "trait" as const, id: "DA_Choreographer19", name: "編舞者" },
+    servers: stats(72, 40, 10, 100, 55, 14),
+    board: sharedBoard,
+  };
+  const nidalee = {
+    ...ahri,
+    id: "choreo-nidalee",
+    name: "編舞者・奈德麗",
+    carry: { id: "DA_Nidalee19", name: "奈德麗", icon: "champions/DA_Nidalee19.png" },
+    servers: stats(19, 16, 8, 20, 17, 9),
+    board: nidaleeBoard,
+  };
+  const lulu = {
+    ...ahri,
+    id: "choreo-lulu",
+    name: "編舞者・露璐",
+    carry: { id: "DA_Lulu19", name: "露璐", icon: "champions/DA_Lulu19.png" },
+    servers: stats(10, 5, 1, 10, 5, 1),
+    board: luluBoard,
+  };
+  const kdaAhri = {
+    ...ahri,
+    id: "kda-ahri",
+    name: "K/DA・阿璃",
+    signature: { ...base.signature, type: "trait" as const, id: "DA_KDA19", name: "K/DA" },
+    servers: stats(35, 15, 3, 40, 18, 4),
+    board: sharedBoard,
+  };
+
+  const merged = mergeSameSignatureComps({
+    meta: dataset.meta,
+    comps: [nidalee, ahri, lulu, kdaAhri],
+  });
+
+  assert.equal(merged.dataset.comps.length, 3);
+  assert.equal(merged.aliases.get("choreo-nidalee"), "choreo-ahri");
+  const mergedAhri = merged.dataset.comps.find((c) => c.id === "choreo-ahri")!;
+  assert.equal(mergedAhri.carry.name, "阿璃");
+  assert.equal(mergedAhri.servers.TW2.games, 91);
+  assert.equal(mergedAhri.servers.NA1.games, 120);
+  assert.equal(mergedAhri.mergedVariants?.length, 1);
+  assert.equal(mergedAhri.mergedVariants?.[0]?.carryName, "奈德麗");
+  assert.equal(mergedAhri.mergedVariants?.[0]?.games, 39);
+  // Searching the absorbed carry name still finds the merged comp
+  assert.equal(compMatches(mergedAhri, "奈德麗"), true);
+  // Low-overlap same-signature comp and different-signature comp stay separate
+  assert.ok(merged.dataset.comps.some((c) => c.id === "choreo-lulu"));
+  assert.ok(merged.dataset.comps.some((c) => c.id === "kda-ahri"));
+});
+
