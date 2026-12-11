@@ -47,7 +47,6 @@ export function HexBoard({
                   </div>
                   {unit && (
                     <>
-                      <span className="star">{unit.stars}★</span>
                       {unit.id === carryId && <span className="hex-carry">主C</span>}
                       {unlock && (
                         <span

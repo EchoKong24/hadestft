@@ -356,7 +356,6 @@ export function TeamBuilder({
                           <div className={champ ? "hex is-filled" : "hex"} data-cost={champ?.cost}>
                             {champ && <Portrait icon={champ.icon} name={champ.name} />}
                           </div>
-                          {champ && <span className="star">{unit!.stars}★</span>}
                           {unit?.items && unit.items.length > 0 && (
                             <span className="hex-mini-items">
                               {unit.items.map((itemId, idx) => {

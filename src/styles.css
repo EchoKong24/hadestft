@@ -2686,7 +2686,7 @@ img.ref-icon {
 .hex-slot > .hex-mini-items {
   position: absolute;
   left: 50%;
-  bottom: -4px;
+  bottom: 4px;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
@@ -2698,8 +2698,8 @@ img.ref-icon {
 
 .hex-slot > .hex-mini-items img,
 .hex-slot > .hex-mini-items .hex-mini-fallback {
-  width: 19px;
-  height: 19px;
+  width: 17px;
+  height: 17px;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: #0f141e;
