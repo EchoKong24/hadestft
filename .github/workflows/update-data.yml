@@ -17,6 +17,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -31,9 +32,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/collection-progress.json
-          key: hades-collection-progress-${{ github.run_id }}
+          key: hades-collection-progress-cap-${{ github.run_id }}
           restore-keys: |
-            hades-collection-progress-
+            hades-collection-progress-cap-
 
       - name: Refresh static JSON
         # An unfinished run (time budget, rate limit, or fetch error) does not write
@@ -45,6 +46,11 @@ jobs:
           # 可選。game_version 不變的 b-patch 用這個時間切開，例如 2026-12-02T10:00:00.000Z
           HADES_BALANCE_CUTOFF: ${{ inputs.balance_cutoff || vars.HADES_BALANCE_CUTOFF }}
           TFT_SET_ID: ${{ vars.TFT_SET_ID }}
+          # 預設 15 分鐘預算＋每服 40 人（約 12–14 分鐘抓完上線），可透過 Repo Variables 覆蓋
+          HADES_MAX_PLAYERS: ${{ vars.HADES_MAX_PLAYERS || '40' }}
+          HADES_MATCHES_PER_PLAYER: ${{ vars.HADES_MATCHES_PER_PLAYER || '8' }}
+          HADES_TIME_BUDGET_MS: ${{ vars.HADES_TIME_BUDGET_MS || '900000' }}
+          HADES_LISTING_BUDGET_MS: ${{ vars.HADES_LISTING_BUDGET_MS || '180000' }}
         run: npm run generate
 
       - name: Commit dataset when it changed

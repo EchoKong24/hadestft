@@ -124,7 +124,10 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     });
     progress.cohorts = listed.cohorts;
     progress.openCursors = listed.openCursors;
-    progress.listingComplete = isCompleteCollection(listed.stopped, "complete") && listed.openCursors.length === 0;
+    const listingDone =
+      isCompleteCollection(listed.stopped, "complete") ||
+      (UPDATE_LIMITS.maxPlayers != null && listed.stopped === "cap");
+    progress.listingComplete = listingDone && listed.openCursors.length === 0;
     console.log(
       `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
     );
