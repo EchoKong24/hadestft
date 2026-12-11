@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T19:58:20Z",
+  "updatedAt": "2026-12-11T06:14:31Z",
   "sources": [
     "TFTAcademy",
     "Mobalytics",
@@ -8,6 +8,693 @@
     "OP.GG"
   ],
   "guides": [
+    {
+      "id": "edm-bodyguard-jax-reroll",
+      "title": "電子舞曲保鑣・賈克斯",
+      "source": "TFTactics / Hex & Roll (19.1c)",
+      "carryNames": [
+        "賈克斯"
+      ],
+      "signatureNames": [
+        "保鑣",
+        "電子舞曲"
+      ],
+      "positioningNote": "【技能站位解析】6 保鑣提供超高護盾與雙防加成，三星賈克斯為近戰法戰主 C，站第 2 排左側（第 2 排第 3 格）避開首輪集火後切入敵陣，靠泰坦的決意＋精進之矛＋嗜血者高頻開技回血與疊雙抗；三星納瑟斯與雷歐娜、卡桑帝、凱能、莉莉亞一字排開頂在第 1 排扛傷吃滿保鑣護盾，二星菲艾補第 2 排右側開出 2 電子舞曲兼副 C 破陣，三星瑟菈紛站第 4 排右底角遠程補傷與掛黑魔禁書重傷。",
+      "commitNote": "開局來多張賈克斯／納瑟斯／保鑣牌、裝備偏向大劍＋反曲弓＋魔防斗篷（泰坦／精進／嗜血者）或拿到保鑣轉職／經濟重抽符文時直接鎖定。3-2 升 6 等卡 50 金慢 D 追三星賈克斯、納瑟斯與瑟菈紛，三星後上 8 等補齊雷歐娜與菲艾開出 6 保鑣 2 電子舞曲鎖血吃分。",
+      "board": [
+        {
+          "id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kennen19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_Nasus19",
+          "name": "納瑟斯",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "icon": "champions/DA_Nasus19.png",
+          "row": 0,
+          "col": 2
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Lillia19",
+          "name": "莉莉亞",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lillia19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "DA_Jax19",
+          "name": "賈克斯",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "泰坦的決意",
+            "精進之矛",
+            "嗜血者"
+          ],
+          "icon": "champions/DA_Jax19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "DA_Vi19",
+          "name": "菲艾",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "史特拉克手套",
+            "嗜血者"
+          ],
+          "icon": "champions/DA_Vi19.png",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "DA_Seraphine19_Indie",
+          "name": "瑟菈紛",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "精進之矛",
+            "黑魔禁書",
+            "虛空之杖"
+          ],
+          "icon": "champions/DA_Seraphine19_Indie.png",
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "4等",
+          "note": "開 2 保鑣＋低費後排打工過渡，優先幫賈克斯合成泰坦的決意或嗜血者，保血量存 50 金，不主動 D 牌。",
+          "units": [
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 2
+            },
+            {
+              "id": "DA_Lillia19",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [
+                "好戰者鎧甲"
+              ],
+              "icon": "champions/DA_Lillia19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_Jax19",
+              "name": "賈克斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "泰坦的決意"
+              ],
+              "icon": "champions/DA_Jax19.png",
+              "row": 1,
+              "col": 3
+            },
+            {
+              "id": "DA_Seraphine19_Indie",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "精進之矛"
+              ],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "6等",
+          "note": "3-2 升 6 等開 4 保鑣，卡 50 利息慢 D 追三星賈克斯與納瑟斯，瑟菈紛順手追三星；四階段主 C 三星即停手拉等。",
+          "units": [
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 1
+            },
+            {
+              "id": "DA_Nasus19",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "石像鬼磐核",
+                "好戰者鎧甲"
+              ],
+              "icon": "champions/DA_Nasus19.png",
+              "row": 0,
+              "col": 2
+            },
+            {
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_Lillia19",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lillia19.png",
+              "row": 0,
+              "col": 5
+            },
+            {
+              "id": "DA_Jax19",
+              "name": "賈克斯",
+              "cost": 2,
+              "stars": 3,
+              "items": [
+                "泰坦的決意",
+                "精進之矛",
+                "嗜血者"
+              ],
+              "icon": "champions/DA_Jax19.png",
+              "row": 1,
+              "col": 2
+            },
+            {
+              "id": "DA_Seraphine19_Indie",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "精進之矛",
+                "黑魔禁書"
+              ],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        },
+        {
+          "stage": "後期",
+          "level": "8等",
+          "note": "主 C 三星後直衝 8 等補上雷歐娜與菲艾開出 6 保鑣 2 電子舞曲；若血量充裕可上 9 等補高費功能五費提升上限。",
+          "units": [
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 1
+            },
+            {
+              "id": "DA_Nasus19",
+              "name": "納瑟斯",
+              "cost": 2,
+              "stars": 3,
+              "items": [
+                "石像鬼磐核",
+                "好戰者鎧甲",
+                "振奮盔甲"
+              ],
+              "icon": "champions/DA_Nasus19.png",
+              "row": 0,
+              "col": 2
+            },
+            {
+              "id": "DA_Leona19",
+              "name": "雷歐娜",
+              "cost": 4,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Leona19.png",
+              "row": 0,
+              "col": 3
+            },
+            {
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_Lillia19",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lillia19.png",
+              "row": 0,
+              "col": 5
+            },
+            {
+              "id": "DA_Jax19",
+              "name": "賈克斯",
+              "cost": 2,
+              "stars": 3,
+              "items": [
+                "泰坦的決意",
+                "精進之矛",
+                "嗜血者"
+              ],
+              "icon": "champions/DA_Jax19.png",
+              "row": 1,
+              "col": 2
+            },
+            {
+              "id": "DA_Vi19",
+              "name": "菲艾",
+              "cost": 5,
+              "stars": 2,
+              "items": [
+                "史特拉克手套",
+                "嗜血者"
+              ],
+              "icon": "champions/DA_Vi19.png",
+              "row": 1,
+              "col": 4
+            },
+            {
+              "id": "DA_Seraphine19_Indie",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 3,
+              "items": [
+                "精進之矛",
+                "黑魔禁書",
+                "虛空之杖"
+              ],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choreographer-nidalee-fast9",
+      "title": "編舞者・奈德麗",
+      "source": "MetaTFT / Live Diamond+ (19.1c)",
+      "carryNames": [
+        "奈德麗"
+      ],
+      "signatureNames": [
+        "編舞者",
+        "流浪樂手"
+      ],
+      "positioningNote": "【技能站位解析】二星五費奈德麗搭配 3 編舞者全隊增益與流浪樂手高機動爆發，站第 2 排左側（第 2 排第 3 格）切入敵方防線，配寶石手套＋精進之矛＋死亡之帽打滿法爆收割；蓋倫頂第 1 排正中配石像鬼磐核＋好戰者鎧甲＋振奮盔甲吸收首波火力，左右由卡桑帝與雷歐娜分擔前排並開 2 保鑣／2 經紀人；犽凝站第 2 排右側補物傷切排與 3 心鋼之聲，後排阿璃站右底角作法系副 C 補黑魔禁書重傷，馬爾札哈與亞盧妮開 2 不世之才全隊回魔。",
+      "commitNote": "適合前期法系連勝或拿到經濟／升等強化符文時走快速升 8 轉 9 路線。裝備優先做法爆＋精進之矛先交給阿璃或低費法師打工保血，4-2 升 8 等抽二星蓋倫、阿璃與亞盧妮穩血，五階段升 9 等搜出二星奈德麗換裝成核即可拉滿吃雞上限。",
+      "board": [
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "icon": "champions/DA_Garen19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "DA_Nidalee19",
+          "name": "奈德麗",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "寶石手套",
+            "精進之矛",
+            "死亡之帽"
+          ],
+          "icon": "champions/DA_Nidalee19.png",
+          "row": 1,
+          "col": 2
+        },
+        {
+          "id": "DA_Yone19",
+          "name": "犽凝",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "icon": "champions/DA_Yone19.png",
+          "row": 1,
+          "col": 4
+        },
+        {
+          "id": "DA_Malzahar19",
+          "name": "馬爾札哈",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Malzahar19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "DA_Alune19",
+          "name": "亞盧妮",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Alune19.png",
+          "row": 3,
+          "col": 2
+        },
+        {
+          "id": "DA_19_Ahri",
+          "name": "阿璃",
+          "cost": 4,
+          "stars": 2,
+          "items": [
+            "精進之矛",
+            "寶石手套",
+            "黑魔禁書"
+          ],
+          "icon": "champions/DA_19_Ahri.png",
+          "row": 3,
+          "col": 6
+        }
+      ],
+      "transitions": [
+        {
+          "stage": "前期",
+          "level": "4等",
+          "note": "用保鑣前排配法系低費打工，優先合出精進之矛與寶石手套保連勝，盡量不花錢刷牌存利息。",
+          "units": [
+            {
+              "id": "DA_Lillia19",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [
+                "好戰者鎧甲"
+              ],
+              "icon": "champions/DA_Lillia19.png",
+              "row": 0,
+              "col": 2
+            },
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_Neeko19",
+              "name": "妮可",
+              "cost": 1,
+              "stars": 2,
+              "items": [
+                "精進之矛",
+                "寶石手套"
+              ],
+              "icon": "champions/DA_Neeko19.png",
+              "row": 3,
+              "col": 0
+            },
+            {
+              "id": "DA_Seraphine19_Indie",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        },
+        {
+          "stage": "中期",
+          "level": "6等",
+          "note": "3-2 升 6 等開 2 保鑣＋2 不世之才過渡，用馬爾札哈或阿璃承接法系裝備穩血，準備 4-2 上 8 大抽。",
+          "units": [
+            {
+              "id": "DA_Lillia19",
+              "name": "莉莉亞",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Lillia19.png",
+              "row": 0,
+              "col": 1
+            },
+            {
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 2,
+              "items": [
+                "石像鬼磐核",
+                "好戰者鎧甲"
+              ],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 3
+            },
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 5
+            },
+            {
+              "id": "DA_Malzahar19",
+              "name": "馬爾札哈",
+              "cost": 3,
+              "stars": 2,
+              "items": [
+                "精進之矛",
+                "寶石手套"
+              ],
+              "icon": "champions/DA_Malzahar19.png",
+              "row": 3,
+              "col": 0
+            },
+            {
+              "id": "DA_Neeko19",
+              "name": "妮可",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Neeko19.png",
+              "row": 3,
+              "col": 3
+            },
+            {
+              "id": "DA_Seraphine19_Indie",
+              "name": "瑟菈紛",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "黑魔禁書"
+              ],
+              "icon": "champions/DA_Seraphine19_Indie.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        },
+        {
+          "stage": "後期",
+          "level": "8等",
+          "note": "4-2 升 8 等大抽找二星蓋倫、雷歐娜、阿璃與亞盧妮鎖血，搜到奈德麗立即替換上場開 3 編舞者；9 等追二星奈德麗完成終局。",
+          "units": [
+            {
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 1
+            },
+            {
+              "id": "DA_Garen19",
+              "name": "蓋倫",
+              "cost": 4,
+              "stars": 2,
+              "items": [
+                "石像鬼磐核",
+                "好戰者鎧甲",
+                "振奮盔甲"
+              ],
+              "icon": "champions/DA_Garen19.png",
+              "row": 0,
+              "col": 3
+            },
+            {
+              "id": "DA_Leona19",
+              "name": "雷歐娜",
+              "cost": 4,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Leona19.png",
+              "row": 0,
+              "col": 5
+            },
+            {
+              "id": "DA_Nidalee19",
+              "name": "奈德麗",
+              "cost": 5,
+              "stars": 2,
+              "items": [
+                "寶石手套",
+                "精進之矛",
+                "死亡之帽"
+              ],
+              "icon": "champions/DA_Nidalee19.png",
+              "row": 1,
+              "col": 2
+            },
+            {
+              "id": "DA_Yone19",
+              "name": "犽凝",
+              "cost": 4,
+              "stars": 2,
+              "items": [
+                "泰坦的決意",
+                "嗜血者"
+              ],
+              "icon": "champions/DA_Yone19.png",
+              "row": 1,
+              "col": 4
+            },
+            {
+              "id": "DA_Malzahar19",
+              "name": "馬爾札哈",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Malzahar19.png",
+              "row": 3,
+              "col": 0
+            },
+            {
+              "id": "DA_Alune19",
+              "name": "亞盧妮",
+              "cost": 4,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Alune19.png",
+              "row": 3,
+              "col": 2
+            },
+            {
+              "id": "DA_19_Ahri",
+              "name": "阿璃",
+              "cost": 4,
+              "stars": 2,
+              "items": [
+                "精進之矛",
+                "寶石手套",
+                "黑魔禁書"
+              ],
+              "icon": "champions/DA_19_Ahri.png",
+              "row": 3,
+              "col": 6
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "ionic-jinx",
       "carryNames": [
@@ -9439,270 +10126,6 @@
               "stars": 2,
               "items": [],
               "icon": "champions/DA_Bard19.png",
-              "row": 3,
-              "col": 6
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "choreo-ahri-nidalee-manager",
-      "carryNames": [
-        "阿璃",
-        "亞盧妮",
-        "奈德麗"
-      ],
-      "signatureNames": [
-        "編舞者",
-        "經紀人",
-        "心鋼之聲"
-      ],
-      "positioningNote": "【技能站位解析】高費拼多多版編舞阿璃：前排由蓋倫站第 1 排正中 (0,3) 吸火，蒙多醫生 (0,2)、雷歐娜 (0,4) 與卡桑帝 (0,1) 拉開抗傷兼開 3 經理＋2 保鑣＋3 心之鋼；第 2 排右側放奈德麗 (1,5)（瑪利亞奇高血量變身美洲獅進場爆發）與 19.1c 加強的犽凝 (1,4) 雙戰士切入補刀；後排阿璃企左底角 (3,0) 靠 3 編舞家與 3 K/DA 歌曲高頻爆發，亞盧妮企右底角 (3,6) 帶虛空之杖＋黑魔禁書破魔防兼減療，馬爾札哈居中 (3,2) 開 2 不世之才回魔。",
-      "commitNote": "OP.GG 高分段熱門拼多多陣容（選用率 10.6%、平均名次 4.29、前四率 54.2%）。開局有 K/DA 或心之鋼體系配法師散件（大棒、拳套、水滴）即可走連勝經濟速 8；4-2 升 8 搜兩星阿璃、兩星蓋倫、兩星雷歐娜與兩星亞盧妮先開 3 經理＋3 心之鋼＋2 保鑣鎖血，上 9 補五費蒙多醫生與奈德麗開出 3 編舞家大幅拉高殘局吃雞率。",
-      "board": [
-        {
-          "id": "DA_Garen19",
-          "name": "蓋倫",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "石像鬼磐核",
-            "史特拉克手套",
-            "好戰者鎧甲"
-          ],
-          "icon": "champions/DA_Garen19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_DrMundo19",
-          "name": "蒙多醫生",
-          "cost": 5,
-          "stars": 2,
-          "items": [
-            "石像鬼磐核",
-            "好戰者鎧甲",
-            "振奮盔甲"
-          ],
-          "icon": "champions/DA_DrMundo19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
-          "id": "DA_Leona19",
-          "name": "雷歐娜",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Leona19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
-          "row": 0,
-          "col": 1
-        },
-        {
-          "id": "DA_Yone19",
-          "name": "犽凝",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Yone19.png",
-          "row": 1,
-          "col": 4
-        },
-        {
-          "id": "DA_Nidalee19",
-          "name": "奈德麗",
-          "cost": 5,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Nidalee19.png",
-          "row": 1,
-          "col": 5
-        },
-        {
-          "id": "DA_19_Ahri",
-          "name": "阿璃",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "寶石手套",
-            "精進之矛",
-            "打手連枷"
-          ],
-          "icon": "champions/DA_19_Ahri.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Malzahar19",
-          "name": "馬爾札哈",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Malzahar19.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_Alune19",
-          "name": "亞盧妮",
-          "cost": 4,
-          "stars": 2,
-          "items": [
-            "虛空之杖",
-            "黑魔禁書",
-            "精進之矛"
-          ],
-          "icon": "champions/DA_Alune19.png",
-          "row": 3,
-          "col": 6
-        }
-      ],
-      "transitions": [
-        {
-          "stage": "前期",
-          "level": "4–5 級",
-          "note": "用莉莉亞、古拉格斯、妮可開 K/DA 過渡，妮可先帶阿璃法裝打工，前排補保鑣或巨像穩血保經濟。",
-          "units": [
-            {
-              "id": "DA_Lillia19",
-              "name": "莉莉亞",
-              "cost": 1,
-              "stars": 2,
-              "items": [
-                "好戰者鎧甲"
-              ],
-              "icon": "champions/DA_Lillia19.png",
-              "row": 0,
-              "col": 3
-            },
-            {
-              "id": "DA_Gragas19",
-              "name": "古拉格斯",
-              "cost": 2,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Gragas19.png",
-              "row": 0,
-              "col": 2
-            },
-            {
-              "id": "DA_Neeko19",
-              "name": "妮可",
-              "cost": 1,
-              "stars": 2,
-              "items": [
-                "寶石手套",
-                "精進之矛"
-              ],
-              "icon": "champions/DA_Neeko19.png",
-              "row": 3,
-              "col": 0
-            },
-            {
-              "id": "DA_Lux19",
-              "name": "拉克絲",
-              "cost": 2,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Lux19.png",
-              "row": 3,
-              "col": 6
-            }
-          ]
-        },
-        {
-          "stage": "中期",
-          "level": "7–8 級",
-          "note": "4-2 升 8 搜兩星阿璃、蓋倫、雷歐娜與亞盧妮，搭配卡桑帝、犽凝與馬爾札哈鎖血，上 9 補蒙多醫生與奈德麗完全體。",
-          "units": [
-            {
-              "id": "DA_Garen19",
-              "name": "蓋倫",
-              "cost": 4,
-              "stars": 2,
-              "items": [
-                "石像鬼磐核",
-                "好戰者鎧甲"
-              ],
-              "icon": "champions/DA_Garen19.png",
-              "row": 0,
-              "col": 3
-            },
-            {
-              "id": "DA_Leona19",
-              "name": "雷歐娜",
-              "cost": 4,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Leona19.png",
-              "row": 0,
-              "col": 4
-            },
-            {
-              "id": "DA_KSante19",
-              "name": "卡桑帝",
-              "cost": 3,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_KSante19.png",
-              "row": 0,
-              "col": 2
-            },
-            {
-              "id": "DA_Yone19",
-              "name": "犽凝",
-              "cost": 4,
-              "stars": 1,
-              "items": [],
-              "icon": "champions/DA_Yone19.png",
-              "row": 1,
-              "col": 5
-            },
-            {
-              "id": "DA_19_Ahri",
-              "name": "阿璃",
-              "cost": 4,
-              "stars": 2,
-              "items": [
-                "寶石手套",
-                "精進之矛",
-                "打手連枷"
-              ],
-              "icon": "champions/DA_19_Ahri.png",
-              "row": 3,
-              "col": 0
-            },
-            {
-              "id": "DA_Malzahar19",
-              "name": "馬爾札哈",
-              "cost": 3,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Malzahar19.png",
-              "row": 3,
-              "col": 2
-            },
-            {
-              "id": "DA_Alune19",
-              "name": "亞盧妮",
-              "cost": 4,
-              "stars": 2,
-              "items": [
-                "虛空之杖",
-                "黑魔禁書"
-              ],
-              "icon": "champions/DA_Alune19.png",
               "row": 3,
               "col": 6
             }

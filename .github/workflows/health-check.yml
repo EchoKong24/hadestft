@@ -1,0 +1,63 @@
+name: Scheduled Health Check
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 香港時間每日 03:00 與 15:00（UTC 19:00 與 07:00，緊接 Riot 數據更新之後）
+    - cron: "0 7,19 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: npm ci
+
+      - name: Run 5-pass data & live site health check
+        id: verify
+        continue-on-error: true
+        run: |
+          python3 pipeline/verify-guides.py --repo . --check-live --write-summary /tmp/health-summary.md
+          cat /tmp/health-summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Run unit tests and production build
+        id: build
+        continue-on-error: true
+        run: |
+          npm test
+          git checkout -- public/data/comps.json
+          npm run build
+
+      - name: Alert via GitHub Issue on failure
+        if: steps.verify.outcome == 'failure' || steps.build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SUMMARY=$(cat /tmp/health-summary.md 2>/dev/null || echo "無詳細摘要，請查看 Actions 日誌。")
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          BODY="${SUMMARY}"$'\n\n'"Actions 執行紀錄：${RUN_URL}"
+          EXISTING=$(gh issue list --state open --search "【自動巡檢異常】" --json number --jq '.[0].number // ""')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "【自動巡檢異常】Hades 網站或攻略資料需要處理" --body "$BODY"
+          fi
+          exit 1
