@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   SERVER_LABEL,
   formatInt,
@@ -52,11 +52,27 @@ export function Detail({
   const prev = index > 0 ? ordered[index - 1] : undefined;
   const next = index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : undefined;
   const strip = useRef<HTMLElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [boardHeight, setBoardHeight] = useState<number | null>(null);
   const [tablesOpen, setTablesOpen] = useState(true);
   const [copyState, setCopyState] = useState("");
 
   useEffect(() => {
     setCopyState("");
+  }, [view.comp.id]);
+
+  useEffect(() => {
+    const node = boardRef.current;
+    if (!node) return;
+    const sync = () => {
+      const next = Math.round(node.getBoundingClientRect().height);
+      if (next > 0) setBoardHeight(next);
+    };
+    sync();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [view.comp.id]);
 
   useEffect(() => {
@@ -255,13 +271,20 @@ export function Detail({
         <ScoreSummaryPopover view={view} comp={comp} itemMap={itemMap} shrunk={shrunk} />
       </header>
 
-      <section className="stage">
-        <div className="stage-board">
+      <section
+        className="stage"
+        style={
+          boardHeight
+            ? ({ "--board-height": `${boardHeight}px` } as CSSProperties)
+            : undefined
+        }
+      >
+        <div className="stage-board" ref={boardRef}>
           <h2>
             陣容擺位 <span className="tag">推薦</span>
           </h2>
           <p className="section-note">
-            官方對局資料只有最終棋盤的英雄、星級和裝備，沒有格子座標，所以這裡不能做成出場統計。下面是推薦站位，上方朝向敵人，裝備在角色下方，左上帶鎖頭像可懸停查看解鎖條件。
+            官方對局資料只有最終棋盤的英雄、星級和裝備，沒有格子座標，所以這裡不能做成出場統計。下面是推薦站位，上方朝向敵人，裝備在角色下方，點擊角色頭像可查看角色頁面，左上帶鎖頭像可懸停查看解鎖條件。
           </p>
           {comp.positioningNote && <p className="note positioning-note">{comp.positioningNote}</p>}
           {comp.board.some((unit) => unit.row !== null) ? (
@@ -272,6 +295,7 @@ export function Detail({
                 carryId={comp.carry.id}
                 itemIcons={iconByName(itemMap)}
                 unlocks={unlockMap}
+                championHref={(unit) => formatHash({ name: "champion", id: unit.id })}
               />
             </div>
           ) : (
@@ -283,13 +307,14 @@ export function Detail({
               <ul className="unlock-list">
                 {unlockables.map(({ unit, info }) => (
                   <li key={unit.id}>
-                    <span
+                    <a
                       className="unlock-unit-avatar"
                       data-cost={unit.cost}
-                      title={`${unit.name}（${unit.cost} 費）`}
+                      href={formatHash({ name: "champion", id: unit.id })}
+                      title={`查看 ${unit.name}（${unit.cost} 費）角色資料`}
                     >
                       <Portrait icon={unit.icon} name={unit.name} />
-                    </span>
+                    </a>
                     <span className="unlock-badge">
                       {info.level ? `${info.level} 級` : "不限等級"}
                     </span>
@@ -300,23 +325,28 @@ export function Detail({
             </div>
           )}
         </div>
-        <aside className="stage-tables">
-          <button
-            type="button"
-            className="table-toggle"
-            aria-expanded={tablesOpen}
-            onClick={() => setTablesOpen((open) => !open)}
-          >
-            {tablesOpen ? "收起資料表" : "展開資料表"}
-          </button>
+        <aside className="stage-tables" data-open={tablesOpen ? "true" : "false"}>
+          <div className="stage-tables-bar">
+            <button
+              type="button"
+              className="table-toggle"
+              aria-expanded={tablesOpen}
+              onClick={() => setTablesOpen((open) => !open)}
+            >
+              {tablesOpen ? "收起資料表" : "展開資料表"}
+            </button>
+            {tablesOpen && <span className="stage-tables-hint">可上下滑動</span>}
+          </div>
           {tablesOpen && (
-            <div className="table-stack">
-              <BoardTables
-                comp={comp}
-                itemMap={itemMap}
-                calloutServer={callout?.server}
-                suppressed={suppressed}
-              />
+            <div className="table-stack-wrap">
+              <div className="table-stack">
+                <BoardTables
+                  comp={comp}
+                  itemMap={itemMap}
+                  calloutServer={callout?.server}
+                  suppressed={suppressed}
+                />
+              </div>
             </div>
           )}
         </aside>
@@ -606,9 +636,13 @@ function BoardTables({
 function RecommendedLoadoutRow({ row }: { row: RecommendedRoleLoadout }) {
   return (
     <li className="item-set is-recommended">
-      <div className="set-portrait" title={row.unitName}>
+      <a
+        className="set-portrait"
+        href={formatHash({ name: "champion", id: row.unitId })}
+        title={`查看 ${row.unitName} 角色資料`}
+      >
         <Portrait icon={row.unitIcon} name={row.unitName} />
-      </div>
+      </a>
       <div className="item-set-body">
         <div className="item-icons">
           {row.items.map((item, idx) =>
@@ -643,11 +677,16 @@ function ItemSetRow({ comp, itemSet }: { comp: CompRecord; itemSet: ItemSet }) {
   const unit = comp.board.find((candidate) => candidate.id === itemSet.unitId);
   const winRate = itemSet.games === 0 ? 0 : itemSet.wins / itemSet.games;
   const lowSample = itemSet.games < LOW_SAMPLE_BELOW;
+  const label = unit?.name ?? itemSet.unitId;
   return (
     <li className="item-set">
-      <div className="set-portrait" title={unit?.name ?? itemSet.unitId}>
-        <Portrait icon={unit?.icon ?? null} name={unit?.name ?? itemSet.unitId} />
-      </div>
+      <a
+        className="set-portrait"
+        href={formatHash({ name: "champion", id: unit?.id ?? itemSet.unitId })}
+        title={`查看 ${label} 角色資料`}
+      >
+        <Portrait icon={unit?.icon ?? null} name={label} />
+      </a>
       <div className="item-icons">
         {itemSet.items.map((item, idx) => (
           <img
@@ -669,21 +708,23 @@ function ItemSetRow({ comp, itemSet }: { comp: CompRecord; itemSet: ItemSet }) {
 
 function UnitTile({ unit, carry }: { unit: BoardUnit; carry: boolean }) {
   return (
-    <article className={carry ? "unit is-carry" : "unit"} data-cost={unit.cost}>
-      <div className="unit-face">
-        <Portrait icon={unit.icon} name={unit.name} />
-        <span className="star">{unit.stars}★</span>
-      </div>
-      <strong>{unit.name}</strong>
-      <span className="cost">{unit.cost} 費</span>
-      {unit.items.length > 0 && (
-        <ul className="unit-items">
-          {unit.items.map((item, idx) => (
-            <li key={`${item}-${idx}`}>{item}</li>
-          ))}
-        </ul>
-      )}
-    </article>
+    <a className="unit-link" href={formatHash({ name: "champion", id: unit.id })} title={`查看 ${unit.name} 角色資料`}>
+      <article className={carry ? "unit is-carry" : "unit"} data-cost={unit.cost}>
+        <div className="unit-face">
+          <Portrait icon={unit.icon} name={unit.name} />
+          <span className="star">{unit.stars}★</span>
+        </div>
+        <strong>{unit.name}</strong>
+        <span className="cost">{unit.cost} 費</span>
+        {unit.items.length > 0 && (
+          <ul className="unit-items">
+            {unit.items.map((item, idx) => (
+              <li key={`${item}-${idx}`}>{item}</li>
+            ))}
+          </ul>
+        )}
+      </article>
+    </a>
   );
 }
 

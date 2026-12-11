@@ -6,6 +6,7 @@ import type { Dataset } from "./domain/types";
 export type Route =
   | { name: "home"; filter: FilterId; q?: string }
   | { name: "comp"; id: string; filter: FilterId }
+  | { name: "champion"; id: string }
   | { name: "data"; section: DataSection; q?: string; collab?: string[] }
   | { name: "builder"; u?: string; collab?: string[] }
   | { name: "forecast" }
@@ -47,6 +48,8 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   }
   const comp = path.match(/^\/comp\/([^/]+)\/?$/);
   if (comp?.[1]) return { name: "comp", id: decodeURIComponent(comp[1]), filter };
+  const champion = path.match(/^\/champion\/([^/]+)\/?$/);
+  if (champion?.[1]) return { name: "champion", id: decodeURIComponent(champion[1]) };
   if (path === "/forecast" || path === "/forecast/") return { name: "forecast" };
   if (path === "/" || path === "") return { name: "home", filter, q };
   return { name: "not-found", path };
@@ -55,6 +58,7 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
 export function formatHash(route: Route): string {
   if (route.name === "forecast") return "#/forecast";
   if (route.name === "not-found") return `#${route.path}`;
+  if (route.name === "champion") return `#/champion/${encodeURIComponent(route.id)}`;
   if (route.name === "builder") {
     const params = new URLSearchParams();
     if (route.u) params.set("u", route.u);

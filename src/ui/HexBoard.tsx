@@ -21,11 +21,13 @@ export function HexBoard({
   carryId,
   itemIcons,
   unlocks,
+  championHref,
 }: {
   units: BoardUnit[];
   carryId: string;
   itemIcons?: ReadonlyMap<string, string>;
   unlocks?: ReadonlyMap<string, UnlockCondition>;
+  championHref?: (unit: BoardUnit) => string;
 }) {
   const placed = units.filter((unit) => unit.row !== null && unit.col !== null);
   return (
@@ -38,13 +40,25 @@ export function HexBoard({
               const unit = placed.find((candidate) => candidate.row === row && candidate.col === col);
               const unlock = unit ? unlocks?.get(unit.id) : undefined;
               const unitTitle = unit
-                ? `${unit.name} ${unit.stars}★${unit.items.length > 0 ? ` · ${unit.items.join("、")}` : ""}`
+                ? `${unit.name} ${unit.stars}★${unit.items.length > 0 ? ` · ${unit.items.join("、")}` : ""}（點擊查看角色頁面）`
                 : undefined;
+              const href = unit && championHref ? championHref(unit) : null;
               return (
                 <div key={col} className="hex-slot" title={unitTitle}>
-                  <div className={unit ? "hex is-filled" : "hex"} data-cost={unit?.cost}>
-                    {unit && <Portrait icon={unit.icon} name={unit.name} />}
-                  </div>
+                  {unit && href ? (
+                    <a
+                      className="hex is-filled is-link"
+                      data-cost={unit.cost}
+                      href={href}
+                      aria-label={`查看 ${unit.name} 角色資料`}
+                    >
+                      <Portrait icon={unit.icon} name={unit.name} />
+                    </a>
+                  ) : (
+                    <div className={unit ? "hex is-filled" : "hex"} data-cost={unit?.cost}>
+                      {unit && <Portrait icon={unit.icon} name={unit.name} />}
+                    </div>
+                  )}
                   {unit && (
                     <>
                       {unit.id === carryId && <span className="hex-carry">主C</span>}

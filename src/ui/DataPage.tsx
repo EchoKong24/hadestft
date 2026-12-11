@@ -169,9 +169,17 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
             <ul className="ref-list dense">
               {units.map((row) => (
                 <li key={row.id}>
-                  <Icon icon={row.icon} name={row.name} />
+                  <a
+                    className="ref-champ-icon-link"
+                    href={formatHash({ name: "champion", id: row.id })}
+                    aria-label={`查看 ${row.name} 角色資料`}
+                  >
+                    <Icon icon={row.icon} name={row.name} />
+                  </a>
                   <div>
-                    <strong>{row.name}</strong>
+                    <a className="ref-champ-name-link" href={formatHash({ name: "champion", id: row.id })}>
+                      <strong>{row.name}</strong>
+                    </a>
                     <a className="quiet-link" href={formatHash({ name: "home", filter: "all", q: row.name })}>
                       含此英雄的陣容
                     </a>

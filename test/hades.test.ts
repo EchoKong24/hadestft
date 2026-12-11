@@ -1414,3 +1414,10 @@ test("mergeSameSignatureComps merges high-overlap secondary carries into most-pl
   assert.ok(merged.dataset.comps.some((c) => c.id === "kda-ahri"));
 });
 
+test("champion route parses and formats cleanly", () => {
+  assert.equal(formatHash({ name: "champion", id: "DA_19_Ahri" }), "#/champion/DA_19_Ahri");
+  assert.deepEqual(parseHash("#/champion/DA_19_Ahri"), { name: "champion", id: "DA_19_Ahri" });
+  assert.deepEqual(parseHash("#/champion/%E9%98%BF%E7%92%83"), { name: "champion", id: "阿璃" });
+});
+
+

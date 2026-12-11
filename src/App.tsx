@@ -1,7 +1,8 @@
-import { useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { mergeSameSignatureComps } from "./domain/mergeComps";
 import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
+import { ChampionPage } from "./ui/ChampionPage";
 import { DataPage } from "./ui/DataPage";
 import { Detail } from "./ui/Detail";
 import { ForecastPage } from "./ui/ForecastPage";
@@ -13,6 +14,8 @@ export function App() {
   const { route, navigate } = useRoute();
   const theme = useTheme();
   const data = useDataset();
+  const [championTitle, setChampionTitle] = useState<string | null>(null);
+  const handleChampionTitle = useCallback((name: string | null) => setChampionTitle(name), []);
 
   const merged = useMemo(
     () => (data.status === "ready" ? mergeSameSignatureComps(data.dataset) : null),
@@ -28,6 +31,10 @@ export function App() {
       document.title = "陣容模擬器 · Hades";
       return;
     }
+    if (route.name === "champion") {
+      document.title = championTitle ? `${championTitle} · 英雄資料 · Hades` : "英雄資料 · Hades";
+      return;
+    }
     if (route.name === "data") {
       document.title = route.section === "collab" ? "合作查詢 · Hades" : "數據圖鑑 · Hades";
       return;
@@ -39,7 +46,7 @@ export function App() {
     const resolvedId = merged.aliases.get(route.id) ?? route.id;
     const comp = merged.dataset.comps.find((item) => item.id === resolvedId);
     document.title = comp ? `${comp.name} · Hades` : "Hades · 聯盟戰棋 S19 陣容攻略";
-  }, [merged, route]);
+  }, [merged, route, championTitle]);
 
   const dataRanked = useMemo(
     () => (merged ? buildView(merged.dataset, readStoredFilter()).ranked : null),
@@ -131,6 +138,12 @@ export function App() {
           ) : (
             <p className="empty">正在讀取陣容資料。</p>
           )
+        ) : route.name === "champion" ? (
+          <ChampionPage
+            championId={route.id}
+            ranked={dataRanked}
+            onTitle={handleChampionTitle}
+          />
         ) : route.name === "data" ? (
           <DataPage
             section={route.section}
