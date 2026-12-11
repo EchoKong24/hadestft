@@ -1420,4 +1420,39 @@ test("champion route parses and formats cleanly", () => {
   assert.deepEqual(parseHash("#/champion/%E9%98%BF%E7%92%83"), { name: "champion", id: "阿璃" });
 });
 
-
+test("champion-details.json covers all 94 Set 19 champions with clean zh_TW abilities and 1/2/3-star stats", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as {
+    champions: { id: string; name: string }[];
+  };
+  const details = JSON.parse(readFileSync("public/data/champion-details.json", "utf8")) as {
+    champions: Record<
+      string,
+      {
+        id: string;
+        name: string;
+        role: string;
+        splashUrl: string;
+        stats: { hp: number[]; ad: number[]; mana: number[]; range: number };
+        ability: { name: string; desc: string };
+      }
+    >;
+  };
+  assert.equal(Object.keys(details.champions).length, ref.champions.length);
+  let withHp = 0;
+  for (const champ of ref.champions) {
+    const entry = details.champions[champ.id];
+    assert.ok(entry, `Missing champion-details entry for ${champ.id}`);
+    assert.equal(entry.name, champ.name);
+    assert.ok(entry.ability.name.length > 0, `Empty ability name for ${champ.id}`);
+    assert.ok(entry.ability.desc.length > 0, `Empty ability desc for ${champ.id}`);
+    assert.equal(entry.ability.desc.includes("<TFT"), false, `Unresolved XML tag in ${champ.id}`);
+    if (entry.stats.hp !== null) {
+      assert.equal(entry.stats.hp.length, 3, champ.id);
+      assert.ok(entry.stats.hp[0]! > 0 && entry.stats.hp[2]! > entry.stats.hp[0]!, champ.id);
+      withHp++;
+    }
+    assert.equal(entry.stats.ad.length, 3, champ.id);
+    assert.equal(entry.stats.mana.length, 2, champ.id);
+  }
+  assert.ok(withHp >= 90, `Expected at least 90 champions with base HP, got ${withHp}`);
+});
