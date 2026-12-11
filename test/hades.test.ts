@@ -49,6 +49,8 @@ import {
   fetchRecentMatches,
   isCompleteCollection,
   listEmeraldPlusCohorts,
+  listStratifiedCohorts,
+  parseTierQuotas,
   planSampleOrder,
   rankFilterForCollectedPlayers,
   PLATFORMS,
@@ -1261,4 +1263,58 @@ test("ranged mages Neeko and Vladimir default to back row, transition items loca
   assert.equal(roles[1]?.unitName, "加里歐");
   assert.equal(roles[2]?.unitName, "梅爾");
   assert.ok(roles[0]?.items.every((it) => Boolean(it.icon)));
+});
+
+test("parseTierQuotas and listStratifiedCohorts sample across Diamond+ tiers with shortfall backfill and full knownPuuids", async () => {
+  assert.deepEqual(parseTierQuotas("CHALLENGER:25,GRANDMASTER:25,MASTER:25,DIAMOND:25"), {
+    CHALLENGER: 25,
+    GRANDMASTER: 25,
+    MASTER: 25,
+    DIAMOND: 25,
+  });
+  assert.equal(parseTierQuotas(""), undefined);
+
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      if (url.includes("/challenger")) {
+        return { entries: [{ puuid: "c1", leaguePoints: 900 }] } as T; // shortfall of 1
+      }
+      if (url.includes("/grandmaster")) {
+        return {
+          entries: [
+            { puuid: "g1", leaguePoints: 600 },
+            { puuid: "g2", leaguePoints: 700 },
+            { puuid: "g3", leaguePoints: 500 },
+          ],
+        } as T;
+      }
+      if (url.includes("/master")) {
+        return { entries: [{ puuid: "m1" }, { puuid: "m2" }, { puuid: "m3" }] } as T;
+      }
+      if (url.includes("/DIAMOND/I")) {
+        return [{ puuid: "d1" }, { puuid: "d2" }, { puuid: "d3" }, { puuid: "d4" }] as T;
+      }
+      return [] as T;
+    },
+  };
+
+  const res = await listStratifiedCohorts(client, ["TW2"], {
+    CHALLENGER: 2,
+    GRANDMASTER: 2,
+    MASTER: 2,
+    DIAMOND: 2,
+  });
+  assert.equal(res.stopped, "complete");
+  assert.equal(res.requests, 4);
+  const byTier = Object.fromEntries(res.cohorts.map((c) => [c.tier, c.puuids]));
+  assert.deepEqual(byTier.CHALLENGER, ["c1"]);
+  // Grandmaster sorted by LP desc + backfilled the 1 shortfall from Challenger
+  assert.deepEqual(byTier.GRANDMASTER, ["g2", "g1", "g3"]);
+  assert.deepEqual(byTier.MASTER, ["m1", "m2"]);
+  assert.deepEqual(byTier.DIAMOND, ["d1", "d2"]);
+  const totalPicked = res.cohorts.reduce((sum, c) => sum + c.puuids.length, 0);
+  assert.equal(totalPicked, 8);
+  // All fetched Diamond+ players (including non-sampled d3, d4, m3) stay in knownPuuidsByServer
+  assert.equal(res.knownPuuidsByServer.TW2.length, 11);
+  assert.ok(res.knownPuuidsByServer.TW2.includes("d4"));
 });

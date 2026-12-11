@@ -664,6 +664,160 @@ export async function listEmeraldPlusCohorts(
   return { cohorts: [...cohorts.values()], stopped, requests, openCursors };
 }
 
+export type TierQuotas = Partial<Record<RankTier, number>>;
+
+/** Parse e.g. "CHALLENGER:25,GRANDMASTER:25,MASTER:25,DIAMOND:25" into positive per-tier quotas. */
+export function parseTierQuotas(raw: string | undefined): TierQuotas | undefined {
+  if (!raw?.trim()) return undefined;
+  const quotas: TierQuotas = {};
+  let total = 0;
+  for (const part of raw.split(",")) {
+    const [tierRaw, countRaw] = part.split(":").map((s) => s.trim());
+    if (!tierRaw || !countRaw) continue;
+    const upper = tierRaw.toUpperCase() as RankTier;
+    if (!RANK_TIERS.includes(upper)) continue;
+    const n = Number(countRaw);
+    if (!Number.isFinite(n) || n <= 0) continue;
+    quotas[upper] = Math.floor(n);
+    total += Math.floor(n);
+  }
+  return total > 0 ? quotas : undefined;
+}
+
+export interface StratifiedListResult {
+  cohorts: RankedCohort[];
+  knownPuuidsByServer: Record<ServerId, string[]>;
+  stopped: "complete" | "time" | "rate";
+  requests: number;
+}
+
+/**
+ * Fetches a stratified sample per server (e.g. 25 Challenger + 25 GM + 25 Master + 25 Diamond = 100).
+ * Records all PUUIDs returned from the fetched ladder endpoints in knownPuuidsByServer so lobby-mates
+ * at those ranks are also counted in boardsFromMatch with zero extra API calls.
+ */
+export async function listStratifiedCohorts(
+  client: RiotClient,
+  servers: readonly ServerId[],
+  tierQuotas: TierQuotas,
+  options: { shouldContinue?: () => boolean } = {},
+): Promise<StratifiedListResult> {
+  const shouldContinue = options.shouldContinue ?? (() => true);
+  const cohorts: RankedCohort[] = [];
+  const knownPuuidsByServer: Record<ServerId, string[]> = { TW2: [], KR: [], NA1: [] };
+  let requests = 0;
+  let stopped: StratifiedListResult["stopped"] = "complete";
+
+  const read = async <T,>(url: string): Promise<T> => {
+    requests += 1;
+    return client.getJson<T>(url);
+  };
+
+  try {
+    for (const server of servers) {
+      const known = new Set<string>();
+      const selected = new Set<string>();
+      const pools = new Map<RankTier, string[]>();
+
+      for (const ladder of APEX_LADDERS) {
+        const quota = tierQuotas[ladder.tier] ?? 0;
+        if (quota <= 0) continue;
+        if (!shouldContinue()) {
+          stopped = "time";
+          break;
+        }
+        const body = await read<{ entries?: { puuid?: string; leaguePoints?: number }[] }>(
+          platformUrl(server, `/tft/league/v1/${ladder.league}`),
+        );
+        const sorted = [...(body.entries ?? [])].sort((a, b) => (b.leaguePoints ?? 0) - (a.leaguePoints ?? 0));
+        const pool: string[] = [];
+        for (const entry of sorted) {
+          if (!entry.puuid || known.has(entry.puuid)) continue;
+          known.add(entry.puuid);
+          pool.push(entry.puuid);
+        }
+        pools.set(ladder.tier, pool);
+      }
+      if (stopped === "time") break;
+
+      for (const tier of PAGINATED_TIERS) {
+        const quota = tierQuotas[tier] ?? 0;
+        if (quota <= 0) continue;
+        const pool: string[] = [];
+        for (const division of DIVISIONS) {
+          if (pool.length >= quota) break;
+          if (!shouldContinue()) {
+            stopped = "time";
+            break;
+          }
+          const entries = await read<unknown>(
+            platformUrl(server, `/tft/league/v1/entries/${tier}/${division}?page=1`),
+          );
+          if (!Array.isArray(entries)) {
+            throw new Error(`Riot league entries 不是陣列：${tier} ${division} page 1`);
+          }
+          for (const entry of entries as { puuid?: string }[]) {
+            if (!entry.puuid || known.has(entry.puuid)) continue;
+            known.add(entry.puuid);
+            pool.push(entry.puuid);
+          }
+        }
+        pools.set(tier, pool);
+        if (stopped === "time") break;
+      }
+      if (stopped === "time") break;
+
+      knownPuuidsByServer[server] = [...known];
+
+      const pickedByTier = new Map<RankTier, string[]>();
+      let shortfall = 0;
+      for (const tier of RANK_TIERS) {
+        const quota = tierQuotas[tier] ?? 0;
+        if (quota <= 0) continue;
+        const pool = pools.get(tier) ?? [];
+        const take: string[] = [];
+        for (const puuid of pool) {
+          if (take.length >= quota) break;
+          if (selected.has(puuid)) continue;
+          selected.add(puuid);
+          take.push(puuid);
+        }
+        pickedByTier.set(tier, take);
+        if (take.length < quota) shortfall += quota - take.length;
+      }
+
+      // If an apex tier had fewer players than its quota (e.g. early season), backfill from other fetched tiers.
+      if (shortfall > 0) {
+        for (const tier of RANK_TIERS) {
+          if (shortfall <= 0) break;
+          const pool = pools.get(tier) ?? [];
+          const take = pickedByTier.get(tier) ?? [];
+          for (const puuid of pool) {
+            if (shortfall <= 0) break;
+            if (selected.has(puuid)) continue;
+            selected.add(puuid);
+            take.push(puuid);
+            shortfall -= 1;
+          }
+          if (take.length > 0) pickedByTier.set(tier, take);
+        }
+      }
+
+      for (const tier of RANK_TIERS) {
+        const puuids = pickedByTier.get(tier);
+        if (puuids && puuids.length > 0) {
+          cohorts.push({ server, tier, puuids });
+        }
+      }
+    }
+  } catch (error) {
+    if (error instanceof RiotRateLimitError) stopped = "rate";
+    else throw error;
+  }
+
+  return { cohorts, knownPuuidsByServer, stopped, requests };
+}
+
 /** One player from each server and tier, then the next, so a short run still reaches Emerald. */
 export function planSampleOrder(cohorts: readonly RankedCohort[]): SampledPlayer[] {
   const groups: SampledPlayer[][] = [];
@@ -846,6 +1000,8 @@ const listingBudgetMs = Math.min(positiveEnv("HADES_LISTING_BUDGET_MS", DEFAULT_
 export const UPDATE_LIMITS = {
   /** Unset means no player cap. Set HADES_MAX_PLAYERS only to force a smaller local run. */
   maxPlayers: resolveMaxPlayers(process.env.HADES_MAX_PLAYERS),
+  /** Optional stratified per-tier quotas per server (e.g. CHALLENGER:25,GRANDMASTER:25,MASTER:25,DIAMOND:25). */
+  tierQuotas: parseTierQuotas(process.env.HADES_TIER_QUOTAS),
   matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 8),
   runBudgetMs,
   listingBudgetMs,

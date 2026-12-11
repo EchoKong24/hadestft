@@ -28,6 +28,7 @@ import {
   formatTierCounts,
   isCompleteCollection,
   listEmeraldPlusCohorts,
+  listStratifiedCohorts,
   planSampleOrder,
   rankFilterForCollectedPlayers,
   type CountedBoard,
@@ -116,21 +117,37 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const deadline = startedAt + UPDATE_LIMITS.runBudgetMs;
   const listingDeadline = startedAt + UPDATE_LIMITS.listingBudgetMs;
   if (!progress.listingComplete) {
-    const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
-      maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
-      shouldContinue: () => Date.now() < listingDeadline,
-      seedCohorts: progress.cohorts,
-      resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
-    });
-    progress.cohorts = listed.cohorts;
-    progress.openCursors = listed.openCursors;
-    const listingDone =
-      isCompleteCollection(listed.stopped, "complete") ||
-      (UPDATE_LIMITS.maxPlayers != null && listed.stopped === "cap");
-    progress.listingComplete = listingDone && listed.openCursors.length === 0;
-    console.log(
-      `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
-    );
+    if (UPDATE_LIMITS.tierQuotas) {
+      const listed = await listStratifiedCohorts(client, COLLECTION_SERVERS, UPDATE_LIMITS.tierQuotas, {
+        shouldContinue: () => Date.now() < listingDeadline,
+      });
+      progress.cohorts = listed.cohorts;
+      progress.openCursors = [];
+      progress.knownPuuids = {
+        TW2: listed.knownPuuidsByServer.TW2,
+        NA1: listed.knownPuuidsByServer.NA1,
+      };
+      progress.listingComplete = listed.stopped === "complete";
+      console.log(
+        `分層名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}（同階已知玩家 TW2 ${listed.knownPuuidsByServer.TW2.length} / NA1 ${listed.knownPuuidsByServer.NA1.length}）。`,
+      );
+    } else {
+      const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
+        maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
+        shouldContinue: () => Date.now() < listingDeadline,
+        seedCohorts: progress.cohorts,
+        resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
+      });
+      progress.cohorts = listed.cohorts;
+      progress.openCursors = listed.openCursors;
+      const listingDone =
+        isCompleteCollection(listed.stopped, "complete") ||
+        (UPDATE_LIMITS.maxPlayers != null && listed.stopped === "cap");
+      progress.listingComplete = listingDone && listed.openCursors.length === 0;
+      console.log(
+        `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
+      );
+    }
     if (!progress.listingComplete) {
       await writeProgress(progressPath, progress);
       console.log("名單未完成。已記住目前頁面，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
@@ -140,9 +157,9 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   }
   const order = planSampleOrder(progress.cohorts);
   const puuidsByServer: Record<ServerId, Set<string>> = {
-    TW2: new Set(),
+    TW2: new Set(progress.knownPuuids?.TW2 ?? []),
     KR: new Set(),
-    NA1: new Set(),
+    NA1: new Set(progress.knownPuuids?.NA1 ?? []),
   };
   for (const cohort of progress.cohorts) {
     if (cohort.server === "KR") continue;

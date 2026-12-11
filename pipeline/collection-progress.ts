@@ -23,6 +23,7 @@ export interface CollectionProgress {
   listingComplete: boolean;
   openCursors: LadderCursor[];
   cohorts: RankedCohort[];
+  knownPuuids?: { TW2: string[]; NA1: string[] };
   nextPlayer: number;
   seenMatchIds: { TW2: string[]; NA1: string[] };
   clusters: SavedCluster[];
@@ -37,6 +38,7 @@ export function emptyProgress(balanceCutoff: string | null = null): CollectionPr
     listingComplete: false,
     openCursors: [],
     cohorts: [],
+    knownPuuids: { TW2: [], NA1: [] },
     nextPlayer: 0,
     seenMatchIds: { TW2: [], NA1: [] },
     clusters: [],
