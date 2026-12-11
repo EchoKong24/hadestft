@@ -15,15 +15,15 @@
       "NA1": 1833
     },
     "patch": {
-      "label": "19.1b",
+      "label": "19.1c",
       "setId": "TFTSet19",
       "setName": "稜鏡巡演",
       "gameVersion": "TFT Set 19",
       "gameVersionUnchanged": true,
-      "balanceCutoff": "2026-12-02T10:00:00.000Z",
-      "windowStart": "2026-12-02T10:00:00.000Z",
+      "balanceCutoff": "2026-12-08T10:00:00.000Z",
+      "windowStart": "2026-12-08T10:00:00.000Z",
       "windowEnd": null,
-      "note": "19.1 與 19.1b 的 game_version 字串相同。視窗只收這個時間之後的對局，不靠下一號版本才切開。"
+      "note": "19.1、19.1b 與 19.1c 的 game_version 字串相同。視窗只收這個時間之後的對局，不靠下一號版本才切開。"
     },
     "scoring": {
       "formula": "綜合分 = 0.6 × 前四率 + 0.4 × (3 × 冠軍率)。台服與美服先各自計比率，再等權平均。沒有對局的伺服器不計入。",

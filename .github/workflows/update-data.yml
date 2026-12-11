@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       balance_cutoff:
-        description: "可選：手動覆蓋 b-patch 切點（ISO UTC，例如 2026-12-02T10:00:00.000Z）"
+        description: "可選：手動覆蓋熱修切點（ISO UTC，例如 2026-12-08T10:00:00.000Z）"
         required: false
         default: ""
   schedule:
@@ -43,7 +43,7 @@ jobs:
           # 倉庫設定 → Secrets → Actions → RIOT_API_KEY
           # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
-          # 可選。game_version 不變的 b-patch 用這個時間切開，例如 2026-12-02T10:00:00.000Z
+          # 可選。game_version 不變的熱修版本用這個時間切開，例如 2026-12-08T10:00:00.000Z
           HADES_BALANCE_CUTOFF: ${{ inputs.balance_cutoff || vars.HADES_BALANCE_CUTOFF }}
           TFT_SET_ID: ${{ vars.TFT_SET_ID }}
           # 預設每服 100 人鑽石+ 分層抽樣（菁英25＋宗師25＋大師25＋鑽石25），單輪約 25–32 分鐘完成

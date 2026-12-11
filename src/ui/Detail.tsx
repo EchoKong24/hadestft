@@ -23,7 +23,14 @@ import { unlockConditionFor, type UnlockCondition } from "../domain/unlocks";
 import { relatedComps } from "../domain/search";
 import { LOW_SAMPLE_BELOW, SERVERS, type CalloutReport, type FilterId } from "../domain/score";
 import type { ViewComp } from "../domain/view";
-import { FORECAST_CALL_LABEL, FORECAST_PATCH, PATCH_19_1C, forecastComp } from "../domain/forecast";
+import {
+  FORECAST_CALL_LABEL,
+  FORECAST_PATCH,
+  NEXT_PATCH,
+  NEXT_PATCH_DATE,
+  PATCH_19_1C,
+  forecastComp,
+} from "../domain/forecast";
 import { formatHash } from "../state";
 import type { BoardUnit, CompRecord, ItemRole, ItemSet, ServerId } from "../domain/types";
 import { HexBoard } from "./HexBoard";
@@ -233,7 +240,6 @@ export function Detail({
           <p className="kicker">{comp.signature.type === "augment" ? "專屬符文線" : "羈絆線"}</p>
           <h1>{comp.name}</h1>
           <p className="lede">{comp.signature.blurb}</p>
-          <ForecastLine comp={comp} itemMap={itemMap} />
           <ul className="hero-flags">
             <li>{tempo.label} · 難度 {tempo.difficulty}</li>
             {view.weakHidden && <li>目前版本偏弱</li>}
@@ -246,49 +252,8 @@ export function Detail({
             )}
           </ul>
         </div>
+        <ScoreSummaryPopover view={view} comp={comp} itemMap={itemMap} shrunk={shrunk} />
       </header>
-
-      <dl className="stat-grid">
-        <div>
-          <dt>綜合分</dt>
-          <dd>{formatScore(view.score)}</dd>
-        </div>
-        <div>
-          <dt>平均名次</dt>
-          <dd>{formatPlace(view.avgPlacement)}</dd>
-        </div>
-        <div>
-          <dt>冠軍率</dt>
-          <dd>{formatPercent(view.winRate)}</dd>
-        </div>
-        <div>
-          <dt>前四率</dt>
-          <dd>{formatPercent(view.top4Rate)}</dd>
-        </div>
-        <div>
-          <dt>樣本</dt>
-          <dd>{formatInt(view.games)} 場</dd>
-        </div>
-        <div>
-          <dt>不重複玩家</dt>
-          <dd>{formatInt(view.uniquePlayers)}</dd>
-        </div>
-        <div>
-          <dt>出場率</dt>
-          <dd>{formatPercent(view.pickRate)}</dd>
-        </div>
-        <div>
-          <dt>層級</dt>
-          <dd>{view.tier}</dd>
-        </div>
-      </dl>
-
-      {shrunk && (
-        <p className="note">
-          在「全部」底下，原始綜合分 {formatScore(view.rawScore)} 被略微拉向這批陣容的平均，顯示為{" "}
-          {formatScore(view.score)}。場數越少，拉得越多。
-        </p>
-      )}
 
       <section className="stage">
         <div className="stage-board">
@@ -773,25 +738,127 @@ function useCuratedAndRef() {
   return { refData, itemMap, traitIconByName, guides };
 }
 
-function ForecastLine({
+function ScoreSummaryPopover({
+  view,
   comp,
   itemMap,
+  shrunk,
 }: {
+  view: ViewComp;
   comp: CompRecord;
   itemMap: ReadonlyMap<string, ItemLabel>;
+  shrunk: boolean;
 }) {
-  const forecast = forecastComp(comp, PATCH_19_1C, itemMap);
+  const [pinned, setPinned] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setPinned(false);
+  }, [view.comp.id]);
+
+  useEffect(() => {
+    if (!pinned) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target as Node)) {
+        setPinned(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPinned(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [pinned]);
+
+  const forecast = useMemo(() => forecastComp(comp, PATCH_19_1C, itemMap), [comp, itemMap]);
   const noted = forecast.reasons.filter((reason) => reason.noteId !== "none");
+
   return (
-    <p className="forecast-note">
-      {FORECAST_PATCH} 預測，不是實測：{FORECAST_CALL_LABEL[forecast.call]}。
-      {noted
-        .slice(0, 2)
-        .map((reason) => reason.summary)
-        .join("")}
-      <a href="#/forecast"> 看全部版本預測</a>
-    </p>
+    <div className="score-summary-wrap" data-open={pinned ? "true" : "false"} ref={wrapRef}>
+      <button
+        type="button"
+        className="score-badge-trigger"
+        aria-expanded={pinned}
+        aria-haspopup="dialog"
+        onClick={() => setPinned((open) => !open)}
+      >
+        <span className="score-badge-label">綜合分</span>
+        <strong className="score-badge-value">{formatScore(view.score)}</strong>
+        <span className="score-badge-hint">懸停看全部數據與預測</span>
+      </button>
+      <div className="score-popover" role="region" aria-label="陣容完整數據與版本預測">
+        <div className="score-popover-head">
+          <span>完整數據</span>
+          <span className={`score-tier-pill is-${view.tier.toLowerCase()}`}>{view.tier} 級</span>
+        </div>
+        <dl className="score-popover-grid">
+          <div>
+            <dt>綜合分</dt>
+            <dd>{formatScore(view.score)}</dd>
+          </div>
+          <div>
+            <dt>平均名次</dt>
+            <dd>{formatPlace(view.avgPlacement)}</dd>
+          </div>
+          <div>
+            <dt>冠軍率</dt>
+            <dd>{formatPercent(view.winRate)}</dd>
+          </div>
+          <div>
+            <dt>前四率</dt>
+            <dd>{formatPercent(view.top4Rate)}</dd>
+          </div>
+          <div>
+            <dt>樣本</dt>
+            <dd>{formatInt(view.games)} 場</dd>
+          </div>
+          <div>
+            <dt>不重複玩家</dt>
+            <dd>{formatInt(view.uniquePlayers)}</dd>
+          </div>
+          <div>
+            <dt>出場率</dt>
+            <dd>{formatPercent(view.pickRate)}</dd>
+          </div>
+          <div>
+            <dt>層級</dt>
+            <dd>{view.tier}</dd>
+          </div>
+        </dl>
+        {shrunk && (
+          <p className="score-popover-shrink">
+            在「全部」底下，原始綜合分 {formatScore(view.rawScore)} 被略微拉向這批陣容的平均，顯示為{" "}
+            {formatScore(view.score)}。場數越少，拉得越多。
+          </p>
+        )}
+        <div className="score-popover-forecast">
+          <div className="score-popover-forecast-head">
+            <span>{FORECAST_PATCH} 版本改動影響</span>
+            <span className={`forecast-pill is-${forecast.call}`}>{FORECAST_CALL_LABEL[forecast.call]}</span>
+          </div>
+          {noted.length > 0 ? (
+            <ul className="score-popover-reasons">
+              {noted.slice(0, 3).map((reason) => (
+                <li key={reason.noteId}>
+                  <strong>{reason.direction === "buff" ? "加強" : "削弱"}</strong> · {reason.summary}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="score-popover-empty">{FORECAST_PATCH} 公告未直接改動此陣容。</p>
+          )}
+          <p className="score-popover-next">
+            下版本 {NEXT_PATCH} 預測：預計 {NEXT_PATCH_DATE} 上線，官方尚未公開平衡改動。
+          </p>
+          <a className="score-popover-link" href="#/forecast">
+            查看全部版本改動與預測 →
+          </a>
+        </div>
+      </div>
+    </div>
   );
 }
-
-

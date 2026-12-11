@@ -2,7 +2,9 @@ import { localizeItem, normItemCode, type ItemLabel } from "./liveBoard";
 import type { CompRecord } from "./types";
 
 export const FORECAST_PATCH = "19.1c";
-export const OBSERVED_PATCH = "19.1b";
+export const OBSERVED_PATCH = "19.1c";
+export const NEXT_PATCH = "19.2";
+export const NEXT_PATCH_DATE = "2026-12-15";
 
 export type ForecastCall = "up" | "down" | "unchanged";
 export type NoteDirection = "buff" | "nerf";

@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import {
   FORECAST_CALL_LABEL,
   FORECAST_PATCH,
-  OBSERVED_PATCH,
+  NEXT_PATCH,
+  NEXT_PATCH_DATE,
   PATCH_19_1C,
   forecastComps,
   type ForecastCall,
@@ -42,11 +43,11 @@ export function ForecastPage({ dataset }: { dataset: Dataset }) {
         <a href={formatHash({ name: "home", filter: "all" })}>返回分層</a>
       </p>
       <header className="home-hero">
-        <h1>19.1c 版本預測</h1>
+        <h1>{FORECAST_PATCH} 版本改動與預測</h1>
         <p className="forecast-banner">
-          這是預測，不是對局統計。現有陣容數字仍是 {OBSERVED_PATCH}
-          （{dataset.meta.patch.label}）的實測。下面的看升、看跌、持平只對照 {FORECAST_PATCH}{" "}
-          平衡公告，以及這套陣容裡已經有的英雄、羈絆、裝備和符文。這裡不估算勝率，也不把猜測寫成 Riot 數據。
+          目前正式服已更新至 {dataset.meta.patch.label}。下面的看升、看跌、持平對照 {FORECAST_PATCH}{" "}
+          平衡公告，標出每套陣容裡英雄、羈絆、裝備與符文受到的改動影響，不估算勝率，也不把推論寫成 Riot 數據。下一版{" "}
+          {NEXT_PATCH} 預計於 {NEXT_PATCH_DATE} 上線，官方尚未公開平衡改動，公告釋出後會同步切換為 {NEXT_PATCH} 預測。
         </p>
       </header>
       <section className="forecast-notes" aria-label="沒有套進陣容的公告">
