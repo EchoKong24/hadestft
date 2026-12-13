@@ -5,7 +5,6 @@ import { formatHash } from "../state";
 import { SET19_LEVEL_XP, SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../domain/odds";
 import { CollabQuery } from "./CollabQuery";
 import { Portrait } from "./Portrait";
-import { UnlockText } from "./UnlockText";
 
 type LoadState =
   | { status: "loading" }
@@ -108,7 +107,7 @@ export function DataPage({
               />
             )}
           </div>
-          {section === "champions" && <Champions data={state.data} matches={matches} />}
+          {section === "champions" && <Champions data={state.data} matches={matches} hasQuery={Boolean(needle)} />}
           {section === "collab" && (
             <CollabQuery data={state.data} selected={collab} onChange={onCollab} ranked={ranked} />
           )}
@@ -125,8 +124,17 @@ export function DataPage({
   );
 }
 
-function Champions({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
+function Champions({
+  data,
+  matches,
+  hasQuery,
+}: {
+  data: ReferenceData;
+  matches: (name: string) => boolean;
+  hasQuery: boolean;
+}) {
   const [onlyUnlockable, setOnlyUnlockable] = useState(false);
+  const [selectedCost, setSelectedCost] = useState<number | null>(null);
   const unlockCount = useMemo(() => data.champions.filter((row) => Boolean(row.unlock)).length, [data.champions]);
   const rows = useMemo(
     () =>
@@ -144,6 +152,18 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
     }
     return [...byCost.entries()].sort((a, b) => a[0] - b[0]);
   }, [rows]);
+
+  const activeCost = useMemo(() => {
+    if (selectedCost === null) return null;
+    return groups.some(([cost]) => cost === selectedCost) ? selectedCost : null;
+  }, [groups, selectedCost]);
+
+  const visibleGroups = useMemo(() => {
+    if (activeCost !== null) return groups.filter(([cost]) => cost === activeCost);
+    if (hasQuery) return groups;
+    return [];
+  }, [groups, activeCost, hasQuery]);
+
   return (
     <>
       <p className="ref-note">{data.source.champions}</p>
@@ -158,50 +178,64 @@ function Champions({ data, matches }: { data: ReferenceData; matches: (name: str
         </div>
         <p className="ref-count">{rows.length} 名</p>
       </div>
+
       {rows.length === 0 ? (
         <p className="empty">沒有符合的名稱。</p>
       ) : (
-        groups.map(([cost, units]) => (
-          <section key={cost} className="cost-group" aria-labelledby={`cost-${cost}`}>
-            <h3 id={`cost-${cost}`} className="cost-heading" data-cost={cost}>
-              {cost} 費
-              <span>{units.length}</span>
-            </h3>
-            <ul className="ref-list dense">
-              {units.map((row) => (
-                <li key={row.id}>
-                  <a
-                    className="ref-champ-icon-link"
-                    href={formatHash({ name: "champion", id: row.id })}
-                    aria-label={`查看 ${row.name} 角色資料`}
-                  >
-                    <Icon icon={row.icon} name={row.name} />
-                  </a>
-                  <div>
-                    <a className="ref-champ-name-link" href={formatHash({ name: "champion", id: row.id })}>
-                      <strong>{row.name}</strong>
-                    </a>
-                    <a className="quiet-link" href={formatHash({ name: "home", filter: "all", q: row.name })}>
-                      含此英雄的陣容
-                    </a>
-                    <span className="cost" data-cost={row.cost}>
-                      {row.cost} 費
-                    </span>
-                    <span className="ref-fact">{row.traits.length > 0 ? row.traits.join("、") : "羈絆 —"}</span>
-                    {row.unlock && (
-                      <p className="unlock-note">
-                        <span className="unlock-badge">
-                          解鎖{row.unlockLevel ? ` · ${row.unlockLevel}級` : ""}
-                        </span>{" "}
-                        <UnlockText text={row.unlock} champions={data.champions} />
-                      </p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+        <>
+          <div className="cost-btn-row" role="group" aria-label="依費用顯示英雄">
+            {groups.map(([cost, units]) => {
+              const on = activeCost === cost;
+              return (
+                <button
+                  key={cost}
+                  type="button"
+                  className={on ? "cost-btn is-on" : "cost-btn"}
+                  data-cost={cost}
+                  aria-pressed={on}
+                  onClick={() => setSelectedCost((prev) => (prev === cost ? null : cost))}
+                >
+                  <strong>{cost} 費</strong>
+                  <small>{units.length} 名</small>
+                </button>
+              );
+            })}
+          </div>
+
+          {visibleGroups.length === 0 ? (
+            <p className="cost-btn-hint">點選上方費用按鈕即可顯示該費用英雄，點擊頭像可進入角色詳情頁。</p>
+          ) : (
+            visibleGroups.map(([cost, units]) => (
+              <section key={cost} className="cost-group" aria-labelledby={`cost-${cost}`}>
+                {hasQuery && activeCost === null && (
+                  <h3 id={`cost-${cost}`} className="cost-heading" data-cost={cost}>
+                    {cost} 費
+                    <span>{units.length}</span>
+                  </h3>
+                )}
+                <ul className="ref-champ-grid">
+                  {units.map((row) => (
+                    <li key={row.id}>
+                      <a
+                        className="ref-champ-tile"
+                        href={formatHash({ name: "champion", id: row.id })}
+                        title={`查看 ${row.name} 角色資料`}
+                      >
+                        <span className="ref-champ-tile-avatar" data-cost={row.cost}>
+                          <Portrait icon={row.icon} name={row.name} />
+                        </span>
+                        <strong>{row.name}</strong>
+                        <span className="ref-champ-tile-traits">
+                          {row.traits.length > 0 ? row.traits.join(" · ") : "—"}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          )}
+        </>
       )}
     </>
   );
