@@ -74,7 +74,7 @@ export function ChampionPage({
 }) {
   const [state, setState] = useState<LoadState>({ status: "loading" });
   const [heroTab, setHeroTab] = useState<"ability" | "stats">("ability");
-  const [mainTab, setMainTab] = useState<"comps" | "synergy">("comps");
+  const [mainTab, setMainTab] = useState<"synergy" | "comps">("synergy");
   const [splashFailed, setSplashFailed] = useState(false);
   const [activeTrait, setActiveTrait] = useState("");
   const [switchQuery, setSwitchQuery] = useState("");
@@ -125,7 +125,7 @@ export function ChampionPage({
   useEffect(() => {
     setSplashFailed(false);
     setHeroTab("ability");
-    setMainTab("comps");
+    setMainTab("synergy");
     setSwitchQuery("");
     setSwitchOpen(false);
     setActiveTrait(champion?.traits[0] ?? "");
@@ -943,20 +943,20 @@ export function ChampionPage({
               <button
                 type="button"
                 role="tab"
-                aria-selected={mainTab === "comps"}
-                className={mainTab === "comps" ? "is-on" : ""}
-                onClick={() => setMainTab("comps")}
-              >
-                推薦陣容 <small>{totalCompCount}</small>
-              </button>
-              <button
-                type="button"
-                role="tab"
                 aria-selected={mainTab === "synergy"}
                 className={mainTab === "synergy" ? "is-on" : ""}
                 onClick={() => setMainTab("synergy")}
               >
                 羈絆與合作
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mainTab === "comps"}
+                className={mainTab === "comps" ? "is-on" : ""}
+                onClick={() => setMainTab("comps")}
+              >
+                推薦陣容 <small>{totalCompCount}</small>
               </button>
             </div>
 
