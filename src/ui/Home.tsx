@@ -21,6 +21,8 @@ const TIER_NOTE: Record<Tier, string> = {
 
 const QUICK_TAGS = ["Ionic Spark", "K/DA", "True Damage", "心鋼之聲", "殺五社", "無盡之刃", "精進之矛"];
 
+const MAX_OPENER_PICKS = 6;
+
 export function Home({
   view,
   meta,
@@ -38,11 +40,9 @@ export function Home({
 }) {
   const [openerOpen, setOpenerOpen] = useState(false);
   const [openerPicks, setOpenerPicks] = useState<string[]>([]);
+  const [openerSyncFilter, setOpenerSyncFilter] = useState(false);
   const [refData, setRefData] = useState<ReferenceData | null>(null);
   const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
-  const keep = (comp: ViewComp) => compMatches(comp.comp, query, itemMap);
-  const ranked = view.ranked.filter(keep);
-  const steal = view.steal.filter(keep);
   const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
 
   useEffect(() => {
@@ -62,11 +62,65 @@ export function Home({
     () => (refData?.items ?? []).filter((item) => item.category === "散件"),
     [refData],
   );
-  const openerMatches = useMemo(() => {
+  const componentByName = useMemo(
+    () => new Map(baseComponents.map((item) => [item.name, item])),
+    [baseComponents],
+  );
+  const openerPickCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const name of openerPicks) {
+      counts.set(name, (counts.get(name) ?? 0) + 1);
+    }
+    return counts;
+  }, [openerPicks]);
+
+  const openerAllMatches = useMemo(() => {
     if (!refData || openerPicks.length === 0) return [];
     const allComps = view.ranked.map((v) => v.comp);
-    return recommendCompsByOpener(allComps, openerPicks, refData);
+    return recommendCompsByOpener(allComps, openerPicks, refData, Number.POSITIVE_INFINITY);
   }, [refData, openerPicks, view]);
+
+  const openerMatches = useMemo(() => openerAllMatches.slice(0, 4), [openerAllMatches]);
+
+  const openerMatchIds = useMemo(() => {
+    const ids = new Set(openerAllMatches.map((m) => m.comp.id));
+    if (refData && openerPicks.length > 0 && view.steal.length > 0) {
+      for (const m of recommendCompsByOpener(
+        view.steal.map((v) => v.comp),
+        openerPicks,
+        refData,
+        Number.POSITIVE_INFINITY,
+      )) {
+        ids.add(m.comp.id);
+      }
+    }
+    return ids;
+  }, [openerAllMatches, refData, openerPicks, view.steal]);
+
+  const syncActive = openerSyncFilter && openerPicks.length > 0 && refData !== null;
+  const keep = (comp: ViewComp) =>
+    compMatches(comp.comp, query, itemMap) && (!syncActive || openerMatchIds.has(comp.comp.id));
+  const ranked = view.ranked.filter(keep);
+  const steal = view.steal.filter(keep);
+
+  const addOpenerPick = (name: string) => {
+    setOpenerPicks((prev) => (prev.length >= MAX_OPENER_PICKS ? prev : [...prev, name]));
+  };
+
+  const removeOneOpenerPick = (name: string) => {
+    setOpenerPicks((prev) => {
+      const idx = prev.lastIndexOf(name);
+      if (idx < 0) return prev;
+      const next = [...prev.slice(0, idx), ...prev.slice(idx + 1)];
+      if (next.length === 0) setOpenerSyncFilter(false);
+      return next;
+    });
+  };
+
+  const clearOpenerPicks = () => {
+    setOpenerPicks([]);
+    setOpenerSyncFilter(false);
+  };
 
   const toggleTag = (tag: string) => {
     const exists = activeTokens.some((t) => t.toLocaleLowerCase("zh-Hant") === tag.toLocaleLowerCase("zh-Hant"));
@@ -131,14 +185,47 @@ export function Home({
             <button
               type="button"
               className={openerOpen ? "quick-chip is-on" : "quick-chip"}
+              aria-expanded={openerOpen}
               onClick={() => setOpenerOpen((open) => !open)}
             >
               {openerOpen ? "收起開局散件反查" : "開局散件反查陣容"}
             </button>
             {openerPicks.length > 0 && (
               <>
-                <span className="ref-note">已選：{openerPicks.join(" + ")}</span>
-                <button type="button" className="quick-chip is-clear" onClick={() => setOpenerPicks([])}>
+                <div className="opener-picked-list" aria-label="已選開局散件">
+                  {[...openerPickCounts.entries()].map(([name, count]) => {
+                    const metaItem = componentByName.get(name);
+                    return (
+                      <span key={name} className="opener-picked-pill">
+                        {metaItem?.icon ? (
+                          <img src={`${import.meta.env.BASE_URL}icons/set19/${metaItem.icon}`} alt="" />
+                        ) : null}
+                        <span>{name}</span>
+                        {count > 1 && <strong className="opener-picked-qty">×{count}</strong>}
+                        <button
+                          type="button"
+                          className="opener-picked-remove"
+                          aria-label={`移除一件 ${name}`}
+                          title={`移除一件 ${name}`}
+                          onClick={() => removeOneOpenerPick(name)}
+                        >
+                          ×
+                        </button>
+                      </span>
+                    );
+                  })}
+                </div>
+                <button
+                  type="button"
+                  className={openerSyncFilter ? "quick-chip is-on" : "quick-chip"}
+                  aria-pressed={openerSyncFilter}
+                  onClick={() => setOpenerSyncFilter((on) => !on)}
+                >
+                  {openerSyncFilter
+                    ? `已同步篩選下方陣容（${openerAllMatches.length} 套）`
+                    : `同步篩選下方陣容（${openerAllMatches.length} 套）`}
+                </button>
+                <button type="button" className="quick-chip is-clear" onClick={clearOpenerPicks}>
                   清空散件
                 </button>
               </>
@@ -146,20 +233,29 @@ export function Home({
           </div>
           {openerOpen && (
             <div className="opener-body">
+              <div className="opener-components-head">
+                <span className="ref-note">
+                  點擊散件加入（可重複疊加，最多 {MAX_OPENER_PICKS} 件；點上方已選標籤的 × 可單件減除）：{openerPicks.length} / {MAX_OPENER_PICKS}
+                </span>
+              </div>
               <div className="opener-components">
-                {baseComponents.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className="quick-chip opener-comp-btn"
-                    onClick={() =>
-                      setOpenerPicks((prev) => (prev.length >= 4 ? [...prev.slice(1), item.name] : [...prev, item.name]))
-                    }
-                  >
-                    {item.icon ? <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt="" /> : null}
-                    <span>{item.name}</span>
-                  </button>
-                ))}
+                {baseComponents.map((item) => {
+                  const count = openerPickCounts.get(item.name) ?? 0;
+                  const maxed = openerPicks.length >= MAX_OPENER_PICKS;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className={count > 0 ? "quick-chip opener-comp-btn is-picked" : "quick-chip opener-comp-btn"}
+                      disabled={maxed}
+                      onClick={() => addOpenerPick(item.name)}
+                    >
+                      {item.icon ? <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt="" /> : null}
+                      <span>{item.name}</span>
+                      {count > 0 && <em className="opener-comp-badge">×{count}</em>}
+                    </button>
+                  );
+                })}
               </div>
               {openerPicks.length > 0 && (
                 <div className="opener-results">
@@ -211,12 +307,13 @@ export function Home({
         </div>
 
         <p className="window-subbar">
-          目前 {ranked.length} 套陣容 · 「全部」會將小樣本略向平均收縮，20–49 場標示樣本不足。
+          目前 {ranked.length} 套陣容
+          {syncActive ? "（已依開局散件篩選）" : ""} · 「全部」會將小樣本略向平均收縮，20–49 場標示樣本不足。
         </p>
 
         {ranked.length === 0 ? (
           <p className="empty window-empty">
-            {query.trim() ? "沒有同時符合這些條件的陣容。" : "這個樣本門檻下沒有陣容。"}
+            {query.trim() || syncActive ? "沒有同時符合這些條件的陣容。" : "這個樣本門檻下沒有陣容。"}
           </p>
         ) : (
           <div className="tier-list">

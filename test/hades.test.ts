@@ -15,6 +15,7 @@ import {
   shrinkScore,
   tierForRank,
 } from "../src/domain/score";
+import type { ReferenceData } from "../src/domain/reference";
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
 import { mergeSameSignatureComps } from "../src/domain/mergeComps";
@@ -1456,3 +1457,34 @@ test("champion-details.json covers all 94 Set 19 champions with clean zh_TW abil
   }
   assert.ok(withHp >= 90, `Expected at least 90 champions with base HP, got ${withHp}`);
 });
+
+test("reference.json items have clean zh_TW stat names without bare/unnamed stat lines", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as ReferenceData;
+  const bareRe = /^(?:[+-]\d+(?:\.\d+)?%?(?:\s+|$))+/;
+  for (const item of ref.items) {
+    const firstLine = (item.effect ?? "").split("\n")[0]?.trim() ?? "";
+    assert.equal(
+      (item.effect ?? "").includes("圖示未在文字中標名"),
+      false,
+      `Unnamed stat marker remains on ${item.id}`,
+    );
+    assert.equal(bareRe.test(firstLine), false, `Bare stat line remains on ${item.id}: ${firstLine}`);
+  }
+  const byId = new Map(ref.items.map((item) => [item.id, item]));
+  assert.deepEqual(byId.get("DA_Component_BFSword")?.stats, ["物攻 +10%"]);
+  assert.deepEqual(byId.get("DA_SpearOfShojin")?.stats, ["物攻 +18%", "魔攻 +18%", "魔力回復 +1"]);
+  assert.deepEqual(byId.get("DA_TitansResolve")?.stats, ["物防 +20", "攻速 +10%"]);
+});
+
+test("recommendCompsByOpener respects custom limit for full tier-list sync filtering", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as ReferenceData;
+  const sample = buildSampleDataset();
+  const top4 = recommendCompsByOpener(sample.comps, ["暴風之劍", "女神之淚"], ref);
+  const all = recommendCompsByOpener(sample.comps, ["暴風之劍", "女神之淚"], ref, Number.POSITIVE_INFINITY);
+  assert.ok(top4.length <= 4);
+  assert.ok(all.length >= top4.length);
+  if (all.length > 4) {
+    assert.equal(top4.length, 4);
+  }
+});
+

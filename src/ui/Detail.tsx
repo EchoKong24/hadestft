@@ -829,7 +829,7 @@ function ScoreSummaryPopover({
       >
         <span className="score-badge-label">綜合分</span>
         <strong className="score-badge-value">{formatScore(view.score)}</strong>
-        <span className="score-badge-hint">懸停看全部數據與預測</span>
+        <span className="score-badge-hint">懸停／點擊看全部數據與預測</span>
       </button>
       <div className="score-popover" role="region" aria-label="陣容完整數據與版本預測">
         <div className="score-popover-head">

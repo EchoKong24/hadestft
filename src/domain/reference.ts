@@ -41,6 +41,7 @@ export interface ReferenceItem {
   icon: string;
   recipe: string[];
   recipeNote?: string;
+  stats?: string[];
   effect: string | null;
   category?: string;
 }

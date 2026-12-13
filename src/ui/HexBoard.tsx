@@ -33,7 +33,7 @@ export function HexBoard({
   return (
     <div className="hex-wrap">
       <p className="hex-facing">敵方在上方</p>
-      <div className="hex-board" role="img" aria-label="推薦的 4 列 7 格棋盤，上方朝向敵人">
+      <div className="hex-board" role="group" aria-label="推薦的 4 列 7 格棋盤，上方朝向敵人">
         {Array.from({ length: ROWS }, (_, row) => (
           <div key={row} className={row % 2 === 1 ? "hex-row is-offset" : "hex-row"}>
             {Array.from({ length: COLS }, (_, col) => {

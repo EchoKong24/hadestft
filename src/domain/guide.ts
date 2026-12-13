@@ -271,6 +271,7 @@ export function recommendCompsByOpener(
   comps: readonly CompRecord[],
   selectedComponents: readonly string[],
   data: ReferenceData,
+  limit = 4,
 ): OpenerCompMatch[] {
   if (selectedComponents.length === 0) return [];
   const counts = new Map<string, number>();
@@ -313,12 +314,11 @@ export function recommendCompsByOpener(
     }
   }
 
-  return results
-    .sort(
-      (a, b) =>
-        b.craftableCarryItems.length - a.craftableCarryItems.length ||
-        b.score - a.score ||
-        a.comp.name.localeCompare(b.comp.name, "zh-Hant"),
-    )
-    .slice(0, 4);
+  const sorted = results.sort(
+    (a, b) =>
+      b.craftableCarryItems.length - a.craftableCarryItems.length ||
+      b.score - a.score ||
+      a.comp.name.localeCompare(b.comp.name, "zh-Hant"),
+  );
+  return Number.isFinite(limit) ? sorted.slice(0, Math.max(0, limit)) : sorted;
 }

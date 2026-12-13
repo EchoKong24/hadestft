@@ -111,7 +111,7 @@ export function DataPage({
           {section === "collab" && (
             <CollabQuery data={state.data} selected={collab} onChange={onCollab} ranked={ranked} />
           )}
-          {section === "items" && <Items data={state.data} matches={matches} />}
+          {section === "items" && <Items data={state.data} matches={matches} hasQuery={Boolean(needle)} />}
           {section === "traits" && <Traits data={state.data} matches={matches} />}
           {section === "augments" && <Augments data={state.data} matches={matches} hasQuery={Boolean(needle)} />}
           {section === "augment-rewards" && <RewardSections table={state.data.augmentRewards} />}
@@ -241,8 +241,50 @@ function Champions({
   );
 }
 
-function Items({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
+const ITEM_CAT_GROUPS: { id: string; label: string; rawCategories: string[] }[] = [
+  { id: "component", label: "散件", rawCategories: ["散件"] },
+  { id: "standard", label: "普通成裝", rawCategories: ["普通裝備"] },
+  { id: "emblem", label: "轉職紋章", rawCategories: ["轉職紋章"] },
+  { id: "artifact", label: "奧恩神器", rawCategories: ["奧恩神器與特殊裝備"] },
+  { id: "radiant", label: "光明裝備", rawCategories: ["光明裝備"] },
+  { id: "other", label: "消耗與其他", rawCategories: ["其他裝備 / 消耗品 / 專屬", "消耗品與任務道具"] },
+];
+
+function itemCatGroupId(rawCategory: string | undefined): string {
+  const cat = rawCategory || "";
+  for (const group of ITEM_CAT_GROUPS) {
+    if (group.rawCategories.includes(cat)) return group.id;
+  }
+  return "other";
+}
+
+function itemPassiveLines(row: ReferenceData["items"][number]): string[] {
+  if (!row.effect) return [];
+  const lines = row.effect
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (row.stats && row.stats.length > 0 && lines.length > 0) {
+    const statLine = row.stats.join("；");
+    if (lines[0] === statLine) return lines.slice(1);
+  }
+  return lines;
+}
+
+function Items({
+  data,
+  matches,
+  hasQuery,
+}: {
+  data: ReferenceData;
+  matches: (name: string) => boolean;
+  hasQuery: boolean;
+}) {
   const [picked, setPicked] = useState<string[]>([]);
+  const [selectedCat, setSelectedCat] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const spotlightRef = useRef<HTMLElement>(null);
+
   const components = useMemo(
     () => data.items.filter((row) => row.category === "散件"),
     [data.items],
@@ -264,21 +306,51 @@ function Items({ data, matches }: { data: ReferenceData; matches: (name: string)
   const toggleComponent = (name: string) => {
     setPicked((cur) => (cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name]));
   };
+
   const rows = useMemo(() => data.items.filter((row) => matches(row.name)), [data.items, matches]);
-  const categories = useMemo(() => {
-    const order: string[] = [];
-    const grouped = new Map<string, typeof rows>();
+  const groups = useMemo(() => {
+    const byId = new Map<string, ReferenceData["items"]>();
+    for (const g of ITEM_CAT_GROUPS) byId.set(g.id, []);
     for (const row of rows) {
-      const category = row.category || "裝備";
-      const list = grouped.get(category);
-      if (list) list.push(row);
-      else {
-        grouped.set(category, [row]);
-        order.push(category);
-      }
+      const gid = itemCatGroupId(row.category);
+      byId.get(gid)!.push(row);
     }
-    return order.map((category) => ({ category, rows: grouped.get(category) ?? [] }));
+    return ITEM_CAT_GROUPS.map((g) => ({ ...g, rows: byId.get(g.id) ?? [] })).filter((g) => g.rows.length > 0);
   }, [rows]);
+
+  const activeCat = useMemo(() => {
+    if (selectedCat === null) return null;
+    return groups.some((g) => g.id === selectedCat) ? selectedCat : null;
+  }, [groups, selectedCat]);
+
+  const visibleGroups = useMemo(() => {
+    if (activeCat !== null) return groups.filter((g) => g.id === activeCat);
+    if (hasQuery) return groups;
+    return [];
+  }, [groups, activeCat, hasQuery]);
+
+  const activeItem = useMemo(() => {
+    if (rows.length === 1) return rows[0]!;
+    if (!selectedId) return null;
+    return rows.find((row) => row.id === selectedId) ?? null;
+  }, [rows, selectedId]);
+
+  const handleSelectItem = (item: ReferenceData["items"][number], openCat?: boolean) => {
+    if (selectedId === item.id && rows.length > 1 && !openCat) {
+      setSelectedId(null);
+      return;
+    }
+    if (openCat) {
+      setSelectedCat(itemCatGroupId(item.category));
+    }
+    setSelectedId(item.id);
+    requestAnimationFrame(() => {
+      spotlightRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  };
+
+  const activePassive = activeItem ? itemPassiveLines(activeItem) : [];
+
   return (
     <>
       {components.length > 0 && (
@@ -337,28 +409,155 @@ function Items({ data, matches }: { data: ReferenceData; matches: (name: string)
           )}
         </section>
       )}
-      <p className="ref-note">{data.source.items}</p>
-      <p className="ref-count">{rows.length} 件</p>
+
+      <div className="trait-filter-bar">
+        <p className="ref-note" style={{ margin: 0 }}>
+          點選分類按鈕展開裝備圖示牆，點擊單件裝備查看配方、基礎屬性與效果。{data.source.items}
+        </p>
+        <p className="ref-count">{rows.length} 件</p>
+      </div>
+
       {rows.length === 0 ? (
         <p className="empty">沒有符合的名稱。</p>
       ) : (
-        categories.map((group) => (
-          <section key={group.category} className="cost-group">
-            <h3 className="ref-subhead">{group.category}</h3>
-            <ul className="ref-list prose">
-              {group.rows.map((row) => (
-                <li key={row.id}>
-                  <Icon icon={row.icon} name={row.name} />
+        <>
+          <div className="item-cat-row" role="group" aria-label="依分類顯示裝備">
+            {groups.map((group) => {
+              const on = activeCat === group.id;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  className={on ? "item-cat-btn is-on" : "item-cat-btn"}
+                  data-cat={group.id}
+                  aria-pressed={on}
+                  onClick={() => setSelectedCat((prev) => (prev === group.id ? null : group.id))}
+                >
+                  <strong>{group.label}</strong>
+                  <small>{group.rows.length} 件</small>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeItem && (
+            <article className="item-spotlight" ref={spotlightRef} aria-label={`${activeItem.name} 裝備詳情`}>
+              <header className="trait-spotlight-head">
+                <div className="trait-spotlight-title">
+                  <Icon icon={activeItem.icon} name={activeItem.name} />
                   <div>
-                    <strong>{row.name}</strong>
-                    <p className="ref-fact">合成 {recipeLabel(row)}</p>
-                    <p className="ref-desc">效果 {row.effect ?? "—"}</p>
+                    <h3>{activeItem.name}</h3>
+                    <span className="ref-fact">
+                      {activeItem.category || "裝備"} · 合成：{recipeLabel(activeItem)}
+                    </span>
                   </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
+                </div>
+                <div className="trait-spotlight-actions">
+                  <a
+                    className="theme-toggle"
+                    href={formatHash({ name: "home", filter: "all", q: activeItem.name })}
+                  >
+                    含此裝備的陣容
+                  </a>
+                  {rows.length > 1 && (
+                    <button
+                      type="button"
+                      className="trait-spotlight-close"
+                      aria-label="收起裝備詳情"
+                      onClick={() => setSelectedId(null)}
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+              </header>
+
+              <div className="item-spotlight-meta">
+                {activeItem.recipe.length > 0 && (
+                  <div className="item-spotlight-recipe">
+                    <span className="item-meta-label">合成配方</span>
+                    <div className="item-recipe-chips">
+                      {activeItem.recipe.map((part, idx) => {
+                        const partObj = compByName.get(part);
+                        return partObj ? (
+                          <button
+                            key={`${part}-${idx}`}
+                            type="button"
+                            className="item-recipe-chip"
+                            onClick={() => handleSelectItem(partObj, true)}
+                          >
+                            <img src={`${import.meta.env.BASE_URL}icons/set19/${partObj.icon}`} alt="" />
+                            <span>{part}</span>
+                          </button>
+                        ) : (
+                          <span key={`${part}-${idx}`} className="item-recipe-chip">
+                            {part}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {activeItem.stats && activeItem.stats.length > 0 && (
+                  <div className="item-spotlight-stats">
+                    <span className="item-meta-label">基礎屬性</span>
+                    <div className="item-stat-pills">
+                      {activeItem.stats.map((stat) => (
+                        <span key={stat} className="item-stat-pill">
+                          {stat}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {activePassive.length > 0 && (
+                <div className="item-spotlight-desc">
+                  {activePassive.map((line, idx) => (
+                    <p key={idx}>{line}</p>
+                  ))}
+                </div>
+              )}
+              {(!activeItem.stats || activeItem.stats.length === 0) && activePassive.length === 0 && (
+                <p className="ref-desc">—</p>
+              )}
+            </article>
+          )}
+
+          {visibleGroups.length === 0 ? (
+            <p className="cost-btn-hint">點選上方裝備分類按鈕即可展開該分類裝備圖示，點擊單件裝備可檢視配方與完整數值。</p>
+          ) : (
+            visibleGroups.map((group) => (
+              <section key={group.id} className="cost-group" aria-labelledby={`item-cat-${group.id}`}>
+                {hasQuery && activeCat === null && (
+                  <h3 id={`item-cat-${group.id}`} className="ref-subhead">
+                    {group.label}（{group.rows.length}）
+                  </h3>
+                )}
+                <div className="item-icon-grid" role="list" aria-label={`${group.label} 裝備列表`}>
+                  {group.rows.map((row) => {
+                    const selected = activeItem?.id === row.id;
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        role="listitem"
+                        className={selected ? "item-icon-tile is-selected" : "item-icon-tile"}
+                        aria-pressed={selected}
+                        onClick={() => handleSelectItem(row)}
+                      >
+                        <Icon icon={row.icon} name={row.name} />
+                        <span className="item-icon-name">{row.name}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))
+          )}
+        </>
       )}
     </>
   );
