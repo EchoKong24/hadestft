@@ -5667,11 +5667,12 @@ a.theme-toggle {
   .hex-wrap {
     width: 100%;
     max-width: 100%;
+    container-type: inline-size;
   }
 
   .hex-board {
     --hex-gap: 4px;
-    --hex-w: clamp(34px, calc((100vw - 86px) / 7.5), 50px);
+    --hex-w: clamp(32px, calc((100cqi - 30px) / 7.5), 50px);
     --hex-h: calc(var(--hex-w) * 1.15);
     padding: 6px 2px 14px;
     margin: 0 auto;
