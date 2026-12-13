@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DATA_SECTIONS, type DataSection, type ReferenceData } from "../domain/reference";
 import type { ViewComp } from "../domain/view";
 import { formatHash } from "../state";
 import { SET19_LEVEL_XP, SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../domain/odds";
 import { CollabQuery } from "./CollabQuery";
+import { Portrait } from "./Portrait";
 import { UnlockText } from "./UnlockText";
 
 type LoadState =
@@ -336,23 +337,121 @@ function recipeLabel(row: ReferenceData["items"][number]): string {
 }
 
 function Traits({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
-  const rows = useMemo(() => data.traits.filter((row) => matches(row.name)), [data.traits, matches]);
+  const [kind, setKind] = useState<"all" | "multi" | "unique">("all");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const spotlightRef = useRef<HTMLElement>(null);
+
+  const champsByTrait = useMemo(() => {
+    const map = new Map<string, ReferenceData["champions"]>();
+    for (const champ of data.champions) {
+      for (const traitName of champ.traits) {
+        const list = map.get(traitName);
+        if (list) list.push(champ);
+        else map.set(traitName, [champ]);
+      }
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "zh-Hant"));
+    }
+    return map;
+  }, [data.champions]);
+
+  const isUniqueTrait = (trait: ReferenceData["traits"][number]) =>
+    /UniqueTrait/i.test(trait.id) || (champsByTrait.get(trait.name)?.length ?? 0) <= 1;
+
+  const searched = useMemo(() => data.traits.filter((row) => matches(row.name)), [data.traits, matches]);
+  const multiCount = useMemo(() => searched.filter((row) => !isUniqueTrait(row)).length, [searched, champsByTrait]);
+  const uniqueCount = searched.length - multiCount;
+
+  const rows = useMemo(() => {
+    const filtered = searched.filter((row) => {
+      if (kind === "multi") return !isUniqueTrait(row);
+      if (kind === "unique") return isUniqueTrait(row);
+      return true;
+    });
+    return [...filtered].sort((a, b) => {
+      const uDiff = Number(isUniqueTrait(a)) - Number(isUniqueTrait(b));
+      if (uDiff !== 0) return uDiff;
+      return a.name.localeCompare(b.name, "zh-Hant");
+    });
+  }, [searched, kind, champsByTrait]);
+
+  const activeTrait = useMemo(() => {
+    if (rows.length === 1) return rows[0]!;
+    if (!selectedId) return null;
+    return rows.find((row) => row.id === selectedId) ?? null;
+  }, [rows, selectedId]);
+
+  const activeChampions = activeTrait ? (champsByTrait.get(activeTrait.name) ?? []) : [];
+
+  const handleSelect = (id: string) => {
+    if (selectedId === id && rows.length > 1) {
+      setSelectedId(null);
+      return;
+    }
+    setSelectedId(id);
+    requestAnimationFrame(() => {
+      spotlightRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  };
+
   return (
     <>
-      <p className="ref-note">{data.source.traits}</p>
-      <p className="ref-count">{rows.length} 個</p>
-      {rows.length === 0 ? (
-        <p className="empty">沒有符合的名稱。</p>
-      ) : (
-        <div className="trait-stack">
-          {rows.map((row) => (
-            <article key={row.id} className="trait-card">
-              <header>
-                <Icon icon={row.icon} name={row.name} hex />
-                <h3>{row.name}</h3>
-              </header>
-              {row.effect && <p className="ref-desc">{row.effect}</p>}
-              {row.breakpoints && row.breakpoints.length > 0 ? (
+      <p className="ref-note">
+        點選任一羈絆圖示查看詳細效果、斷點與所屬英雄（點擊英雄可直接進入角色詳情頁）。{data.source.traits}
+      </p>
+      <div className="trait-filter-bar">
+        <div className="filters" role="group" aria-label="羈絆類型篩選">
+          <button type="button" className={kind === "all" ? "is-on" : ""} onClick={() => setKind("all")}>
+            全部 <small>{searched.length}</small>
+          </button>
+          <button type="button" className={kind === "multi" ? "is-on" : ""} onClick={() => setKind("multi")}>
+            一般羈絆 <small>{multiCount}</small>
+          </button>
+          <button type="button" className={kind === "unique" ? "is-on" : ""} onClick={() => setKind("unique")}>
+            專屬羈絆 <small>{uniqueCount}</small>
+          </button>
+        </div>
+        <p className="ref-count">{rows.length} 個</p>
+      </div>
+
+      {activeTrait && (
+        <article className="trait-spotlight" ref={spotlightRef} aria-label={`${activeTrait.name} 羈絆詳情`}>
+          <header className="trait-spotlight-head">
+            <div className="trait-spotlight-title">
+              <Icon icon={activeTrait.icon} name={activeTrait.name} hex />
+              <div>
+                <h3>{activeTrait.name}</h3>
+                <span className="ref-fact">
+                  {isUniqueTrait(activeTrait) ? "專屬羈絆" : "一般羈絆"} · {activeChampions.length} 名英雄
+                </span>
+              </div>
+            </div>
+            <div className="trait-spotlight-actions">
+              <a
+                className="theme-toggle"
+                href={formatHash({ name: "home", filter: "all", q: activeTrait.name })}
+              >
+                含此羈絆的陣容
+              </a>
+              {rows.length > 1 && (
+                <button
+                  type="button"
+                  className="trait-spotlight-close"
+                  aria-label="收起羈絆詳情"
+                  onClick={() => setSelectedId(null)}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          </header>
+
+          <div className="trait-spotlight-body">
+            <div className="trait-spotlight-section">
+              <h4>羈絆效果與斷點</h4>
+              {activeTrait.effect && <p className="ref-desc">{activeTrait.effect}</p>}
+              {activeTrait.breakpoints && activeTrait.breakpoints.length > 0 ? (
                 <table className="reward-table">
                   <thead>
                     <tr>
@@ -361,7 +460,7 @@ function Traits({ data, matches }: { data: ReferenceData; matches: (name: string
                     </tr>
                   </thead>
                   <tbody>
-                    {row.breakpoints.map((breakpoint) => (
+                    {activeTrait.breakpoints.map((breakpoint) => (
                       <tr key={breakpoint.level}>
                         <td>{breakpoint.level}</td>
                         <td>{breakpoint.effect}</td>
@@ -370,10 +469,58 @@ function Traits({ data, matches }: { data: ReferenceData; matches: (name: string
                   </tbody>
                 </table>
               ) : (
-                <p className="ref-fact">斷點 —　效果 —</p>
+                <p className="ref-fact">此羈絆沒有額外斷點表。</p>
               )}
-            </article>
-          ))}
+            </div>
+
+            <div className="trait-spotlight-section">
+              <h4>所屬英雄（{activeChampions.length}）</h4>
+              {activeChampions.length === 0 ? (
+                <p className="ref-fact">無對應英雄。</p>
+              ) : (
+                <ul className="trait-champ-grid">
+                  {activeChampions.map((champ) => (
+                    <li key={champ.id}>
+                      <a
+                        className="trait-champ-card"
+                        href={formatHash({ name: "champion", id: champ.id })}
+                        title={`查看 ${champ.name}（${champ.cost} 費）角色詳情`}
+                      >
+                        <span className="trait-champ-avatar" data-cost={champ.cost}>
+                          <Portrait icon={champ.icon} name={champ.name} />
+                        </span>
+                        <span className="trait-champ-name">{champ.name}</span>
+                        <span className="trait-champ-cost">{champ.cost} 費</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </article>
+      )}
+
+      {rows.length === 0 ? (
+        <p className="empty">沒有符合的名稱。</p>
+      ) : (
+        <div className="trait-icon-grid" role="list" aria-label="羈絆圖示列表">
+          {rows.map((row) => {
+            const selected = activeTrait?.id === row.id;
+            return (
+              <button
+                key={row.id}
+                type="button"
+                className={selected ? "trait-icon-tile is-selected" : "trait-icon-tile"}
+                aria-pressed={selected}
+                title={row.name}
+                onClick={() => handleSelect(row.id)}
+              >
+                <Icon icon={row.icon} name={row.name} hex />
+                <span className="trait-icon-name">{row.name}</span>
+              </button>
+            );
+          })}
         </div>
       )}
     </>
