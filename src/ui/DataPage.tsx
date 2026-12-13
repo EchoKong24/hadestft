@@ -113,7 +113,7 @@ export function DataPage({
           )}
           {section === "items" && <Items data={state.data} matches={matches} />}
           {section === "traits" && <Traits data={state.data} matches={matches} />}
-          {section === "augments" && <Augments data={state.data} matches={matches} />}
+          {section === "augments" && <Augments data={state.data} matches={matches} hasQuery={Boolean(needle)} />}
           {section === "augment-rewards" && <RewardSections table={state.data.augmentRewards} />}
           {section === "trait-rewards" && state.data.traitRewards && <RewardSections table={state.data.traitRewards} />}
           {section === "true-damage" && <TrueDamage table={state.data.trueDamageRewards} />}
@@ -561,8 +561,38 @@ function Traits({ data, matches }: { data: ReferenceData; matches: (name: string
   );
 }
 
-function Augments({ data, matches }: { data: ReferenceData; matches: (name: string) => boolean }) {
+const AUGMENT_TIERS = [
+  { id: "白銀", label: "銀色" },
+  { id: "黃金", label: "金色" },
+  { id: "棱彩", label: "彩色" },
+] as const;
+
+function Augments({
+  data,
+  matches,
+  hasQuery,
+}: {
+  data: ReferenceData;
+  matches: (name: string) => boolean;
+  hasQuery: boolean;
+}) {
+  const [selectedTier, setSelectedTier] = useState<string | null>(null);
   const rows = useMemo(() => data.augments.filter((row) => matches(row.name)), [data.augments, matches]);
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const row of rows) {
+      const key = row.tier ?? "";
+      map.set(key, (map.get(key) ?? 0) + 1);
+    }
+    return map;
+  }, [rows]);
+
+  const visibleRows = useMemo(() => {
+    if (selectedTier) return rows.filter((row) => row.tier === selectedTier);
+    if (hasQuery) return rows;
+    return [];
+  }, [rows, selectedTier, hasQuery]);
+
   return (
     <>
       <p className="ref-note">{data.source.augments}</p>
@@ -570,21 +600,47 @@ function Augments({ data, matches }: { data: ReferenceData; matches: (name: stri
       {rows.length === 0 ? (
         <p className="empty">沒有符合的名稱。</p>
       ) : (
-        <ul className="ref-list prose">
-          {rows.map((row) => (
-            <li key={row.id}>
-              <Icon icon={row.icon} name={row.name} />
-              <div>
-                <strong>{row.name}</strong>
-                <span className="tier-badge" data-tier={row.tier ?? ""}>
-                  {row.tier ?? "—"}
-                </span>
-                {row.rounds ? <span className="ref-fact">回合 {row.rounds}</span> : null}
-                <p className="ref-desc">{row.description || "—"}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <div className="aug-tier-row" role="group" aria-label="依階級顯示強化符文">
+            {AUGMENT_TIERS.map((tier) => {
+              const count = counts.get(tier.id) ?? 0;
+              const on = selectedTier === tier.id;
+              return (
+                <button
+                  key={tier.id}
+                  type="button"
+                  className={on ? "aug-tier-btn is-on" : "aug-tier-btn"}
+                  data-tier={tier.id}
+                  aria-pressed={on}
+                  onClick={() => setSelectedTier((prev) => (prev === tier.id ? null : tier.id))}
+                >
+                  <strong>{tier.label}</strong>
+                  <small>{count} 個</small>
+                </button>
+              );
+            })}
+          </div>
+
+          {visibleRows.length === 0 ? (
+            <p className="cost-btn-hint">點選上方「銀色／金色／彩色」按鈕即可展開該階級強化符文。</p>
+          ) : (
+            <ul className="ref-list prose">
+              {visibleRows.map((row) => (
+                <li key={row.id}>
+                  <Icon icon={row.icon} name={row.name} />
+                  <div>
+                    <strong>{row.name}</strong>
+                    <span className="tier-badge" data-tier={row.tier ?? ""}>
+                      {row.tier ?? "—"}
+                    </span>
+                    {row.rounds ? <span className="ref-fact">回合 {row.rounds}</span> : null}
+                    <p className="ref-desc">{row.description || "—"}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
     </>
   );

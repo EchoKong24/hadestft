@@ -5476,5 +5476,112 @@ a.theme-toggle {
   }
 }
 
+/* DataPage Augments: Silver / Gold / Prismatic tier buttons */
+.aug-tier-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 18px;
+}
+
+.aug-tier-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 16px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.aug-tier-btn:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.aug-tier-btn strong {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+.aug-tier-btn small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.aug-tier-btn[data-tier="白銀"] {
+  border-color: rgba(203, 213, 225, 0.45);
+}
+
+.aug-tier-btn[data-tier="白銀"] strong {
+  color: #cbd5e1;
+}
+
+:root[data-theme="light"] .aug-tier-btn[data-tier="白銀"] strong {
+  color: #475569;
+}
+
+.aug-tier-btn[data-tier="白銀"].is-on {
+  border-color: #cbd5e1;
+  background: rgba(203, 213, 225, 0.14);
+  box-shadow: 0 0 0 1px #cbd5e1;
+}
+
+.aug-tier-btn[data-tier="黃金"] {
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.aug-tier-btn[data-tier="黃金"] strong {
+  color: #fbbf24;
+}
+
+:root[data-theme="light"] .aug-tier-btn[data-tier="黃金"] strong {
+  color: #b45309;
+}
+
+.aug-tier-btn[data-tier="黃金"].is-on {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  box-shadow: 0 0 0 1px #fbbf24;
+}
+
+.aug-tier-btn[data-tier="棱彩"] {
+  border-color: rgba(192, 132, 252, 0.5);
+}
+
+.aug-tier-btn[data-tier="棱彩"] strong {
+  background: linear-gradient(90deg, #f472b6, #c084fc, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aug-tier-btn[data-tier="棱彩"].is-on {
+  border-color: #c084fc;
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.14), rgba(192, 132, 252, 0.16), rgba(56, 189, 248, 0.14));
+  box-shadow: 0 0 0 1px #c084fc;
+}
+
+@media (max-width: 520px) {
+  .aug-tier-row {
+    gap: 8px;
+  }
+
+  .aug-tier-btn {
+    padding: 12px 8px;
+  }
+
+  .aug-tier-btn strong {
+    font-size: 16px;
+  }
+}
+
+
 
 
