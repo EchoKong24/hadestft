@@ -1,3 +1,5 @@
+import { ResilientImg } from "./ResilientImg";
+
 export interface TraitColumnItem {
   id: string;
   name: string;
@@ -78,7 +80,7 @@ export function TraitColumn({
             >
               <span className="ig-trait-hex" aria-hidden="true">
                 {trait.icon ? (
-                  <img src={`${import.meta.env.BASE_URL}icons/set19/${trait.icon}`} alt="" />
+                  <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${trait.icon}`} alt="" />
                 ) : (
                   <span>{trait.name.slice(0, 1)}</span>
                 )}

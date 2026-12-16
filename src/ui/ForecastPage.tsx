@@ -8,8 +8,8 @@ import {
   forecastComps,
   type ForecastCall,
 } from "../domain/forecast";
+import { loadReference, peekReference } from "../domain/dataCache";
 import { itemLabelMap, type ItemLabel } from "../domain/liveBoard";
-import type { ReferenceData } from "../domain/reference";
 import type { Dataset } from "../domain/types";
 import { formatHash } from "../state";
 import { Portrait } from "./Portrait";
@@ -62,15 +62,17 @@ function DirectionGlyph({ call }: { call: ForecastCall }) {
 export function ForecastPage({ dataset }: { dataset: Dataset }) {
   const [call, setCall] = useState<ForecastCall | "all">("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [itemMap, setItemMap] = useState<Map<string, ItemLabel>>(new Map());
+  const [itemMap, setItemMap] = useState<Map<string, ItemLabel>>(() =>
+    itemLabelMap(peekReference()?.items ?? []),
+  );
   const spotlightRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (peekReference()) return;
     let alive = true;
-    void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+    void loadReference()
       .then((ref) => {
-        if (alive && ref) setItemMap(itemLabelMap(ref.items));
+        if (alive) setItemMap(itemLabelMap(ref.items));
       })
       .catch(() => {});
     return () => {

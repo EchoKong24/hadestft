@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { loadComps, peekComps, prefetchSecondaryData } from "./domain/dataCache";
 import { isDataSection, type DataSection } from "./domain/reference";
 import { isFilterId, type FilterId } from "./domain/score";
 import type { Dataset } from "./domain/types";
@@ -141,29 +142,36 @@ export type DatasetState =
   | { status: "error"; message: string };
 
 export function useDataset(): DatasetState {
-  const [state, setState] = useState<DatasetState>({ status: "loading" });
+  const [state, setState] = useState<DatasetState>(() => {
+    const cached = peekComps();
+    return cached ? { status: "ready", dataset: cached } : { status: "loading" };
+  });
   useEffect(() => {
-    const controller = new AbortController();
-    const url = `${import.meta.env.BASE_URL}data/comps.json`;
-    fetch(url, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return (await response.json()) as Dataset;
-      })
+    let alive = true;
+    const cached = peekComps();
+    if (cached) {
+      setState({ status: "ready", dataset: cached });
+      prefetchSecondaryData();
+      return () => {
+        alive = false;
+      };
+    }
+    loadComps()
       .then((dataset) => {
-        if (!dataset?.meta || !Array.isArray(dataset.comps)) {
-          throw new Error("資料格式不完整");
-        }
+        if (!alive) return;
         setState({ status: "ready", dataset });
+        prefetchSecondaryData();
       })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
+      .catch(() => {
+        if (!alive) return;
         setState({
           status: "error",
           message: "讀不到陣容資料。若這是本地預覽，先執行 npm run generate:sample。更新失敗時，網站會繼續顯示上一份成功寫入的靜態檔。",
         });
       });
-    return () => controller.abort();
+    return () => {
+      alive = false;
+    };
   }, []);
   return state;
 }

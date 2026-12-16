@@ -12,10 +12,12 @@ import {
   parseBuilderUnits,
   type BuilderUnit,
 } from "../domain/guide";
+import { loadReference, peekReference } from "../domain/dataCache";
 import type { ReferenceData } from "../domain/reference";
 import { decodePlannerCode, encodeHadesCode, encodeRiotPlannerCode } from "../domain/plannerCode";
 import { formatHash } from "../state";
 import { Portrait } from "./Portrait";
+import { ResilientImg } from "./ResilientImg";
 import { TraitColumn } from "./TraitColumn";
 
 const ROWS = [0, 1, 2, 3];
@@ -43,7 +45,10 @@ export function TeamBuilder({
   collab?: string[];
   onChange: (nextEncoded: string, nextCollab?: string[]) => void;
 }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+  const [state, setState] = useState<LoadState>(() => {
+    const cached = peekReference();
+    return cached ? { status: "ready", data: cached } : { status: "loading" };
+  });
   const [selectedCell, setSelectedCell] = useState<{ row: number; col: number } | null>(null);
   const [panelTab, setPanelTab] = useState<"champions" | "items">("champions");
   const [query, setQuery] = useState("");
@@ -61,18 +66,18 @@ export function TeamBuilder({
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}data/reference.json`, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return (await response.json()) as ReferenceData;
+    if (peekReference()) return;
+    let alive = true;
+    loadReference()
+      .then((data) => {
+        if (alive) setState({ status: "ready", data });
       })
-      .then((data) => setState({ status: "ready", data }))
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setState({ status: "error", message: "讀不到 Set 19 英雄資料。" });
+      .catch(() => {
+        if (alive) setState({ status: "error", message: "讀不到 Set 19 英雄資料。" });
       });
-    return () => controller.abort();
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const placed = useMemo(() => parseBuilderUnits(encoded), [encoded]);
@@ -361,7 +366,7 @@ export function TeamBuilder({
                               {unit.items.map((itemId, idx) => {
                                 const item = itemById.get(itemId);
                                 return item?.icon ? (
-                                  <img
+                                  <ResilientImg
                                     key={`${itemId}-${idx}`}
                                     src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
                                     alt={item.name}
@@ -404,7 +409,7 @@ export function TeamBuilder({
                       onClick={() => unequipItem(slot)}
                     >
                       {item.icon ? (
-                        <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt={item.name} />
+                        <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt={item.name} />
                       ) : (
                         <span>{item.name.slice(0, 1)}</span>
                       )}
@@ -604,7 +609,7 @@ export function TeamBuilder({
                   title={`${item.name}${item.effect ? `\n${item.effect}` : ""}`}
                 >
                   {item.icon ? (
-                    <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt={item.name} />
+                    <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt={item.name} />
                   ) : (
                     <span className="ref-icon">{item.name.slice(0, 1)}</span>
                   )}

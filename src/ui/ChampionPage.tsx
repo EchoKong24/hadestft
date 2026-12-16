@@ -1,6 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { COLLAB_GROUPS, SONA_NAME } from "../domain/collab";
-import type { ChampionDetailEntry, ChampionDetailsDoc } from "../domain/championDetails";
+import type { ChampionDetailEntry } from "../domain/championDetails";
+import {
+  loadChampionDetails,
+  loadCuratedGuides,
+  loadReference,
+  peekChampionDetails,
+  peekCuratedGuides,
+  peekReference,
+} from "../domain/dataCache";
 import { FORECAST_PATCH, PATCH_19_1C } from "../domain/forecast";
 import { formatInt, formatPercent, formatPlace } from "../domain/format";
 import { itemLabelMap, resolveItem, type CuratedGuide } from "../domain/liveBoard";
@@ -10,6 +18,7 @@ import type { ViewComp } from "../domain/view";
 import { formatHash, readStoredFilter } from "../state";
 import { CompCard } from "./CompCard";
 import { Portrait } from "./Portrait";
+import { ResilientImg } from "./ResilientImg";
 import { UnlockText } from "./UnlockText";
 
 type LoadState =
@@ -72,7 +81,15 @@ export function ChampionPage({
   ranked: ViewComp[] | null;
   onTitle?: (name: string | null) => void;
 }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+  const [state, setState] = useState<LoadState>(() => {
+    const ref = peekReference();
+    const detailsDoc = peekChampionDetails();
+    const guides = peekCuratedGuides();
+    if (ref && detailsDoc && guides) {
+      return { status: "ready", ref, details: detailsDoc.champions, guides };
+    }
+    return { status: "loading" };
+  });
   const [heroTab, setHeroTab] = useState<"ability" | "stats">("ability");
   const [mainTab, setMainTab] = useState<"synergy" | "comps">("synergy");
   const [splashFailed, setSplashFailed] = useState(false);
@@ -82,34 +99,32 @@ export function ChampionPage({
   const switchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const controller = new AbortController();
-    const base = import.meta.env.BASE_URL;
+    const cachedRef = peekReference();
+    const cachedDetails = peekChampionDetails();
+    const cachedGuides = peekCuratedGuides();
+    if (cachedRef && cachedDetails && cachedGuides) return;
+
+    let alive = true;
     Promise.all([
-      fetch(`${base}data/reference.json`, { signal: controller.signal }).then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return (await res.json()) as ReferenceData;
-      }),
-      fetch(`${base}data/champion-details.json`, { signal: controller.signal })
-        .then((res) => (res.ok ? (res.json() as Promise<ChampionDetailsDoc>) : null))
-        .catch(() => null),
-      fetch(`${base}data/curated-guides.json`, { signal: controller.signal })
-        .then((res) => (res.ok ? (res.json() as Promise<{ guides?: CuratedGuide[] }>) : null))
-        .catch(() => null),
+      loadReference(),
+      loadChampionDetails().catch(() => null),
+      loadCuratedGuides().catch(() => [] as CuratedGuide[]),
     ])
-      .then(([ref, detailsDoc, guidesDoc]) => {
-        if (!ref?.champions) throw new Error("資料格式不完整");
+      .then(([ref, detailsDoc, guides]) => {
+        if (!alive) return;
         setState({
           status: "ready",
           ref,
           details: detailsDoc?.champions ?? {},
-          guides: guidesDoc?.guides ?? [],
+          guides,
         });
       })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setState({ status: "error", message: "讀不到英雄參考資料。" });
+      .catch(() => {
+        if (alive) setState({ status: "error", message: "讀不到英雄參考資料。" });
       });
-    return () => controller.abort();
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const champion = useMemo(
@@ -563,11 +578,12 @@ export function ChampionPage({
           <section className="champ-hero-card" data-cost={champion.cost}>
             <div className="champ-splash-wrap">
               {splashSrc && (
-                <img
+                <ResilientImg
                   className="champ-splash-img"
                   src={splashSrc}
                   alt={champion.name}
-                  onError={() => setSplashFailed(true)}
+                  loading="eager"
+                  onFinalError={() => setSplashFailed(true)}
                 />
               )}
               <div className="champ-splash-scrim" />
@@ -595,7 +611,7 @@ export function ChampionPage({
                     return (
                       <li key={traitName}>
                         {t?.icon && (
-                          <img
+                          <ResilientImg
                             src={`${import.meta.env.BASE_URL}icons/set19/${t.icon}`}
                             alt=""
                             aria-hidden="true"
@@ -799,7 +815,7 @@ export function ChampionPage({
                       onClick={() => setActiveTrait(traitName)}
                     >
                       {t?.icon && (
-                        <img
+                        <ResilientImg
                           src={`${import.meta.env.BASE_URL}icons/set19/${t.icon}`}
                           alt=""
                           aria-hidden="true"
@@ -1011,7 +1027,7 @@ export function ChampionPage({
                         <article key={traitName} className="champ-trait-detail-card">
                           <div className="champ-trait-detail-head">
                             {t?.icon && (
-                              <img
+                              <ResilientImg
                                 src={`${import.meta.env.BASE_URL}icons/set19/${t.icon}`}
                                 alt=""
                                 aria-hidden="true"
@@ -1044,7 +1060,7 @@ export function ChampionPage({
                     <h3>專屬英雄強化符文</h3>
                     <article className="champ-hero-aug-card">
                       {heroAugment.icon && (
-                        <img
+                        <ResilientImg
                           src={`${import.meta.env.BASE_URL}icons/set19/${heroAugment.icon}`}
                           alt={heroAugment.name}
                         />
@@ -1153,7 +1169,7 @@ function ItemHoverIcon({
         aria-label={`${name}（點擊查看裝備圖鑑）`}
       >
         {icon ? (
-          <img
+          <ResilientImg
             src={`${import.meta.env.BASE_URL}icons/set19/${icon}`}
             alt={name}
             draggable={false}
@@ -1165,7 +1181,7 @@ function ItemHoverIcon({
       <span className="item-hover-card" role="tooltip">
         <span className="item-hover-head">
           {icon && (
-            <img
+            <ResilientImg
               src={`${import.meta.env.BASE_URL}icons/set19/${icon}`}
               alt=""
               aria-hidden="true"
@@ -1182,7 +1198,7 @@ function ItemHoverIcon({
                 <span key={`${part}-${idx}`} className="item-hover-part">
                   {idx > 0 && <span className="item-hover-plus">+</span>}
                   {partRef?.icon && (
-                    <img
+                    <ResilientImg
                       src={`${import.meta.env.BASE_URL}icons/set19/${partRef.icon}`}
                       alt=""
                       aria-hidden="true"

@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { loadReference, peekReference } from "../domain/dataCache";
 import { DATA_SECTIONS, type DataSection, type ReferenceData } from "../domain/reference";
 import type { ViewComp } from "../domain/view";
 import { formatHash } from "../state";
 import { SET19_LEVEL_XP, SET19_POOL_SIZES, SET19_SHOP_ODDS, rollHitProbability } from "../domain/odds";
 import { CollabQuery } from "./CollabQuery";
 import { Portrait } from "./Portrait";
+import { ResilientImg } from "./ResilientImg";
 
 type LoadState =
   | { status: "loading" }
@@ -28,26 +30,26 @@ export function DataPage({
   onCollab: (names: string[]) => void;
   ranked: ViewComp[] | null;
 }) {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+  const [state, setState] = useState<LoadState>(() => {
+    const cached = peekReference();
+    return cached ? { status: "ready", data: cached } : { status: "loading" };
+  });
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetch(`${import.meta.env.BASE_URL}data/reference.json`, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return (await response.json()) as ReferenceData;
-      })
+    if (peekReference()) return;
+    let alive = true;
+    loadReference()
       .then((data) => {
-        if (!data?.champions || !data.items || !data.traits || !data.augments) {
-          throw new Error("資料格式不完整");
-        }
-        setState({ status: "ready", data });
+        if (alive) setState({ status: "ready", data });
       })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "AbortError") return;
-        setState({ status: "error", message: "讀不到遊戲資料。參考檔在 public/data/reference.json。" });
+      .catch(() => {
+        if (alive) {
+          setState({ status: "error", message: "讀不到遊戲資料。參考檔在 public/data/reference.json。" });
+        }
       });
-    return () => controller.abort();
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const needle = query.trim().toLocaleLowerCase("zh-Hant");
@@ -392,7 +394,7 @@ function Items({
                       {item.recipe.map((part, idx) => (
                         <span key={`${part}-${idx}`} className="recipe-part">
                           {compByName.get(part)?.icon && (
-                            <img
+                            <ResilientImg
                               src={`${import.meta.env.BASE_URL}icons/set19/${compByName.get(part)!.icon}`}
                               alt=""
                             />
@@ -486,7 +488,7 @@ function Items({
                             className="item-recipe-chip"
                             onClick={() => handleSelectItem(partObj, true)}
                           >
-                            <img src={`${import.meta.env.BASE_URL}icons/set19/${partObj.icon}`} alt="" />
+                            <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${partObj.icon}`} alt="" />
                             <span>{part}</span>
                           </button>
                         ) : (
@@ -966,12 +968,12 @@ function Icon({ icon, name, hex = false }: { icon: string; name: string; hex?: b
   }, [icon]);
   if (!icon || failed) return <span className={hex ? "ref-icon hex" : "ref-icon"}>{name.slice(0, 1)}</span>;
   return (
-    <img
+    <ResilientImg
       className={hex ? "ref-icon hex" : "ref-icon"}
       src={`${import.meta.env.BASE_URL}icons/set19/${icon}`}
       alt=""
       draggable={false}
-      onError={() => setFailed(true)}
+      onFinalError={() => setFailed(true)}
     />
   );
 }

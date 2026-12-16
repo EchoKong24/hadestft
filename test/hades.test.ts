@@ -18,6 +18,7 @@ import {
 import type { ReferenceData } from "../src/domain/reference";
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
+import { loadReference, peekReference, resetDataCache } from "../src/domain/dataCache";
 import { mergeSameSignatureComps } from "../src/domain/mergeComps";
 import { buildSampleDataset } from "../pipeline/sample";
 import { PATCH_19_1C, forecastComp } from "../src/domain/forecast";
@@ -1487,4 +1488,45 @@ test("recommendCompsByOpener respects custom limit for full tier-list sync filte
     assert.equal(top4.length, 4);
   }
 });
+
+test("dataCache deduplicates concurrent fetches, serves peek synchronously, and retries after error", async () => {
+  resetDataCache();
+  assert.equal(peekReference(), null);
+
+  let calls = 0;
+  const failingFetch = (async () => {
+    calls += 1;
+    return { ok: false, status: 503, json: async () => ({}) };
+  }) as unknown as typeof fetch;
+
+  await assert.rejects(() => loadReference("/", failingFetch), /HTTP 503/);
+  assert.equal(calls, 1);
+  assert.equal(peekReference(), null);
+
+  const payload = {
+    source: { patch: "16.23.1", locale: "zh_TW", champions: "", traits: "", items: "", augments: "" },
+    champions: [],
+    items: [],
+    traits: [],
+    augments: [],
+    augmentRewards: { available: false, note: "", columns: [], rows: [] },
+    trueDamageRewards: { available: false, note: "", columns: [], rows: [], traitId: "t" },
+  };
+  const okFetch = (async () => {
+    calls += 1;
+    return { ok: true, status: 200, json: async () => payload };
+  }) as unknown as typeof fetch;
+
+  const [a, b] = await Promise.all([loadReference("/", okFetch), loadReference("/", okFetch)]);
+  assert.equal(calls, 2);
+  assert.equal(a, b);
+  assert.equal(peekReference(), a);
+
+  // Subsequent load returns cached reference without issuing another fetch
+  const c = await loadReference("/", okFetch);
+  assert.equal(calls, 2);
+  assert.equal(c, a);
+  resetDataCache();
+});
+
 

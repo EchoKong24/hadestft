@@ -1,6 +1,7 @@
 import type { BoardUnit } from "../domain/types";
 import type { UnlockCondition } from "../domain/unlocks";
 import { Portrait } from "./Portrait";
+import { ResilientImg } from "./ResilientImg";
 
 const ROWS = 4;
 const COLS = 7;
@@ -83,7 +84,7 @@ export function HexBoard({
                           {unit.items.slice(0, 3).map((item, idx) => {
                             const icon = itemIcons?.get(item);
                             return icon ? (
-                              <img
+                              <ResilientImg
                                 key={`${item}-${idx}`}
                                 src={`${import.meta.env.BASE_URL}icons/set19/${icon}`}
                                 alt={item}

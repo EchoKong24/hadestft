@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ResilientImg } from "./ResilientImg";
 
 export function Portrait({ icon, name }: { icon: string | null; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -9,11 +10,11 @@ export function Portrait({ icon, name }: { icon: string | null; name: string }) 
     return <span className="portrait-missing">{name}</span>;
   }
   return (
-    <img
+    <ResilientImg
       src={`${import.meta.env.BASE_URL}icons/set19/${icon}`}
       alt=""
       draggable={false}
-      onError={() => setFailed(true)}
+      onFinalError={() => setFailed(true)}
     />
   );
 }

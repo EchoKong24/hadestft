@@ -33,9 +33,11 @@ import {
 } from "../domain/forecast";
 import { formatHash } from "../state";
 import type { BoardUnit, CompRecord, ItemRole, ItemSet, ServerId } from "../domain/types";
+import { loadCuratedGuides, loadReference, peekCuratedGuides, peekReference } from "../domain/dataCache";
 import { HexBoard } from "./HexBoard";
 import { Mark } from "./Sigil";
 import { Portrait } from "./Portrait";
+import { ResilientImg } from "./ResilientImg";
 import { TraitColumn, type TraitColumnItem } from "./TraitColumn";
 import { UnlockText } from "./UnlockText";
 
@@ -565,7 +567,7 @@ function BoardTables({
                         return (
                           <li key={`${label.name}-${idx}`} title={`${label.name} · 出場率 ${formatPercent(entry.rate)}`}>
                             {label.icon && (
-                              <img
+                              <ResilientImg
                                 src={`${import.meta.env.BASE_URL}icons/set19/${label.icon}`}
                                 alt={label.name}
                                 draggable={false}
@@ -615,7 +617,7 @@ function BoardTables({
             {comp.augments.entries.map((augment, aIdx) => (
               <li key={`${augment.name}-${aIdx}`}>
                 {augment.icon && (
-                  <img
+                  <ResilientImg
                     className="augment-icon"
                     src={`${import.meta.env.BASE_URL}icons/set19/${augment.icon}`}
                     alt=""
@@ -647,7 +649,7 @@ function RecommendedLoadoutRow({ row }: { row: RecommendedRoleLoadout }) {
         <div className="item-icons">
           {row.items.map((item, idx) =>
             item.icon ? (
-              <img
+              <ResilientImg
                 key={`${item.name}-${idx}`}
                 src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
                 alt={item.name}
@@ -689,7 +691,7 @@ function ItemSetRow({ comp, itemSet }: { comp: CompRecord; itemSet: ItemSet }) {
       </a>
       <div className="item-icons">
         {itemSet.items.map((item, idx) => (
-          <img
+          <ResilientImg
             key={`${item.name}-${idx}`}
             src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`}
             alt={item.name}
@@ -742,25 +744,28 @@ function iconByName(map: ReadonlyMap<string, ItemLabel>): Map<string, string> {
 }
 
 function useCuratedAndRef() {
-  const [refData, setRefData] = useState<ReferenceData | null>(null);
-  const [guides, setGuides] = useState<Parameters<typeof mergeDisplayedComp>[1]>([]);
+  const [refData, setRefData] = useState<ReferenceData | null>(() => peekReference());
+  const [guides, setGuides] = useState<Parameters<typeof mergeDisplayedComp>[1]>(
+    () => peekCuratedGuides() ?? [],
+  );
 
   useEffect(() => {
     let alive = true;
-    void fetch(`${import.meta.env.BASE_URL}data/reference.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
-      .then((ref) => {
-        if (!alive || !ref) return;
-        setRefData(ref);
-      })
-      .catch(() => {});
+    if (!peekReference()) {
+      void loadReference()
+        .then((ref) => {
+          if (alive) setRefData(ref);
+        })
+        .catch(() => {});
+    }
 
-    void fetch(`${import.meta.env.BASE_URL}data/curated-guides.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<{ guides?: Parameters<typeof mergeDisplayedComp>[1] }>) : null))
-      .then((doc) => {
-        if (alive && doc?.guides) setGuides(doc.guides);
-      })
-      .catch(() => {});
+    if (!peekCuratedGuides()) {
+      void loadCuratedGuides()
+        .then((list) => {
+          if (alive) setGuides(list);
+        })
+        .catch(() => {});
+    }
 
     return () => {
       alive = false;

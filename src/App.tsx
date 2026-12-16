@@ -1,14 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { mergeSameSignatureComps } from "./domain/mergeComps";
 import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
-import { ChampionPage } from "./ui/ChampionPage";
-import { DataPage } from "./ui/DataPage";
-import { Detail } from "./ui/Detail";
-import { ForecastPage } from "./ui/ForecastPage";
 import { Home } from "./ui/Home";
-import { TeamBuilder } from "./ui/TeamBuilder";
+import { HomeSkeleton, PageSkeleton } from "./ui/Skeleton";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
+
+const loadChampionPage = () => import("./ui/ChampionPage");
+const loadDataPage = () => import("./ui/DataPage");
+const loadDetail = () => import("./ui/Detail");
+const loadForecastPage = () => import("./ui/ForecastPage");
+const loadTeamBuilder = () => import("./ui/TeamBuilder");
+
+const ChampionPage = lazy(() => loadChampionPage().then((m) => ({ default: m.ChampionPage })));
+const DataPage = lazy(() => loadDataPage().then((m) => ({ default: m.DataPage })));
+const Detail = lazy(() => loadDetail().then((m) => ({ default: m.Detail })));
+const ForecastPage = lazy(() => loadForecastPage().then((m) => ({ default: m.ForecastPage })));
+const TeamBuilder = lazy(() => loadTeamBuilder().then((m) => ({ default: m.TeamBuilder })));
 
 export function App() {
   const { route, navigate } = useRoute();
@@ -76,24 +84,35 @@ export function App() {
           <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
             陣容攻略
           </a>
-          <a href="#/forecast" aria-current={route.name === "forecast" ? "page" : undefined}>
+          <a
+            href="#/forecast"
+            aria-current={route.name === "forecast" ? "page" : undefined}
+            onMouseEnter={() => void loadForecastPage()}
+            onFocus={() => void loadForecastPage()}
+          >
             版本預測
           </a>
           <a
             href={formatHash({ name: "data", section: "champions" })}
             aria-current={isData ? "page" : undefined}
+            onMouseEnter={() => void loadDataPage()}
+            onFocus={() => void loadDataPage()}
           >
             數據圖鑑
           </a>
           <a
             href={formatHash({ name: "data", section: "collab" })}
             aria-current={isCollab ? "page" : undefined}
+            onMouseEnter={() => void loadDataPage()}
+            onFocus={() => void loadDataPage()}
           >
             合作查詢
           </a>
           <a
             href={formatHash({ name: "builder" })}
             aria-current={route.name === "builder" ? "page" : undefined}
+            onMouseEnter={() => void loadTeamBuilder()}
+            onFocus={() => void loadTeamBuilder()}
           >
             陣容模擬器
           </a>
@@ -116,58 +135,64 @@ export function App() {
       </header>
 
       <div id="content">
-        {route.name === "not-found" ? (
-          <main className="detail">
-            <h1>找不到這個頁面（404）</h1>
-            <p className="empty">
-              網址 <code>{route.path}</code> 不存在。
-              <a href="#/"> 返回陣容攻略首頁</a>
-            </p>
-          </main>
-        ) : route.name === "builder" ? (
-          <TeamBuilder
-            encoded={route.u ?? ""}
-            collab={route.collab ?? []}
-            onChange={(u, collab) => navigate({ name: "builder", u, collab })}
-          />
-        ) : route.name === "forecast" ? (
-          merged ? (
-            <ForecastPage dataset={merged.dataset} />
-          ) : data.status === "error" ? (
-            <p className="empty">{data.message}</p>
+        <Suspense fallback={<PageSkeleton />}>
+          {route.name === "not-found" ? (
+            <main className="detail">
+              <h1>找不到這個頁面（404）</h1>
+              <p className="empty">
+                網址 <code>{route.path}</code> 不存在。
+                <a href="#/"> 返回陣容攻略首頁</a>
+              </p>
+            </main>
+          ) : route.name === "builder" ? (
+            <TeamBuilder
+              encoded={route.u ?? ""}
+              collab={route.collab ?? []}
+              onChange={(u, collab) => navigate({ name: "builder", u, collab })}
+            />
+          ) : route.name === "forecast" ? (
+            merged ? (
+              <ForecastPage dataset={merged.dataset} />
+            ) : data.status === "error" ? (
+              <p className="empty">{data.message}</p>
+            ) : (
+              <PageSkeleton label="正在載入版本預測" />
+            )
+          ) : route.name === "champion" ? (
+            <ChampionPage
+              championId={route.id}
+              ranked={dataRanked}
+              onTitle={handleChampionTitle}
+            />
+          ) : route.name === "data" ? (
+            <DataPage
+              section={route.section}
+              query={route.q ?? ""}
+              collab={route.collab ?? []}
+              ranked={dataRanked}
+              onSection={(section) => navigate({ name: "data", section, q: "", collab: route.collab })}
+              onQuery={(q) => navigate({ name: "data", section: route.section, q, collab: route.collab })}
+              onCollab={(collab) => navigate({ name: "data", section: "collab", collab })}
+            />
           ) : (
-            <p className="empty">正在讀取陣容資料。</p>
-          )
-        ) : route.name === "champion" ? (
-          <ChampionPage
-            championId={route.id}
-            ranked={dataRanked}
-            onTitle={handleChampionTitle}
-          />
-        ) : route.name === "data" ? (
-          <DataPage
-            section={route.section}
-            query={route.q ?? ""}
-            collab={route.collab ?? []}
-            ranked={dataRanked}
-            onSection={(section) => navigate({ name: "data", section, q: "", collab: route.collab })}
-            onQuery={(q) => navigate({ name: "data", section: route.section, q, collab: route.collab })}
-            onCollab={(collab) => navigate({ name: "data", section: "collab", collab })}
-          />
-        ) : (
-          <>
-            {data.status === "loading" && <p className="empty">正在讀取陣容資料。</p>}
-            {data.status === "error" && <p className="empty">{data.message}</p>}
-            {merged && (
-              <Ready
-                datasetView={merged.dataset}
-                aliases={merged.aliases}
-                route={route}
-                navigate={navigate}
-              />
-            )}
-          </>
-        )}
+            <>
+              {data.status === "loading" && (route.name === "home" ? <HomeSkeleton /> : <PageSkeleton label="正在載入陣容詳情" />)}
+              {data.status === "error" && <p className="empty">{data.message}</p>}
+              {merged && (
+                <Ready
+                  datasetView={merged.dataset}
+                  aliases={merged.aliases}
+                  route={route}
+                  navigate={navigate}
+                  onPreloadDetail={() => void loadDetail()}
+                  onPreloadData={() => void loadDataPage()}
+                  onPreloadForecast={() => void loadForecastPage()}
+                  onPreloadBuilder={() => void loadTeamBuilder()}
+                />
+              )}
+            </>
+          )}
+        </Suspense>
       </div>
 
       <footer className="site-footer">
@@ -206,11 +231,19 @@ function Ready({
   aliases,
   route,
   navigate,
+  onPreloadDetail,
+  onPreloadData,
+  onPreloadForecast,
+  onPreloadBuilder,
 }: {
   datasetView: Parameters<typeof buildView>[0];
   aliases: ReadonlyMap<string, string>;
   route: Extract<Route, { name: "home" | "comp" }>;
   navigate: (route: Route) => void;
+  onPreloadDetail: () => void;
+  onPreloadData: () => void;
+  onPreloadForecast: () => void;
+  onPreloadBuilder: () => void;
 }) {
   const view = useMemo(() => buildView(datasetView, route.filter), [datasetView, route.filter]);
   if (route.name === "home") {
@@ -222,6 +255,10 @@ function Ready({
         query={route.q ?? ""}
         onFilter={(filter) => navigate({ name: "home", filter, q: route.q })}
         onQuery={(q) => navigate({ name: "home", filter: route.filter, q })}
+        onPreloadDetail={onPreloadDetail}
+        onPreloadData={onPreloadData}
+        onPreloadForecast={onPreloadForecast}
+        onPreloadBuilder={onPreloadBuilder}
       />
     );
   }

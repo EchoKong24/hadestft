@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { ReferenceChampion } from "../domain/reference";
+import { ResilientImg } from "./ResilientImg";
 
 const SPECIAL_TOKENS: ReadonlyArray<{ token: string; champId: string; label: string }> = [
   { token: "True Damage 阿卡莉", champId: "DA_Akali_TrueDamage19", label: "True Damage 阿卡莉" },
@@ -48,7 +49,7 @@ export function UnlockText({
     if (!hit) return part;
     return (
       <span key={`${part}-${idx}`} className="inline-champ-chip" title={hit.name}>
-        <img
+        <ResilientImg
           src={`${import.meta.env.BASE_URL}icons/set19/${hit.icon}`}
           alt={hit.name}
           draggable={false}

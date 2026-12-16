@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { loadReference, peekReference } from "../domain/dataCache";
 import { recommendCompsByOpener } from "../domain/guide";
 import { itemLabelMap } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
@@ -9,6 +10,7 @@ import type { Dataset } from "../domain/types";
 import type { CompView, ViewComp } from "../domain/view";
 import { formatHash, type Route } from "../state";
 import { CompCard } from "./CompCard";
+import { ResilientImg } from "./ResilientImg";
 
 const TIER_ORDER: Tier[] = ["S", "A", "B", "C"];
 
@@ -30,6 +32,10 @@ export function Home({
   query,
   onFilter,
   onQuery,
+  onPreloadDetail,
+  onPreloadData,
+  onPreloadForecast,
+  onPreloadBuilder,
 }: {
   view: CompView;
   meta: Dataset["meta"];
@@ -37,20 +43,24 @@ export function Home({
   query: string;
   onFilter: (filter: FilterId) => void;
   onQuery: (query: string) => void;
+  onPreloadDetail?: () => void;
+  onPreloadData?: () => void;
+  onPreloadForecast?: () => void;
+  onPreloadBuilder?: () => void;
 }) {
   const [openerOpen, setOpenerOpen] = useState(false);
   const [openerPicks, setOpenerPicks] = useState<string[]>([]);
   const [openerSyncFilter, setOpenerSyncFilter] = useState(false);
-  const [refData, setRefData] = useState<ReferenceData | null>(null);
+  const [refData, setRefData] = useState<ReferenceData | null>(() => peekReference());
   const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
   const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
 
   useEffect(() => {
+    if (peekReference()) return;
     let alive = true;
-    fetch(`${import.meta.env.BASE_URL}data/reference.json`)
-      .then((res) => (res.ok ? (res.json() as Promise<ReferenceData>) : null))
+    loadReference()
       .then((data) => {
-        if (alive && data) setRefData(data);
+        if (alive) setRefData(data);
       })
       .catch(() => {});
     return () => {
@@ -136,11 +146,33 @@ export function Home({
         <h1>聯盟戰棋 S19 陣容攻略。</h1>
         <div className="hero-chips">
           <span>TW2 · NA1 {rankFloorLabel(meta.rankFilter)}</span>
-          <a href="#/forecast">19.1c 改動／版本預測</a>
-          <a href={formatHash({ name: "data", section: "items" })}>裝備合成速查</a>
-          <a href={formatHash({ name: "data", section: "collab" })}>40 套合作查詢</a>
-          <a href={formatHash({ name: "builder" })}>互動陣容模擬器</a>
-          <a href={formatHash({ name: "data", section: "odds" })}>機率與刷牌計算器</a>
+          <a href="#/forecast" onMouseEnter={onPreloadForecast} onFocus={onPreloadForecast}>
+            19.1c 改動／版本預測
+          </a>
+          <a
+            href={formatHash({ name: "data", section: "items" })}
+            onMouseEnter={onPreloadData}
+            onFocus={onPreloadData}
+          >
+            裝備合成速查
+          </a>
+          <a
+            href={formatHash({ name: "data", section: "collab" })}
+            onMouseEnter={onPreloadData}
+            onFocus={onPreloadData}
+          >
+            40 套合作查詢
+          </a>
+          <a href={formatHash({ name: "builder" })} onMouseEnter={onPreloadBuilder} onFocus={onPreloadBuilder}>
+            互動陣容模擬器
+          </a>
+          <a
+            href={formatHash({ name: "data", section: "odds" })}
+            onMouseEnter={onPreloadData}
+            onFocus={onPreloadData}
+          >
+            機率與刷牌計算器
+          </a>
         </div>
         <p className="hero-updated">
           更新時間：
@@ -148,7 +180,7 @@ export function Home({
         </p>
       </section>
 
-      <div className="tier-window">
+      <div className="tier-window" onMouseEnter={onPreloadDetail}>
         <div className="window-bar">
           <div className="window-dots" aria-hidden="true">
             <span />
@@ -198,7 +230,7 @@ export function Home({
                     return (
                       <span key={name} className="opener-picked-pill">
                         {metaItem?.icon ? (
-                          <img src={`${import.meta.env.BASE_URL}icons/set19/${metaItem.icon}`} alt="" />
+                          <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${metaItem.icon}`} alt="" />
                         ) : null}
                         <span>{name}</span>
                         {count > 1 && <strong className="opener-picked-qty">×{count}</strong>}
@@ -250,7 +282,7 @@ export function Home({
                       disabled={maxed}
                       onClick={() => addOpenerPick(item.name)}
                     >
-                      {item.icon ? <img src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt="" /> : null}
+                      {item.icon ? <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${item.icon}`} alt="" /> : null}
                       <span>{item.name}</span>
                       {count > 0 && <em className="opener-comp-badge">×{count}</em>}
                     </button>
