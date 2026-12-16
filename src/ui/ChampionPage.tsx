@@ -387,20 +387,38 @@ export function ChampionPage({
       }
     }
 
+    const empiricalCompIds = new Set<string>();
+    for (const b of buildsMap.values()) {
+      if (b.compId && b.games > 0) empiricalCompIds.add(b.compId);
+    }
+
+    const matchGuideToRanked = (guide: CuratedGuide): ViewComp | undefined => {
+      const sigs = new Set(guide.signatureNames);
+      const carries = new Set(guide.carryNames);
+      return ranked.find((v) => {
+        if (!sigs.has(v.comp.signature.name)) return false;
+        if (carries.has(v.comp.carry.name)) return true;
+        return Boolean(v.comp.mergedVariants?.some((mv) => carries.has(mv.carryName)));
+      });
+    };
+
     // Supplement builds & items from curated guides so sub-carries/tanks without live carryItems still have clear recommendations
     for (const guide of state.guides) {
       const unit = guide.board?.find(
         (u) => u.id === champion.id || (u.name === champion.name && !/Akali/i.test(champion.id)),
       );
       if (!unit || unit.items.length === 0) continue;
-      const guideLabel =
-        guide.signatureNames[0] && guide.carryNames[0]
-          ? `${guide.signatureNames[0]}・${guide.carryNames[0]}`
-          : "攻略推薦";
-      recordBuild(unit.items, guideLabel, null, null, null, 0);
       for (const rawItem of unit.items) {
         recordItem(rawItem, null, 0, null);
       }
+      const matched = matchGuideToRanked(guide);
+      if (matched && empiricalCompIds.has(matched.comp.id)) continue;
+      const guideLabel = matched
+        ? matched.comp.name
+        : guide.signatureNames[0] && guide.carryNames[0]
+          ? `${guide.signatureNames[0]}・${guide.carryNames[0]}`
+          : "攻略推薦";
+      recordBuild(unit.items, guideLabel, matched?.comp.id ?? null, null, null, 0);
     }
 
     const builds = [...buildsMap.values()]

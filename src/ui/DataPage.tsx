@@ -796,8 +796,10 @@ function Augments({
 
   return (
     <>
-      <p className="ref-note">{data.source.augments}</p>
-      <p className="ref-count">{rows.length} 個</p>
+      <div className="trait-filter-bar">
+        <p className="ref-note" style={{ margin: 0 }}>{data.source.augments}</p>
+        <p className="ref-count">{rows.length} 個</p>
+      </div>
       {rows.length === 0 ? (
         <p className="empty">沒有符合的名稱。</p>
       ) : (

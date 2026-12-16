@@ -1,18 +1,24 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { useFavorites } from "./domain/favorites";
 import { mergeSameSignatureComps } from "./domain/mergeComps";
 import { buildView } from "./domain/view";
 import { formatCutoff, formatUpdated, rankFloorLabel } from "./domain/format";
+import { CompareBar } from "./ui/CompareBar";
 import { Home } from "./ui/Home";
 import { HomeSkeleton, PageSkeleton } from "./ui/Skeleton";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
 
 const loadChampionPage = () => import("./ui/ChampionPage");
+const loadCommandPalette = () => import("./ui/CommandPalette");
+const loadCompareModal = () => import("./ui/CompareModal");
 const loadDataPage = () => import("./ui/DataPage");
 const loadDetail = () => import("./ui/Detail");
 const loadForecastPage = () => import("./ui/ForecastPage");
 const loadTeamBuilder = () => import("./ui/TeamBuilder");
 
 const ChampionPage = lazy(() => loadChampionPage().then((m) => ({ default: m.ChampionPage })));
+const CommandPalette = lazy(() => loadCommandPalette().then((m) => ({ default: m.CommandPalette })));
+const CompareModal = lazy(() => loadCompareModal().then((m) => ({ default: m.CompareModal })));
 const DataPage = lazy(() => loadDataPage().then((m) => ({ default: m.DataPage })));
 const Detail = lazy(() => loadDetail().then((m) => ({ default: m.Detail })));
 const ForecastPage = lazy(() => loadForecastPage().then((m) => ({ default: m.ForecastPage })));
@@ -22,8 +28,23 @@ export function App() {
   const { route, navigate } = useRoute();
   const theme = useTheme();
   const data = useDataset();
+  const favorites = useFavorites();
   const [championTitle, setChampionTitle] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [compareOpen, setCompareOpen] = useState(false);
   const handleChampionTitle = useCallback((name: string | null) => setChampionTitle(name), []);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPaletteOpen((open) => !open);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const merged = useMemo(
     () => (data.status === "ready" ? mergeSameSignatureComps(data.dataset) : null),
@@ -56,10 +77,28 @@ export function App() {
     document.title = comp ? `${comp.name} · Hades` : "Hades · 聯盟戰棋 S19 陣容攻略";
   }, [merged, route, championTitle]);
 
+  const activeFilter = route.name === "home" || route.name === "comp" ? route.filter : readStoredFilter();
   const dataRanked = useMemo(
-    () => (merged ? buildView(merged.dataset, readStoredFilter()).ranked : null),
-    [merged],
+    () => (merged ? buildView(merged.dataset, activeFilter).ranked : null),
+    [merged, activeFilter],
   );
+
+  const toggleCompare = useCallback((id: string) => {
+    setCompareIds((cur) => {
+      if (cur.includes(id)) {
+        const next = cur.filter((x) => x !== id);
+        if (next.length < 2) setCompareOpen(false);
+        return next;
+      }
+      return cur.length >= 2 ? [cur[1]!, id] : [...cur, id];
+    });
+  }, []);
+
+  const comparedComps = useMemo(() => {
+    if (!dataRanked || compareIds.length === 0) return [];
+    const byId = new Map(dataRanked.map((v) => [v.comp.id, v]));
+    return compareIds.map((id) => byId.get(id)).filter((v): v is NonNullable<typeof v> => Boolean(v));
+  }, [dataRanked, compareIds]);
 
   const isCollab = route.name === "data" && route.section === "collab";
   const isData = route.name === "data" && route.section !== "collab";
@@ -118,6 +157,25 @@ export function App() {
           </a>
         </nav>
         <div className="header-tools">
+          <button
+            type="button"
+            className="cmd-trigger"
+            aria-label="開啟全站快速搜尋"
+            onMouseEnter={() => void loadCommandPalette()}
+            onFocus={() => void loadCommandPalette()}
+            onClick={() => setPaletteOpen(true)}
+          >
+            <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+              <path
+                fill="currentColor"
+                fillRule="evenodd"
+                d="M9 3.5a5.5 5.5 0 1 0 3.473 9.766l3.63 3.63a.75.75 0 1 0 1.06-1.06l-3.63-3.63A5.5 5.5 0 0 0 9 3.5ZM5 9a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"
+                clipRule="evenodd"
+              />
+            </svg>
+            <span className="cmd-trigger-label">搜尋</span>
+            <kbd>⌘K</kbd>
+          </button>
           {data.status === "ready" && (
             <span className="ticket" title="圖鑑基準 19.1">
               {data.dataset.meta.patch.label} · {data.dataset.meta.patch.setName}
@@ -184,6 +242,11 @@ export function App() {
                   aliases={merged.aliases}
                   route={route}
                   navigate={navigate}
+                  favoriteIds={favorites.ids}
+                  onToggleFavorite={favorites.toggle}
+                  onClearFavorites={favorites.clear}
+                  compareIds={compareIds}
+                  onToggleCompare={toggleCompare}
                   onPreloadDetail={() => void loadDetail()}
                   onPreloadData={() => void loadDataPage()}
                   onPreloadForecast={() => void loadForecastPage()}
@@ -194,6 +257,37 @@ export function App() {
           )}
         </Suspense>
       </div>
+
+      <CompareBar
+        comps={comparedComps}
+        onRemove={toggleCompare}
+        onClear={() => {
+          setCompareIds([]);
+          setCompareOpen(false);
+        }}
+        onOpen={() => setCompareOpen(true)}
+        onPreload={() => void loadCompareModal()}
+      />
+
+      <Suspense fallback={null}>
+        {paletteOpen && (
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+            ranked={dataRanked}
+            filter={activeFilter}
+          />
+        )}
+        {compareOpen && comparedComps.length === 2 && (
+          <CompareModal
+            open={compareOpen}
+            comps={[comparedComps[0]!, comparedComps[1]!]}
+            filter={activeFilter}
+            onClose={() => setCompareOpen(false)}
+            onSwap={() => setCompareIds((cur) => (cur.length === 2 ? [cur[1]!, cur[0]!] : cur))}
+          />
+        )}
+      </Suspense>
 
       <footer className="site-footer">
         {data.status === "ready" && (
@@ -231,6 +325,11 @@ function Ready({
   aliases,
   route,
   navigate,
+  favoriteIds,
+  onToggleFavorite,
+  onClearFavorites,
+  compareIds,
+  onToggleCompare,
   onPreloadDetail,
   onPreloadData,
   onPreloadForecast,
@@ -240,6 +339,11 @@ function Ready({
   aliases: ReadonlyMap<string, string>;
   route: Extract<Route, { name: "home" | "comp" }>;
   navigate: (route: Route) => void;
+  favoriteIds: string[];
+  onToggleFavorite: (id: string) => void;
+  onClearFavorites: () => void;
+  compareIds: string[];
+  onToggleCompare: (id: string) => void;
   onPreloadDetail: () => void;
   onPreloadData: () => void;
   onPreloadForecast: () => void;
@@ -255,6 +359,11 @@ function Ready({
         query={route.q ?? ""}
         onFilter={(filter) => navigate({ name: "home", filter, q: route.q })}
         onQuery={(q) => navigate({ name: "home", filter: route.filter, q })}
+        favoriteIds={favoriteIds}
+        onToggleFavorite={onToggleFavorite}
+        onClearFavorites={onClearFavorites}
+        compareIds={compareIds}
+        onToggleCompare={onToggleCompare}
         onPreloadDetail={onPreloadDetail}
         onPreloadData={onPreloadData}
         onPreloadForecast={onPreloadForecast}
@@ -295,5 +404,15 @@ function Ready({
       </main>
     );
   }
-  return <Detail view={current} ordered={view.ranked} filter={route.filter} />;
+  return (
+    <Detail
+      view={current}
+      ordered={view.ranked}
+      filter={route.filter}
+      favorite={favoriteIds.includes(current.comp.id)}
+      onToggleFavorite={() => onToggleFavorite(current.comp.id)}
+      compared={compareIds.includes(current.comp.id)}
+      onToggleCompare={() => onToggleCompare(current.comp.id)}
+    />
+  );
 }

@@ -1,0 +1,262 @@
+/* Interactive Team Builder */
+.builder-layout {
+  display: grid;
+  grid-template-columns: auto minmax(300px, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 16px 0 20px;
+}
+
+.builder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.builder-actions { display: flex; gap: 8px; }
+
+.hex-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hex-btn.is-target .hex {
+  box-shadow: inset 0 0 0 2px var(--accent);
+  background: var(--accent-soft);
+}
+
+.is-inactive-trait { opacity: 0.52; }
+
+.builder-roster {
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--bg-raise);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+  padding: 16px 20px;
+}
+
+.roster-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cost-1);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 11px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.roster-unit[data-cost="2"] { border-top-color: var(--cost-2); }
+.roster-unit[data-cost="3"] { border-top-color: var(--cost-3); }
+.roster-unit[data-cost="4"] { border-top-color: var(--cost-4); }
+.roster-unit[data-cost="5"] { border-top-color: var(--cost-5); }
+.roster-unit[data-cost="7"] { border-top-color: var(--cost-7); }
+
+.roster-unit:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.roster-unit img,
+.roster-unit .portrait-missing {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.roster-unit span {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 860px) {
+  .tempo-steps { grid-template-columns: 1fr 1fr; }
+  .cheat-results { grid-template-columns: 1fr; }
+  .builder-layout { grid-template-columns: 1fr; }
+}
+
+
+
+/* TeamBuilder: Equipped items on hexes, unit inspector bar, item picker, inline Collab selector */
+.hex-mini-items {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hex-mini-items img {
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(11, 14, 20, 0.88);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  object-fit: cover;
+}
+
+.selected-unit-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+}
+
+.selected-unit-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 150px;
+}
+
+.selected-unit-info strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.25;
+}
+
+.selected-unit-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.equipped-slot {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  border: 1px dashed var(--line-strong, var(--line));
+  background: var(--bg-elevated, rgba(255, 255, 255, 0.03));
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.equipped-slot:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.equipped-slot.is-filled {
+  border-style: solid;
+  border-color: var(--line);
+  overflow: hidden;
+  padding: 1px;
+}
+
+.equipped-slot.is-filled:hover {
+  border-color: #ef4444;
+  transform: translateY(-1px);
+}
+
+.equipped-slot.is-filled img {
+  width: 100%;
+  height: 100%;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.builder-hint {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+
+.builder-collab-box {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+  background: color-mix(in srgb, var(--accent) 6%, var(--card-bg));
+  display: grid;
+  gap: 10px;
+}
+
+.builder-collab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.builder-collab-head .ref-note {
+  margin: 0;
+  font-size: 12.5px;
+}
+
+.roster-unit.is-collab-unit {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.builder-items-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.item-picker-grid {
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+}
+
+.item-pick-btn {
+  padding: 8px 6px;
+}
+
+.item-pick-btn .ref-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+}
+
+
+.planner-import-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-bg);
+}
+
+.planner-import-bar .ref-search {
+  flex: 1;
+  min-width: 220px;
+}
+

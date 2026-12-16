@@ -45,10 +45,18 @@ export function Detail({
   view,
   ordered,
   filter,
+  favorite = false,
+  onToggleFavorite,
+  compared = false,
+  onToggleCompare,
 }: {
   view: ViewComp;
   ordered: ViewComp[];
   filter: FilterId;
+  favorite?: boolean;
+  onToggleFavorite?: () => void;
+  compared?: boolean;
+  onToggleCompare?: () => void;
 }) {
   const index = ordered.findIndex((comp) => comp.comp.id === view.comp.id);
   const prev = index > 0 ? ordered[index - 1] : undefined;
@@ -219,6 +227,26 @@ export function Detail({
         >
           複製陣容代碼
         </button>
+        {onToggleFavorite && (
+          <button
+            type="button"
+            className={favorite ? "theme-toggle is-fav-active" : "theme-toggle"}
+            aria-pressed={favorite}
+            onClick={onToggleFavorite}
+          >
+            {favorite ? "★ 已收藏" : "☆ 收藏陣容"}
+          </button>
+        )}
+        {onToggleCompare && (
+          <button
+            type="button"
+            className={compared ? "theme-toggle is-cmp-active" : "theme-toggle"}
+            aria-pressed={compared}
+            onClick={onToggleCompare}
+          >
+            {compared ? "✓ 已加入對比" : "⇄ 加入對比"}
+          </button>
+        )}
       </p>
       {copyState && <p className="copy-result">{copyState}</p>}
 
@@ -665,7 +693,14 @@ function RecommendedLoadoutRow({ row }: { row: RecommendedRoleLoadout }) {
         </div>
         <p className="item-set-names">
           <strong>{row.unitName}</strong>
-          <span>{row.items.map((it) => it.name).join(" · ")}</span>
+          <span className="item-name-list">
+            {row.items.map((it, idx) => (
+              <span key={`${it.name}-${idx}`} className="item-name-token">
+                {idx > 0 ? "· " : ""}
+                {it.name}
+              </span>
+            ))}
+          </span>
         </p>
       </div>
       <p className="item-set-rate">

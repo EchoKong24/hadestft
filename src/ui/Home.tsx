@@ -32,6 +32,11 @@ export function Home({
   query,
   onFilter,
   onQuery,
+  favoriteIds = [],
+  onToggleFavorite,
+  onClearFavorites,
+  compareIds = [],
+  onToggleCompare,
   onPreloadDetail,
   onPreloadData,
   onPreloadForecast,
@@ -43,6 +48,11 @@ export function Home({
   query: string;
   onFilter: (filter: FilterId) => void;
   onQuery: (query: string) => void;
+  favoriteIds?: string[];
+  onToggleFavorite?: (id: string) => void;
+  onClearFavorites?: () => void;
+  compareIds?: string[];
+  onToggleCompare?: (id: string) => void;
   onPreloadDetail?: () => void;
   onPreloadData?: () => void;
   onPreloadForecast?: () => void;
@@ -343,6 +353,39 @@ export function Home({
           {syncActive ? "（已依開局散件篩選）" : ""} · 「全部」會將小樣本略向平均收縮，20–49 場標示樣本不足。
         </p>
 
+        {(() => {
+          const byId = new Map([...view.ranked, ...view.steal].map((v) => [v.comp.id, v]));
+          const pinned = favoriteIds
+            .map((id) => byId.get(id))
+            .filter((v): v is ViewComp => Boolean(v));
+          if (pinned.length === 0) return null;
+          return (
+            <section className="pinned-section" aria-label="我的常用陣容">
+              <div className="pinned-head">
+                <h2>★ 我的常用陣容（{pinned.length}）</h2>
+                {onClearFavorites && (
+                  <button type="button" className="quick-chip is-clear" onClick={onClearFavorites}>
+                    清除全部收藏
+                  </button>
+                )}
+              </div>
+              <div className="tier-row">
+                {pinned.map((comp) => (
+                  <CompCard
+                    key={`pin-${comp.comp.id}`}
+                    view={comp}
+                    href={formatHash({ name: "comp", id: comp.comp.id, filter })}
+                    favorite
+                    onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(comp.comp.id) : undefined}
+                    compared={compareIds.includes(comp.comp.id)}
+                    onToggleCompare={onToggleCompare ? () => onToggleCompare(comp.comp.id) : undefined}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })()}
+
         {ranked.length === 0 ? (
           <p className="empty window-empty">
             {query.trim() || syncActive ? "沒有同時符合這些條件的陣容。" : "這個樣本門檻下沒有陣容。"}
@@ -363,6 +406,10 @@ export function Home({
                       key={comp.comp.id}
                       view={comp}
                       href={formatHash({ name: "comp", id: comp.comp.id, filter })}
+                      favorite={favoriteIds.includes(comp.comp.id)}
+                      onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(comp.comp.id) : undefined}
+                      compared={compareIds.includes(comp.comp.id)}
+                      onToggleCompare={onToggleCompare ? () => onToggleCompare(comp.comp.id) : undefined}
                     />
                   ))}
                 </div>
@@ -389,6 +436,10 @@ export function Home({
                 view={comp}
                 steal
                 href={formatHash({ name: "comp", id: comp.comp.id, filter })}
+                favorite={favoriteIds.includes(comp.comp.id)}
+                onToggleFavorite={onToggleFavorite ? () => onToggleFavorite(comp.comp.id) : undefined}
+                compared={compareIds.includes(comp.comp.id)}
+                onToggleCompare={onToggleCompare ? () => onToggleCompare(comp.comp.id) : undefined}
               />
             ))}
           </div>

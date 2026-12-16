@@ -15,10 +15,18 @@ export function CompCard({
   view,
   href,
   steal = false,
+  favorite = false,
+  onToggleFavorite,
+  compared = false,
+  onToggleCompare,
 }: {
   view: ViewComp;
   href: string;
   steal?: boolean;
+  favorite?: boolean;
+  onToggleFavorite?: () => void;
+  compared?: boolean;
+  onToggleCompare?: () => void;
 }) {
   const { comp } = view;
   const callout = view.callout.labeled;
@@ -26,7 +34,7 @@ export function CompCard({
   const trend = comp.trend && comp.trend !== "steady" ? comp.trend : null;
 
   return (
-    <a className="comp-card" href={href}>
+    <a className={compared ? "comp-card is-compared" : "comp-card"} href={href}>
       <div className="card-visual">
         <div className="portrait-frame">
           <Portrait icon={comp.carry.icon} name={comp.carry.name} />
@@ -56,6 +64,42 @@ export function CompCard({
           <h3>{comp.carry.name}</h3>
           {trend && (
             <span className={`trend-chip is-${trend}`}>{TREND_LABEL[trend]}</span>
+          )}
+          {(onToggleFavorite || onToggleCompare) && (
+            <span className="card-quick-actions">
+              {onToggleFavorite && (
+                <button
+                  type="button"
+                  className={favorite ? "card-act-btn is-fav" : "card-act-btn"}
+                  aria-label={favorite ? `取消收藏 ${comp.name}` : `收藏常用陣容 ${comp.name}`}
+                  aria-pressed={favorite}
+                  title={favorite ? "取消釘選收藏" : "釘選至常用陣容"}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onToggleFavorite();
+                  }}
+                >
+                  {favorite ? "★" : "☆"}
+                </button>
+              )}
+              {onToggleCompare && (
+                <button
+                  type="button"
+                  className={compared ? "card-act-btn is-cmp" : "card-act-btn"}
+                  aria-label={compared ? `移出對比：${comp.name}` : `加入對比：${comp.name}`}
+                  aria-pressed={compared}
+                  title={compared ? "已加入對比（點擊取消）" : "加入雙陣容對比"}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onToggleCompare();
+                  }}
+                >
+                  {compared ? "✓對比" : "對比"}
+                </button>
+              )}
+            </span>
           )}
         </div>
         <p className="signature-name" title={comp.signature.name}>

@@ -18,7 +18,9 @@ import {
 import type { ReferenceData } from "../src/domain/reference";
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
+import { compareViewComps } from "../src/domain/compare";
 import { loadReference, peekReference, resetDataCache } from "../src/domain/dataCache";
+import { readFavoriteIds, toggleFavoriteId, writeFavoriteIds } from "../src/domain/favorites";
 import { mergeSameSignatureComps } from "../src/domain/mergeComps";
 import { buildSampleDataset } from "../pipeline/sample";
 import { PATCH_19_1C, forecastComp } from "../src/domain/forecast";
@@ -1528,5 +1530,47 @@ test("dataCache deduplicates concurrent fetches, serves peek synchronously, and 
   assert.equal(c, a);
   resetDataCache();
 });
+
+test("favorites storage toggles, deduplicates, and round-trips cleanly", () => {
+  const mem = new Map<string, string>();
+  const mockStore = {
+    getItem: (k: string) => mem.get(k) ?? null,
+    setItem: (k: string, v: string) => {
+      mem.set(k, v);
+    },
+  };
+  assert.deepEqual(readFavoriteIds(mockStore), []);
+  let ids = toggleFavoriteId([], "comp-a");
+  ids = toggleFavoriteId(ids, "comp-b");
+  assert.deepEqual(ids, ["comp-b", "comp-a"]);
+  writeFavoriteIds(ids, mockStore);
+  assert.deepEqual(readFavoriteIds(mockStore), ["comp-b", "comp-a"]);
+  ids = toggleFavoriteId(ids, "comp-a");
+  assert.deepEqual(ids, ["comp-b"]);
+});
+
+test("compareViewComps computes shared/unique units, overlap ratio, and shared carry items", () => {
+  const sample = buildSampleDataset();
+  const view = buildView(sample, "all");
+  assert.ok(view.ranked.length >= 2);
+  const a = view.ranked[0]!;
+  const b = view.ranked[1]!;
+  const cmp = compareViewComps(a, b);
+  assert.ok(cmp.overlapRatio >= 0 && cmp.overlapRatio <= 1);
+  assert.equal(
+    cmp.sharedUnits.length + cmp.onlyAUnits.length,
+    new Set(a.comp.board.map((u) => u.id)).size,
+  );
+  assert.equal(
+    cmp.sharedUnits.length + cmp.onlyBUnits.length,
+    new Set(b.comp.board.map((u) => u.id)).size,
+  );
+  // Self comparison yields 100% overlap and zero unique units
+  const selfCmp = compareViewComps(a, a);
+  assert.equal(selfCmp.overlapRatio, 1);
+  assert.equal(selfCmp.onlyAUnits.length, 0);
+  assert.equal(selfCmp.onlyBUnits.length, 0);
+});
+
 
 
