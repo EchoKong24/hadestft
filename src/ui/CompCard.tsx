@@ -65,6 +65,16 @@ export function CompCard({
           {trend && (
             <span className={`trend-chip is-${trend}`}>{TREND_LABEL[trend]}</span>
           )}
+        </div>
+        <p className="signature-name" title={comp.signature.name}>
+          {comp.signature.name}
+        </p>
+        <p className="scoreline">
+          <span className="score-label">綜合分</span> {formatScore(view.score)}
+          {callout && <span className="server-chip">{SERVER_LABEL[callout.server]}強勢</span>}
+        </p>
+        <div className="card-footer-row">
+          <p className="tempo-line">{tempo.label}</p>
           {(onToggleFavorite || onToggleCompare) && (
             <span className="card-quick-actions">
               {onToggleFavorite && (
@@ -102,14 +112,6 @@ export function CompCard({
             </span>
           )}
         </div>
-        <p className="signature-name" title={comp.signature.name}>
-          {comp.signature.name}
-        </p>
-        <p className="scoreline">
-          <span className="score-label">綜合分</span> {formatScore(view.score)}
-          {callout && <span className="server-chip">{SERVER_LABEL[callout.server]}強勢</span>}
-        </p>
-        <p className="tempo-line">{tempo.label}</p>
         {view.lowSample && <p className="low-sample">樣本不足</p>}
         {steal && (
           <p className="steal-line">
