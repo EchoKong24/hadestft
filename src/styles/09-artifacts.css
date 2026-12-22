@@ -846,13 +846,16 @@
   line-height: 1.45;
   text-align: left;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  visibility: hidden;
   pointer-events: none;
   z-index: 80;
-  transition: opacity 0.12s ease;
-  display: grid;
+  display: none;
   gap: 3px;
+}
+
+.art-table-items .art-item-tip {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .art-item-tip strong {
@@ -871,8 +874,7 @@
 
 .art-item-pill:hover .art-item-tip,
 .art-item-pill:focus-visible .art-item-tip {
-  opacity: 1;
-  visibility: visible;
+  display: grid;
 }
 
 .art-spotlight-foot {
