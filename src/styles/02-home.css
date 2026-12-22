@@ -169,12 +169,13 @@
   .site-header {
     border-radius: 18px;
     padding: 10px 14px;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
       "brand tools"
       "nav nav";
     align-items: center;
     gap: 8px 10px;
+    overflow: hidden;
   }
   .site-header .brand {
     grid-area: brand;
@@ -201,6 +202,7 @@
     grid-area: nav;
     justify-self: stretch;
     width: 100%;
+    max-width: 100%;
     min-width: 0;
     display: flex;
     flex-wrap: nowrap;
