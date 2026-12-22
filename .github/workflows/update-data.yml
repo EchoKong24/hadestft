@@ -59,10 +59,10 @@ jobs:
           git config user.email "hades-data@users.noreply.github.com"
           if [ ! -f .cache/.collection-complete ]; then
             echo "取樣未完成，還原 public/data/comps.json。進度只留在私有 Actions Cache，不提交含 PUUID 的檔案。"
-            git checkout -- public/data/comps.json || true
+            git checkout -- public/data/comps.json public/data/artifact-stats.json || true
             exit 0
           fi
-          git add public/data/comps.json
+          git add public/data/comps.json public/data/artifact-stats.json
           git rm -f --ignore-unmatch public/data/collection-progress.json
           git diff --cached --quiet && exit 0
           git commit -m "Update composition dataset"

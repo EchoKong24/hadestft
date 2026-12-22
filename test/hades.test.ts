@@ -18,10 +18,24 @@ import {
 import type { ReferenceData } from "../src/domain/reference";
 import type { ServerId, ServerStats } from "../src/domain/types";
 import { buildView, rawTier } from "../src/domain/view";
+import {
+  MIN_ARTIFACT_SAMPLE,
+  buildArtifactCatalog,
+  buildHeroArtifactIndex,
+  filterHoldersByComp,
+  matchesArtifactSearch,
+  type ArtifactGuidesDoc,
+  type ArtifactStatsDoc,
+} from "../src/domain/artifacts";
 import { compareViewComps } from "../src/domain/compare";
 import { loadReference, peekReference, resetDataCache } from "../src/domain/dataCache";
 import { readFavoriteIds, toggleFavoriteId, writeFavoriteIds } from "../src/domain/favorites";
 import { mergeSameSignatureComps } from "../src/domain/mergeComps";
+import {
+  createArtifactAccumulator,
+  finalizeArtifactStats,
+  recordMatchArtifacts,
+} from "../pipeline/artifact-aggregator";
 import { buildSampleDataset } from "../pipeline/sample";
 import { PATCH_19_1C, forecastComp } from "../src/domain/forecast";
 import { COLLAB_GROUPS, SONA_NAME, distinguishingChampions, matchingGroups, recommendTransitions } from "../src/domain/collab";
@@ -1571,6 +1585,178 @@ test("compareViewComps computes shared/unique units, overlap ratio, and shared c
   assert.equal(selfCmp.onlyAUnits.length, 0);
   assert.equal(selfCmp.onlyBUnits.length, 0);
 });
+
+test("parseHash and formatHash round-trip artifacts route and query parameters", () => {
+  assert.deepEqual(parseHash("#/artifacts"), {
+    name: "artifacts",
+    mode: "artifact",
+    artifactId: "",
+    championId: "",
+    compId: "",
+  });
+  assert.equal(formatHash({ name: "artifacts", mode: "artifact" }), "#/artifacts");
+
+  const detailed = {
+    name: "artifacts" as const,
+    mode: "champion" as const,
+    artifactId: "DA_Artifact_GamblersBlade",
+    championId: "DA_Kaisa19",
+    compId: "spark-jinx",
+  };
+  const hash = formatHash(detailed);
+  assert.equal(hash, "#/artifacts?m=champion&a=DA_Artifact_GamblersBlade&c=DA_Kaisa19&comp=spark-jinx");
+  assert.deepEqual(parseHash(hash), detailed);
+});
+
+test("artifact-guides.json covers all 32 Set 19 artifacts with valid champion and item references", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as ReferenceData;
+  const guides = JSON.parse(readFileSync("public/data/artifact-guides.json", "utf8")) as ArtifactGuidesDoc;
+  const refArtifacts = ref.items.filter((item) => item.category === "奧恩神器與特殊裝備");
+  assert.equal(refArtifacts.length, 32);
+  assert.equal(guides.artifacts.length, 32);
+
+  const refArtifactIds = new Set(refArtifacts.map((item) => item.id));
+  const champIds = new Set(ref.champions.map((c) => c.id));
+  const itemNames = new Set(ref.items.map((i) => i.name));
+  const seen = new Set<string>();
+
+  for (const art of guides.artifacts) {
+    assert.ok(refArtifactIds.has(art.id), `Unknown artifact id: ${art.id}`);
+    assert.equal(seen.has(art.id), false, `Duplicate artifact id: ${art.id}`);
+    seen.add(art.id);
+    assert.ok(art.holders.length >= 3, `${art.id} should have at least 3 holders`);
+    for (const holder of art.holders) {
+      assert.ok(champIds.has(holder.championId), `Unknown championId ${holder.championId} in ${art.id}`);
+      for (const pairItem of holder.pairItems) {
+        assert.ok(itemNames.has(pairItem), `Unknown pairItem ${pairItem} in ${art.id}/${holder.championId}`);
+      }
+    }
+  }
+});
+
+test("buildArtifactCatalog, buildHeroArtifactIndex, filterHoldersByComp, and alias search work cleanly", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as ReferenceData;
+  const guides = JSON.parse(readFileSync("public/data/artifact-guides.json", "utf8")) as ArtifactGuidesDoc;
+  const sample = buildSampleDataset();
+  const mockStats: ArtifactStatsDoc = {
+    patch: "19.2b",
+    generatedAt: "2026-12-22T00:00:00.000Z",
+    totalBoards: 100,
+    seenMatchIds: [],
+    unitBaselines: {
+      DA_Kaisa19: { games: 40, placementSum: 162 },
+    },
+    artifacts: {
+      DA_Artifact_GamblersBlade: {
+        games: 25,
+        placementSum: 97.5,
+        avgPlacement: 3.9,
+        delta: -0.6,
+        holders: {
+          DA_Kaisa19: {
+            games: MIN_ARTIFACT_SAMPLE + 2,
+            placementSum: (MIN_ARTIFACT_SAMPLE + 2) * 3.6,
+            avgPlacement: 3.6,
+            delta: -0.45,
+            pairCounts: { "鬼索的狂暴之刃": 9, "紅霸符": 7 },
+            topPairItems: ["鬼索的狂暴之刃", "紅霸符"],
+          },
+        },
+      },
+    },
+  };
+
+  const catalog = buildArtifactCatalog(guides, mockStats, ref, {});
+  assert.equal(catalog.length, 32);
+  const gamblers = catalog.find((a) => a.id === "DA_Artifact_GamblersBlade");
+  assert.ok(gamblers);
+  assert.equal(gamblers.games, 25);
+  assert.equal(gamblers.hasLiveStats, true);
+
+  const kaisaHolder = gamblers.holders.find((h) => h.championId === "DA_Kaisa19");
+  assert.ok(kaisaHolder);
+  assert.equal(kaisaHolder.hasLiveStats, true);
+  assert.equal(kaisaHolder.delta, -0.45);
+
+  // Alias search finds Zhonyas by colloquial name "金身"
+  const zhonyas = catalog.find((a) => a.id === "DA_Artifact_ZhonyasParadox");
+  assert.ok(zhonyas);
+  assert.equal(matchesArtifactSearch(zhonyas, "金身"), true);
+  assert.equal(matchesArtifactSearch(zhonyas, "賭徒"), false);
+
+  // Reverse index maps champions back to their recommended artifacts
+  const heroIndex = buildHeroArtifactIndex(catalog, ref, {});
+  const kaisaEntry = heroIndex.find((h) => h.champion.id === "DA_Kaisa19");
+  assert.ok(kaisaEntry && kaisaEntry.matches.length > 0);
+  assert.ok(kaisaEntry.matches.some((m) => m.artifactId === "DA_Artifact_GamblersBlade"));
+
+  // Comp filter narrows holders to units on the selected comp's board
+  const baseComp = sample.comps[0]!;
+  const kaisaOnlyComp = {
+    ...baseComp,
+    carry: { ...baseComp.carry, id: "DA_Kaisa19", name: "凱莎" },
+    board: [{ ...baseComp.board[0]!, id: "DA_Kaisa19", name: "凱莎" }],
+  };
+  const filtered = filterHoldersByComp(gamblers.holders, kaisaOnlyComp);
+  assert.equal(filtered.length, 1);
+  assert.equal(filtered[0]!.championId, "DA_Kaisa19");
+});
+
+test("artifact-aggregator deduplicates match IDs and computes champion-baseline delta and topPairItems", () => {
+  const ref = JSON.parse(readFileSync("public/data/reference.json", "utf8")) as ReferenceData;
+  const acc = createArtifactAccumulator(null, "19.2b", ["DA_Artifact_GamblersBlade"]);
+  const labels = itemLabelMap(ref.items);
+  const catalog = {
+    setId: "19",
+    units: {
+      DA_Kaisa19: { id: "DA_Kaisa19", name: "凱莎", cost: 4, traits: [], icon: null },
+    },
+    traits: {},
+    augments: {},
+    exclusiveAugments: {},
+  };
+
+  // Match 1: DA_Kaisa19 finishes 2nd WITH GamblersBlade + Rageblade, and another player has DA_Kaisa19 finishing 6th WITHOUT it
+  const match1 = {
+    metadata: { match_id: "TW2_1001" },
+    info: {
+      participants: [
+        {
+          placement: 2,
+          units: [
+            {
+              character_id: "DA_Kaisa19",
+              itemNames: ["DA_Artifact_GamblersBlade", "TFT_Item_GuinsoosRageblade"],
+            },
+          ],
+        },
+        {
+          placement: 6,
+          units: [{ character_id: "DA_Kaisa19", itemNames: ["TFT_Item_GuinsoosRageblade"] }],
+        },
+      ],
+    },
+  };
+
+  recordMatchArtifacts(acc, match1, catalog, labels);
+  // Duplicate match ID should be ignored
+  recordMatchArtifacts(acc, match1, catalog, labels);
+
+  const stats = finalizeArtifactStats(acc);
+  assert.equal(stats.totalBoards, 2);
+  const art = stats.artifacts.DA_Artifact_GamblersBlade;
+  assert.ok(art);
+  assert.equal(art.games, 1);
+  assert.equal(art.avgPlacement, 2);
+  const kaisa = art.holders.DA_Kaisa19;
+  assert.ok(kaisa);
+  assert.equal(kaisa.games, 1);
+  assert.equal(kaisa.avgPlacement, 2);
+  // Baseline across both Kaisa boards is (2 + 6) / 2 = 4.0 -> delta = 2.0 - 4.0 = -2.0
+  assert.equal(kaisa.delta, -2);
+  assert.deepEqual(kaisa.topPairItems, ["鬼索的狂暴之刃"]);
+});
+
 
 
 

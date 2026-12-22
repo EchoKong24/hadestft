@@ -8,6 +8,7 @@ export type Route =
   | { name: "home"; filter: FilterId; q?: string }
   | { name: "comp"; id: string; filter: FilterId }
   | { name: "champion"; id: string }
+  | { name: "artifacts"; mode: "artifact" | "champion"; artifactId?: string; championId?: string; compId?: string }
   | { name: "data"; section: DataSection; q?: string; collab?: string[] }
   | { name: "builder"; u?: string; collab?: string[] }
   | { name: "forecast" }
@@ -31,6 +32,15 @@ export function parseHash(hash: string, fallback: FilterId = "all"): Route {
   const requested = params.get("f");
   const filter: FilterId = params.has("f") ? (isFilterId(requested) ? requested : "all") : fallback;
   const q = params.get("q") ?? "";
+  if (path === "/artifacts" || path === "/artifacts/") {
+    return {
+      name: "artifacts",
+      mode: params.get("m") === "champion" ? "champion" : "artifact",
+      artifactId: params.get("a") ?? "",
+      championId: params.get("c") ?? "",
+      compId: params.get("comp") ?? "",
+    };
+  }
   if (path === "/builder" || path === "/builder/") {
     return {
       name: "builder",
@@ -60,6 +70,15 @@ export function formatHash(route: Route): string {
   if (route.name === "forecast") return "#/forecast";
   if (route.name === "not-found") return `#${route.path}`;
   if (route.name === "champion") return `#/champion/${encodeURIComponent(route.id)}`;
+  if (route.name === "artifacts") {
+    const params = new URLSearchParams();
+    if (route.mode === "champion") params.set("m", "champion");
+    if (route.artifactId) params.set("a", route.artifactId);
+    if (route.championId) params.set("c", route.championId);
+    if (route.compId) params.set("comp", route.compId);
+    const qs = params.toString();
+    return qs ? `#/artifacts?${qs}` : "#/artifacts";
+  }
   if (route.name === "builder") {
     const params = new URLSearchParams();
     if (route.u) params.set("u", route.u);

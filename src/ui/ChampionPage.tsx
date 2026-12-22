@@ -1,10 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  buildArtifactCatalog,
+  buildHeroArtifactIndex,
+  type ArtifactGuidesDoc,
+  type ArtifactStatsDoc,
+} from "../domain/artifacts";
 import { COLLAB_GROUPS, SONA_NAME } from "../domain/collab";
 import type { ChampionDetailEntry } from "../domain/championDetails";
 import {
+  loadArtifactGuides,
+  loadArtifactStats,
   loadChampionDetails,
   loadCuratedGuides,
   loadReference,
+  peekArtifactGuides,
+  peekArtifactStats,
   peekChampionDetails,
   peekCuratedGuides,
   peekReference,
@@ -28,6 +38,8 @@ type LoadState =
       ref: ReferenceData;
       details: Record<string, ChampionDetailEntry>;
       guides: CuratedGuide[];
+      artifactGuides: ArtifactGuidesDoc | null;
+      artifactStats: ArtifactStatsDoc | null;
     }
   | { status: "error"; message: string };
 
@@ -85,8 +97,17 @@ export function ChampionPage({
     const ref = peekReference();
     const detailsDoc = peekChampionDetails();
     const guides = peekCuratedGuides();
-    if (ref && detailsDoc && guides) {
-      return { status: "ready", ref, details: detailsDoc.champions, guides };
+    const artifactGuides = peekArtifactGuides();
+    const artifactStats = peekArtifactStats();
+    if (ref && detailsDoc && guides && artifactGuides) {
+      return {
+        status: "ready",
+        ref,
+        details: detailsDoc.champions,
+        guides,
+        artifactGuides,
+        artifactStats,
+      };
     }
     return { status: "loading" };
   });
@@ -102,21 +123,26 @@ export function ChampionPage({
     const cachedRef = peekReference();
     const cachedDetails = peekChampionDetails();
     const cachedGuides = peekCuratedGuides();
-    if (cachedRef && cachedDetails && cachedGuides) return;
+    const cachedArtGuides = peekArtifactGuides();
+    if (cachedRef && cachedDetails && cachedGuides && cachedArtGuides) return;
 
     let alive = true;
     Promise.all([
       loadReference(),
       loadChampionDetails().catch(() => null),
       loadCuratedGuides().catch(() => [] as CuratedGuide[]),
+      loadArtifactGuides().catch(() => null),
+      loadArtifactStats().catch(() => null),
     ])
-      .then(([ref, detailsDoc, guides]) => {
+      .then(([ref, detailsDoc, guides, artifactGuides, artifactStats]) => {
         if (!alive) return;
         setState({
           status: "ready",
           ref,
           details: detailsDoc?.champions ?? {},
           guides,
+          artifactGuides,
+          artifactStats,
         });
       })
       .catch(() => {
@@ -250,6 +276,14 @@ export function ChampionPage({
       .filter((c) => c.traits.includes(activeTrait))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "zh-Hant"));
   }, [state, activeTrait]);
+
+  const compatibleArtifacts = useMemo(() => {
+    if (state.status !== "ready" || !champion || !state.artifactGuides) return [];
+    const catalog = buildArtifactCatalog(state.artifactGuides, state.artifactStats, state.ref, state.details);
+    const heroIndex = buildHeroArtifactIndex(catalog, state.ref, state.details);
+    const entry = heroIndex.find((h) => h.champion.id === champion.id);
+    return entry ? entry.matches.slice(0, 3) : [];
+  }, [state, champion]);
 
   const { carryComps, flexComps, kpi, recommendedBuilds, topItems, teammates } = useMemo(() => {
     if (!champion || !ranked || state.status !== "ready") {
@@ -797,6 +831,51 @@ export function ChampionPage({
               <p className="champ-side-empty">目前樣本門檻下暫無此英雄的排行對局統計。</p>
             )}
           </section>
+
+          {compatibleArtifacts.length > 0 && (
+            <section className="champ-side-card champ-art-card" aria-label="適配神器推薦">
+              <div className="champ-side-head">
+                <h3>適配神器</h3>
+                <a
+                  href={formatHash({
+                    name: "artifacts",
+                    mode: "champion",
+                    championId: champion.id,
+                  })}
+                >
+                  全部 ↗
+                </a>
+              </div>
+              <ul className="champ-art-list">
+                {compatibleArtifacts.map((rec) => (
+                  <li key={rec.artifactId}>
+                    <a
+                      className="champ-art-link"
+                      href={formatHash({
+                        name: "artifacts",
+                        mode: "artifact",
+                        artifactId: rec.artifactId,
+                      })}
+                    >
+                      {rec.artifactIcon ? (
+                        <ResilientImg
+                          src={`${import.meta.env.BASE_URL}icons/set19/${rec.artifactIcon}`}
+                          alt=""
+                        />
+                      ) : null}
+                      <span className="champ-art-copy">
+                        <strong>{rec.artifactName}</strong>
+                        <small>{rec.note}</small>
+                      </span>
+                      <span className={`art-tier-chip is-${rec.artifactTier.toLowerCase()}`}>
+                        {rec.artifactTier}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {patchNotes.length > 0 && (
             <section className="champ-side-card champ-patch-card">

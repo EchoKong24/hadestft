@@ -1,0 +1,2106 @@
+{
+  "patch": "19.2b",
+  "updatedAt": "2026-12-22T17:20:00Z",
+  "note": "19.2b Set 19 全部 32 件奧恩神器專家適配表；當 TW2+NA1 實測樣本達門檻時自動疊加真實均名與名次差。",
+  "artifacts": [
+    {
+      "id": "DA_Artifact_TitanicHydra",
+      "tier": "S",
+      "popularity": 3,
+      "aliases": [
+        "九頭蛇",
+        "泰坦九頭蛇",
+        "巨九",
+        "hydra"
+      ],
+      "shortDesc": "普攻依最大生命與物攻造成範圍濺射傷害，高血量鬥士與攻速戰士神器。",
+      "holders": [
+        {
+          "championId": "DA_Vi19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "嗜血者",
+            "史特拉克手套"
+          ],
+          "note": "高血量前排物攻鬥士，每下普攻吃滿生命濺射清場。"
+        },
+        {
+          "championId": "DA_Smeech19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "夜色緣界"
+          ],
+          "note": "近戰高攻速切入收割，補血量同時大幅拉高範圍輸出。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "心鋼／殺戮者前排主 C，攻速與雙防兼顧清雜極快。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "高頻普攻吸血戰士，撐血同時提升對前排濺射。"
+        },
+        {
+          "championId": "DA_BaronNashor19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "史特拉克手套"
+          ],
+          "note": "超大體型超高基礎生命，九頭蛇傷害收益頂天。"
+        },
+        {
+          "championId": "DA_Olaf19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "低費重裝戰士賭狗，配合高攻速打滿範圍傷害。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_HorizonFocus",
+      "tier": "S",
+      "popularity": 5,
+      "aliases": [
+        "視界",
+        "視界專注",
+        "暈眩雷",
+        "horizon"
+      ],
+      "shortDesc": "擊暈目標時引發閃電造成敵方最大生命百分比魔法傷害，群控坦克核彈裝。",
+      "holders": [
+        {
+          "championId": "DA_Galio19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "大範圍嘲諷與擊飛頻率極高，每次開大觸發多段雷擊。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "前排穩定暈眩主坦，兼顧雙防與魔力回復快速二連控。"
+        },
+        {
+          "championId": "DA_Zac19",
+          "priority": "可選",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "多段彈跳擊飛群控，打重裝前排能炸出成噸百分比魔傷。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "五費強力團控主坦，進場大控一次炸殘多名敵人。"
+        },
+        {
+          "championId": "DA_LeeSin19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "踢擊控制穩定觸發視界雷擊，兼顧雙防與回魔。"
+        },
+        {
+          "championId": "DA_Amumu19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "範圍暈眩前排，搭配視界補出額外爆發。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_SilvermereDawn",
+      "tier": "S",
+      "popularity": 4,
+      "aliases": [
+        "銀織",
+        "銀織黎明",
+        "免控錘",
+        "silvermere"
+      ],
+      "shortDesc": "免疫暈眩並提供巨額物攻、雙防與吸血，普攻額外擊暈目標（鎖定攻速）。",
+      "holders": [
+        {
+          "championId": "DA_Smeech19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "嗜血者",
+            "史特拉克手套"
+          ],
+          "note": "吃技能爆發不依賴高攻速，免控加巨額物攻直接秒後排。"
+        },
+        {
+          "championId": "DA_Vi19",
+          "priority": "可選",
+          "pairItems": [
+            "史特拉克手套",
+            "夜色緣界"
+          ],
+          "note": "前排免控核彈，超高物攻係數配雙防極難被秒。"
+        },
+        {
+          "championId": "DA_LeeSin19",
+          "priority": "可選",
+          "pairItems": [
+            "史特拉克手套",
+            "夜色緣界"
+          ],
+          "note": "吃滿 150% 物攻加成與免控，技能爆發毀天滅地。"
+        },
+        {
+          "championId": "DA_Yasuo19",
+          "priority": "備選",
+          "pairItems": [
+            "夜色緣界",
+            "正義手套"
+          ],
+          "note": "技能物攻吃滿加成且免控切入不怕斷節奏。"
+        },
+        {
+          "championId": "DA_Pyke19",
+          "priority": "備選",
+          "pairItems": [
+            "夜色緣界",
+            "正義手套"
+          ],
+          "note": "近戰刺客爆發型，銀織免控保底順暢收割。"
+        },
+        {
+          "championId": "DA_Viego19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "高物攻技能跳劈，免控防斷大效果極佳。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_GamblersBlade",
+      "tier": "S",
+      "popularity": 1,
+      "aliases": [
+        "賭徒",
+        "賭徒之刀",
+        "印鈔刀",
+        "打錢刀",
+        "gambler"
+      ],
+      "shortDesc": "依金幣存款提供大量額外攻速，普攻有機率掉落金幣，經濟與攻速雙起飛。",
+      "holders": [
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "note": "高頻多彈道普攻配炫技射手，吃滿 50 金攻速印鈔又爆傷。"
+        },
+        {
+          "championId": "DA_TwistedFate19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "海克斯科技槍刃"
+          ],
+          "note": "五費攻速法射核心，疊滿攻速後每波穩定打錢滾雪球。"
+        },
+        {
+          "championId": "DA_Mel19",
+          "priority": "可選",
+          "pairItems": [
+            "精進之矛",
+            "鬼索的狂暴之刃"
+          ],
+          "note": "高攻速啟動快，配合前期保經濟快速拉九打上限。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "Ionic Spark 攻速射手，前期打工到後期皆能高速印錢。"
+        },
+        {
+          "championId": "DA_Vayne19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "note": "吃滿攻速拉高真傷頻率，極適合中期慢 D 補經濟。"
+        },
+        {
+          "championId": "DA_Zeri19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "最後耳語"
+          ],
+          "note": "五費迅捷先鋒射手，極致攻速收益。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Dawncore",
+      "tier": "A",
+      "popularity": 2,
+      "aliases": [
+        "破曉",
+        "破曉之核",
+        "藍核",
+        "dawncore"
+      ],
+      "shortDesc": "大幅縮減最大魔力上限且每次施法再遞減，讓高頻法師無限連發技能。",
+      "holders": [
+        {
+          "championId": "DA_19_Ahri",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "低藍條單點核彈，破曉越放藍越短直接變機關槍。"
+        },
+        {
+          "championId": "DA_Mel19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "R&B 奧術主 C，無限施法清場速度質變。"
+        },
+        {
+          "championId": "DA_Aurora19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "黑魔禁書"
+          ],
+          "note": "Ionic Spark 高頻法師，快速啟動打出多輪覆蓋傷害。"
+        },
+        {
+          "championId": "DA_Vladimir19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "五費奧術核心，加速技能循環越打越痛。"
+        },
+        {
+          "championId": "DA_Jax19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "note": "縮短藍條讓賈克斯無限開技刷盾與輸出。"
+        },
+        {
+          "championId": "DA_Janna19",
+          "priority": "備選",
+          "pairItems": [
+            "大天使之杖",
+            "精進之矛"
+          ],
+          "note": "高頻開大持續護盾與全場控場。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_GoldCollector",
+      "tier": "A",
+      "popularity": 6,
+      "aliases": [
+        "收集者",
+        "金幣",
+        "金幣蒐集者",
+        "處決槍",
+        "collector"
+      ],
+      "shortDesc": "處決低血量敵軍並有機率掉落金幣，高爆發物理主 C 滾經濟神裝。",
+      "holders": [
+        {
+          "championId": "DA_Jhin19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "單發極致物攻爆發，斬殺線穩定收頭又能補經濟。"
+        },
+        {
+          "championId": "DA_MissFortune19",
+          "priority": "可選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "大範圍物理掃射極易觸發多人斬殺與爆金幣。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "可選",
+          "pairItems": [
+            "無盡之刃",
+            "鬼索的狂暴之刃"
+          ],
+          "note": "高頻物攻連射穩定收割殘血目標。"
+        },
+        {
+          "championId": "DA_Draven19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "高單體物攻斧頭，配合爆擊輕鬆斬殺前排。"
+        },
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "鬼索的狂暴之刃"
+          ],
+          "note": "多發飛彈容易搶殘血收頭打錢。"
+        },
+        {
+          "championId": "DA_Samira19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "低費物理主 C 前期直接靠收集者滾經濟。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_StatikkShiv",
+      "tier": "A",
+      "popularity": 7,
+      "aliases": [
+        "電刀",
+        "史提克",
+        "史提克彈簧刀",
+        "shiv"
+      ],
+      "shortDesc": "每數次普攻連鎖閃電彈射多名敵軍並提供高攻速，兼顧法傷與破陣。",
+      "holders": [
+        {
+          "championId": "DA_TwistedFate19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "寶石手套"
+          ],
+          "note": "超高攻速疊滿後電刀頻率爆表，魔攻與攻速全吃滿。"
+        },
+        {
+          "championId": "DA_Kayle19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "納什之牙"
+          ],
+          "note": "攻速魔傷射手，電刀彈射補足清雜與中期鎖血。"
+        },
+        {
+          "championId": "DA_Zeri19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "最後耳語"
+          ],
+          "note": "迅捷先鋒超高攻速瘋狂觸發連鎖閃電。"
+        },
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "精進之矛"
+          ],
+          "note": "高攻速多段觸發，前期連勝過渡一流。"
+        },
+        {
+          "championId": "DA_Ashe19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "海妖之怒"
+          ],
+          "note": "低費迅捷先鋒打工過渡極強。"
+        },
+        {
+          "championId": "DA_Teemo19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "黑魔禁書"
+          ],
+          "note": "高攻速法系後排，配電刀群體壓血線。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LichBane",
+      "tier": "A",
+      "popularity": 8,
+      "aliases": [
+        "巫妖",
+        "巫妖之禍",
+        "強化普攻",
+        "lich"
+      ],
+      "shortDesc": "每次施放技能後下一次普攻附帶高額額外魔法傷害，低藍條法師核彈裝。",
+      "holders": [
+        {
+          "championId": "DA_19_Ahri",
+          "priority": "優先考慮",
+          "pairItems": [
+            "藍Buff",
+            "寶石手套"
+          ],
+          "note": "技能間隔極短，幾乎每下普攻都觸發巫妖爆發。"
+        },
+        {
+          "championId": "DA_Evelynn19",
+          "priority": "可選",
+          "pairItems": [
+            "正義手套",
+            "寶石手套"
+          ],
+          "note": "K/DA 叛徒貼臉技能接普攻，秒後排傷害瞬間翻倍。"
+        },
+        {
+          "championId": "DA_Gwen19",
+          "priority": "可選",
+          "pairItems": [
+            "正義手套",
+            "寶石手套"
+          ],
+          "note": "短冷卻近戰剪刀法師，完美循環觸發巫妖特效。"
+        },
+        {
+          "championId": "DA_Lux19",
+          "priority": "備選",
+          "pairItems": [
+            "精進之矛",
+            "寶石手套"
+          ],
+          "note": "高頻開技搭配高魔攻，補出大量單體魔傷。"
+        },
+        {
+          "championId": "DA_Aurora19",
+          "priority": "備選",
+          "pairItems": [
+            "精進之矛",
+            "寶石手套"
+          ],
+          "note": "Ionic Spark 技能頻率高，穩定觸發強化普攻。"
+        },
+        {
+          "championId": "DA_Jax19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "note": "法傷近戰戰士，開技接平 A 傷害拉滿。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_HellfireHatchet",
+      "tier": "A",
+      "popularity": 9,
+      "aliases": [
+        "獄火",
+        "獄火手斧",
+        "火斧",
+        "hatchet"
+      ],
+      "shortDesc": "高生命與全能吸血，隨損失生命獲得額外攻速與斬殺級普攻真傷。",
+      "holders": [
+        {
+          "championId": "DA_Smeech19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "泰坦的決意",
+            "夜色緣界"
+          ],
+          "note": "進場吃傷後攻速與吸血越打越瘋，殘血反殺能力極強。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "無盡之刃"
+          ],
+          "note": "賣血狂戰士機制與獄火手斧完美契合。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "近戰高吸血持久戰核心，越殘血越猛。"
+        },
+        {
+          "championId": "DA_Vi19",
+          "priority": "備選",
+          "pairItems": [
+            "史特拉克手套",
+            "泰坦的決意"
+          ],
+          "note": "前排高血量鬥士，補吸血同時拉高殘局單挑力。"
+        },
+        {
+          "championId": "DA_Olaf19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "殘血攻速加倍，賭 1 費歐拉夫天胡裝備。"
+        },
+        {
+          "championId": "DA_Renekton19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "血量厚實、貼身對拼吃滿吸血與額外傷害。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_BlightingJewel",
+      "tier": "A",
+      "popularity": 10,
+      "aliases": [
+        "枯萎",
+        "枯萎寶石",
+        "減魔抗",
+        "blighting"
+      ],
+      "shortDesc": "魔法傷害永久削弱敵方魔防，魔防歸零後每次造成魔傷額外回魔。",
+      "holders": [
+        {
+          "championId": "DA_Mel19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "多段持續魔法傷害瞬間把前排魔防歸零，進入無限開大循環。"
+        },
+        {
+          "championId": "DA_Malzahar19",
+          "priority": "可選",
+          "pairItems": [
+            "黑魔禁書",
+            "大天使之杖"
+          ],
+          "note": "持續跳毒每跳都在扣魔防兼回魔，枯萎最經典載體。"
+        },
+        {
+          "championId": "DA_Vladimir19",
+          "priority": "可選",
+          "pairItems": [
+            "大天使之杖",
+            "寶石手套"
+          ],
+          "note": "多目標高頻魔傷，迅速疊穿前排魔抗並無限回魔。"
+        },
+        {
+          "championId": "DA_Teemo19",
+          "priority": "備選",
+          "pairItems": [
+            "黑魔禁書",
+            "精進之矛"
+          ],
+          "note": "持續蘑菇毒傷極快歸零魔防，連環丟大。"
+        },
+        {
+          "championId": "DA_Aurora19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "精進之矛"
+          ],
+          "note": "大範圍多段魔傷，幫全隊破魔防又加快啟動。"
+        },
+        {
+          "championId": "DA_Syndra19",
+          "priority": "備選",
+          "pairItems": [
+            "精進之矛",
+            "寶石手套"
+          ],
+          "note": "多顆法球連續命中迅速觸發回魔效果。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_EternalPact",
+      "tier": "A",
+      "popularity": 12,
+      "aliases": [
+        "永恆契約",
+        "契約",
+        "eternal"
+      ],
+      "shortDesc": "高額魔攻與回魔，大幅強化召喚與持續輸出型法師的爆發節奏。",
+      "holders": [
+        {
+          "championId": "DA_Vladimir19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "五費奧術大師核心，吃滿魔攻與回魔打爆發與續航。"
+        },
+        {
+          "championId": "DA_Mel19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "納什之牙"
+          ],
+          "note": "高魔攻係數配回魔，啟動快傷害頂。"
+        },
+        {
+          "championId": "DA_19_Ahri",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "納什之牙"
+          ],
+          "note": "高魔攻單點秒殺，魔力回復大幅縮短空窗。"
+        },
+        {
+          "championId": "DA_Taliyah19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "精進之矛"
+          ],
+          "note": "五費法師爆發極高，吃滿魔攻收益。"
+        },
+        {
+          "championId": "DA_Yuumi19",
+          "priority": "備選",
+          "pairItems": [
+            "大天使之杖",
+            "精進之矛"
+          ],
+          "note": "高頻技能輔助與法傷雙重受益。"
+        },
+        {
+          "championId": "DA_Aurora19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "黑魔禁書"
+          ],
+          "note": "Ionic Spark 主法核，穩定提升單輪傷害。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "tier": "A",
+      "popularity": 11,
+      "aliases": [
+        "昇華",
+        "昇華護符",
+        "飛昇",
+        "talisman"
+      ],
+      "shortDesc": "戰鬥持續數秒後大幅增加最大生命與傷害增幅，拖後期前排戰神核心。",
+      "holders": [
+        {
+          "championId": "DA_DrMundo19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "音樂界巨頭超高回血拖進昇華時間後直接化身打不死怪獸。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "可選",
+          "pairItems": [
+            "好戰者鎧甲",
+            "石像鬼磐核"
+          ],
+          "note": "變身坦度高，撐過前期進昇華期能扛又能噴火清場。"
+        },
+        {
+          "championId": "DA_Zac19",
+          "priority": "可選",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "分裂重生輕易撐過觸發時間，後半場戰力翻倍。"
+        },
+        {
+          "championId": "DA_Galio19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "厚實主坦配護盾，拖到昇華直接接管殘局。"
+        },
+        {
+          "championId": "DA_BaronNashor19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "體質最厚七費怪，觸發昇華後全場無人能擋。"
+        },
+        {
+          "championId": "DA_Rakan19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "高機動回血護盾前排，輕鬆活到昇華觸發。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Fishbones",
+      "tier": "B",
+      "popularity": 13,
+      "aliases": [
+        "魚骨頭",
+        "惡鯊",
+        "惡鯊火箭",
+        "fishbones"
+      ],
+      "shortDesc": "攻擊距離翻倍但每次普攻隨機鎖定目標，專打敵方脆皮後排的狙擊神器。",
+      "holders": [
+        {
+          "championId": "DA_Jhin19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "單發極高傷害，隨機抽到敵方後排主 C 兩槍直接帶走。"
+        },
+        {
+          "championId": "DA_Draven19",
+          "priority": "可選",
+          "pairItems": [
+            "無盡之刃",
+            "鬼索的狂暴之刃"
+          ],
+          "note": "高物攻飛斧跨屏點殺，經常開局秒掉敵方後排。"
+        },
+        {
+          "championId": "DA_Aphelios19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "五費射手站底角安全偷襲全場。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "攻速疊起來後隨機抽獎壓低全場血線。"
+        },
+        {
+          "championId": "DA_Xayah19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "高物理傷害配合加長射程更安全。"
+        },
+        {
+          "championId": "DA_Tristana19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "低費金曲製造機賭狗，前期偷襲後排連勝利器。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_SeekersArmguard",
+      "tier": "B",
+      "popularity": 16,
+      "aliases": [
+        "探索者",
+        "護腕",
+        "探索者護腕",
+        "seekers"
+      ],
+      "shortDesc": "參與擊殺疊加雙防與魔攻並附帶全能吸血，近戰法師滾雪球坦度輸出裝。",
+      "holders": [
+        {
+          "championId": "DA_Gwen19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "近戰法師最缺雙防與吸血，越收頭越肉越痛。"
+        },
+        {
+          "championId": "DA_Evelynn19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "貼臉收割型法刺，疊起雙防後在後排如入無人之境。"
+        },
+        {
+          "championId": "DA_Jax19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "精進之矛"
+          ],
+          "note": "前排魔攻鬥士，吸血雙防魔攻全部吃滿。"
+        },
+        {
+          "championId": "DA_Vladimir19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "前中排吸血法核，殘局越打越硬。"
+        },
+        {
+          "championId": "DA_AkaliKDA19",
+          "priority": "備選",
+          "pairItems": [
+            "正義手套",
+            "夜色緣界"
+          ],
+          "note": "收割觸發護腕層數極快，防被反秒。"
+        },
+        {
+          "championId": "DA_Kennen19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "保鑣貼臉法坦，補吸血與魔攻越戰越勇。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_MogulsMail",
+      "tier": "B",
+      "popularity": 14,
+      "aliases": [
+        "權貴",
+        "大亨",
+        "大亨之鎧",
+        "權貴之甲",
+        "打錢甲",
+        "mogul"
+      ],
+      "shortDesc": "承受傷害疊加雙防與生命，疊滿後持續產出金幣，前排主坦營運印鈔裝。",
+      "holders": [
+        {
+          "championId": "DA_Galio19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "高減傷硬坦，每波穩定疊滿層數爆金幣。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "保鑣護盾配權貴之甲極耐打，穩定賺經濟。"
+        },
+        {
+          "championId": "DA_DrMundo19",
+          "priority": "可選",
+          "pairItems": [
+            "振奮盔甲",
+            "好戰者鎧甲"
+          ],
+          "note": "高回血前排輕鬆站滿整場領取多輪金幣。"
+        },
+        {
+          "championId": "DA_KSante19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "3 費高坦度前排，中期開始印錢上九。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "Ionic Spark 主坦，耐打又撐經濟。"
+        },
+        {
+          "championId": "DA_Braum19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "舉盾吃滿傷害卻不死，極易觸發滿層金幣。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LightshieldCrest",
+      "tier": "B",
+      "popularity": 15,
+      "aliases": [
+        "光盾",
+        "光盾之紋",
+        "護盾紋",
+        "lightshield"
+      ],
+      "shortDesc": "高額雙防並週期性依雙防比例為血量最低友軍提供護盾，保鑣與雙防主坦神裝。",
+      "holders": [
+        {
+          "championId": "DA_Leona19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "刺藤胸甲"
+          ],
+          "note": "保鑣高雙防疊加光盾，每幾秒幫殘血友軍套上超厚護盾。"
+        },
+        {
+          "championId": "DA_Galio19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "龍之爪"
+          ],
+          "note": "前排雙防堆疊極高，兼顧自保與保主 C。"
+        },
+        {
+          "championId": "DA_Braum19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "刺藤胸甲"
+          ],
+          "note": "重裝戰士高額雙防轉化成巨量團隊護盾。"
+        },
+        {
+          "championId": "DA_KSante19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "龍之爪"
+          ],
+          "note": "保鑣心鋼前排，性價比極高。"
+        },
+        {
+          "championId": "DA_Nasus19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "保鑣賭狗主坦，前期極難被突破。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "五費雙防前排，保護後排主 C 能力一流。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "tier": "B",
+      "popularity": 17,
+      "aliases": [
+        "閃刃",
+        "納沃利",
+        "迅刃",
+        "flickerblade"
+      ],
+      "shortDesc": "普攻持續疊加攻速，每數次普攻再轉為物攻與魔攻，極致無限疊層裝。",
+      "holders": [
+        {
+          "championId": "DA_TwistedFate19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "海克斯科技槍刃",
+            "寶石手套"
+          ],
+          "note": "同時吃攻速與魔攻，閃刃疊起後傷害遠超普通鬼索。"
+        },
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "可選",
+          "pairItems": [
+            "海妖之怒",
+            "無盡之刃"
+          ],
+          "note": "多段攻速迅速把閃刃層數拉滿，越打越爆。"
+        },
+        {
+          "championId": "DA_Kayle19",
+          "priority": "可選",
+          "pairItems": [
+            "納什之牙",
+            "寶石手套"
+          ],
+          "note": "高攻速雙修加成，完美替代鬼索的狂暴之刃。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "攻速物攻雙成長，長局收割極強。"
+        },
+        {
+          "championId": "DA_Vayne19",
+          "priority": "備選",
+          "pairItems": [
+            "海妖之怒",
+            "最後耳語"
+          ],
+          "note": "攻速收益極高，迅速刷出多輪真傷。"
+        },
+        {
+          "championId": "DA_Zeri19",
+          "priority": "備選",
+          "pairItems": [
+            "最後耳語",
+            "無盡之刃"
+          ],
+          "note": "五費高速射手，越打攻速與傷害越誇張。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_WitsEnd",
+      "tier": "B",
+      "popularity": 18,
+      "aliases": [
+        "智慧末刃",
+        "末刃",
+        "魔抗刀",
+        "wits"
+      ],
+      "shortDesc": "普攻附帶高額額外魔法傷害並依造成的魔傷回復生命，攻速近戰半坦續航裝。",
+      "holders": [
+        {
+          "championId": "DA_Jax19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "泰坦的決意",
+            "精進之矛"
+          ],
+          "note": "高攻速近戰法戰，末刃補魔傷又補續航與雙防。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "高頻普攻切前排兼顧吸魔傷回血，對抗法師陣特強。"
+        },
+        {
+          "championId": "DA_Vi19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "雙防生命攻速全能，前排對拼不易倒。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "無盡之刃"
+          ],
+          "note": "高攻速近戰刺客，大幅提升對法師局容錯。"
+        },
+        {
+          "championId": "DA_Kayle19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "納什之牙"
+          ],
+          "note": "攻速拉滿後末刃每下附加大量魔傷與自保吸血。"
+        },
+        {
+          "championId": "DA_Olaf19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "note": "低費戰士貼身硬剛，雙防與攻速極實用。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Hullcrusher",
+      "tier": "B",
+      "popularity": 19,
+      "aliases": [
+        "碎船",
+        "碎船戰斧",
+        "單挑斧",
+        "hullcrusher"
+      ],
+      "shortDesc": "開戰時相鄰格子沒有友軍則獲得巨額生命與雙攻，單頂前排主坦神裝。",
+      "holders": [
+        {
+          "championId": "DA_Galio19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "經典單頂第 1 排中央，石像鬼＋碎船雙吃滿硬如鐵板。"
+        },
+        {
+          "championId": "DA_DrMundo19",
+          "priority": "可選",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "單頂吃滿生命加成，大招回血量跟著翻倍。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "單頂前排迅速受擊滿藍變身，兼吃雙攻與巨血。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "孤立頂前排先手大控，扛住整輪火力。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "單頂拉滿雙防與生命，極度克制集中火力。"
+        },
+        {
+          "championId": "DA_Yorick19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "殺五社單頂前排，兼顧召喚強度與坦度。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Mittens",
+      "tier": "B",
+      "popularity": 20,
+      "aliases": [
+        "小手套",
+        "手套",
+        "縮小手套",
+        "mittens"
+      ],
+      "shortDesc": "縮小體型獲得超高攻速、傷害增幅與免疫冰冷，近戰切入與極速射手奇襲裝。",
+      "holders": [
+        {
+          "championId": "DA_Smeech19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "嗜血者",
+            "夜色緣界"
+          ],
+          "note": "高速移動＋65% 攻速＋免疫減攻速，黏著後排瘋狂斬殺。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "無盡之刃"
+          ],
+          "note": "小手套讓近戰刺客跑更快攻速極致，不怕冰心減速。"
+        },
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "直接給 65% 攻速與 15% 增傷，開局就進入爆發狀態。"
+        },
+        {
+          "championId": "DA_Pyke19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "夜色緣界"
+          ],
+          "note": "極高攻速加快啟動與切入收割節奏。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "免疫減攻速對前排戰士極友善。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "免堆攻速直接走純爆擊增傷路線。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_Manazane",
+      "tier": "B",
+      "popularity": 21,
+      "aliases": [
+        "魔蘊",
+        "魔力之蘊",
+        "連放刀",
+        "manazane"
+      ],
+      "shortDesc": "首次施放技能後數秒內回復巨額魔力，讓高藍耗爆發大招英雄開局雙連大。",
+      "holders": [
+        {
+          "championId": "DA_MissFortune19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "開局瞬間連放兩波大範圍彈幕，直接清空半場。"
+        },
+        {
+          "championId": "DA_Aurora19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "高藍耗大範圍控場與爆發，開局二連大打崩對手陣型。"
+        },
+        {
+          "championId": "DA_Taliyah19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "五費大範圍高傷害技能，連發兩次直接毀天滅地。"
+        },
+        {
+          "championId": "DA_Mel19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "瞬間進入爆發模式，快速打出壓制力。"
+        },
+        {
+          "championId": "DA_Janna19",
+          "priority": "備選",
+          "pairItems": [
+            "大天使之杖",
+            "死亡之帽"
+          ],
+          "note": "連開兩次大招保住全隊並吹飛切入刺客。"
+        },
+        {
+          "championId": "DA_19_Ahri",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "開局連丟多次爆發快速點掉前排主坦。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_DeathsDefiance",
+      "tier": "B",
+      "popularity": 22,
+      "aliases": [
+        "死舞",
+        "死亡之蔑",
+        "延遲扣血",
+        "deathsdefiance"
+      ],
+      "shortDesc": "將一半受到的傷害轉為非致命流血並提供高額吸血與物防，防秒殺近戰神裝。",
+      "holders": [
+        {
+          "championId": "DA_Smeech19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "史特拉克手套",
+            "泰坦的決意"
+          ],
+          "note": "延遲扣血防被瞬間秒殺，靠高額吸血把血線瞬間吸滿。"
+        },
+        {
+          "championId": "DA_Vi19",
+          "priority": "可選",
+          "pairItems": [
+            "史特拉克手套",
+            "泰坦的決意"
+          ],
+          "note": "前排硬剛不怕爆發秒殺，流血期間照常輸出回血。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "可選",
+          "pairItems": [
+            "泰坦的決意",
+            "無盡之刃"
+          ],
+          "note": "殘血收割必備保命裝，極大提高容錯。"
+        },
+        {
+          "championId": "DA_Yasuo19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "泰坦的決意"
+          ],
+          "note": "近戰切入防暴斃，兼顧物攻攻速吸血。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "史特拉克手套"
+          ],
+          "note": "穩定撐過爆發期，靠護盾與吸血吸回滿血。"
+        },
+        {
+          "championId": "DA_LeeSin19",
+          "priority": "備選",
+          "pairItems": [
+            "史特拉克手套",
+            "泰坦的決意"
+          ],
+          "note": "前排物攻五費，大幅增加存活時間開出多輪大招。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_RapidFireCannon",
+      "tier": "B",
+      "popularity": 23,
+      "aliases": [
+        "火炮",
+        "衝擊火炮",
+        "長手炮",
+        "rfc"
+      ],
+      "shortDesc": "增加攻擊距離並隨擊殺繼續加長射程，讓近戰主 C 在安全位置隔空輸出。",
+      "holders": [
+        {
+          "championId": "DA_Mordekaiser19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "納什之牙",
+            "寶石手套"
+          ],
+          "note": "殺五社五費經典火炮主 C，站第 2 排隔山打牛免吃集火。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "加長射程少走路多輸出，收頭後越打手越長。"
+        },
+        {
+          "championId": "DA_Gwen19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "不用貼臉吃控，隔空安全剪前排。"
+        },
+        {
+          "championId": "DA_Briar19",
+          "priority": "備選",
+          "pairItems": [
+            "無盡之刃",
+            "嗜血者"
+          ],
+          "note": "避免走位卡頓直接切入輸出。"
+        },
+        {
+          "championId": "DA_Jax19",
+          "priority": "備選",
+          "pairItems": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "note": "隔一格安全疊攻速，極大減少暴斃風險。"
+        },
+        {
+          "championId": "DA_Kayle19",
+          "priority": "備選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "納什之牙"
+          ],
+          "note": "高額 55% 攻速加射程，站底角穩妥輸出。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_CappaJuice",
+      "tier": "C",
+      "popularity": 24,
+      "aliases": [
+        "果汁",
+        "帽帽果汁",
+        "帽子果汁",
+        "cappa"
+      ],
+      "shortDesc": "提供雙攻與攻速，並隨參與擊殺疊戴帽子進一步強化屬性。",
+      "holders": [
+        {
+          "championId": "DA_Kaisa19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "雙攻加攻速全吃，收頭快易疊帽子。"
+        },
+        {
+          "championId": "DA_TwistedFate19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "寶石手套"
+          ],
+          "note": "魔攻攻速雙修五費，滾起雪球面板可觀。"
+        },
+        {
+          "championId": "DA_Jinx19",
+          "priority": "可選",
+          "pairItems": [
+            "鬼索的狂暴之刃",
+            "無盡之刃"
+          ],
+          "note": "收割能力強，雙攻與攻速都不浪費。"
+        },
+        {
+          "championId": "DA_AkaliKDA19",
+          "priority": "備選",
+          "pairItems": [
+            "正義手套",
+            "夜色緣界"
+          ],
+          "note": "雙修刺客參與擊殺快。"
+        },
+        {
+          "championId": "DA_Ezreal19",
+          "priority": "備選",
+          "pairItems": [
+            "精進之矛",
+            "無盡之刃"
+          ],
+          "note": "雙修技能射手，前期打工好疊層。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_AegisOfDawn",
+      "tier": "C",
+      "popularity": 25,
+      "aliases": [
+        "黎明聖盾",
+        "黎明盾",
+        "物防盾",
+        "aegisdawn"
+      ],
+      "shortDesc": "週期偷取周圍敵軍物防並依自身物防回復生命，對抗物理陣主坦裝。",
+      "holders": [
+        {
+          "championId": "DA_Leona19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "高物防保鑣前排，偷物防加百分比回血物理局超硬。"
+        },
+        {
+          "championId": "DA_Galio19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "貼臉群控主坦，同時偷多名敵軍物防回血。"
+        },
+        {
+          "championId": "DA_Braum19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "高物防重裝戰士，配合回血極難倒下。"
+        },
+        {
+          "championId": "DA_KSante19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "保鑣前排，物攻局針對裝。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "前排團控坦，有黃昏聖盾湊雙盾觸發加倍。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_VoidGauntlet",
+      "tier": "C",
+      "popularity": 26,
+      "aliases": [
+        "虛空武鬥場",
+        "虛空手套",
+        "武鬥場",
+        "voidgauntlet"
+      ],
+      "shortDesc": "提供生命與傷害減免，適合前排控場或高存活坦克。",
+      "holders": [
+        {
+          "championId": "DA_DrMundo19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "超高血量配傷害減免，有效拉長存活時間。"
+        },
+        {
+          "championId": "DA_Galio19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "免傷坦度穩定，百搭各種陣容前排。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "進場吃傷減免高，穩定開出變身。"
+        },
+        {
+          "championId": "DA_Zac19",
+          "priority": "備選",
+          "pairItems": [
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "note": "分裂前排坦，血量減免收益穩健。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "五費前排泛用減傷防裝。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_TheIndomitable",
+      "tier": "C",
+      "popularity": 27,
+      "aliases": [
+        "不屈",
+        "不屈鬥魂",
+        "拉人甲",
+        "indomitable"
+      ],
+      "shortDesc": "降速但免疫暈眩並將當前目標拉近，受擊持續增加最大生命。",
+      "holders": [
+        {
+          "championId": "DA_DrMundo19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "振奮盔甲",
+            "石像鬼磐核"
+          ],
+          "note": "不怕降移速，越挨打血越厚回血越恐怖。"
+        },
+        {
+          "championId": "DA_Galio19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "把敵人拉近吃滿群控，兼顧免控與巨血。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "前排拉近集火噴火，生命成長極高。"
+        },
+        {
+          "championId": "DA_Nunu19",
+          "priority": "備選",
+          "pairItems": [
+            "振奮盔甲",
+            "好戰者鎧甲"
+          ],
+          "note": "前排吞噬坦克，高生命直接放大技能效益。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "免疫控制穩定開盾扛傷。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_AegisOfDusk",
+      "tier": "C",
+      "popularity": 28,
+      "aliases": [
+        "黃昏聖盾",
+        "黃昏盾",
+        "魔防盾",
+        "aegisdusk"
+      ],
+      "shortDesc": "週期偷取周圍敵軍魔防並造成自身魔防比例魔法傷害，對抗法師陣主坦裝。",
+      "holders": [
+        {
+          "championId": "DA_Galio19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
+          "note": "70 魔防起跳加持續偷魔防，法師局站最前排直接吸乾對面。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "保鑣雙防前排，法傷對局針對神裝。"
+        },
+        {
+          "championId": "DA_Shyvana19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "貼身噴火兼幫全隊偷低敵方魔防。"
+        },
+        {
+          "championId": "DA_Rell19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "保衛者之誓"
+          ],
+          "note": "搭黎明聖盾可翻倍觸發頻率。"
+        },
+        {
+          "championId": "DA_Swain19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "搖滾奧術前排法坦，削魔防助隊友增傷。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_InfinityForce",
+      "tier": "C",
+      "popularity": 29,
+      "aliases": [
+        "三項",
+        "無盡之力",
+        "三相",
+        "triforce"
+      ],
+      "shortDesc": "全屬性大幅提升（生命、雙攻、雙防、攻速全加），百搭型全能戰士裝備。",
+      "holders": [
+        {
+          "championId": "DA_Jax19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "泰坦的決意",
+            "嗜血者"
+          ],
+          "note": "物攻、魔攻、攻速、雙防、生命六項屬性 100% 全吃。"
+        },
+        {
+          "championId": "DA_Vi19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "史特拉克手套"
+          ],
+          "note": "全能前排戰士，六維拉滿前期連勝神器。"
+        },
+        {
+          "championId": "DA_Yone19",
+          "priority": "可選",
+          "pairItems": [
+            "嗜血者",
+            "泰坦的決意"
+          ],
+          "note": "近戰戰士六維全面升級，坦度輸出同步提升。"
+        },
+        {
+          "championId": "DA_Smeech19",
+          "priority": "備選",
+          "pairItems": [
+            "嗜血者",
+            "夜色緣界"
+          ],
+          "note": "面板紮實，缺成型裝時極佳替代。"
+        },
+        {
+          "championId": "DA_Gwen19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "近戰法戰吃滿血量雙防魔攻攻速。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_LudensTempest",
+      "tier": "C",
+      "popularity": 30,
+      "aliases": [
+        "盧登",
+        "盧登驟雨",
+        "溢傷砲",
+        "luden"
+      ],
+      "shortDesc": "擊殺目標時將溢出的傷害擴散到鄰近敵軍，單體超高爆發收割清場裝。",
+      "holders": [
+        {
+          "championId": "DA_19_Ahri",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "死亡之帽"
+          ],
+          "note": "單體爆發溢出傷害極高，一顆球秒殺前排直接炸翻整片後排。"
+        },
+        {
+          "championId": "DA_Jhin19",
+          "priority": "可選",
+          "pairItems": [
+            "無盡之刃",
+            "最後耳語"
+          ],
+          "note": "第四發超高物攻溢出傷害擴散，一槍清一片。"
+        },
+        {
+          "championId": "DA_Taliyah19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "精進之矛"
+          ],
+          "note": "高單體／小範圍爆發，殘血收割連環引爆。"
+        },
+        {
+          "championId": "DA_Evelynn19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "貼臉秒殺殘血後把溢出傷害炸到旁邊脆皮。"
+        },
+        {
+          "championId": "DA_Lux19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "精進之矛"
+          ],
+          "note": "雙攻全吃，單點斬殺觸發連鎖爆炸。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "tier": "C",
+      "popularity": 31,
+      "aliases": [
+        "禁忌",
+        "禁忌之像",
+        "護盾轉血",
+        "idol"
+      ],
+      "shortDesc": "將一半護盾值轉化為永久最大生命，高頻自帶護盾主坦越打血越厚。",
+      "holders": [
+        {
+          "championId": "DA_Garen19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "振奮盔甲",
+            "石像鬼磐核"
+          ],
+          "note": "合成波高頻護盾不斷轉為最大生命，殘局血條越打越長。"
+        },
+        {
+          "championId": "DA_Leona19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "保鑣大護盾配自身減傷，疊起巨量血線。"
+        },
+        {
+          "championId": "DA_Rakan19",
+          "priority": "可選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "反覆給盾與回血，持久戰幾乎打不死。"
+        },
+        {
+          "championId": "DA_KSante19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "保鑣護盾吃滿禁忌轉換收益。"
+        },
+        {
+          "championId": "DA_Annie19",
+          "priority": "備選",
+          "pairItems": [
+            "石像鬼磐核",
+            "振奮盔甲"
+          ],
+          "note": "高頻開盾前排法坦，禁忌之像讓護盾滾雪球。"
+        }
+      ]
+    },
+    {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "tier": "C",
+      "popularity": 32,
+      "aliases": [
+        "金身",
+        "中婭",
+        "中婭悖論",
+        "沙漏",
+        "zhonya"
+      ],
+      "shortDesc": "低血量時進入無敵不可指定狀態並解除仇恨，近戰法核防秒殺保命神裝。",
+      "holders": [
+        {
+          "championId": "DA_Gwen19",
+          "priority": "優先考慮",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "進場吃仇恨開金身轉移目標，落地再剪一輪收割。"
+        },
+        {
+          "championId": "DA_Evelynn19",
+          "priority": "可選",
+          "pairItems": [
+            "寶石手套",
+            "正義手套"
+          ],
+          "note": "法刺切後排開金身規避集火，保底開出二段大。"
+        },
+        {
+          "championId": "DA_Vladimir19",
+          "priority": "可選",
+          "pairItems": [
+            "大天使之杖",
+            "寶石手套"
+          ],
+          "note": "金身期間拖時間疊大天使並等冷卻回血。"
+        },
+        {
+          "championId": "DA_AkaliKDA19",
+          "priority": "備選",
+          "pairItems": [
+            "正義手套",
+            "寶石手套"
+          ],
+          "note": "雙防魔攻加金身免死，後排攪局能力拉滿。"
+        },
+        {
+          "championId": "DA_Mel19",
+          "priority": "備選",
+          "pairItems": [
+            "寶石手套",
+            "大天使之杖"
+          ],
+          "note": "防刺客切死保底開出關鍵大招。"
+        }
+      ]
+    }
+  ]
+}

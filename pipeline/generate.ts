@@ -34,10 +34,17 @@ import {
   type CountedBoard,
   type GameCatalog,
 } from "./riot";
+import type { ArtifactStatsDoc } from "../src/domain/artifacts";
 import type { Dataset, ServerId } from "../src/domain/types";
+import {
+  createArtifactAccumulator,
+  finalizeArtifactStats,
+  recordMatchArtifacts,
+} from "./artifact-aggregator";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
+const artifactStatsPath = path.join(root, "public", "data", "artifact-stats.json");
 const progressPath = path.join(root, ".cache", "collection-progress.json");
 const collectionCompletePath = path.join(root, ".cache", ".collection-complete");
 const referencePath = path.join(root, "public", "data", "reference.json");
@@ -167,6 +174,13 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   }
   const clusters = progressToClusters(progress);
   const sampleBoards = progress.sampleBoards;
+  const samplePatchLabel = buildSampleDataset().meta.patch.label;
+  const artifactIds = await loadArtifactIds();
+  const artifactAcc = createArtifactAccumulator(
+    await readPreviousArtifactStats(),
+    samplePatchLabel,
+    artifactIds,
+  );
   const stats = await fetchRecentMatches(
     client,
     order.slice(progress.nextPlayer),
@@ -176,6 +190,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
       onMatch: (player, match) => {
         const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, false);
         for (const board of counted) recordBoard(clusters, sampleBoards, board);
+        recordMatchArtifacts(artifactAcc, match, catalog, itemLabels, patch.balanceCutoff);
       },
     },
     progress.seenMatchIds,
@@ -193,6 +208,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     console.log("對局未完成。已記住已收集的玩家，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
     return null;
   }
+  await writeArtifactStats(finalizeArtifactStats(artifactAcc));
   for (const cluster of clusters.values()) {
     for (const server of COLLECTION_SERVERS) observed[server] += cluster.servers[server].games;
   }
@@ -300,6 +316,34 @@ async function readPrevious(): Promise<Dataset | null> {
   } catch {
     return null;
   }
+}
+
+async function readPreviousArtifactStats(): Promise<ArtifactStatsDoc | null> {
+  try {
+    return JSON.parse(await readFile(artifactStatsPath, "utf8")) as ArtifactStatsDoc;
+  } catch {
+    return null;
+  }
+}
+
+async function loadArtifactIds(): Promise<string[]> {
+  try {
+    const raw = JSON.parse(await readFile(referencePath, "utf8")) as {
+      items?: { id: string; category?: string }[];
+    };
+    return (raw.items ?? [])
+      .filter((item) => item.category === "奧恩神器與特殊裝備")
+      .map((item) => item.id);
+  } catch {
+    return [];
+  }
+}
+
+async function writeArtifactStats(doc: ArtifactStatsDoc): Promise<void> {
+  await mkdir(path.dirname(artifactStatsPath), { recursive: true });
+  const temporary = `${artifactStatsPath}.tmp`;
+  await writeFile(temporary, `${JSON.stringify(doc, null, 2)}\n`, "utf8");
+  await rename(temporary, artifactStatsPath);
 }
 
 async function writeDataset(dataset: Dataset): Promise<void> {

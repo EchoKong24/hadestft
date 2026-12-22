@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { loadReference, peekReference } from "../domain/dataCache";
+import type { ArtifactGuidesDoc } from "../domain/artifacts";
+import { loadArtifactGuides, loadReference, peekArtifactGuides, peekReference } from "../domain/dataCache";
 import { formatPlace, formatScore } from "../domain/format";
 import { itemLabelMap } from "../domain/liveBoard";
 import type { ReferenceData } from "../domain/reference";
@@ -12,7 +13,7 @@ import { ResilientImg } from "./ResilientImg";
 
 interface PaletteEntry {
   key: string;
-  group: "陣容攻略" | "英雄" | "裝備" | "羈絆" | "強化符文";
+  group: "陣容攻略" | "神器適配" | "英雄" | "裝備" | "羈絆" | "強化符文";
   title: string;
   subtitle: string;
   href: string;
@@ -37,6 +38,7 @@ export function CommandPalette({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [refData, setRefData] = useState<ReferenceData | null>(() => peekReference());
+  const [artifactGuides, setArtifactGuides] = useState<ArtifactGuidesDoc | null>(() => peekArtifactGuides());
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -50,11 +52,19 @@ export function CommandPalette({
     } else {
       setRefData(peekReference());
     }
+    if (!peekArtifactGuides()) {
+      void loadArtifactGuides()
+        .then((doc) => setArtifactGuides(doc))
+        .catch(() => {});
+    } else {
+      setArtifactGuides(peekArtifactGuides());
+    }
     const frame = requestAnimationFrame(() => inputRef.current?.focus());
     return () => cancelAnimationFrame(frame);
   }, [open]);
 
   const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
+  const itemById = useMemo(() => new Map((refData?.items ?? []).map((item) => [item.id, item])), [refData]);
 
   const entries = useMemo<PaletteEntry[]>(() => {
     const q = query.trim();
@@ -75,6 +85,32 @@ export function CommandPalette({
           href: formatHash({ name: "comp", id: v.comp.id, filter }),
           portraitIcon: v.comp.carry.icon,
         });
+      }
+    }
+
+    if (artifactGuides && needle) {
+      let artCount = 0;
+      for (const guide of artifactGuides.artifacts) {
+        const refItem = itemById.get(guide.id);
+        const name = refItem?.name ?? guide.id;
+        const hit =
+          name.toLocaleLowerCase("zh-Hant").includes(needle) ||
+          guide.id.toLocaleLowerCase("zh-Hant").includes(needle) ||
+          guide.aliases.some((alias) => alias.toLocaleLowerCase("zh-Hant").includes(needle)) ||
+          guide.shortDesc.toLocaleLowerCase("zh-Hant").includes(needle);
+        if (hit) {
+          out.push({
+            key: `artifact:${guide.id}`,
+            group: "神器適配",
+            title: name,
+            subtitle: guide.shortDesc,
+            badge: `${guide.tier} 級神器`,
+            href: formatHash({ name: "artifacts", mode: "artifact", artifactId: guide.id }),
+            itemIcon: refItem?.icon ?? null,
+          });
+          artCount += 1;
+          if (artCount >= 5) break;
+        }
       }
     }
 
@@ -143,7 +179,7 @@ export function CommandPalette({
     }
 
     return out;
-  }, [query, ranked, refData, itemMap, filter]);
+  }, [query, ranked, refData, artifactGuides, itemById, itemMap, filter]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -211,7 +247,7 @@ export function CommandPalette({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="快速搜尋陣容、英雄、裝備、羈絆或符文…"
+            placeholder="快速搜尋陣容、神器（如金身／賭徒）、英雄、裝備或符文…"
             aria-label="全站快速搜尋輸入框"
           />
           <button type="button" className="cmd-esc" onClick={onClose} aria-label="關閉搜尋">

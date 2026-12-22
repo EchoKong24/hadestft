@@ -1,3 +1,4 @@
+import type { ArtifactGuidesDoc, ArtifactStatsDoc } from "./artifacts";
 import type { ChampionDetailsDoc } from "./championDetails";
 import type { CuratedGuide } from "./liveBoard";
 import type { ReferenceData } from "./reference";
@@ -12,6 +13,8 @@ const compsSlot: CacheSlot<Dataset> = { value: null, promise: null };
 const referenceSlot: CacheSlot<ReferenceData> = { value: null, promise: null };
 const guidesSlot: CacheSlot<CuratedGuide[]> = { value: null, promise: null };
 const championDetailsSlot: CacheSlot<ChampionDetailsDoc> = { value: null, promise: null };
+const artifactGuidesSlot: CacheSlot<ArtifactGuidesDoc> = { value: null, promise: null };
+const artifactStatsSlot: CacheSlot<ArtifactStatsDoc> = { value: null, promise: null };
 
 function defaultBaseUrl(): string {
   try {
@@ -130,6 +133,50 @@ export function loadChampionDetails(
   );
 }
 
+export function peekArtifactGuides(): ArtifactGuidesDoc | null {
+  return artifactGuidesSlot.value;
+}
+
+export function loadArtifactGuides(
+  baseUrl = defaultBaseUrl(),
+  fetcher: typeof fetch = fetch,
+): Promise<ArtifactGuidesDoc> {
+  return loadCached(
+    artifactGuidesSlot,
+    `${baseUrl}data/artifact-guides.json`,
+    (raw) => {
+      const data = raw as ArtifactGuidesDoc;
+      if (!Array.isArray(data?.artifacts)) {
+        throw new Error("神器適配資料格式不完整");
+      }
+      return data;
+    },
+    fetcher,
+  );
+}
+
+export function peekArtifactStats(): ArtifactStatsDoc | null {
+  return artifactStatsSlot.value;
+}
+
+export function loadArtifactStats(
+  baseUrl = defaultBaseUrl(),
+  fetcher: typeof fetch = fetch,
+): Promise<ArtifactStatsDoc> {
+  return loadCached(
+    artifactStatsSlot,
+    `${baseUrl}data/artifact-stats.json`,
+    (raw) => {
+      const data = raw as ArtifactStatsDoc;
+      if (!data || typeof data.artifacts !== "object") {
+        throw new Error("神器實測統計格式不完整");
+      }
+      return data;
+    },
+    fetcher,
+  );
+}
+
 let idlePrefetchScheduled = false;
 
 /**
@@ -161,5 +208,9 @@ export function resetDataCache(): void {
   guidesSlot.promise = null;
   championDetailsSlot.value = null;
   championDetailsSlot.promise = null;
+  artifactGuidesSlot.value = null;
+  artifactGuidesSlot.promise = null;
+  artifactStatsSlot.value = null;
+  artifactStatsSlot.promise = null;
   idlePrefetchScheduled = false;
 }

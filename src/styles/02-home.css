@@ -9,13 +9,13 @@
   box-shadow: var(--shadow-sm);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto 1fr auto;
 }
 
 .site-header .brand { justify-self: start; }
-.site-header .site-nav { justify-self: center; border: none; background: transparent; padding: 0; backdrop-filter: none; gap: 6px; }
-.site-header .site-nav a { padding: 6px 14px; font-size: 14px; }
-.site-header .header-tools { justify-self: end; gap: 10px; }
+.site-header .site-nav { justify-self: center; border: none; background: transparent; padding: 0; backdrop-filter: none; gap: 4px; }
+.site-header .site-nav a { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
+.site-header .header-tools { justify-self: end; gap: 8px; }
 
 .ticket {
   background: var(--accent);

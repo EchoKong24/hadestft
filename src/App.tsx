@@ -8,6 +8,7 @@ import { Home } from "./ui/Home";
 import { HomeSkeleton, PageSkeleton } from "./ui/Skeleton";
 import { formatHash, readStoredFilter, useDataset, useRoute, useTheme, type Route } from "./state";
 
+const loadArtifactPage = () => import("./ui/ArtifactPage");
 const loadChampionPage = () => import("./ui/ChampionPage");
 const loadCommandPalette = () => import("./ui/CommandPalette");
 const loadCompareModal = () => import("./ui/CompareModal");
@@ -16,6 +17,7 @@ const loadDetail = () => import("./ui/Detail");
 const loadForecastPage = () => import("./ui/ForecastPage");
 const loadTeamBuilder = () => import("./ui/TeamBuilder");
 
+const ArtifactPage = lazy(() => loadArtifactPage().then((m) => ({ default: m.ArtifactPage })));
 const ChampionPage = lazy(() => loadChampionPage().then((m) => ({ default: m.ChampionPage })));
 const CommandPalette = lazy(() => loadCommandPalette().then((m) => ({ default: m.CommandPalette })));
 const CompareModal = lazy(() => loadCompareModal().then((m) => ({ default: m.CompareModal })));
@@ -52,6 +54,10 @@ export function App() {
   );
 
   useEffect(() => {
+    if (route.name === "artifacts") {
+      document.title = "神器適配 · Hades";
+      return;
+    }
     if (route.name === "forecast") {
       document.title = "版本預測 · Hades";
       return;
@@ -122,6 +128,14 @@ export function App() {
         <nav className="site-nav" aria-label="主導覽">
           <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
             陣容攻略
+          </a>
+          <a
+            href="#/artifacts"
+            aria-current={route.name === "artifacts" ? "page" : undefined}
+            onMouseEnter={() => void loadArtifactPage()}
+            onFocus={() => void loadArtifactPage()}
+          >
+            神器適配
           </a>
           <a
             href="#/forecast"
@@ -202,6 +216,15 @@ export function App() {
                 <a href="#/"> 返回陣容攻略首頁</a>
               </p>
             </main>
+          ) : route.name === "artifacts" ? (
+            <ArtifactPage
+              mode={route.mode}
+              selectedArtifactId={route.artifactId ?? ""}
+              selectedChampionId={route.championId ?? ""}
+              selectedCompId={route.compId ?? ""}
+              ranked={dataRanked}
+              onNavigate={navigate}
+            />
           ) : route.name === "builder" ? (
             <TeamBuilder
               encoded={route.u ?? ""}
@@ -247,6 +270,7 @@ export function App() {
                   onClearFavorites={favorites.clear}
                   compareIds={compareIds}
                   onToggleCompare={toggleCompare}
+                  onPreloadArtifacts={() => void loadArtifactPage()}
                   onPreloadDetail={() => void loadDetail()}
                   onPreloadData={() => void loadDataPage()}
                   onPreloadForecast={() => void loadForecastPage()}
@@ -330,6 +354,7 @@ function Ready({
   onClearFavorites,
   compareIds,
   onToggleCompare,
+  onPreloadArtifacts,
   onPreloadDetail,
   onPreloadData,
   onPreloadForecast,
@@ -344,6 +369,7 @@ function Ready({
   onClearFavorites: () => void;
   compareIds: string[];
   onToggleCompare: (id: string) => void;
+  onPreloadArtifacts: () => void;
   onPreloadDetail: () => void;
   onPreloadData: () => void;
   onPreloadForecast: () => void;
@@ -364,6 +390,7 @@ function Ready({
         onClearFavorites={onClearFavorites}
         compareIds={compareIds}
         onToggleCompare={onToggleCompare}
+        onPreloadArtifacts={onPreloadArtifacts}
         onPreloadDetail={onPreloadDetail}
         onPreloadData={onPreloadData}
         onPreloadForecast={onPreloadForecast}

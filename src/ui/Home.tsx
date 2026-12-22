@@ -37,6 +37,7 @@ export function Home({
   onClearFavorites,
   compareIds = [],
   onToggleCompare,
+  onPreloadArtifacts,
   onPreloadDetail,
   onPreloadData,
   onPreloadForecast,
@@ -53,6 +54,7 @@ export function Home({
   onClearFavorites?: () => void;
   compareIds?: string[];
   onToggleCompare?: (id: string) => void;
+  onPreloadArtifacts?: () => void;
   onPreloadDetail?: () => void;
   onPreloadData?: () => void;
   onPreloadForecast?: () => void;
@@ -156,6 +158,9 @@ export function Home({
         <h1>聯盟戰棋 S19 陣容攻略。</h1>
         <div className="hero-chips">
           <span>TW2 · NA1 {rankFloorLabel(meta.rankFilter)}</span>
+          <a href="#/artifacts" onMouseEnter={onPreloadArtifacts} onFocus={onPreloadArtifacts}>
+            神器適配表
+          </a>
           <a href="#/forecast" onMouseEnter={onPreloadForecast} onFocus={onPreloadForecast}>
             19.1c 改動／版本預測
           </a>
