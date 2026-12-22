@@ -11,23 +11,21 @@ import {
   type ArtifactStatsDoc,
   type ArtifactTier,
   type ArtifactView,
+  type HolderPriority,
   type ResolvedPairItem,
 } from "../domain/artifacts";
-import type { ChampionDetailEntry } from "../domain/championDetails";
 import {
   loadArtifactGuides,
   loadArtifactStats,
-  loadChampionDetails,
   loadReference,
   peekArtifactGuides,
   peekArtifactStats,
-  peekChampionDetails,
   peekReference,
 } from "../domain/dataCache";
 import { formatInt, formatPlace } from "../domain/format";
 import type { ReferenceData } from "../domain/reference";
 import type { ViewComp } from "../domain/view";
-import { formatHash, type Route } from "../state";
+import { formatHash, readStoredFilter, type Route } from "../state";
 import { Portrait } from "./Portrait";
 import { ResilientImg } from "./ResilientImg";
 import { PageSkeleton } from "./Skeleton";
@@ -39,11 +37,29 @@ type LoadState =
       ref: ReferenceData;
       guides: ArtifactGuidesDoc;
       stats: ArtifactStatsDoc | null;
-      details: Record<string, ChampionDetailEntry>;
     }
   | { status: "error"; message: string };
 
 const HERO_COSTS = [1, 2, 3, 4, 5, 7] as const;
+
+const PRIORITY_LABEL: Record<HolderPriority, string> = {
+  優先考慮: "核心必拿",
+  可選: "順風可配",
+  備選: "過渡備選",
+};
+
+const PRIORITY_CLASS: Record<HolderPriority, string> = {
+  優先考慮: "is-core",
+  可選: "is-flex",
+  備選: "is-alt",
+};
+
+const TIER_HINT: Record<ArtifactTier, string> = {
+  S: "版本首選",
+  A: "強力上分",
+  B: "情境好用",
+  C: "特化搭配",
+};
 
 function formatDelta(delta: number): string {
   const sign = delta > 0 ? "+" : "";
@@ -56,7 +72,7 @@ function deltaClass(delta: number): string {
   return "is-neutral";
 }
 
-function PairItemBadge({
+function ItemChipWithTooltip({
   item,
   artifact,
 }: {
@@ -66,22 +82,41 @@ function PairItemBadge({
   const name = artifact ? artifact.name : item?.name ?? "";
   const icon = artifact ? artifact.icon : item?.icon ?? null;
   const stats = artifact ? artifact.stats : item?.refItem?.stats ?? [];
-  const desc = artifact ? artifact.shortDesc : item?.refItem?.effect ?? "";
+  const effect = artifact ? artifact.shortDesc : item?.refItem?.effect ?? "";
+  const isArtifact = Boolean(artifact);
 
   return (
-    <span className={artifact ? "art-item-pill is-artifact" : "art-item-pill"} tabIndex={0}>
+    <span
+      className={isArtifact ? "art-item-pill is-artifact" : "art-item-pill"}
+      tabIndex={0}
+      aria-label={name}
+    >
       {icon ? (
-        <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${icon}`} alt={name} draggable={false} />
+        <ResilientImg src={`${import.meta.env.BASE_URL}icons/set19/${icon}`} alt={name} />
       ) : (
         <span className="art-item-fallback">{name.slice(0, 1)}</span>
       )}
       <span className="art-item-tip" role="tooltip">
         <strong>{name}</strong>
         {stats.length > 0 && <span className="art-item-tip-stats">{stats.join(" · ")}</span>}
-        {desc && <span className="art-item-tip-desc">{desc.split("\n").slice(0, 2).join(" ")}</span>}
+        {effect && <span className="art-item-tip-desc">{effect}</span>}
       </span>
     </span>
   );
+}
+
+function findRelatedComps(championId: string, ranked: ViewComp[] | null): ViewComp[] {
+  if (!ranked) return [];
+  const carryMatches: ViewComp[] = [];
+  const boardMatches: ViewComp[] = [];
+  for (const v of ranked) {
+    if (v.comp.carry.id === championId) {
+      carryMatches.push(v);
+    } else if (v.comp.board.some((u) => u.id === championId)) {
+      boardMatches.push(v);
+    }
+  }
+  return [...carryMatches, ...boardMatches].slice(0, 2);
 }
 
 export function ArtifactPage({
@@ -102,69 +137,49 @@ export function ArtifactPage({
   const [state, setState] = useState<LoadState>(() => {
     const ref = peekReference();
     const guides = peekArtifactGuides();
-    const details = peekChampionDetails();
-    if (ref && guides && details) {
-      return {
-        status: "ready",
-        ref,
-        guides,
-        stats: peekArtifactStats(),
-        details: details.champions,
-      };
+    const stats = peekArtifactStats();
+    if (ref && guides) {
+      return { status: "ready", ref, guides, stats };
     }
     return { status: "loading" };
   });
 
   const [query, setQuery] = useState("");
-  const [sortBy, setSortBy] = useState<"tier" | "popular">("tier");
-  const [costFilter, setCostFilter] = useState<number | null>(null);
-  const [showAllRows, setShowAllRows] = useState(false);
+  const [tierFilter, setTierFilter] = useState<"all" | ArtifactTier>("all");
+  const [heroCostFilter, setHeroCostFilter] = useState<number | null>(null);
   const [compMenuOpen, setCompMenuOpen] = useState(false);
   const [compSearch, setCompSearch] = useState("");
+  const [showAllHolders, setShowAllHolders] = useState(false);
   const compMenuRef = useRef<HTMLDivElement>(null);
+  const workbenchRef = useRef<HTMLElement>(null);
+  const activeFilter = readStoredFilter();
 
   useEffect(() => {
     const cachedRef = peekReference();
     const cachedGuides = peekArtifactGuides();
-    const cachedDetails = peekChampionDetails();
-    if (cachedRef && cachedGuides && cachedDetails) {
-      setState({
-        status: "ready",
-        ref: cachedRef,
-        guides: cachedGuides,
-        stats: peekArtifactStats(),
-        details: cachedDetails.champions,
-      });
-      return;
-    }
+    if (cachedRef && cachedGuides) return;
 
     let alive = true;
     Promise.all([
       loadReference(),
       loadArtifactGuides(),
       loadArtifactStats().catch(() => null),
-      loadChampionDetails().catch(() => null),
     ])
-      .then(([ref, guides, stats, detailsDoc]) => {
+      .then(([ref, guides, stats]) => {
         if (!alive) return;
-        setState({
-          status: "ready",
-          ref,
-          guides,
-          stats,
-          details: detailsDoc?.champions ?? {},
-        });
+        setState({ status: "ready", ref, guides, stats });
       })
       .catch(() => {
         if (alive) setState({ status: "error", message: "讀不到神器適配資料，請稍後重試。" });
       });
+
     return () => {
       alive = false;
     };
   }, []);
 
   useEffect(() => {
-    setShowAllRows(false);
+    setShowAllHolders(false);
   }, [selectedArtifactId, selectedChampionId, selectedCompId, mode]);
 
   useEffect(() => {
@@ -174,108 +189,153 @@ export function ArtifactPage({
         setCompMenuOpen(false);
       }
     };
-    const onKey = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setCompMenuOpen(false);
     };
     document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [compMenuOpen]);
 
   const catalog = useMemo(() => {
-    if (state.status !== "ready") return [];
-    return buildArtifactCatalog(state.guides, state.stats, state.ref, state.details);
+    if (state.status !== "ready") return [] as ArtifactView[];
+    return buildArtifactCatalog(state.guides, state.stats, state.ref, {});
   }, [state]);
 
   const heroIndex = useMemo(() => {
     if (state.status !== "ready") return [];
-    return buildHeroArtifactIndex(catalog, state.ref, state.details);
+    return buildHeroArtifactIndex(catalog, state.ref, {});
   }, [catalog, state]);
 
   const selectedComp = useMemo(() => {
     if (!selectedCompId || !ranked) return null;
     return ranked.find((v) => v.comp.id === selectedCompId) ?? null;
-  }, [ranked, selectedCompId]);
+  }, [selectedCompId, ranked]);
 
-  const filteredComps = useMemo(() => {
+  const filteredCompOptions = useMemo(() => {
     if (!ranked) return [];
     const needle = compSearch.trim().toLocaleLowerCase("zh-Hant");
-    if (!needle) return ranked.slice(0, 24);
-    return ranked
-      .filter(
-        (v) =>
-          v.comp.name.toLocaleLowerCase("zh-Hant").includes(needle) ||
-          v.comp.carry.name.toLocaleLowerCase("zh-Hant").includes(needle) ||
-          v.comp.signature.name.toLocaleLowerCase("zh-Hant").includes(needle),
-      )
-      .slice(0, 20);
+    const list = needle
+      ? ranked.filter(
+          (v) =>
+            v.comp.name.toLocaleLowerCase("zh-Hant").includes(needle) ||
+            v.comp.carry.name.toLocaleLowerCase("zh-Hant").includes(needle) ||
+            v.comp.board.some((u) => u.name.toLocaleLowerCase("zh-Hant").includes(needle)),
+        )
+      : ranked;
+    return list.slice(0, 24);
   }, [ranked, compSearch]);
 
   const filteredArtifacts = useMemo(() => {
-    const matched = catalog.filter((a) => matchesArtifactSearch(a, query));
-    if (sortBy === "popular") {
-      return [...matched].sort((a, b) => {
-        if (a.hasLiveStats && b.hasLiveStats && a.games !== b.games) return b.games - a.games;
-        return a.popularity - b.popularity;
-      });
-    }
-    return matched;
-  }, [catalog, query, sortBy]);
+    return catalog.filter((art) => {
+      if (tierFilter !== "all" && art.tier !== tierFilter) return false;
+      return matchesArtifactSearch(art, query);
+    });
+  }, [catalog, tierFilter, query]);
 
-  const activeArtifact: ArtifactView | null = useMemo(() => {
+  const artifactsByTier = useMemo(() => {
+    const groups = new Map<ArtifactTier, ArtifactView[]>();
+    for (const tier of ARTIFACT_TIERS) groups.set(tier, []);
+    for (const art of filteredArtifacts) {
+      groups.get(art.tier)?.push(art);
+    }
+    return groups;
+  }, [filteredArtifacts]);
+
+  const filteredHeroes = useMemo(() => {
+    const needle = query.trim().toLocaleLowerCase("zh-Hant");
+    const compUnitIds = selectedComp
+      ? new Set([selectedComp.comp.carry.id, ...selectedComp.comp.board.map((u) => u.id)])
+      : null;
+    return heroIndex.filter((entry) => {
+      if (heroCostFilter !== null && entry.champion.cost !== heroCostFilter) return false;
+      if (compUnitIds && !compUnitIds.has(entry.champion.id)) return false;
+      if (!needle) return true;
+      return (
+        entry.champion.name.toLocaleLowerCase("zh-Hant").includes(needle) ||
+        entry.champion.traits.some((t) => t.toLocaleLowerCase("zh-Hant").includes(needle)) ||
+        entry.matches.some((m) => m.artifactName.toLocaleLowerCase("zh-Hant").includes(needle))
+      );
+    });
+  }, [heroIndex, heroCostFilter, selectedComp, query]);
+
+  const activeArtifact = useMemo(() => {
     if (catalog.length === 0) return null;
     if (selectedArtifactId) {
       const exact = catalog.find((a) => a.id === selectedArtifactId);
       if (exact) return exact;
     }
     return (
-      filteredArtifacts[0] ??
       catalog.find((a) => a.id === "DA_Artifact_GamblersBlade") ??
+      filteredArtifacts[0] ??
       catalog[0] ??
       null
     );
-  }, [catalog, filteredArtifacts, selectedArtifactId]);
-
-  const filteredHeroes = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase("zh-Hant");
-    const compUnitIds = selectedComp
-      ? new Set([...selectedComp.comp.board.map((u) => u.id), selectedComp.comp.carry.id])
-      : null;
-
-    return heroIndex.filter((entry) => {
-      if (compUnitIds && !compUnitIds.has(entry.champion.id)) return false;
-      if (costFilter !== null && entry.champion.cost !== costFilter) return false;
-      if (!needle) return true;
-      if (entry.champion.name.toLocaleLowerCase("zh-Hant").includes(needle)) return true;
-      if (entry.champion.traits.some((t) => t.toLocaleLowerCase("zh-Hant").includes(needle))) return true;
-      if (entry.matches.some((m) => m.artifactName.toLocaleLowerCase("zh-Hant").includes(needle))) return true;
-      return false;
-    });
-  }, [heroIndex, query, costFilter, selectedComp]);
+  }, [catalog, selectedArtifactId, filteredArtifacts]);
 
   const activeHero = useMemo(() => {
     if (heroIndex.length === 0) return null;
     if (selectedChampionId) {
-      const exact = heroIndex.find(
-        (h) =>
-          h.champion.id === selectedChampionId ||
-          h.champion.name.toLocaleLowerCase("zh-Hant") === selectedChampionId.toLocaleLowerCase("zh-Hant"),
-      );
+      const exact = heroIndex.find((h) => h.champion.id === selectedChampionId);
       if (exact) return exact;
     }
     return filteredHeroes[0] ?? heroIndex[0] ?? null;
-  }, [heroIndex, filteredHeroes, selectedChampionId]);
+  }, [heroIndex, selectedChampionId, filteredHeroes]);
 
-  const scopedHolders: ArtifactHolderView[] = useMemo(() => {
+  const compMatchCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!selectedComp) return map;
+    for (const art of catalog) {
+      map.set(art.id, filterHoldersByComp(art.holders, selectedComp.comp).length);
+    }
+    return map;
+  }, [catalog, selectedComp]);
+
+  const visibleHolders = useMemo<ArtifactHolderView[]>(() => {
     if (!activeArtifact) return [];
     return filterHoldersByComp(activeArtifact.holders, selectedComp?.comp ?? null);
   }, [activeArtifact, selectedComp]);
 
+  const displayedHolders = useMemo(() => {
+    if (showAllHolders || visibleHolders.length <= 6) return visibleHolders;
+    return visibleHolders.slice(0, 6);
+  }, [visibleHolders, showAllHolders]);
+
+  const goArtifact = (artifactId: string) => {
+    onNavigate({
+      name: "artifacts",
+      mode: "artifact",
+      artifactId,
+      compId: selectedCompId || undefined,
+    });
+  };
+
+  const goChampionMode = (championId: string) => {
+    onNavigate({
+      name: "artifacts",
+      mode: "champion",
+      championId,
+      compId: selectedCompId || undefined,
+    });
+  };
+
+  const setScopeComp = (compId: string) => {
+    setCompMenuOpen(false);
+    setCompSearch("");
+    onNavigate({
+      name: "artifacts",
+      mode,
+      artifactId: mode === "artifact" ? activeArtifact?.id : undefined,
+      championId: mode === "champion" ? activeHero?.champion.id : undefined,
+      compId: compId || undefined,
+    });
+  };
+
   if (state.status === "loading") {
-    return <PageSkeleton label="正在載入神器適配資料" />;
+    return <PageSkeleton label="正在載入神器適配表" />;
   }
 
   if (state.status === "error") {
@@ -286,717 +346,628 @@ export function ArtifactPage({
     );
   }
 
-  const updateRoute = (patch: Partial<Extract<Route, { name: "artifacts" }>>) => {
-    onNavigate({
-      name: "artifacts",
-      mode: patch.mode ?? mode,
-      artifactId: patch.artifactId !== undefined ? patch.artifactId : selectedArtifactId,
-      championId: patch.championId !== undefined ? patch.championId : selectedChampionId,
-      compId: patch.compId !== undefined ? patch.compId : selectedCompId,
-    });
-  };
-
-  const top3Holders = scopedHolders.slice(0, 3);
-  const restHolders = scopedHolders.slice(3);
-  const visibleRestHolders = showAllRows ? restHolders : restHolders.slice(0, 3);
-  const hiddenRestCount = Math.max(0, restHolders.length - visibleRestHolders.length);
+  const patchLabel = state.guides.patch || "19.2b";
+  const liveBoards = state.stats?.totalBoards ?? 0;
 
   return (
     <main className="art-page">
-      <header className="art-page-head">
-        <div className="art-head-title">
-          <h1>神器適配</h1>
-          <span className="art-patch-pill">聯盟戰棋 {state.guides.patch}</span>
-          <span className="art-head-sub">
-            32 件奧恩神器 · 專家適配表＋TW2/NA1 實測累積
-            {state.stats && state.stats.totalBoards > 0
-              ? `（已收錄 ${formatInt(state.stats.totalBoards)} 盤面）`
-              : ""}
+      {/* Hades Minimal Editorial Hero */}
+      <section className="home-hero art-hero">
+        <h1>神器適配速查。</h1>
+        <div className="hero-chips">
+          <span>{patchLabel} · 全 {catalog.length} 件神器</span>
+          <span>支援別名反查（金身／火炮／賭徒）</span>
+          <span>
+            {liveBoards > 0
+              ? `TW2 · NA1 實測已收錄 ${formatInt(liveBoards)} 盤`
+              : `攻略推薦基準 · 實測滿 ${MIN_ARTIFACT_SAMPLE} 場自動顯示均名差`}
           </span>
         </div>
+      </section>
 
-        <div className="art-scope-bar" ref={compMenuRef}>
-          <button
-            type="button"
-            className={!selectedComp ? "art-scope-btn is-on" : "art-scope-btn"}
-            aria-pressed={!selectedComp}
-            onClick={() => {
-              setCompMenuOpen(false);
-              updateRoute({ compId: "" });
-            }}
-          >
-            全局資料
-          </button>
-          <button
-            type="button"
-            className={selectedComp ? "art-scope-btn is-on" : "art-scope-btn"}
-            aria-expanded={compMenuOpen}
-            aria-haspopup="listbox"
-            onClick={() => setCompMenuOpen((open) => !open)}
-          >
-            {selectedComp ? selectedComp.comp.name : "選陣容"}
-            <span className="art-caret" aria-hidden="true">▾</span>
-          </button>
-          {compMenuOpen && (
-            <div className="art-comp-menu" role="listbox" aria-label="篩選特定陣容">
-              <input
-                type="search"
-                className="art-comp-search"
-                value={compSearch}
-                placeholder="搜尋陣容或主C…"
-                onChange={(e) => setCompSearch(e.target.value)}
-                autoFocus
-              />
-              <div className="art-comp-list">
-                {selectedComp && (
-                  <button
-                    type="button"
-                    className="art-comp-opt is-reset"
-                    onClick={() => {
-                      setCompMenuOpen(false);
-                      setCompSearch("");
-                      updateRoute({ compId: "" });
-                    }}
-                  >
-                    恢復全局資料（不限陣容）
-                  </button>
-                )}
-                {filteredComps.map((v) => (
-                  <button
-                    key={v.comp.id}
-                    type="button"
-                    role="option"
-                    aria-selected={selectedComp?.comp.id === v.comp.id}
-                    className={selectedComp?.comp.id === v.comp.id ? "art-comp-opt is-on" : "art-comp-opt"}
-                    onClick={() => {
-                      setCompMenuOpen(false);
-                      setCompSearch("");
-                      updateRoute({ compId: v.comp.id });
-                    }}
-                  >
-                    <span className="art-comp-opt-av">
-                      <Portrait icon={v.comp.carry.icon} name={v.comp.carry.name} />
-                    </span>
-                    <span className="art-comp-opt-name">{v.comp.name}</span>
-                    <span className={`score-tier-pill is-${v.tier.toLowerCase()}`}>{v.tier}</span>
-                  </button>
-                ))}
-                {filteredComps.length === 0 && <p className="art-comp-empty">找不到符合的陣容</p>}
-              </div>
-            </div>
-          )}
-        </div>
-      </header>
+      {/* Hades Signature Floating Glass Tier Window */}
+      <section className="tier-window art-tier-window" aria-label="神器強度分級與檢索視窗">
+        <div className="window-bar art-window-bar">
+          <div className="window-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
 
-      <div className="art-workspace">
-        {/* LEFT SIDEBAR */}
-        <aside className="art-sidebar" aria-label="神器與英雄切換列表">
-          <div className="art-mode-tabs" role="tablist" aria-label="檢視模式">
+          <div className="art-mode-pills" role="tablist" aria-label="檢視維度">
             <button
               type="button"
               role="tab"
               aria-selected={mode === "artifact"}
               className={mode === "artifact" ? "is-on" : ""}
-              onClick={() => updateRoute({ mode: "artifact" })}
+              onClick={() =>
+                onNavigate({
+                  name: "artifacts",
+                  mode: "artifact",
+                  artifactId: activeArtifact?.id,
+                  compId: selectedCompId || undefined,
+                })
+              }
             >
-              按神器
+              按神器查英雄
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={mode === "champion"}
               className={mode === "champion" ? "is-on" : ""}
-              onClick={() => updateRoute({ mode: "champion" })}
+              onClick={() =>
+                onNavigate({
+                  name: "artifacts",
+                  mode: "champion",
+                  championId: activeHero?.champion.id,
+                  compId: selectedCompId || undefined,
+                })
+              }
             >
-              按英雄
+              按英雄查神器
             </button>
           </div>
 
-          <div className="art-search-wrap">
-            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
-              <path
-                fill="currentColor"
-                fillRule="evenodd"
-                d="M9 3.5a5.5 5.5 0 1 0 3.473 9.766l3.63 3.63a.75.75 0 1 0 1.06-1.06l-3.63-3.63A5.5 5.5 0 0 0 9 3.5ZM5 9a4 4 0 1 1 8 0 4 4 0 0 1-8 0Z"
-                clipRule="evenodd"
-              />
-            </svg>
+          {mode === "artifact" ? (
+            <div className="art-filter-pills" role="group" aria-label="依強度篩選">
+              <button
+                type="button"
+                className={tierFilter === "all" ? "is-on" : ""}
+                onClick={() => setTierFilter("all")}
+              >
+                全部
+              </button>
+              {ARTIFACT_TIERS.map((tier) => (
+                <button
+                  key={tier}
+                  type="button"
+                  className={tierFilter === tier ? `is-on is-${tier.toLowerCase()}` : ""}
+                  onClick={() => setTierFilter(tier)}
+                >
+                  {tier}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="art-filter-pills" role="group" aria-label="依英雄費用篩選">
+              <button
+                type="button"
+                className={heroCostFilter === null ? "is-on" : ""}
+                onClick={() => setHeroCostFilter(null)}
+              >
+                全部
+              </button>
+              {HERO_COSTS.map((cost) => (
+                <button
+                  key={cost}
+                  type="button"
+                  className={heroCostFilter === cost ? "is-on" : ""}
+                  onClick={() => setHeroCostFilter(cost)}
+                >
+                  {cost}費
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="art-bar-right">
             <input
               type="search"
+              className="ref-search art-bar-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                mode === "artifact"
-                  ? "搜神器、英雄或外號（如：金身、火炮、魚骨頭）"
-                  : "搜尋英雄、羈絆或神器名稱…"
-              }
-              aria-label="搜尋神器或英雄"
+              placeholder={mode === "artifact" ? "搜神器、別名（金身／賭徒）或英雄…" : "搜英雄名、羈絆或神器…"}
+              aria-label={mode === "artifact" ? "搜尋神器或英雄" : "搜尋英雄或神器"}
             />
-          </div>
 
-          {mode === "artifact" ? (
-            <>
-              <div className="art-sort-bar">
-                <span className="art-sort-title">全局強度</span>
-                <div className="art-sort-pills" role="group" aria-label="排序方式">
-                  <button
-                    type="button"
-                    className={sortBy === "tier" ? "is-on" : ""}
-                    onClick={() => setSortBy("tier")}
-                  >
-                    強度
-                  </button>
-                  <button
-                    type="button"
-                    className={sortBy === "popular" ? "is-on" : ""}
-                    onClick={() => setSortBy("popular")}
-                  >
-                    熱門
-                  </button>
-                </div>
-              </div>
-
-              {filteredArtifacts.length === 0 ? (
-                <p className="art-sidebar-empty">找不到符合「{query}」的神器。</p>
-              ) : sortBy === "tier" ? (
-                <div className="art-tier-groups">
-                  {ARTIFACT_TIERS.map((tier: ArtifactTier) => {
-                    const group = filteredArtifacts.filter((a) => a.tier === tier);
-                    if (group.length === 0) return null;
-                    return (
-                      <section key={tier} className="art-tier-section" aria-label={`${tier} 級神器`}>
-                        <span className={`art-tier-badge is-${tier.toLowerCase()}`}>{tier}</span>
-                        <div className="art-icon-grid">
-                          {group.map((art) => {
-                            const selected = activeArtifact?.id === art.id;
-                            return (
-                              <button
-                                key={art.id}
-                                type="button"
-                                className={selected ? "art-tile is-selected" : "art-tile"}
-                                aria-pressed={selected}
-                                title={`${art.name}（${art.tier} 級）`}
-                                onClick={() => updateRoute({ mode: "artifact", artifactId: art.id })}
-                              >
-                                <span className="art-tile-frame">
-                                  <ResilientImg
-                                    src={`${import.meta.env.BASE_URL}icons/set19/${art.icon}`}
-                                    alt={art.name}
-                                    draggable={false}
-                                  />
-                                </span>
-                                <span className="art-tile-name">{art.name}</span>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </section>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="art-icon-grid is-flat">
-                  {filteredArtifacts.map((art) => {
-                    const selected = activeArtifact?.id === art.id;
-                    return (
-                      <button
-                        key={art.id}
-                        type="button"
-                        className={selected ? "art-tile is-selected" : "art-tile"}
-                        aria-pressed={selected}
-                        title={`${art.name}（${art.tier} 級）`}
-                        onClick={() => updateRoute({ mode: "artifact", artifactId: art.id })}
-                      >
-                        <span className="art-tile-frame">
-                          <ResilientImg
-                            src={`${import.meta.env.BASE_URL}icons/set19/${art.icon}`}
-                            alt={art.name}
-                            draggable={false}
-                          />
-                          <span className={`art-mini-tier is-${art.tier.toLowerCase()}`}>{art.tier}</span>
-                        </span>
-                        <span className="art-tile-name">{art.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          ) : (
-            <>
-              <div className="art-cost-filters" role="group" aria-label="按費用篩選英雄">
-                <button
-                  type="button"
-                  className={costFilter === null ? "is-on" : ""}
-                  onClick={() => setCostFilter(null)}
-                >
-                  全部
-                </button>
-                {HERO_COSTS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    className={costFilter === c ? "is-on" : ""}
-                    onClick={() => setCostFilter((cur) => (cur === c ? null : c))}
-                  >
-                    {c}費
-                  </button>
-                ))}
-              </div>
-              {filteredHeroes.length === 0 ? (
-                <p className="art-sidebar-empty">找不到符合條件的適配英雄。</p>
-              ) : (
-                <div className="art-hero-grid">
-                  {filteredHeroes.map((entry) => {
-                    const selected = activeHero?.champion.id === entry.champion.id;
-                    return (
-                      <button
-                        key={entry.champion.id}
-                        type="button"
-                        className={selected ? "art-hero-tile is-selected" : "art-hero-tile"}
-                        aria-pressed={selected}
-                        onClick={() => updateRoute({ mode: "champion", championId: entry.champion.id })}
-                      >
-                        <span className="art-hero-tile-av" data-cost={entry.champion.cost}>
-                          <Portrait icon={entry.champion.icon} name={entry.champion.name} />
-                          <span className="art-hero-count">{entry.matches.length}</span>
-                        </span>
-                        <span className="art-tile-name">{entry.champion.name}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </>
-          )}
-        </aside>
-
-        {/* RIGHT DETAIL PANEL */}
-        <section className="art-detail" aria-live="polite">
-          {mode === "artifact" && activeArtifact ? (
-            <>
-              <header className="art-detail-head">
-                <div className="art-detail-identity">
-                  <span className="art-detail-icon">
-                    <ResilientImg
-                      src={`${import.meta.env.BASE_URL}icons/set19/${activeArtifact.icon}`}
-                      alt={activeArtifact.name}
-                      loading="eager"
-                    />
-                  </span>
-                  <div className="art-detail-copy">
-                    <div className="art-detail-title-row">
-                      <h2>{activeArtifact.name}</h2>
-                      <span className="art-role-pill">適配英雄</span>
-                    </div>
-                    <p className="art-detail-desc">{activeArtifact.shortDesc}</p>
-                    {activeArtifact.stats.length > 0 && (
-                      <div className="art-detail-stats-row">
-                        {activeArtifact.stats.map((s) => (
-                          <span key={s} className="art-stat-chip">{s}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="art-detail-metrics">
-                  <span className="art-metric-scope">{selectedComp ? selectedComp.comp.name : "全局"}</span>
-                  <span className={`art-tier-badge is-${activeArtifact.tier.toLowerCase()}`}>
-                    {activeArtifact.tier}
-                  </span>
-                  {activeArtifact.hasLiveStats && activeArtifact.delta !== null ? (
-                    <>
-                      <span className="art-metric-delta">
-                        名次差 <strong className={deltaClass(activeArtifact.delta)}>{formatDelta(activeArtifact.delta)}</strong>
-                      </span>
-                      <span className="art-metric-samples">{formatInt(activeArtifact.games)} 樣本</span>
-                    </>
-                  ) : (
-                    <span className="art-metric-curated">{state.guides.patch} 攻略推薦</span>
-                  )}
-                </div>
-              </header>
+            <div className="art-comp-picker" ref={compMenuRef}>
+              <button
+                type="button"
+                className={selectedComp ? "art-comp-btn is-active" : "art-comp-btn"}
+                aria-expanded={compMenuOpen}
+                aria-haspopup="listbox"
+                onClick={() => setCompMenuOpen((open) => !open)}
+              >
+                <span>{selectedComp ? selectedComp.comp.name : "陣容對照"}</span>
+                <span className="art-caret" aria-hidden="true">
+                  ▾
+                </span>
+              </button>
 
               {selectedComp && (
-                <div className="art-comp-banner">
-                  <span>
-                    已篩選陣容：<strong>{selectedComp.comp.name}</strong>（僅顯示該陣容棋盤上的適配英雄）
-                  </span>
-                  <button type="button" className="quick-chip is-clear" onClick={() => updateRoute({ compId: "" })}>
-                    顯示全局適配
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="art-comp-reset"
+                  aria-label="清除陣容篩選"
+                  onClick={() => setScopeComp("")}
+                >
+                  ×
+                </button>
               )}
 
-              {scopedHolders.length === 0 ? (
-                <div className="art-empty-box">
-                  <p>
-                    目前陣容 <strong>{selectedComp?.comp.name}</strong> 棋盤上沒有「{activeArtifact.name}」的推薦攜帶者。
-                  </p>
-                  <button type="button" className="theme-toggle" onClick={() => updateRoute({ compId: "" })}>
-                    切回全局檢視所有適配英雄
-                  </button>
-                </div>
-              ) : (
-                <>
-                  {/* TOP 3 SPLASH HERO CARDS */}
-                  <div className="art-top3-grid">
-                    {top3Holders.map((holder, idx) => (
-                      <article
-                        key={holder.championId}
-                        className={idx === 0 ? "art-spotlight-card is-top1" : "art-spotlight-card"}
+              {compMenuOpen && (
+                <div className="art-comp-popover" role="dialog" aria-label="選擇對照陣容">
+                  <input
+                    type="search"
+                    className="art-comp-search"
+                    value={compSearch}
+                    onChange={(e) => setCompSearch(e.target.value)}
+                    placeholder="搜尋排行陣容或核心英雄…"
+                    autoFocus
+                  />
+                  <ul className="art-comp-list" role="listbox">
+                    <li>
+                      <button
+                        type="button"
+                        className={!selectedComp ? "art-comp-opt is-picked" : "art-comp-opt"}
+                        onClick={() => setScopeComp("")}
                       >
-                        <div className="art-spotlight-visual">
-                          {holder.splashUrl ? (
-                            <ResilientImg
-                              className="art-spotlight-splash"
-                              src={holder.splashUrl}
-                              alt={holder.championName}
-                              loading={idx === 0 ? "eager" : "lazy"}
-                            />
-                          ) : (
-                            <div className="art-spotlight-fallback">
-                              <Portrait icon={holder.icon} name={holder.championName} />
-                            </div>
-                          )}
-                          <div className="art-spotlight-scrim" />
-                          <div className="art-spotlight-rank-row">
-                            <span className="art-rank-num">0{idx + 1}</span>
-                            <span
-                              className={
-                                holder.priority === "優先考慮"
-                                  ? "art-priority-pill is-primary"
-                                  : "art-priority-pill"
-                              }
-                            >
-                              {holder.priority}
-                            </span>
-                            <span className="art-cost-dot" data-cost={holder.cost}>
-                              {holder.cost}費
-                            </span>
-                          </div>
-                          <div className="art-spotlight-bottom">
-                            <h3>{holder.championName}</h3>
-                            <div className="art-build-strip" aria-label="推薦三件套">
-                              <PairItemBadge
-                                artifact={{
-                                  name: activeArtifact.name,
-                                  icon: activeArtifact.icon,
-                                  stats: activeArtifact.stats,
-                                  shortDesc: activeArtifact.shortDesc,
-                                }}
-                              />
-                              {holder.pairItems.map((pi, pIdx) => (
-                                <PairItemBadge key={`${pi.name}-${pIdx}`} item={pi} />
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="art-spotlight-foot">
-                          {holder.hasLiveStats && holder.delta !== null && holder.avgPlacement !== null ? (
-                            <dl className="art-card-kpis">
-                              <div>
-                                <dt>名次差</dt>
-                                <dd className={deltaClass(holder.delta)}>{formatDelta(holder.delta)}</dd>
-                              </div>
-                              <div>
-                                <dt>均名</dt>
-                                <dd>{formatPlace(holder.avgPlacement)}</dd>
-                              </div>
-                              <div>
-                                <dt>樣本</dt>
-                                <dd>{formatInt(holder.games)}</dd>
-                              </div>
-                            </dl>
-                          ) : (
-                            <p className="art-card-note">{holder.note}</p>
-                          )}
-
-                          <div className="art-card-cta-row">
-                            <button
-                              type="button"
-                              className="art-card-cta"
-                              onClick={() =>
-                                updateRoute({ mode: "champion", championId: holder.championId })
-                              }
-                            >
-                              查看適配神器 ↗
-                            </button>
-                            <a
-                              className="art-card-champ-link"
-                              href={formatHash({ name: "champion", id: holder.championId })}
-                              title={`前往 ${holder.championName} 英雄詳情頁`}
-                            >
-                              詳情
-                            </a>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-
-                  <p className="art-table-caption">
-                    TW2・NA1 實測達 {MIN_ARTIFACT_SAMPLE} 場自動顯示真實均名與名次差（名次差為負更好）；樣本累積期間標示 {state.guides.patch} 攻略推薦。
-                  </p>
-
-                  {/* SECONDARY CARRY TABLE */}
-                  {restHolders.length > 0 && (
-                    <div className="art-table-wrap">
-                      <table className="art-carry-table">
-                        <thead>
-                          <tr>
-                            <th scope="col">攜帶者</th>
-                            <th scope="col">樣本 / 定位</th>
-                            <th scope="col">均名</th>
-                            <th scope="col">名次差</th>
-                            <th scope="col">常配</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {visibleRestHolders.map((holder) => (
-                            <tr key={holder.championId}>
-                              <td>
-                                <div className="art-table-hero">
-                                  <a
-                                    className="art-table-av"
-                                    data-cost={holder.cost}
-                                    href={formatHash({ name: "champion", id: holder.championId })}
-                                  >
-                                    <Portrait icon={holder.icon} name={holder.championName} />
-                                  </a>
-                                  <div className="art-table-hero-copy">
-                                    <button
-                                      type="button"
-                                      className="art-table-hero-btn"
-                                      onClick={() =>
-                                        updateRoute({ mode: "champion", championId: holder.championId })
-                                      }
-                                    >
-                                      <strong>{holder.championName}</strong>
-                                    </button>
-                                    <small>{holder.priority} · {holder.note}</small>
-                                  </div>
-                                </div>
-                              </td>
-                              <td className="art-num-cell">
-                                {holder.hasLiveStats ? formatInt(holder.games) : <span className="art-curated-tag">攻略推薦</span>}
-                              </td>
-                              <td className="art-num-cell">
-                                {holder.avgPlacement !== null ? formatPlace(holder.avgPlacement) : "—"}
-                              </td>
-                              <td className="art-num-cell">
-                                {holder.delta !== null ? (
-                                  <strong className={deltaClass(holder.delta)}>{formatDelta(holder.delta)}</strong>
-                                ) : (
-                                  "—"
-                                )}
-                              </td>
-                              <td>
-                                <div className="art-table-pairs">
-                                  {holder.pairItems.map((pi, pIdx) => (
-                                    <PairItemBadge key={`${pi.name}-${pIdx}`} item={pi} />
-                                  ))}
-                                </div>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-
-                      {restHolders.length > 3 && (
+                        <span className="art-comp-opt-name">顯示全局所有適配</span>
+                        <small>不限陣容</small>
+                      </button>
+                    </li>
+                    {filteredCompOptions.map((v) => (
+                      <li key={v.comp.id}>
                         <button
                           type="button"
-                          className="art-more-toggle"
-                          onClick={() => setShowAllRows((open) => !open)}
+                          className={
+                            selectedComp?.comp.id === v.comp.id ? "art-comp-opt is-picked" : "art-comp-opt"
+                          }
+                          onClick={() => setScopeComp(v.comp.id)}
                         >
-                          {showAllRows ? "▾ 收起更多搭配" : `▸ 更多搭配 · ${hiddenRestCount}`}
+                          <span
+                            className="art-comp-opt-av"
+                            data-cost={v.comp.board.find((u) => u.id === v.comp.carry.id)?.cost}
+                          >
+                            <Portrait icon={v.comp.carry.icon} name={v.comp.carry.name} />
+                          </span>
+                          <span className="art-comp-opt-name">{v.comp.name}</span>
+                          <span className={`art-tier-tag is-${v.tier.toLowerCase()}`}>{v.tier}</span>
                         </button>
-                      )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Horizontal Tier Lanes (Artifact Mode) OR Horizontal Hero Strip (Champion Mode) */}
+        {mode === "artifact" ? (
+          <div className="art-tier-lanes">
+            {filteredArtifacts.length === 0 ? (
+              <p className="art-lane-empty">找不到符合「{query}」的神器或適配英雄。</p>
+            ) : (
+              ARTIFACT_TIERS.map((tier) => {
+                const list = artifactsByTier.get(tier) ?? [];
+                if (list.length === 0) return null;
+                return (
+                  <div key={tier} className="art-lane">
+                    <div className={`art-lane-label is-${tier.toLowerCase()}`}>
+                      <strong>{tier}</strong>
+                      <small>{TIER_HINT[tier]}</small>
                     </div>
+                    <div className="art-lane-pills">
+                      {list.map((art) => {
+                        const isSelected = activeArtifact?.id === art.id;
+                        const compMatches = selectedComp ? compMatchCounts.get(art.id) ?? 0 : null;
+                        const isDimmed = selectedComp !== null && compMatches === 0;
+                        return (
+                          <button
+                            key={art.id}
+                            type="button"
+                            className={`art-pill${isSelected ? " is-selected" : ""}${isDimmed ? " is-dimmed" : ""}`}
+                            aria-pressed={isSelected}
+                            onClick={() => goArtifact(art.id)}
+                          >
+                            <span className="art-pill-icon">
+                              <ResilientImg
+                                src={`${import.meta.env.BASE_URL}icons/set19/${art.icon}`}
+                                alt=""
+                              />
+                            </span>
+                            <span className="art-pill-name">{art.name}</span>
+                            {compMatches !== null && compMatches > 0 && (
+                              <span className="art-pill-hit" title={`陣容中有 ${compMatches} 隻適配英雄`}>
+                                {compMatches}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        ) : (
+          <div className="art-hero-ribbon">
+            {filteredHeroes.length === 0 ? (
+              <p className="art-lane-empty">目前篩選下找不到符合的英雄。</p>
+            ) : (
+              filteredHeroes.map((entry) => {
+                const isSelected = activeHero?.champion.id === entry.champion.id;
+                return (
+                  <button
+                    key={entry.champion.id}
+                    type="button"
+                    className={isSelected ? "art-hero-pill is-selected" : "art-hero-pill"}
+                    aria-pressed={isSelected}
+                    onClick={() => goChampionMode(entry.champion.id)}
+                  >
+                    <span className="art-hero-pill-av" data-cost={entry.champion.cost}>
+                      <Portrait icon={entry.champion.icon} name={entry.champion.name} />
+                    </span>
+                    <span className="art-hero-pill-name">{entry.champion.name}</span>
+                    <span className="art-hero-pill-cnt">{entry.matches.length}</span>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* Hades Original Horizontal Synergy Workbench */}
+      {mode === "artifact" && activeArtifact && (
+        <section ref={workbenchRef} className="art-workbench" aria-label={`${activeArtifact.name} 適配詳情`}>
+          <header className="art-wb-head">
+            <div className="art-wb-identity">
+              <span className="art-wb-icon">
+                <ResilientImg
+                  src={`${import.meta.env.BASE_URL}icons/set19/${activeArtifact.icon}`}
+                  alt={activeArtifact.name}
+                />
+              </span>
+              <div className="art-wb-copy">
+                <div className="art-wb-title-row">
+                  <h2>{activeArtifact.name}</h2>
+                  <span className={`art-tier-tag is-${activeArtifact.tier.toLowerCase()}`}>
+                    {activeArtifact.tier} 級
+                  </span>
+                  {activeArtifact.aliases.length > 0 && (
+                    <span className="art-wb-aliases">
+                      俗稱：{activeArtifact.aliases.slice(0, 3).join("、")}
+                    </span>
                   )}
+                </div>
+                <p className="art-wb-desc">{activeArtifact.shortDesc}</p>
+                {activeArtifact.stats.length > 0 && (
+                  <div className="art-wb-stats">
+                    {activeArtifact.stats.map((st) => (
+                      <span key={st} className="art-stat-chip">
+                        {st}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="art-wb-kpi">
+              {activeArtifact.hasLiveStats && activeArtifact.delta !== null ? (
+                <>
+                  <div className="art-wb-stat">
+                    <span>均名</span>
+                    <strong>{formatPlace(activeArtifact.avgPlacement!)}</strong>
+                  </div>
+                  <div className="art-wb-stat">
+                    <span>名次差</span>
+                    <strong className={deltaClass(activeArtifact.delta)}>
+                      {formatDelta(activeArtifact.delta)}
+                    </strong>
+                  </div>
+                  <div className="art-wb-stat">
+                    <span>樣本</span>
+                    <strong>{formatInt(activeArtifact.games)} 場</strong>
+                  </div>
                 </>
+              ) : (
+                <div className="art-wb-badge-col">
+                  <span className="art-curated-pill">{patchLabel} 攻略推薦</span>
+                  <small>共 {visibleHolders.length} 位推薦攜帶英雄</small>
+                </div>
+              )}
+            </div>
+          </header>
+
+          {selectedComp && (
+            <div className="art-comp-strip">
+              <span>
+                陣容對照：<strong>{selectedComp.comp.name}</strong>（僅顯示棋盤上可攜帶此神器的英雄）
+              </span>
+              <div className="art-comp-strip-actions">
+                <a href={formatHash({ name: "comp", id: selectedComp.comp.id, filter: activeFilter })}>
+                  查看陣容攻略 →
+                </a>
+                <button type="button" onClick={() => setScopeComp("")}>
+                  檢視全部英雄
+                </button>
+              </div>
+            </div>
+          )}
+
+          {visibleHolders.length === 0 ? (
+            <div className="art-wb-empty">
+              <p>
+                目前對照陣容「{selectedComp?.comp.name}」的棋盤英雄並未收錄為「{activeArtifact.name}」主力攜帶者。
+              </p>
+              <button type="button" className="art-reset-btn" onClick={() => setScopeComp("")}>
+                恢復顯示全部適配英雄
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="art-synergy-list" role="list" aria-label="適配英雄清單">
+                {displayedHolders.map((holder, idx) => {
+                  const related = findRelatedComps(holder.championId, ranked);
+                  return (
+                    <article
+                      key={holder.championId}
+                      role="listitem"
+                      className={`art-synergy-row ${PRIORITY_CLASS[holder.priority]}${idx === 0 ? " is-lead" : ""}`}
+                    >
+                      {/* 1. Hades Round Portrait + Identity */}
+                      <div className="art-row-hero">
+                        <a
+                          className="art-row-avatar-link"
+                          href={formatHash({ name: "champion", id: holder.championId })}
+                        >
+                          <span className="art-row-avatar" data-cost={holder.cost}>
+                            <Portrait icon={holder.icon} name={holder.championName} />
+                          </span>
+                        </a>
+                        <div className="art-row-hero-copy">
+                          <div className="art-row-hero-head">
+                            <a
+                              className="art-row-name"
+                              href={formatHash({ name: "champion", id: holder.championId })}
+                            >
+                              {holder.championName}
+                            </a>
+                            <span className={`art-prio-pill ${PRIORITY_CLASS[holder.priority]}`}>
+                              {PRIORITY_LABEL[holder.priority]}
+                            </span>
+                          </div>
+                          <p className="art-row-traits">
+                            {holder.cost} 費 · {holder.traits.join(" · ")}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* 2. Recommended 3-Item Strip */}
+                      <div className="art-row-build" aria-label="推薦三件套">
+                        <span className="art-row-label">推薦三件套</span>
+                        <div className="art-build-icons">
+                          <ItemChipWithTooltip
+                            artifact={{
+                              name: activeArtifact.name,
+                              icon: activeArtifact.icon,
+                              stats: activeArtifact.stats,
+                              shortDesc: activeArtifact.shortDesc,
+                            }}
+                          />
+                          <span className="art-plus" aria-hidden="true">
+                            +
+                          </span>
+                          {holder.pairItems.map((pi, pIdx) => (
+                            <ItemChipWithTooltip key={`${pi.name}-${pIdx}`} item={pi} />
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* 3. Tactical Note + Live Meta Comp Cross-Links */}
+                      <div className="art-row-context">
+                        <p className="art-row-note">{holder.note}</p>
+                        {related.length > 0 && (
+                          <div className="art-row-comps">
+                            <span className="art-row-comps-label">常見陣容</span>
+                            {related.map((v) => (
+                              <a
+                                key={v.comp.id}
+                                className="art-comp-chip"
+                                href={formatHash({ name: "comp", id: v.comp.id, filter: activeFilter })}
+                              >
+                                <span className={`art-mini-tier is-${v.tier.toLowerCase()}`}>{v.tier}</span>
+                                <span>{v.comp.name}</span>
+                              </a>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* 4. Metrics + Direct Actions */}
+                      <div className="art-row-end">
+                        {holder.hasLiveStats && holder.delta !== null ? (
+                          <div className="art-row-metrics">
+                            <strong className={deltaClass(holder.delta)}>{formatDelta(holder.delta)}</strong>
+                            <small>
+                              均名 {formatPlace(holder.avgPlacement!)} · {formatInt(holder.games)} 場
+                            </small>
+                          </div>
+                        ) : (
+                          <span className="art-row-source">攻略推薦</span>
+                        )}
+                        <div className="art-row-actions">
+                          <button
+                            type="button"
+                            className="art-row-btn"
+                            onClick={() => goChampionMode(holder.championId)}
+                          >
+                            看全部神器
+                          </button>
+                          <a
+                            className="art-row-link"
+                            href={formatHash({ name: "champion", id: holder.championId })}
+                          >
+                            英雄頁 →
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {visibleHolders.length > 6 && (
+                <button
+                  type="button"
+                  className="art-expand-btn"
+                  onClick={() => setShowAllHolders((v) => !v)}
+                >
+                  {showAllHolders
+                    ? "收合其餘搭配"
+                    : `展開其餘 ${visibleHolders.length - 6} 位適配英雄`}
+                </button>
               )}
             </>
-          ) : mode === "champion" && activeHero ? (
-            <>
-              <header className="art-detail-head">
-                <div className="art-detail-identity">
-                  <span className="art-hero-head-av" data-cost={activeHero.champion.cost}>
-                    <Portrait icon={activeHero.champion.icon} name={activeHero.champion.name} />
-                  </span>
-                  <div className="art-detail-copy">
-                    <div className="art-detail-title-row">
-                      <h2>{activeHero.champion.name}</h2>
-                      <span className="art-role-pill">適配神器</span>
-                      <span className="art-cost-dot" data-cost={activeHero.champion.cost}>
-                        {activeHero.champion.cost} 費
+          )}
+        </section>
+      )}
+
+      {/* Reverse Mode Workbench: Hero -> Compatible Artifacts */}
+      {mode === "champion" && activeHero && (
+        <section ref={workbenchRef} className="art-workbench" aria-label={`${activeHero.champion.name} 適配神器`}>
+          <header className="art-wb-head">
+            <div className="art-wb-identity">
+              <span className="art-row-avatar is-lg" data-cost={activeHero.champion.cost}>
+                <Portrait icon={activeHero.champion.icon} name={activeHero.champion.name} />
+              </span>
+              <div className="art-wb-copy">
+                <div className="art-wb-title-row">
+                  <h2>{activeHero.champion.name}</h2>
+                  <span className="art-cost-pill">{activeHero.champion.cost} 費</span>
+                  <span className="art-wb-aliases">{activeHero.champion.traits.join(" · ")}</span>
+                </div>
+                <p className="art-wb-desc">
+                  共收錄 {activeHero.matches.length} 件適配神器，按核心優先度與神器強度排序。
+                </p>
+                {(() => {
+                  const related = findRelatedComps(activeHero.champion.id, ranked);
+                  if (related.length === 0) return null;
+                  return (
+                    <div className="art-row-comps is-header">
+                      <span className="art-row-comps-label">相關實戰陣容</span>
+                      {related.map((v) => (
+                        <a
+                          key={v.comp.id}
+                          className="art-comp-chip"
+                          href={formatHash({ name: "comp", id: v.comp.id, filter: activeFilter })}
+                        >
+                          <span className={`art-mini-tier is-${v.tier.toLowerCase()}`}>{v.tier}</span>
+                          <span>{v.comp.name}</span>
+                        </a>
+                      ))}
+                    </div>
+                  );
+                })()}
+              </div>
+            </div>
+
+            <div className="art-wb-kpi">
+              <a
+                className="art-hero-detail-btn"
+                href={formatHash({ name: "champion", id: activeHero.champion.id })}
+              >
+                前往英雄詳情頁 →
+              </a>
+            </div>
+          </header>
+
+          <div className="art-synergy-list" role="list" aria-label="推薦神器列表">
+            {activeHero.matches.map((match, idx) => (
+              <article
+                key={match.artifactId}
+                role="listitem"
+                className={`art-synergy-row ${PRIORITY_CLASS[match.priority]}${idx === 0 ? " is-lead" : ""}`}
+              >
+                <div className="art-row-hero">
+                  <button
+                    type="button"
+                    className="art-row-art-icon-btn"
+                    onClick={() => goArtifact(match.artifactId)}
+                    aria-label={`檢視 ${match.artifactName}`}
+                  >
+                    <ResilientImg
+                      src={`${import.meta.env.BASE_URL}icons/set19/${match.artifactIcon}`}
+                      alt={match.artifactName}
+                    />
+                  </button>
+                  <div className="art-row-hero-copy">
+                    <div className="art-row-hero-head">
+                      <button
+                        type="button"
+                        className="art-row-name-btn"
+                        onClick={() => goArtifact(match.artifactId)}
+                      >
+                        {match.artifactName}
+                      </button>
+                      <span className={`art-tier-tag is-${match.artifactTier.toLowerCase()}`}>
+                        {match.artifactTier} 級
+                      </span>
+                      <span className={`art-prio-pill ${PRIORITY_CLASS[match.priority]}`}>
+                        {PRIORITY_LABEL[match.priority]}
                       </span>
                     </div>
-                    <p className="art-detail-desc">
-                      {activeHero.champion.traits.join(" · ")} · 共收錄 {activeHero.matches.length} 件適配奧恩神器
-                    </p>
+                    {match.artifactStats.length > 0 && (
+                      <p className="art-row-traits">{match.artifactStats.join(" · ")}</p>
+                    )}
                   </div>
                 </div>
 
-                <div className="art-detail-metrics">
-                  <a
-                    className="theme-toggle"
-                    href={formatHash({ name: "champion", id: activeHero.champion.id })}
-                  >
-                    前往英雄詳情頁 →
-                  </a>
+                <div className="art-row-build" aria-label="推薦三件套">
+                  <span className="art-row-label">推薦三件套</span>
+                  <div className="art-build-icons">
+                    <ItemChipWithTooltip
+                      artifact={{
+                        name: match.artifactName,
+                        icon: match.artifactIcon,
+                        stats: match.artifactStats,
+                        shortDesc: match.artifactShortDesc,
+                      }}
+                    />
+                    <span className="art-plus" aria-hidden="true">
+                      +
+                    </span>
+                    {match.pairItems.map((pi, pIdx) => (
+                      <ItemChipWithTooltip key={`${pi.name}-${pIdx}`} item={pi} />
+                    ))}
+                  </div>
                 </div>
-              </header>
 
-              <div className="art-reverse-top3">
-                {activeHero.matches.slice(0, 3).map((m, idx) => (
-                  <article
-                    key={m.artifactId}
-                    className={idx === 0 ? "art-rev-card is-top1" : "art-rev-card"}
-                  >
-                    <div className="art-rev-head">
-                      <span className="art-rank-num">0{idx + 1}</span>
-                      <span
-                        className={
-                          m.priority === "優先考慮" ? "art-priority-pill is-primary" : "art-priority-pill"
-                        }
-                      >
-                        {m.priority}
-                      </span>
-                      <span className={`art-tier-badge is-${m.artifactTier.toLowerCase()}`}>
-                        {m.artifactTier}
-                      </span>
+                <div className="art-row-context">
+                  <p className="art-row-note">{match.note}</p>
+                </div>
+
+                <div className="art-row-end">
+                  {match.hasLiveStats && match.delta !== null ? (
+                    <div className="art-row-metrics">
+                      <strong className={deltaClass(match.delta)}>{formatDelta(match.delta)}</strong>
+                      <small>
+                        均名 {formatPlace(match.avgPlacement!)} · {formatInt(match.games)} 場
+                      </small>
                     </div>
-
-                    <div className="art-rev-main">
-                      <span className="art-rev-icon">
-                        <ResilientImg
-                          src={`${import.meta.env.BASE_URL}icons/set19/${m.artifactIcon}`}
-                          alt={m.artifactName}
-                        />
-                      </span>
-                      <div>
-                        <h3>{m.artifactName}</h3>
-                        {m.artifactStats.length > 0 && (
-                          <small>{m.artifactStats.join(" · ")}</small>
-                        )}
-                      </div>
-                    </div>
-
-                    <p className="art-card-note">{m.note}</p>
-
-                    <div className="art-rev-build">
-                      <span className="art-rev-label">推薦搭配</span>
-                      <div className="art-table-pairs">
-                        <PairItemBadge
-                          artifact={{
-                            name: m.artifactName,
-                            icon: m.artifactIcon,
-                            stats: m.artifactStats,
-                            shortDesc: m.artifactShortDesc,
-                          }}
-                        />
-                        {m.pairItems.map((pi, pIdx) => (
-                          <PairItemBadge key={`${pi.name}-${pIdx}`} item={pi} />
-                        ))}
-                      </div>
-                    </div>
-
-                    {m.hasLiveStats && m.delta !== null && m.avgPlacement !== null && (
-                      <dl className="art-card-kpis">
-                        <div>
-                          <dt>名次差</dt>
-                          <dd className={deltaClass(m.delta)}>{formatDelta(m.delta)}</dd>
-                        </div>
-                        <div>
-                          <dt>均名</dt>
-                          <dd>{formatPlace(m.avgPlacement)}</dd>
-                        </div>
-                        <div>
-                          <dt>樣本</dt>
-                          <dd>{formatInt(m.games)}</dd>
-                        </div>
-                      </dl>
-                    )}
-
+                  ) : (
+                    <span className="art-row-source">攻略推薦</span>
+                  )}
+                  <div className="art-row-actions">
                     <button
                       type="button"
-                      className="art-card-cta"
-                      onClick={() => updateRoute({ mode: "artifact", artifactId: m.artifactId })}
+                      className="art-row-btn"
+                      onClick={() => goArtifact(match.artifactId)}
                     >
-                      查看此神器適配榜 ↗
+                      檢視此神器 →
                     </button>
-                  </article>
-                ))}
-              </div>
-
-              {activeHero.matches.length > 3 && (
-                <div className="art-table-wrap">
-                  <table className="art-carry-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">神器</th>
-                        <th scope="col">強度</th>
-                        <th scope="col">定位 / 樣本</th>
-                        <th scope="col">名次差</th>
-                        <th scope="col">常配</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {activeHero.matches.slice(3).map((m) => (
-                        <tr key={m.artifactId}>
-                          <td>
-                            <button
-                              type="button"
-                              className="art-rev-row-btn"
-                              onClick={() => updateRoute({ mode: "artifact", artifactId: m.artifactId })}
-                            >
-                              <ResilientImg
-                                src={`${import.meta.env.BASE_URL}icons/set19/${m.artifactIcon}`}
-                                alt=""
-                              />
-                              <div>
-                                <strong>{m.artifactName}</strong>
-                                <small>{m.note}</small>
-                              </div>
-                            </button>
-                          </td>
-                          <td>
-                            <span className={`art-tier-badge is-${m.artifactTier.toLowerCase()}`}>
-                              {m.artifactTier}
-                            </span>
-                          </td>
-                          <td className="art-num-cell">
-                            {m.hasLiveStats ? formatInt(m.games) : <span className="art-curated-tag">{m.priority}</span>}
-                          </td>
-                          <td className="art-num-cell">
-                            {m.delta !== null ? (
-                              <strong className={deltaClass(m.delta)}>{formatDelta(m.delta)}</strong>
-                            ) : (
-                              "—"
-                            )}
-                          </td>
-                          <td>
-                            <div className="art-table-pairs">
-                              {m.pairItems.map((pi, pIdx) => (
-                                <PairItemBadge key={`${pi.name}-${pIdx}`} item={pi} />
-                              ))}
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                  </div>
                 </div>
-              )}
-            </>
-          ) : (
-            <p className="empty">請從左側選擇神器或英雄。</p>
-          )}
+              </article>
+            ))}
+          </div>
         </section>
-      </div>
+      )}
     </main>
   );
 }
