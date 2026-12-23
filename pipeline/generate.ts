@@ -26,7 +26,13 @@ import {
   type AccumulatedCollection,
   type StoredBoard,
 } from "./accumulation";
-import { readProgress, writeProgress, type CollectionProgress } from "./collection-progress";
+import {
+  readProgress,
+  recordCompletedPlayers,
+  uncollectedSampleOrder,
+  writeProgress,
+  type CollectionProgress,
+} from "./collection-progress";
 import { buildSampleDataset } from "./sample";
 import {
   COLLECTION_SERVERS,
@@ -42,7 +48,6 @@ import {
   formatTierCounts,
   isCompleteCollection,
   listEmeraldPlusCohorts,
-  planSampleOrder,
   rankFilterForCollectedPlayers,
   type ClusterTotals,
   type CountedBoard,
@@ -184,14 +189,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
       await writeProgress(progressPath, progress);
     }
   }
-  const fetched = {
-    TW2: new Set(progress.fetchedPuuids?.TW2 ?? []),
-    NA1: new Set(progress.fetchedPuuids?.NA1 ?? []),
-  };
-  const order = planSampleOrder(progress.cohorts).filter((player) => {
-    if (player.server !== "TW2" && player.server !== "NA1") return false;
-    return !fetched[player.server].has(player.puuid);
-  });
+  const order = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
   if (order.length === 0) {
     await writeProgress(progressPath, progress);
     console.log("目前沒有尚未收集的已列出玩家。保留現有累積資料與 public/data/comps.json。");
@@ -219,7 +217,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   let appendedMatches = 0;
   const stats = await fetchRecentMatches(
     client,
-    order.slice(progress.nextPlayer),
+    order,
     UPDATE_LIMITS.matchesPerPlayer,
     {
       shouldContinue: () => Date.now() < deadline,
@@ -247,10 +245,11 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     },
     seenBefore,
   );
-  for (const player of order.slice(0, stats.playersFetched)) {
-    if (player.server === "TW2" || player.server === "NA1") fetched[player.server].add(player.puuid);
-  }
-  progress.fetchedPuuids = { TW2: [...fetched.TW2], NA1: [...fetched.NA1] };
+  progress.fetchedPuuids = recordCompletedPlayers(
+    progress.fetchedPuuids ?? { TW2: [], NA1: [] },
+    order,
+    stats.playersFetched,
+  );
   progress.nextPlayer = progress.fetchedPuuids.TW2.length + progress.fetchedPuuids.NA1.length;
   progress.seenMatchIds = {
     TW2: [...accumulated.seenMatchIds.TW2],

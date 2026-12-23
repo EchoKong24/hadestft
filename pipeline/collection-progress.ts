@@ -1,6 +1,14 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { emptyServers, type ClusterTotals, type CountedBoard, type LadderCursor, type RankedCohort } from "./riot";
+import {
+  emptyServers,
+  planSampleOrder,
+  type ClusterTotals,
+  type CountedBoard,
+  type LadderCursor,
+  type RankedCohort,
+  type SampledPlayer,
+} from "./riot";
 import type { ServerId, ServerStats } from "../src/domain/types";
 
 export const PROGRESS_VERSION = 2;
@@ -68,6 +76,41 @@ export async function writeProgress(file: string, progress: CollectionProgress):
   const temporary = `${file}.tmp`;
   await writeFile(temporary, `${JSON.stringify(progress)}\n`, "utf8");
   await rename(temporary, file);
+}
+
+/** Players still waiting to be collected. Already-fetched PUUIDs are omitted; do not slice this list again. */
+export function uncollectedSampleOrder(
+  cohorts: readonly RankedCohort[],
+  fetchedPuuids: { TW2?: readonly string[]; NA1?: readonly string[] } | undefined,
+): SampledPlayer[] {
+  const fetched = {
+    TW2: new Set(fetchedPuuids?.TW2 ?? []),
+    NA1: new Set(fetchedPuuids?.NA1 ?? []),
+  };
+  return planSampleOrder(cohorts).filter((player) => {
+    if (player.server !== "TW2" && player.server !== "NA1") return false;
+    return !fetched[player.server].has(player.puuid);
+  });
+}
+
+/**
+ * Mark only players whose match downloads finished this run.
+ * `playersFetched` counts completed players from the start of `order`.
+ * A player stopped mid-download is not included.
+ */
+export function recordCompletedPlayers(
+  fetchedPuuids: { TW2: string[]; NA1: string[] },
+  order: readonly SampledPlayer[],
+  playersFetched: number,
+): { TW2: string[]; NA1: string[] } {
+  const fetched = {
+    TW2: new Set(fetchedPuuids.TW2),
+    NA1: new Set(fetchedPuuids.NA1),
+  };
+  for (const player of order.slice(0, Math.max(0, playersFetched))) {
+    if (player.server === "TW2" || player.server === "NA1") fetched[player.server].add(player.puuid);
+  }
+  return { TW2: [...fetched.TW2], NA1: [...fetched.NA1] };
 }
 
 export function progressToClusters(progress: CollectionProgress): Map<string, ClusterTotals> {

@@ -11,7 +11,12 @@ import {
   type AccumulatedCollection,
   type StoredBoard,
 } from "../pipeline/accumulation";
-import type { CountedBoard } from "../pipeline/riot";
+import {
+  emptyProgress,
+  recordCompletedPlayers,
+  uncollectedSampleOrder,
+} from "../pipeline/collection-progress";
+import { fetchRecentMatches, type CountedBoard, type RankedCohort, type RiotClient } from "../pipeline/riot";
 import type { Dataset } from "../src/domain/types";
 
 function board(partial: Partial<CountedBoard> & Pick<CountedBoard, "clusterKey" | "placement">): CountedBoard {
@@ -231,4 +236,108 @@ test("published comps and artifact match ids can seed accumulation without PUUID
   assert.equal(totalObservedGames(next), 5);
   assert.equal(next.clusters[0]?.servers.NA1.games, 3);
   assert.equal(next.clusters[0]?.servers.TW2.games, 2);
+});
+
+test("the second hourly run continues with the next uncollected players", async () => {
+  const cohorts: RankedCohort[] = [
+    { server: "NA1", tier: "EMERALD", puuids: ["p1", "p2", "p3", "p4"] },
+  ];
+  const progress = emptyProgress();
+  progress.cohorts = cohorts;
+  progress.listingComplete = true;
+
+  const hour1Calls: string[] = [];
+  const hour1Client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      hour1Calls.push(url);
+      if (url.includes("/ids?")) {
+        const puuid = url.includes("/p1/") ? "p1" : url.includes("/p2/") ? "p2" : url.includes("/p3/") ? "p3" : "p4";
+        return [`NA1_${puuid}`] as T;
+      }
+      return { metadata: { match_id: url.split("/").pop() }, info: {} } as T;
+    },
+  };
+
+  const firstOrder = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
+  assert.deepEqual(
+    firstOrder.map((player) => player.puuid),
+    ["p1", "p2", "p3", "p4"],
+  );
+  let hour1Checks = 0;
+  const hour1 = await fetchRecentMatches(hour1Client, firstOrder, 8, {
+    shouldContinue: () => {
+      hour1Checks += 1;
+      // Two players finish: each player is one ids call plus one match call, plus the start check.
+      return hour1Checks <= 4;
+    },
+    onMatch: () => {},
+  });
+  assert.equal(hour1.playersFetched, 2);
+  progress.fetchedPuuids = recordCompletedPlayers(progress.fetchedPuuids, firstOrder, hour1.playersFetched);
+  progress.nextPlayer = progress.fetchedPuuids.NA1.length;
+  assert.deepEqual(progress.fetchedPuuids.NA1, ["p1", "p2"]);
+
+  const secondOrder = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
+  assert.deepEqual(
+    secondOrder.map((player) => player.puuid),
+    ["p3", "p4"],
+  );
+  // The old bug sliced this remaining list by nextPlayer and skipped p3/p4.
+  assert.deepEqual(
+    secondOrder.slice(progress.nextPlayer).map((player) => player.puuid),
+    [],
+  );
+
+  const hour2Calls: string[] = [];
+  const hour2Client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      hour2Calls.push(url);
+      if (url.includes("/ids?")) {
+        const puuid = url.includes("/p3/") ? "p3" : "p4";
+        return [`NA1_${puuid}`] as T;
+      }
+      return { metadata: { match_id: url.split("/").pop() }, info: {} } as T;
+    },
+  };
+  const hour2 = await fetchRecentMatches(hour2Client, secondOrder, 8, {
+    shouldContinue: () => true,
+    onMatch: () => {},
+  });
+  assert.equal(hour2.stop, "complete");
+  assert.equal(hour2.playersFetched, 2);
+  assert.equal(hour2Calls.some((url) => url.includes("/by-puuid/p1/")), false);
+  assert.equal(hour2Calls.some((url) => url.includes("/by-puuid/p2/")), false);
+  assert.equal(hour2Calls.some((url) => url.includes("/by-puuid/p3/")), true);
+  assert.equal(hour2Calls.some((url) => url.includes("/by-puuid/p4/")), true);
+  progress.fetchedPuuids = recordCompletedPlayers(progress.fetchedPuuids, secondOrder, hour2.playersFetched);
+  assert.deepEqual(progress.fetchedPuuids.NA1, ["p1", "p2", "p3", "p4"]);
+});
+
+test("a player stopped mid-download is not marked fetched and unfinished matches stay unseen", async () => {
+  const cohorts: RankedCohort[] = [{ server: "NA1", tier: "EMERALD", puuids: ["p1", "p2"] }];
+  const order = uncollectedSampleOrder(cohorts, { TW2: [], NA1: [] });
+  let checks = 0;
+  const client: RiotClient = {
+    async getJson<T>(url: string): Promise<T> {
+      if (url.includes("/ids?")) return ["NA1_m1", "NA1_m2"] as T;
+      return { info: {} } as T;
+    },
+  };
+  const partial = await fetchRecentMatches(client, order, 8, {
+    shouldContinue: () => {
+      checks += 1;
+      return checks <= 2;
+    },
+    onMatch: () => {},
+  });
+  assert.equal(partial.stop, "time");
+  assert.equal(partial.playersFetched, 0);
+  assert.deepEqual(partial.seenMatchIds.NA1, ["NA1_m1"]);
+  const fetched = recordCompletedPlayers({ TW2: [], NA1: [] }, order, partial.playersFetched);
+  assert.deepEqual(fetched.NA1, []);
+  const resumeOrder = uncollectedSampleOrder(cohorts, fetched);
+  assert.deepEqual(
+    resumeOrder.map((player) => player.puuid),
+    ["p1", "p2"],
+  );
 });
