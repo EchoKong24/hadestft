@@ -903,7 +903,7 @@ export async function fetchRecentMatches(
   matchesPerPlayer: number,
   hooks: {
     shouldContinue: () => boolean;
-    onMatch: (player: SampledPlayer, match: { info?: MatchInfo }) => void;
+    onMatch: (player: SampledPlayer, match: { metadata?: { match_id?: string }; info?: MatchInfo }, matchId: string) => void;
   },
   initialSeen?: Partial<Record<ServerId, readonly string[]>>,
 ): Promise<MatchFetchStats> {
@@ -952,7 +952,7 @@ export async function fetchRecentMatches(
         const match = await counted.getJson<{ info?: MatchInfo }>(
           `https://${PLATFORMS[player.server].regional}/tft/match/v1/matches/${matchId}`,
         );
-        hooks.onMatch(player, match);
+        hooks.onMatch(player, match, matchId);
         seen[player.server].add(matchId);
         matchesFetched += 1;
       }
@@ -984,15 +984,17 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** GitHub-hosted runners kill the job at 6 hours. */
+/** GitHub-hosted runners kill the job at 6 hours. Hourly collection uses a shorter workflow timeout. */
 export const GITHUB_ACTIONS_JOB_LIMIT_MS = 6 * 60 * 60 * 1000;
+/** Hourly workflow timeout. Leaves a few minutes after the fetch budget to write and commit. */
+export const HOURLY_JOB_LIMIT_MS = 55 * 60 * 1000;
 /**
  * Stop fetching this long after generate starts.
- * Checkout and npm ci already used part of the 6 hours, and the next step still has to write and commit.
+ * Checkout and npm ci already used part of the hour, and the next step still has to write and commit.
  */
-export const DEFAULT_RUN_BUDGET_MS = 5 * 60 * 60 * 1000;
-/** League listing stops here so match downloads still have most of the run. */
-export const DEFAULT_LISTING_BUDGET_MS = 60 * 60 * 1000;
+export const DEFAULT_RUN_BUDGET_MS = 48 * 60 * 1000;
+/** League listing stops here so match downloads still have most of the hour. */
+export const DEFAULT_LISTING_BUDGET_MS = 10 * 60 * 1000;
 
 const runBudgetMs = positiveEnv("HADES_TIME_BUDGET_MS", DEFAULT_RUN_BUDGET_MS);
 const listingBudgetMs = Math.min(positiveEnv("HADES_LISTING_BUDGET_MS", DEFAULT_LISTING_BUDGET_MS), runBudgetMs);
@@ -1000,8 +1002,11 @@ const listingBudgetMs = Math.min(positiveEnv("HADES_LISTING_BUDGET_MS", DEFAULT_
 export const UPDATE_LIMITS = {
   /** Unset means no player cap. Set HADES_MAX_PLAYERS only to force a smaller local run. */
   maxPlayers: resolveMaxPlayers(process.env.HADES_MAX_PLAYERS),
-  /** Optional stratified per-tier quotas per server (e.g. CHALLENGER:25,GRANDMASTER:25,MASTER:25,DIAMOND:25). */
-  tierQuotas: parseTierQuotas(process.env.HADES_TIER_QUOTAS),
+  /**
+   * Hourly accumulation lists every Emerald+ player. Stratified quotas stay available
+   * for local experiments, but the scheduled collector does not cap the ladder.
+   */
+  tierQuotas: undefined as ReturnType<typeof parseTierQuotas>,
   matchesPerPlayer: positiveEnv("HADES_MATCHES_PER_PLAYER", 8),
   runBudgetMs,
   listingBudgetMs,

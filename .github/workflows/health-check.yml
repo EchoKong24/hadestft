@@ -43,7 +43,7 @@ jobs:
         continue-on-error: true
         run: |
           npm test
-          git checkout -- public/data/comps.json
+          git checkout -- public/data/comps.json public/data/artifact-stats.json data/accumulated-collection.json
           npm run build
 
       - name: Alert via GitHub Issue on failure

@@ -455,6 +455,43 @@ def check_drive_gate_alone_does_not_commit(root: Path) -> None:
         raise AssertionError("Drive replaced pipeline/sync-drive.py")
 
 
+def check_drive_cannot_replace_accumulated_or_shrink_comps(root: Path) -> None:
+    repo = make_repo(root)
+    accumulated = repo / "data" / "accumulated-collection.json"
+    accumulated.parent.mkdir(parents=True)
+    ledger = json.dumps({"version": 1, "collectedMatchCount": 12, "seenMatchIds": {"TW2": ["TW2_1"], "NA1": []}}).encode() + b"\n"
+    accumulated.write_bytes(ledger)
+    live = json.dumps({"meta": {"isSample": False, "source": "riot", "observedGames": {"TW2": 10, "KR": 0, "NA1": 10}}}).encode() + b"\n"
+    smaller = json.dumps({"meta": {"isSample": False, "source": "drive", "observedGames": {"TW2": 1, "KR": 0, "NA1": 1}}}).encode() + b"\n"
+    (repo / COMPS).write_bytes(live)
+    git(repo, "add", COMPS, "data/accumulated-collection.json")
+    git(repo, "commit", "-m", "accumulated")
+    git(repo, "push", "origin", "main")
+    base = git(repo, "rev-parse", "HEAD").stdout.strip()
+
+    def on_cmd(cmd, cwd: Path):
+        if cmd == ["npm", "test"] or cmd == ["npm", "run", "build"]:
+            raise AssertionError(f"protected data sync must not run {cmd}")
+        return 0
+
+    ok = run_sync(
+        repo,
+        {
+            COMPS: {"id": "comps", "md5Checksum": "drive-small", "modifiedTime": "9"},
+            "data/accumulated-collection.json": {"id": "acc", "md5Checksum": "drive-acc", "modifiedTime": "9"},
+            "public/data/artifact-stats.json": {"id": "art", "md5Checksum": "drive-art", "modifiedTime": "9"},
+        },
+        {"comps": smaller, "acc": b'{"collectedMatchCount":1}\n', "art": b'{"seenMatchIds":[]}\n'},
+        on_cmd,
+    )
+    if ok:
+        raise AssertionError("Drive must not replace accumulated data or shrink comps.json")
+    if git(repo, "rev-parse", "HEAD").stdout.strip() != base:
+        raise AssertionError("protected Drive copies created a commit")
+    assert_bytes((repo / COMPS).read_bytes(), live, "smaller Drive comps.json must not replace the accumulated live file")
+    assert_bytes(accumulated.read_bytes(), ledger, "Drive must not replace data/accumulated-collection.json")
+
+
 def check_noop_is_false_not_an_error(root: Path) -> None:
     repo = make_repo(root)
     digest = hashlib.md5(LIVE).hexdigest()
@@ -484,6 +521,7 @@ def main() -> None:
         check_test_failure_raises_gate_error,
         check_drive_cannot_replace_sync_gate,
         check_drive_gate_alone_does_not_commit,
+        check_drive_cannot_replace_accumulated_or_shrink_comps,
         check_noop_is_false_not_an_error,
     ]
     for check in checks:

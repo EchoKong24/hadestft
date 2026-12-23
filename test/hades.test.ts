@@ -61,6 +61,7 @@ import {
   DEFAULT_LISTING_BUDGET_MS,
   DEFAULT_RUN_BUDGET_MS,
   GITHUB_ACTIONS_JOB_LIMIT_MS,
+  HOURLY_JOB_LIMIT_MS,
   RiotAuthError,
   RiotRateLimitError,
   aggregateBoards,
@@ -756,7 +757,7 @@ test("DA_ item ids localize and swiftshot tanks stand on the front row", () => {
   assert.equal(findCuratedGuide(guides, "婕莉", "Ionic Spark")?.board?.[0]?.name, "錯");
 });
 
-test("an unfinished collection does not replace comps.json, and the commit step restores it", () => {
+test("an unfinished listing does not replace comps.json, and the commit step restores it", () => {
   assert.equal(isCompleteCollection("complete", "complete"), true);
   for (const listing of ["time", "rate", "cap"] as const) {
     assert.equal(isCompleteCollection(listing, "complete"), false, listing);
@@ -765,11 +766,15 @@ test("an unfinished collection does not replace comps.json, and the commit step 
     assert.equal(isCompleteCollection("complete", matches), false, matches);
   }
   const workflow = readFileSync(".github/workflows/update-data.yml", "utf8");
+  assert.match(workflow, /cron:\s*"0 \* \* \* \*"/);
+  assert.match(workflow, /timeout-minutes:\s*55/);
   assert.match(workflow, /uses:\s*actions\/cache@v4/);
   assert.match(workflow, /path:\s*\.cache\/collection-progress\.json/);
+  assert.doesNotMatch(workflow, /HADES_TIER_QUOTAS/);
   const commitStep = workflow.slice(workflow.indexOf("Commit dataset when it changed"));
   assert.match(commitStep, /\.cache\/\.collection-complete/);
   assert.match(commitStep, /git checkout -- public\/data\/comps\.json/);
+  assert.match(commitStep, /data\/accumulated-collection\.json/);
   assert.doesNotMatch(commitStep, /git add.*collection-progress\.json/);
   assert.doesNotMatch(commitStep, /-X theirs/);
   assert.ok(commitStep.indexOf(".cache/.collection-complete") < commitStep.indexOf("git add public/data/comps.json"));
@@ -823,8 +828,9 @@ test("sampling has no fixed player cap and leaves time to write the dataset", ()
   assert.equal(resolveMaxPlayers(""), undefined);
   assert.equal(resolveMaxPlayers("0"), undefined);
   assert.equal(resolveMaxPlayers("40"), 40);
-  assert.ok(DEFAULT_RUN_BUDGET_MS < GITHUB_ACTIONS_JOB_LIMIT_MS);
-  assert.ok(GITHUB_ACTIONS_JOB_LIMIT_MS - DEFAULT_RUN_BUDGET_MS >= 45 * 60 * 1000);
+  assert.ok(DEFAULT_RUN_BUDGET_MS < HOURLY_JOB_LIMIT_MS);
+  assert.ok(HOURLY_JOB_LIMIT_MS < GITHUB_ACTIONS_JOB_LIMIT_MS);
+  assert.ok(HOURLY_JOB_LIMIT_MS - DEFAULT_RUN_BUDGET_MS >= 5 * 60 * 1000);
   assert.ok(DEFAULT_LISTING_BUDGET_MS < DEFAULT_RUN_BUDGET_MS);
 });
 
