@@ -108,6 +108,9 @@ export function recordMatchArtifacts(
   const matchId = match.metadata?.match_id;
   if (matchId && acc.seenMatchIds.has(matchId)) return;
 
+  const queueId = match.info?.queue_id;
+  if (typeof queueId === "number" && queueId !== 1100) return;
+
   const gameTime = match.info?.game_datetime;
   if (balanceCutoffIso && typeof gameTime === "number") {
     const cutoffMs = Date.parse(balanceCutoffIso);

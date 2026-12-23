@@ -13,6 +13,7 @@ import {
 } from "../pipeline/accumulation";
 import {
   emptyProgress,
+  finishPassIfComplete,
   recordCompletedPlayers,
   uncollectedSampleOrder,
 } from "../pipeline/collection-progress";
@@ -340,4 +341,24 @@ test("a player stopped mid-download is not marked fetched and unfinished matches
     resumeOrder.map((player) => player.puuid),
     ["p1", "p2"],
   );
+});
+
+test("finishPassIfComplete resets pass cursors when order is exhausted and preserves seenMatchIds", () => {
+  const progress = emptyProgress("2026-12-18T10:00:00.000Z");
+  progress.listingComplete = true;
+  progress.cohorts = [{ server: "NA1", tier: "EMERALD", puuids: ["p1", "p2"] }];
+  progress.fetchedPuuids = { TW2: [], NA1: ["p1", "p2"] };
+  progress.seenMatchIds = { TW2: [], NA1: ["NA1_1"] };
+  progress.nextPlayer = 2;
+
+  assert.equal(uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids).length, 0);
+
+  // Even when a pass finishes on time-stop vs complete, only complete resets; when order === [] it passes "complete".
+  finishPassIfComplete(progress, "complete");
+  assert.equal(progress.passCount, 1);
+  assert.equal(progress.listingComplete, false);
+  assert.deepEqual(progress.cohorts, []);
+  assert.deepEqual(progress.fetchedPuuids, { TW2: [], NA1: [] });
+  assert.equal(progress.nextPlayer, 0);
+  assert.deepEqual(progress.seenMatchIds.NA1, ["NA1_1"]);
 });

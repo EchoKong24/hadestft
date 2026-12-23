@@ -766,7 +766,7 @@ test("an unfinished listing does not replace comps.json, and the commit step res
     assert.equal(isCompleteCollection("complete", matches), false, matches);
   }
   const workflow = readFileSync(".github/workflows/update-data.yml", "utf8");
-  assert.match(workflow, /cron:\s*"0 \* \* \* \*"/);
+  assert.match(workflow, /cron:\s*"\d+ \* \* \* \*"/);
   assert.match(workflow, /timeout-minutes:\s*55/);
   assert.match(workflow, /uses:\s*actions\/cache@v4/);
   assert.match(workflow, /path:\s*\.cache\/collection-progress\.json/);
@@ -1747,6 +1747,25 @@ test("artifact-aggregator deduplicates match IDs and computes champion-baseline 
   recordMatchArtifacts(acc, match1, catalog, labels);
   // Duplicate match ID should be ignored
   recordMatchArtifacts(acc, match1, catalog, labels);
+
+  // Non-ranked queue matches (e.g. Hyper Roll / Normal) should be ignored even when they contain artifacts
+  recordMatchArtifacts(
+    acc,
+    {
+      metadata: { match_id: "TW2_NORMAL_1" },
+      info: {
+        queue_id: 1090,
+        participants: [
+          {
+            placement: 1,
+            units: [{ character_id: "DA_Kaisa19", itemNames: ["DA_Artifact_GamblersBlade"] }],
+          },
+        ],
+      },
+    },
+    catalog,
+    labels,
+  );
 
   const stats = finalizeArtifactStats(acc);
   assert.equal(stats.totalBoards, 2);

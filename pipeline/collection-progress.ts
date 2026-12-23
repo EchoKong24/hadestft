@@ -94,6 +94,26 @@ export function uncollectedSampleOrder(
 }
 
 /**
+ * Reset pass cursors and fetched PUUIDs when listing is complete and every listed player has been collected.
+ * Keeps seenMatchIds and cluster totals intact so the next pass only appends unseen matches.
+ */
+export function finishPassIfComplete(
+  progress: CollectionProgress,
+  stop: "complete" | "time" | "rate" | "error",
+): CollectionProgress {
+  const remaining = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
+  if (stop === "complete" && progress.listingComplete && progress.cohorts.length > 0 && remaining.length === 0) {
+    progress.passCount += 1;
+    progress.nextPlayer = 0;
+    progress.fetchedPuuids = { TW2: [], NA1: [] };
+    progress.listingComplete = false;
+    progress.openCursors = [];
+    progress.cohorts = [];
+  }
+  return progress;
+}
+
+/**
  * Mark only players whose match downloads finished this run.
  * `playersFetched` counts completed players from the start of `order`.
  * A player stopped mid-download is not included.

@@ -27,6 +27,7 @@ import {
   type StoredBoard,
 } from "./accumulation";
 import {
+  finishPassIfComplete,
   readProgress,
   recordCompletedPlayers,
   uncollectedSampleOrder,
@@ -156,7 +157,14 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
       process.env.HADES_BALANCE_CUTOFF?.trim() || previous?.meta.patch.balanceCutoff || null,
     windowEnd: process.env.HADES_WINDOW_END?.trim() || null,
   };
-  const progress = await readProgress(progressPath, patch.balanceCutoff);
+  let progress = await readProgress(progressPath, patch.balanceCutoff);
+  if (
+    progress.listingComplete &&
+    progress.cohorts.length > 0 &&
+    uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids).length === 0
+  ) {
+    progress = maybeFinishPass(progress, "complete");
+  }
   const accumulated = await loadOrSeedAccumulated(patch.balanceCutoff, previous, previousArtifacts);
   const observed: Record<ServerId, number> = { TW2: 0, KR: 0, NA1: 0 };
   const startedAt = Date.now();
@@ -191,7 +199,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   }
   const order = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
   if (order.length === 0) {
-    await writeProgress(progressPath, progress);
+    await writeProgress(progressPath, maybeFinishPass(progress, "complete"));
     console.log("目前沒有尚未收集的已列出玩家。保留現有累積資料與 public/data/comps.json。");
     return null;
   }
@@ -266,7 +274,7 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const previousAccumulated = await readAccumulated(accumulatedPath, patch.balanceCutoff);
   const baseline = previousAccumulated ?? seedAccumulatedFromPublished(previous, previousArtifacts, patch.balanceCutoff);
   if (shouldKeepPreviousAccumulated(baseline.clusters.length > 0 || baseline.collectedMatchCount > 0 ? baseline : null, accumulated)) {
-    await writeProgress(progressPath, progress);
+    await writeProgress(progressPath, maybeFinishPass(progress, stats.stop));
     console.log("這次結果比既有累積資料更小或空白，拒絕覆寫。");
     return null;
   }
@@ -330,17 +338,31 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
         },
         servers: cluster.servers,
         ...(() => {
+          const clusterBoards = boardsByCluster.get(cluster.key) ?? [];
+          const clusterGames = cluster.servers.TW2.games + cluster.servers.NA1.games;
           const synth = synthesizeLiveCompDetails(
-            boardsByCluster.get(cluster.key) ?? [],
+            clusterBoards,
             cluster.carryId,
             catalog,
             itemLabels,
             augmentNameMap,
           );
+          // Seeded accumulation starts with 0 sampleBoards; avoid overwriting multi-game curated/previous details with 1-2 boards.
+          const enoughSamples = clusterBoards.length >= Math.min(8, Math.max(1, clusterGames));
           return {
-            board: guide?.board?.length ? guide.board : synth.board.length > 0 ? synth.board : (curated?.board ?? []),
-            traits: synth.traits.length > 0 ? synth.traits : (curated?.traits ?? []),
-            carryItems: synth.carryItems.length > 0 ? synth.carryItems : (curated?.carryItems ?? []),
+            board: guide?.board?.length
+              ? guide.board
+              : enoughSamples && synth.board.length > 0
+                ? synth.board
+                : (curated?.board ?? synth.board),
+            traits:
+              (enoughSamples || !(curated?.traits.length)) && synth.traits.length > 0
+                ? synth.traits
+                : (curated?.traits ?? synth.traits),
+            carryItems:
+              (enoughSamples || !(curated?.carryItems.length)) && synth.carryItems.length > 0
+                ? synth.carryItems
+                : (curated?.carryItems ?? synth.carryItems),
             augments: curated && curated.augments.entries.length > 0 ? curated.augments : synth.augments,
             transitions: guide?.transitions?.length ? guide.transitions : (curated?.transitions ?? []),
             positioningNote: guide?.positioningNote ?? curated?.positioningNote,
@@ -413,15 +435,9 @@ function maybeFinishPass(
   progress: CollectionProgress,
   stop: "complete" | "time" | "rate" | "error",
 ): CollectionProgress {
-  const listedPlayers = progress.cohorts.reduce((sum, cohort) => sum + cohort.puuids.length, 0);
-  const fetchedPlayers = (progress.fetchedPuuids?.TW2.length ?? 0) + (progress.fetchedPuuids?.NA1.length ?? 0);
-  if (stop === "complete" && progress.listingComplete && fetchedPlayers >= listedPlayers && listedPlayers > 0) {
-    progress.passCount += 1;
-    progress.nextPlayer = 0;
-    progress.fetchedPuuids = { TW2: [], NA1: [] };
-    progress.listingComplete = false;
-    progress.openCursors = [];
-    progress.cohorts = [];
+  const before = progress.passCount;
+  finishPassIfComplete(progress, stop);
+  if (progress.passCount > before) {
     console.log(`第 ${progress.passCount} 輪名單已收集完。下一小時會重新列出翡翠以上玩家，並只追加未見過的對局。`);
   }
   return progress;
