@@ -61,6 +61,8 @@ ALLOWED_TOP_DIRS = {"src", "pipeline", "public", "test", ".github"}
 ALLOWED_ROOT_FILES = {"package.json", "tsconfig.json", "vite.config.ts", "index.html"}
 # `npm test` runs `pipeline/generate.ts --sample`, which rewrites this file.
 COMPS_REL = "public/data/comps.json"
+ACCUMULATED_REL = "data/accumulated-collection.json"
+ARTIFACT_STATS_REL = "public/data/artifact-stats.json"
 # `npm test` loads these from the working tree. A Drive copy must not replace
 # them before the gate, and must not be pushed over the GitHub versions.
 GATE_FILES = {
@@ -68,6 +70,11 @@ GATE_FILES = {
     "test/sync_drive_comps.py",
     "test/sync-drive-comps.test.ts",
     ".github/workflows/sync-drive.yml",
+}
+# Drive copies must never replace the hourly accumulated dataset or its match ledger.
+PROTECTED_DATA_FILES = {
+    ACCUMULATED_REL,
+    ARTIFACT_STATS_REL,
 }
 
 
@@ -142,6 +149,8 @@ def walk_drive_tree(service, root_id: str) -> Tuple[Dict[str, dict], List[Tuple[
 
             if not prefix and name not in ALLOWED_ROOT_FILES:
                 continue
+            if rel in PROTECTED_DATA_FILES:
+                continue
 
             # Skip native Google Workspace docs (only sync raw code/data files)
             if entry["mimeType"].startswith("application/vnd.google-apps."):
@@ -188,6 +197,39 @@ def local_md5(path: Path) -> str | None:
     return h.hexdigest()
 
 
+def observed_games(payload: bytes | None) -> int | None:
+    if not payload:
+        return None
+    try:
+        parsed = json.loads(payload.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return None
+    games = parsed.get("meta", {}).get("observedGames")
+    if not isinstance(games, dict):
+        return None
+    total = 0
+    found = False
+    for value in games.values():
+        if isinstance(value, (int, float)):
+            total += int(value)
+            found = True
+    return total if found else None
+
+
+def comps_would_shrink(local_bytes: bytes | None, drive_bytes: bytes) -> bool:
+    try:
+        drive = json.loads(drive_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return False
+    if drive.get("meta", {}).get("isSample") is True:
+        return True
+    local_games = observed_games(local_bytes)
+    drive_games = observed_games(drive_bytes)
+    if local_games is None or drive_games is None:
+        return False
+    return drive_games < local_games
+
+
 def download_file(service, file_id: str, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + ".tmp")
@@ -204,6 +246,20 @@ def download_file(service, file_id: str, dest: Path) -> None:
 def run_cmd(cmd: List[str], cwd: Path, check: bool = True) -> subprocess.CompletedProcess:
     print(f"[cmd] {' '.join(cmd)}", flush=True)
     return subprocess.run(cmd, cwd=str(cwd), check=check, text=True, capture_output=True)
+
+
+def restore_protected_data(repo_dir: Path) -> None:
+    """Keep the committed accumulation ledger even if tests or a rebase touched it."""
+    for rel in PROTECTED_DATA_FILES:
+        tracked = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", rel],
+            cwd=str(repo_dir),
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        if tracked.returncode == 0:
+            run_cmd(["git", "checkout", "--", rel], repo_dir)
 
 
 def restore_comps_after_tests(repo_dir: Path, changed: List[str], drive_bytes: bytes | None) -> None:
@@ -240,16 +296,25 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
         remote_hash = meta.get("md5Checksum")
         if remote_hash and local_md5(dest) == remote_hash:
             continue
-        if rel in GATE_FILES:
+        if rel in GATE_FILES or rel in PROTECTED_DATA_FILES:
             print(
                 f"[sync] Keeping GitHub copy of {rel} (Drive id={meta['id']} is not applied).",
                 flush=True,
             )
             continue
+        local_comps = dest.read_bytes() if rel == COMPS_REL and dest.exists() else None
         changed.append(rel)
         if not dry_run:
             print(f"[download] {rel} (id={meta['id']})", flush=True)
             download_file(service, meta["id"], dest)
+            if rel == COMPS_REL and comps_would_shrink(local_comps, dest.read_bytes()):
+                if local_comps is not None:
+                    dest.write_bytes(local_comps)
+                changed.pop()
+                print(
+                    "[sync] Keeping GitHub comps.json because the Drive copy is sample data or has fewer games.",
+                    flush=True,
+                )
 
     if not changed:
         if not dry_run:
@@ -288,9 +353,11 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
                     flush=True,
                 )
                 restore_comps_after_tests(repo_dir, changed, drive_comps)
+                restore_protected_data(repo_dir)
                 raise SyncGateError(f"{' '.join(step)} failed with exit code {proc.returncode}")
 
     restore_comps_after_tests(repo_dir, changed, drive_comps)
+    restore_protected_data(repo_dir)
     if COMPS_REL in changed and (repo_dir / COMPS_REL).read_bytes() != drive_comps:
         raise SyncGateError(f"{COMPS_REL} does not match the Drive download after tests; aborting commit.")
 
@@ -304,7 +371,8 @@ def sync_once(service, folder_id: str, repo_dir: Path, dry_run: bool = False) ->
     run_cmd(["git", "add", *changed], repo_dir)
     msg = f"Sync {len(changed)} file(s) from Google Drive"
     run_cmd(["git", "commit", "-m", msg], repo_dir)
-    run_cmd(["git", "pull", "--rebase", "-X", "theirs", "origin", "main"], repo_dir)
+    run_cmd(["git", "pull", "--rebase", "origin", "main"], repo_dir)
+    restore_protected_data(repo_dir)
     run_cmd(["git", "push", "origin", "main"], repo_dir)
     cleanup_older_duplicates(service, older_dups)
     print(f"[done] Pushed to GitHub: {msg}", flush=True)

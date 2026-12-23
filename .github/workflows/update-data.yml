@@ -8,16 +8,20 @@ on:
         required: false
         default: ""
   schedule:
-    # 香港時間 02:00 與 14:00 各跑一次；開發金鑰過期時會安全中止並保留舊檔。
-    - cron: "0 6,18 * * *"
+    # 每小時收集一次。每輪只抓這一小時內能完成的量，追加到既有累積資料，不刪舊對局。
+    - cron: "0 * * * *"
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-composition-data
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
 
@@ -32,13 +36,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/collection-progress.json
-          key: hades-collection-progress-strat100-${{ github.run_id }}
+          key: hades-collection-progress-emerald-hourly-${{ github.run_id }}
           restore-keys: |
-            hades-collection-progress-strat100-
+            hades-collection-progress-emerald-hourly-
 
       - name: Refresh static JSON
-        # An unfinished run (time budget, rate limit, or fetch error) does not write
-        # comps.json and does not leave .cache/.collection-complete.
+        # A failed run does not write the complete marker. A partial hour that appended
+        # matches writes comps.json from the full accumulated set and leaves the marker.
         env:
           # 倉庫設定 → Secrets → Actions → RIOT_API_KEY
           # 不要把金鑰寫進檔案或日誌。開發金鑰 24 小時失效，不能官方自動續期。
@@ -46,11 +50,9 @@ jobs:
           # 可選。game_version 不變的熱修版本用這個時間切開，例如 2026-12-08T10:00:00.000Z
           HADES_BALANCE_CUTOFF: ${{ inputs.balance_cutoff || vars.HADES_BALANCE_CUTOFF }}
           TFT_SET_ID: ${{ vars.TFT_SET_ID }}
-          # 預設每服 100 人鑽石+ 分層抽樣（菁英25＋宗師25＋大師25＋鑽石25），單輪約 25–32 分鐘完成
-          HADES_TIER_QUOTAS: ${{ vars.HADES_TIER_QUOTAS || 'CHALLENGER:25,GRANDMASTER:25,MASTER:25,DIAMOND:25' }}
           HADES_MATCHES_PER_PLAYER: ${{ vars.HADES_MATCHES_PER_PLAYER || '8' }}
-          HADES_TIME_BUDGET_MS: ${{ vars.HADES_TIME_BUDGET_MS || '2400000' }}
-          HADES_LISTING_BUDGET_MS: ${{ vars.HADES_LISTING_BUDGET_MS || '300000' }}
+          HADES_TIME_BUDGET_MS: ${{ vars.HADES_TIME_BUDGET_MS || '2880000' }}
+          HADES_LISTING_BUDGET_MS: ${{ vars.HADES_LISTING_BUDGET_MS || '600000' }}
         run: npm run generate
 
       - name: Commit dataset when it changed
@@ -58,13 +60,18 @@ jobs:
           git config user.name "hades-data"
           git config user.email "hades-data@users.noreply.github.com"
           if [ ! -f .cache/.collection-complete ]; then
-            echo "取樣未完成，還原 public/data/comps.json。進度只留在私有 Actions Cache，不提交含 PUUID 的檔案。"
-            git checkout -- public/data/comps.json public/data/artifact-stats.json || true
+            echo "本輪沒有可提交的累積結果，還原公開資料檔。進度只留在私有 Actions Cache，不提交含 PUUID 的檔案。"
+            git checkout -- public/data/comps.json public/data/artifact-stats.json data/accumulated-collection.json || true
             exit 0
           fi
-          git add public/data/comps.json public/data/artifact-stats.json
+          git add public/data/comps.json public/data/artifact-stats.json data/accumulated-collection.json
           git rm -f --ignore-unmatch public/data/collection-progress.json
           git diff --cached --quiet && exit 0
           git commit -m "Update composition dataset"
           git pull --rebase origin main
           git push
+
+      - name: Restore dataset if generate failed
+        if: failure()
+        run: |
+          git checkout -- public/data/comps.json public/data/artifact-stats.json data/accumulated-collection.json || true

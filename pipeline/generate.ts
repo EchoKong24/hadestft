@@ -12,7 +12,27 @@ import {
   type ItemLabel,
 } from "../src/domain/liveBoard";
 import { compositeScore, equalWeight, serverTop4Rate, serverWinRate } from "../src/domain/score";
-import { emptyProgress, readProgress, recordBoard, syncClusters, writeProgress, progressToClusters } from "./collection-progress";
+import {
+  accumulatedToClusters,
+  appendCollectedMatch,
+  emptyAccumulated,
+  readAccumulated,
+  seedAccumulatedFromPublished,
+  shouldKeepPreviousAccumulated,
+  storedBoardToCounted,
+  syncAccumulatedFromClusters,
+  totalObservedGames,
+  writeAccumulated,
+  type AccumulatedCollection,
+  type StoredBoard,
+} from "./accumulation";
+import {
+  readProgress,
+  recordCompletedPlayers,
+  uncollectedSampleOrder,
+  writeProgress,
+  type CollectionProgress,
+} from "./collection-progress";
 import { buildSampleDataset } from "./sample";
 import {
   COLLECTION_SERVERS,
@@ -28,9 +48,8 @@ import {
   formatTierCounts,
   isCompleteCollection,
   listEmeraldPlusCohorts,
-  listStratifiedCohorts,
-  planSampleOrder,
   rankFilterForCollectedPlayers,
+  type ClusterTotals,
   type CountedBoard,
   type GameCatalog,
 } from "./riot";
@@ -46,6 +65,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputPath = path.join(root, "public", "data", "comps.json");
 const artifactStatsPath = path.join(root, "public", "data", "artifact-stats.json");
 const progressPath = path.join(root, ".cache", "collection-progress.json");
+const accumulatedPath = path.join(root, "data", "accumulated-collection.json");
 const collectionCompletePath = path.join(root, ".cache", ".collection-complete");
 const referencePath = path.join(root, "public", "data", "reference.json");
 const curatedGuidesPath = path.join(root, "public", "data", "curated-guides.json");
@@ -73,10 +93,9 @@ async function main(): Promise<void> {
     const dataset = await buildRiotDataset(apiKey);
     if (!dataset) return;
     await writeDataset(dataset);
-    await writeProgress(progressPath, emptyProgress());
     await mkdir(path.dirname(collectionCompletePath), { recursive: true });
     await writeFile(collectionCompletePath, "complete\n", "utf8");
-    console.log(`已用 Riot 對局更新 ${outputPath}`);
+    console.log(`已用累積 Riot 對局更新 ${outputPath}`);
   } catch (error) {
     if (error instanceof RiotAuthError || error instanceof CatalogMissingError) {
       console.error(error.message);
@@ -107,6 +126,22 @@ async function loadCatalog(setId: string): Promise<GameCatalog> {
   return catalogFromReference(refDoc, setId);
 }
 
+async function loadOrSeedAccumulated(
+  balanceCutoff: string | null,
+  previous: Dataset | null,
+  artifacts: ArtifactStatsDoc | null,
+): Promise<AccumulatedCollection> {
+  const existing = await readAccumulated(accumulatedPath, balanceCutoff);
+  if (existing && (existing.clusters.length > 0 || existing.collectedMatchCount > 0)) return existing;
+  const seeded = seedAccumulatedFromPublished(previous, artifacts, balanceCutoff);
+  if (seeded.seededFromPublished) {
+    console.log(
+      `以現有 comps.json 作為累積起點：${totalObservedGames(seeded)} 場，已記錄 ${seeded.collectedMatchCount} 個對局編號。`,
+    );
+  }
+  return seeded.seededFromPublished ? seeded : emptyAccumulated(balanceCutoff);
+}
+
 async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const setId = process.env.TFT_SET_ID?.trim() || "TFTSet19";
   const catalog = await loadCatalog(setId);
@@ -114,55 +149,52 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
   const augmentNameMap = await loadAugmentNameMap();
   const curatedGuides = await loadCuratedGuides();
   const client = createRiotClient(apiKey);
+  const previous = await readPrevious();
+  const previousArtifacts = await readPreviousArtifactStats();
   const patch = {
-    balanceCutoff: process.env.HADES_BALANCE_CUTOFF?.trim() || null,
+    balanceCutoff:
+      process.env.HADES_BALANCE_CUTOFF?.trim() || previous?.meta.patch.balanceCutoff || null,
     windowEnd: process.env.HADES_WINDOW_END?.trim() || null,
   };
   const progress = await readProgress(progressPath, patch.balanceCutoff);
+  const accumulated = await loadOrSeedAccumulated(patch.balanceCutoff, previous, previousArtifacts);
   const observed: Record<ServerId, number> = { TW2: 0, KR: 0, NA1: 0 };
   const startedAt = Date.now();
   const deadline = startedAt + UPDATE_LIMITS.runBudgetMs;
   const listingDeadline = startedAt + UPDATE_LIMITS.listingBudgetMs;
   if (!progress.listingComplete) {
-    if (UPDATE_LIMITS.tierQuotas) {
-      const listed = await listStratifiedCohorts(client, COLLECTION_SERVERS, UPDATE_LIMITS.tierQuotas, {
-        shouldContinue: () => Date.now() < listingDeadline,
-      });
-      progress.cohorts = listed.cohorts;
-      progress.openCursors = [];
-      progress.knownPuuids = {
-        TW2: listed.knownPuuidsByServer.TW2,
-        NA1: listed.knownPuuidsByServer.NA1,
-      };
-      progress.listingComplete = listed.stopped === "complete";
-      console.log(
-        `分層名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}（同階已知玩家 TW2 ${listed.knownPuuidsByServer.TW2.length} / NA1 ${listed.knownPuuidsByServer.NA1.length}）。`,
-      );
-    } else {
-      const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
-        maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
-        shouldContinue: () => Date.now() < listingDeadline,
-        seedCohorts: progress.cohorts,
-        resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
-      });
-      progress.cohorts = listed.cohorts;
-      progress.openCursors = listed.openCursors;
-      const listingDone =
-        isCompleteCollection(listed.stopped, "complete") ||
-        (UPDATE_LIMITS.maxPlayers != null && listed.stopped === "cap");
-      progress.listingComplete = listingDone && listed.openCursors.length === 0;
-      console.log(
-        `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
-      );
-    }
+    const listed = await listEmeraldPlusCohorts(client, COLLECTION_SERVERS, {
+      maxPlayersPerServer: UPDATE_LIMITS.maxPlayers,
+      shouldContinue: () => Date.now() < listingDeadline,
+      seedCohorts: progress.cohorts,
+      resumeCursors: progress.openCursors.length > 0 ? progress.openCursors : undefined,
+    });
+    progress.cohorts = listed.cohorts;
+    progress.openCursors = listed.openCursors;
+    const listingDone =
+      isCompleteCollection(listed.stopped, "complete") ||
+      (UPDATE_LIMITS.maxPlayers != null && listed.stopped === "cap");
+    progress.listingComplete = listingDone && listed.openCursors.length === 0;
+    progress.knownPuuids = {
+      TW2: listed.cohorts.filter((cohort) => cohort.server === "TW2").flatMap((cohort) => cohort.puuids),
+      NA1: listed.cohorts.filter((cohort) => cohort.server === "NA1").flatMap((cohort) => cohort.puuids),
+    };
+    console.log(
+      `名單（${listed.stopped}，${listed.requests} 次請求）：${formatCohortCounts(listed.cohorts)}。`,
+    );
     if (!progress.listingComplete) {
       await writeProgress(progressPath, progress);
-      console.log("名單未完成。已記住目前頁面，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
-      return null;
+      console.log("名單尚未列完。已記住目前頁面，本輪先收集已列出的玩家。");
+    } else {
+      await writeProgress(progressPath, progress);
     }
-    await writeProgress(progressPath, progress);
   }
-  const order = planSampleOrder(progress.cohorts);
+  const order = uncollectedSampleOrder(progress.cohorts, progress.fetchedPuuids);
+  if (order.length === 0) {
+    await writeProgress(progressPath, progress);
+    console.log("目前沒有尚未收集的已列出玩家。保留現有累積資料與 public/data/comps.json。");
+    return null;
+  }
   const puuidsByServer: Record<ServerId, Set<string>> = {
     TW2: new Set(progress.knownPuuids?.TW2 ?? []),
     KR: new Set(),
@@ -172,55 +204,91 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     if (cohort.server === "KR") continue;
     for (const puuid of cohort.puuids) puuidsByServer[cohort.server].add(puuid);
   }
-  const clusters = progressToClusters(progress);
-  const sampleBoards = progress.sampleBoards;
+  const clusters = accumulatedToClusters(accumulated);
+  restorePlayerSets(clusters, progress);
+  const sampleBoards: StoredBoard[] = accumulated.sampleBoards.map((board) => ({ ...board }));
   const samplePatchLabel = buildSampleDataset().meta.patch.label;
   const artifactIds = await loadArtifactIds();
-  const artifactAcc = createArtifactAccumulator(
-    await readPreviousArtifactStats(),
-    samplePatchLabel,
-    artifactIds,
-  );
+  const artifactAcc = createArtifactAccumulator(previousArtifacts, samplePatchLabel, artifactIds);
+  const seenBefore = {
+    TW2: [...new Set([...(progress.seenMatchIds.TW2 ?? []), ...accumulated.seenMatchIds.TW2])],
+    NA1: [...new Set([...(progress.seenMatchIds.NA1 ?? []), ...accumulated.seenMatchIds.NA1])],
+  };
+  let appendedMatches = 0;
   const stats = await fetchRecentMatches(
     client,
-    order.slice(progress.nextPlayer),
+    order,
     UPDATE_LIMITS.matchesPerPlayer,
     {
       shouldContinue: () => Date.now() < deadline,
-      onMatch: (player, match) => {
+      onMatch: (player, match, matchId) => {
+        if (player.server !== "TW2" && player.server !== "NA1") return;
         const counted = boardsFromMatch(match, player.server, puuidsByServer[player.server], catalog, patch, false);
-        for (const board of counted) recordBoard(clusters, sampleBoards, board);
-        recordMatchArtifacts(artifactAcc, match, catalog, itemLabels, patch.balanceCutoff);
+        const added = appendCollectedMatch(
+          accumulated,
+          clusters,
+          sampleBoards,
+          player.server,
+          matchId,
+          counted,
+        );
+        if (!added) return;
+        appendedMatches += 1;
+        recordMatchArtifacts(
+          artifactAcc,
+          { ...match, metadata: { match_id: match.metadata?.match_id ?? matchId } },
+          catalog,
+          itemLabels,
+          patch.balanceCutoff,
+        );
       },
     },
-    progress.seenMatchIds,
+    seenBefore,
   );
-  progress.nextPlayer += stats.playersFetched;
-  progress.seenMatchIds = { TW2: stats.seenMatchIds.TW2, NA1: stats.seenMatchIds.NA1 };
-  progress.sampleBoards = sampleBoards;
-  syncClusters(progress, clusters);
+  progress.fetchedPuuids = recordCompletedPlayers(
+    progress.fetchedPuuids ?? { TW2: [], NA1: [] },
+    order,
+    stats.playersFetched,
+  );
+  progress.nextPlayer = progress.fetchedPuuids.TW2.length + progress.fetchedPuuids.NA1.length;
+  progress.seenMatchIds = {
+    TW2: [...accumulated.seenMatchIds.TW2],
+    NA1: [...accumulated.seenMatchIds.NA1],
+  };
+  progress.sampleBoards = sampleBoards.map(storedBoardToCounted);
+  syncProgressClusters(progress, clusters);
+  accumulated.emeraldPlayersCollected += stats.playersByTier.EMERALD;
+  if (accumulated.emeraldPlayersCollected > 0) accumulated.rankFilter = "EMERALD+";
+  syncAccumulatedFromClusters(accumulated, clusters, sampleBoards);
   console.log(
-    `對局（${stats.stop}，${stats.requests} 次請求）：本輪 ${stats.playersFetched} 名，累計 ${progress.nextPlayer}/${order.length}，${formatTierCounts(stats.playersByTier)}。`,
+    `對局（${stats.stop}，${stats.requests} 次請求）：本輪 ${stats.playersFetched} 名，已收集 ${progress.nextPlayer} 名，尚餘 ${Math.max(0, order.length - stats.playersFetched)} 名，新增 ${appendedMatches} 場，${formatTierCounts(stats.playersByTier)}。`,
   );
-  const matchesComplete = stats.stop === "complete" && progress.nextPlayer >= order.length;
-  if (!matchesComplete) {
+  const previousAccumulated = await readAccumulated(accumulatedPath, patch.balanceCutoff);
+  const baseline = previousAccumulated ?? seedAccumulatedFromPublished(previous, previousArtifacts, patch.balanceCutoff);
+  if (shouldKeepPreviousAccumulated(baseline.clusters.length > 0 || baseline.collectedMatchCount > 0 ? baseline : null, accumulated)) {
     await writeProgress(progressPath, progress);
-    console.log("對局未完成。已記住已收集的玩家，保留現有的 public/data/comps.json，不把半套結果當全部翡翠以上。");
+    console.log("這次結果比既有累積資料更小或空白，拒絕覆寫。");
     return null;
   }
+  if (appendedMatches === 0 && previous?.meta.source === "riot" && !previous.meta.isSample) {
+    await writeProgress(progressPath, maybeFinishPass(progress, stats.stop));
+    console.log("本輪沒有新對局可追加。保留現有累積資料與 public/data/comps.json。");
+    return null;
+  }
+  await writeAccumulated(accumulatedPath, accumulated);
   await writeArtifactStats(finalizeArtifactStats(artifactAcc));
+  await writeProgress(progressPath, maybeFinishPass(progress, stats.stop));
   for (const cluster of clusters.values()) {
     for (const server of COLLECTION_SERVERS) observed[server] += cluster.servers[server].games;
   }
-  const emeraldPlayers = order.filter((player) => player.tier === "EMERALD").length;
-  const boards = sampleBoards;
+  const emeraldPlayers = accumulated.emeraldPlayersCollected;
+  const boards = sampleBoards.map(storedBoardToCounted);
   const boardsByCluster = new Map<string, CountedBoard[]>();
   for (const b of boards) {
     const list = boardsByCluster.get(b.clusterKey) ?? [];
     list.push(b);
     boardsByCluster.set(b.clusterKey, list);
   }
-  const previous = await readPrevious();
   const prevScores = new Map<string, number>();
   for (const prevComp of previous?.comps ?? []) {
     const prevTop4 = equalWeight(prevComp.servers, serverTop4Rate);
@@ -297,7 +365,10 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
       generatedAt: new Date().toISOString(),
       source: "riot",
       servers: [...COLLECTION_SERVERS],
-      rankFilter: rankFilterForCollectedPlayers(emeraldPlayers),
+      rankFilter:
+        accumulated.rankFilter === "EMERALD+"
+          ? "EMERALD+"
+          : rankFilterForCollectedPlayers(emeraldPlayers),
       observedGames: observed,
       patch: {
         ...sample.meta.patch,
@@ -308,6 +379,52 @@ async function buildRiotDataset(apiKey: string): Promise<Dataset | null> {
     },
     comps,
   };
+}
+
+function restorePlayerSets(clusters: Map<string, ClusterTotals>, progress: CollectionProgress): void {
+  for (const saved of progress.clusters) {
+    const cluster = clusters.get(saved.key);
+    if (!cluster) continue;
+    cluster.players.TW2 = new Set(saved.players.TW2 ?? []);
+    cluster.players.KR = new Set(saved.players.KR ?? []);
+    cluster.players.NA1 = new Set(saved.players.NA1 ?? []);
+    cluster.servers.TW2.uniquePlayers = Math.max(cluster.servers.TW2.uniquePlayers, cluster.players.TW2.size);
+    cluster.servers.KR.uniquePlayers = Math.max(cluster.servers.KR.uniquePlayers, cluster.players.KR.size);
+    cluster.servers.NA1.uniquePlayers = Math.max(cluster.servers.NA1.uniquePlayers, cluster.players.NA1.size);
+  }
+}
+
+function syncProgressClusters(progress: CollectionProgress, clusters: Map<string, ClusterTotals>): void {
+  progress.clusters = [...clusters.values()].map((cluster) => ({
+    key: cluster.key,
+    carryId: cluster.carryId,
+    signatureType: cluster.signatureType,
+    signatureId: cluster.signatureId,
+    servers: cluster.servers,
+    players: {
+      TW2: [...cluster.players.TW2],
+      KR: [...cluster.players.KR],
+      NA1: [...cluster.players.NA1],
+    },
+  }));
+}
+
+function maybeFinishPass(
+  progress: CollectionProgress,
+  stop: "complete" | "time" | "rate" | "error",
+): CollectionProgress {
+  const listedPlayers = progress.cohorts.reduce((sum, cohort) => sum + cohort.puuids.length, 0);
+  const fetchedPlayers = (progress.fetchedPuuids?.TW2.length ?? 0) + (progress.fetchedPuuids?.NA1.length ?? 0);
+  if (stop === "complete" && progress.listingComplete && fetchedPlayers >= listedPlayers && listedPlayers > 0) {
+    progress.passCount += 1;
+    progress.nextPlayer = 0;
+    progress.fetchedPuuids = { TW2: [], NA1: [] };
+    progress.listingComplete = false;
+    progress.openCursors = [];
+    progress.cohorts = [];
+    console.log(`第 ${progress.passCount} 輪名單已收集完。下一小時會重新列出翡翠以上玩家，並只追加未見過的對局。`);
+  }
+  return progress;
 }
 
 async function readPrevious(): Promise<Dataset | null> {

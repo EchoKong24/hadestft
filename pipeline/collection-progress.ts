@@ -1,9 +1,17 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { emptyServers, type ClusterTotals, type CountedBoard, type LadderCursor, type RankedCohort } from "./riot";
+import {
+  emptyServers,
+  planSampleOrder,
+  type ClusterTotals,
+  type CountedBoard,
+  type LadderCursor,
+  type RankedCohort,
+  type SampledPlayer,
+} from "./riot";
 import type { ServerId, ServerStats } from "../src/domain/types";
 
-export const PROGRESS_VERSION = 1;
+export const PROGRESS_VERSION = 2;
 export const SAMPLE_BOARDS_PER_CLUSTER = 24;
 
 export interface SavedCluster {
@@ -17,7 +25,7 @@ export interface SavedCluster {
 
 /** Resume state for an Emerald+ collect. This is not the published dataset. */
 export interface CollectionProgress {
-  version: 1;
+  version: 2;
   servers: ["TW2", "NA1"];
   balanceCutoff?: string | null;
   listingComplete: boolean;
@@ -25,14 +33,17 @@ export interface CollectionProgress {
   cohorts: RankedCohort[];
   knownPuuids?: { TW2: string[]; NA1: string[] };
   nextPlayer: number;
+  fetchedPuuids: { TW2: string[]; NA1: string[] };
   seenMatchIds: { TW2: string[]; NA1: string[] };
   clusters: SavedCluster[];
   sampleBoards: CountedBoard[];
+  /** Completed full passes over the current Emerald+ listing. */
+  passCount: number;
 }
 
 export function emptyProgress(balanceCutoff: string | null = null): CollectionProgress {
   return {
-    version: 1,
+    version: 2,
     servers: ["TW2", "NA1"],
     balanceCutoff,
     listingComplete: false,
@@ -40,9 +51,11 @@ export function emptyProgress(balanceCutoff: string | null = null): CollectionPr
     cohorts: [],
     knownPuuids: { TW2: [], NA1: [] },
     nextPlayer: 0,
+    fetchedPuuids: { TW2: [], NA1: [] },
     seenMatchIds: { TW2: [], NA1: [] },
     clusters: [],
     sampleBoards: [],
+    passCount: 0,
   };
 }
 
@@ -52,7 +65,7 @@ export async function readProgress(file: string, balanceCutoff: string | null = 
     if (parsed.version !== PROGRESS_VERSION) return emptyProgress(balanceCutoff);
     if (parsed.servers.join(",") !== "TW2,NA1") return emptyProgress(balanceCutoff);
     if ((parsed.balanceCutoff ?? null) !== (balanceCutoff ?? null)) return emptyProgress(balanceCutoff);
-    return parsed;
+    return { ...emptyProgress(balanceCutoff), ...parsed, passCount: parsed.passCount ?? 0 };
   } catch {
     return emptyProgress(balanceCutoff);
   }
@@ -63,6 +76,41 @@ export async function writeProgress(file: string, progress: CollectionProgress):
   const temporary = `${file}.tmp`;
   await writeFile(temporary, `${JSON.stringify(progress)}\n`, "utf8");
   await rename(temporary, file);
+}
+
+/** Players still waiting to be collected. Already-fetched PUUIDs are omitted; do not slice this list again. */
+export function uncollectedSampleOrder(
+  cohorts: readonly RankedCohort[],
+  fetchedPuuids: { TW2?: readonly string[]; NA1?: readonly string[] } | undefined,
+): SampledPlayer[] {
+  const fetched = {
+    TW2: new Set(fetchedPuuids?.TW2 ?? []),
+    NA1: new Set(fetchedPuuids?.NA1 ?? []),
+  };
+  return planSampleOrder(cohorts).filter((player) => {
+    if (player.server !== "TW2" && player.server !== "NA1") return false;
+    return !fetched[player.server].has(player.puuid);
+  });
+}
+
+/**
+ * Mark only players whose match downloads finished this run.
+ * `playersFetched` counts completed players from the start of `order`.
+ * A player stopped mid-download is not included.
+ */
+export function recordCompletedPlayers(
+  fetchedPuuids: { TW2: string[]; NA1: string[] },
+  order: readonly SampledPlayer[],
+  playersFetched: number,
+): { TW2: string[]; NA1: string[] } {
+  const fetched = {
+    TW2: new Set(fetchedPuuids.TW2),
+    NA1: new Set(fetchedPuuids.NA1),
+  };
+  for (const player of order.slice(0, Math.max(0, playersFetched))) {
+    if (player.server === "TW2" || player.server === "NA1") fetched[player.server].add(player.puuid);
+  }
+  return { TW2: [...fetched.TW2], NA1: [...fetched.NA1] };
 }
 
 export function progressToClusters(progress: CollectionProgress): Map<string, ClusterTotals> {
@@ -119,7 +167,7 @@ export function recordBoard(clusters: Map<string, ClusterTotals>, sample: Counte
   if (board.placement === 1) stats.wins += 1;
   if (board.placement <= 4) stats.top4 += 1;
   existing.players[board.server].add(board.puuid);
-  stats.uniquePlayers = existing.players[board.server].size;
+  stats.uniquePlayers = Math.max(stats.uniquePlayers, existing.players[board.server].size);
   clusters.set(board.clusterKey, existing);
   const kept = sample.reduce((count, item) => count + (item.clusterKey === board.clusterKey ? 1 : 0), 0);
   if (kept < SAMPLE_BOARDS_PER_CLUSTER) sample.push(board);
