@@ -675,7 +675,7 @@
 }
 
 .score-summary-wrap:hover .score-popover,
-.score-summary-wrap:focus-within .score-popover,
+.score-badge-trigger:focus-visible + .score-popover,
 .score-summary-wrap[data-open="true"] .score-popover {
   opacity: 1;
   visibility: visible;

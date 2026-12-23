@@ -835,6 +835,13 @@ function ScoreSummaryPopover({
 
   useEffect(() => {
     setPinned(false);
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement &&
+      wrapRef.current?.contains(document.activeElement)
+    ) {
+      document.activeElement.blur();
+    }
   }, [view.comp.id]);
 
   useEffect(() => {

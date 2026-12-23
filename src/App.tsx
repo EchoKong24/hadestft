@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useFavorites } from "./domain/favorites";
 import { mergeSameSignatureComps } from "./domain/mergeComps";
 import { buildView } from "./domain/view";
@@ -35,7 +35,15 @@ export function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
   const handleChampionTitle = useCallback((name: string | null) => setChampionTitle(name), []);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 2) return;
+    const active = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    active?.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+  }, [route]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -125,7 +133,7 @@ export function App() {
             Hades
           </a>
         </div>
-        <nav className="site-nav" aria-label="主導覽">
+        <nav className="site-nav" aria-label="主導覽" ref={navRef}>
           <a href="#/" aria-current={route.name === "home" || route.name === "comp" ? "page" : undefined}>
             陣容攻略
           </a>
@@ -191,7 +199,7 @@ export function App() {
             <kbd>⌘K</kbd>
           </button>
           {data.status === "ready" && (
-            <span className="ticket" title="圖鑑基準 19.1">
+            <span className="ticket" title={`圖鑑基準 Set 19（${data.dataset.meta.patch.label}）`}>
               {data.dataset.meta.patch.label} · {data.dataset.meta.patch.setName}
             </span>
           )}
@@ -324,7 +332,7 @@ export function App() {
             <time dateTime={data.dataset.meta.patch.balanceCutoff}>
               {formatCutoff(data.dataset.meta.patch.balanceCutoff)}
             </time>
-            {" · "}對局窗 {data.dataset.meta.patch.label} · 圖鑑基準 19.1（Data Dragon 16.23.1）
+            {" · "}對局窗 {data.dataset.meta.patch.label} · 圖鑑基準 Set 19（Data Dragon 16.23.1）
           </p>
         )}
         <p>

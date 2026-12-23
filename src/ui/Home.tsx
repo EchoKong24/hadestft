@@ -65,7 +65,6 @@ export function Home({
   const [openerSyncFilter, setOpenerSyncFilter] = useState(false);
   const [refData, setRefData] = useState<ReferenceData | null>(() => peekReference());
   const itemMap = useMemo(() => itemLabelMap(refData?.items ?? []), [refData]);
-  const activeTokens = query.trim().split(/[\s,、+]+/).filter(Boolean);
 
   useEffect(() => {
     if (peekReference()) return;
@@ -125,6 +124,15 @@ export function Home({
   const ranked = view.ranked.filter(keep);
   const steal = view.steal.filter(keep);
 
+  const escapeRe = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+  const hasSearchTag = (raw: string, tag: string): boolean => {
+    const clean = raw.trim();
+    if (!clean) return false;
+    const re = new RegExp(`(?:^|[\\s,、+])${escapeRe(tag)}(?=$|[\\s,、+])`, "iu");
+    return re.test(clean);
+  };
+
   const addOpenerPick = (name: string) => {
     setOpenerPicks((prev) => (prev.length >= MAX_OPENER_PICKS ? prev : [...prev, name]));
   };
@@ -145,11 +153,17 @@ export function Home({
   };
 
   const toggleTag = (tag: string) => {
-    const exists = activeTokens.some((t) => t.toLocaleLowerCase("zh-Hant") === tag.toLocaleLowerCase("zh-Hant"));
-    const next = exists
-      ? activeTokens.filter((t) => t.toLocaleLowerCase("zh-Hant") !== tag.toLocaleLowerCase("zh-Hant"))
-      : [...activeTokens, tag];
-    onQuery(next.join(" "));
+    const clean = query.trim();
+    if (hasSearchTag(clean, tag)) {
+      const re = new RegExp(`(?:^|[\\s,、+])${escapeRe(tag)}(?=$|[\\s,、+])`, "giu");
+      const next = clean
+        .replace(re, " ")
+        .replace(/^[\s,、+]+|[\s,、+]+$/g, "")
+        .replace(/\s{2,}/g, " ");
+      onQuery(next);
+      return;
+    }
+    onQuery(clean ? `${clean} ${tag}` : tag);
   };
 
   return (
@@ -162,7 +176,7 @@ export function Home({
             神器適配表
           </a>
           <a href="#/forecast" onMouseEnter={onPreloadForecast} onFocus={onPreloadForecast}>
-            19.1c 改動／版本預測
+            版本改動／版本預測
           </a>
           <a
             href={formatHash({ name: "data", section: "items" })}
@@ -333,7 +347,7 @@ export function Home({
         <div className="window-quickbar">
           <span className="quick-label">快速反查</span>
           {QUICK_TAGS.map((tag) => {
-            const on = activeTokens.some((t) => t.toLocaleLowerCase("zh-Hant") === tag.toLocaleLowerCase("zh-Hant"));
+            const on = hasSearchTag(query, tag);
             return (
               <button
                 key={tag}

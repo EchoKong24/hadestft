@@ -40,24 +40,6 @@ export function CompCard({
           <Portrait icon={comp.carry.icon} name={comp.carry.name} />
           <Mark icon={comp.signature.icon} kind={comp.signature.type} label={comp.signature.name} />
         </div>
-        <dl className="stats">
-          <div>
-            <dt>平均名次</dt>
-            <dd>{formatPlace(view.avgPlacement)}</dd>
-          </div>
-          <div>
-            <dt>冠軍率</dt>
-            <dd>{formatPercent(view.winRate)}</dd>
-          </div>
-          <div>
-            <dt>前四率</dt>
-            <dd>{formatPercent(view.top4Rate)}</dd>
-          </div>
-          <div>
-            <dt>樣本</dt>
-            <dd>{formatInt(view.games)} 場</dd>
-          </div>
-        </dl>
       </div>
       <div className="card-copy">
         <div className="card-title-row">
@@ -119,6 +101,24 @@ export function CompCard({
           </p>
         )}
       </div>
+      <dl className="stats">
+        <div>
+          <dt>平均名次</dt>
+          <dd>{formatPlace(view.avgPlacement)}</dd>
+        </div>
+        <div>
+          <dt>冠軍率</dt>
+          <dd>{formatPercent(view.winRate)}</dd>
+        </div>
+        <div>
+          <dt>前四率</dt>
+          <dd>{formatPercent(view.top4Rate)}</dd>
+        </div>
+        <div>
+          <dt>樣本</dt>
+          <dd>{formatInt(view.games)} 場</dd>
+        </div>
+      </dl>
     </a>
   );
 }

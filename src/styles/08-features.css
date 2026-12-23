@@ -112,8 +112,10 @@
 }
 
 /* P2 Visual & Layout Polish */
-.builder-layout .ig-traits {
-  flex: 0 0 202px;
+@media (min-width: 821px) {
+  .builder-layout .ig-traits {
+    flex: 0 0 202px;
+  }
 }
 
 .builder-layout .board-with-traits {

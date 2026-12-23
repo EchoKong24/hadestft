@@ -91,6 +91,24 @@
   .builder-layout { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 680px) {
+  .builder-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .builder-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .builder-actions .theme-toggle {
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
 
 
 /* TeamBuilder: Equipped items on hexes, unit inspector bar, item picker, inline Collab selector */
