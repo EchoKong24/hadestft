@@ -1782,6 +1782,134 @@ test("artifact-aggregator deduplicates match IDs and computes champion-baseline 
   assert.deepEqual(kaisa.topPairItems, ["鬼索的狂暴之刃"]);
 });
 
+test("clusterBoard promotes Malzahar over Baron Nashor and avoids 1-unit unique trait splits", () => {
+  const baronResult = clusterBoard({
+    units: [
+      {
+        id: "DA_BaronNashor19",
+        cost: 7,
+        stars: 2,
+        itemCount: 3,
+        carryScore: 9,
+        traitIds: ["DA_BaronNashor19_UniqueTrait"],
+      },
+      {
+        id: "DA_Malzahar19",
+        cost: 3,
+        stars: 3,
+        itemCount: 3,
+        carryScore: 8,
+        traitIds: ["DA_Prodigy19", "DA_Malzahar19_UniqueTrait"],
+      },
+    ],
+    traitsActive: [
+      { id: "DA_BaronNashor19_UniqueTrait", kind: "class", unique: true, tier: 1, unitCount: 1 },
+      { id: "DA_Malzahar19_UniqueTrait", kind: "class", unique: true, tier: 1, unitCount: 1 },
+      { id: "DA_Prodigy19", kind: "band", unique: false, tier: 2, unitCount: 5 },
+    ],
+    augments: [],
+  });
+  assert.equal(baronResult.carryId, "DA_Malzahar19");
+  assert.equal(baronResult.signature.id, "DA_Prodigy19");
 
+  const rakanResult = clusterBoard({
+    units: [
+      {
+        id: "DA_Rakan19",
+        cost: 7,
+        stars: 2,
+        itemCount: 3,
+        carryScore: 9,
+        traitIds: ["DA_Rakan19_UniqueTrait", "DA_Choreographer19"],
+      },
+    ],
+    traitsActive: [
+      { id: "DA_Rakan19_UniqueTrait", kind: "band", unique: true, tier: 1, unitCount: 1 },
+      { id: "DA_Choreographer19", kind: "class", unique: false, tier: 2, unitCount: 4 },
+    ],
+    augments: [],
+  });
+  assert.equal(rakanResult.signature.id, "DA_Choreographer19");
+});
 
+test("mergeSameSignatureComps absorbs unique-trait Baron/Rakan/Sona/Smeech splits into canonical comps", () => {
+  const base = dataset.comps[0]!;
+  const stats = (games: number) => ({
+    TW2: { games: Math.floor(games / 2), wins: 5, top4: Math.floor(games / 4), placementSum: games * 2, uniquePlayers: Math.floor(games / 2) },
+    KR: { games: 0, wins: 0, top4: 0, placementSum: 0, uniquePlayers: 0 },
+    NA1: { games: games - Math.floor(games / 2), wins: 5, top4: Math.floor(games / 4), placementSum: games * 2, uniquePlayers: games - Math.floor(games / 2) },
+  });
 
+  const malz = {
+    ...base,
+    id: "da-malzahar19-trait-da-prodigy19",
+    name: "不世之才・馬爾札哈",
+    clusterKey: "DA_Malzahar19|trait:DA_Prodigy19",
+    carry: { id: "DA_Malzahar19", name: "馬爾札哈", icon: "champions/DA_Malzahar19.png" },
+    signature: { ...base.signature, type: "trait" as const, id: "DA_Prodigy19", name: "不世之才" },
+    servers: stats(100),
+  };
+  const baron = {
+    ...base,
+    id: "da-baronnashor19-trait-da-baronnashor19-uniquetrait",
+    name: "一怪樂團・巴龍納什",
+    clusterKey: "DA_BaronNashor19|trait:DA_BaronNashor19_UniqueTrait",
+    carry: { id: "DA_BaronNashor19", name: "巴龍納什", icon: "champions/DA_BaronNashor19.png" },
+    signature: { ...base.signature, type: "trait" as const, id: "DA_BaronNashor19_UniqueTrait", name: "一怪樂團" },
+    servers: stats(40),
+  };
+  const sonaCollab = {
+    ...base,
+    id: "da-sona19-trait-da-collab19",
+    name: "合作・索娜",
+    clusterKey: "DA_Sona19|trait:DA_Collab19",
+    carry: { id: "DA_Sona19", name: "索娜", icon: "champions/DA_Sona19.png" },
+    signature: { ...base.signature, type: "trait" as const, id: "DA_Collab19", name: "合作" },
+    servers: stats(50),
+  };
+  const sonaProducer = {
+    ...sonaCollab,
+    id: "da-sona19-trait-da-sona19-uniquetrait",
+    name: "製作人・索娜",
+    clusterKey: "DA_Sona19|trait:DA_Sona19_UniqueTrait",
+    signature: { ...base.signature, type: "trait" as const, id: "DA_Sona19_UniqueTrait", name: "製作人" },
+    servers: stats(30),
+  };
+
+  const merged = mergeSameSignatureComps({
+    meta: dataset.meta,
+    comps: [malz, baron, sonaCollab, sonaProducer],
+  });
+
+  assert.equal(merged.dataset.comps.length, 2);
+  assert.equal(merged.aliases.get(baron.id), malz.id);
+  assert.equal(merged.aliases.get(sonaProducer.id), sonaCollab.id);
+  const outMalz = merged.dataset.comps.find((c) => c.id === malz.id)!;
+  assert.equal(outMalz.servers.TW2.games + outMalz.servers.NA1.games, 140);
+  assert.equal(outMalz.mergedVariants?.[0]?.carryName, "巴龍納什");
+});
+
+test("compTempo labels Lv10 Sona and Lv9 Smeech boards accurately", () => {
+  const base = dataset.comps[0]!;
+  const lv9Comp = {
+    ...base,
+    carry: { id: "DA_Jhin19", name: "燼", icon: null },
+    board: Array.from({ length: 9 }, (_, i) => ({
+      ...base.board[0]!,
+      id: i === 8 ? "DA_Smeech19" : `DA_U${i}`,
+      name: i === 8 ? "斯米奇" : `U${i}`,
+      cost: 4,
+      stars: 2,
+    })),
+  };
+  assert.equal(compTempo(lv9Comp).label, "營運九五");
+
+  const lv10Comp = {
+    ...lv9Comp,
+    board: [
+      ...lv9Comp.board,
+      { ...base.board[0]!, id: "DA_Sona19", name: "索娜", cost: 7, stars: 2 },
+    ],
+  };
+  assert.equal(compTempo(lv10Comp).label, "營運上 10");
+});

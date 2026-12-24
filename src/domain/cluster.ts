@@ -82,7 +82,11 @@ export function pickCarry(units: ClusterUnit[]): ClusterUnit {
 }
 
 export function clusterBoard(input: ClusterInput): ClusterResult {
-  const carry = pickCarry(input.units);
+  let carry = pickCarry(input.units);
+  if (carry.id === "DA_BaronNashor19") {
+    const malzahar = input.units.find((unit) => unit.id === "DA_Malzahar19");
+    if (malzahar) carry = malzahar;
+  }
   const exclusive = input.augments.find((augment) => augment.exclusiveTo === carry.id);
   const signature: ClusterSignature = exclusive
     ? { type: "augment", id: exclusive.id }
@@ -96,10 +100,21 @@ export function clusterBoard(input: ClusterInput): ClusterResult {
 
 function signatureTrait(carry: ClusterUnit, traits: ClusterTrait[]): string {
   const owns = new Set(carry.traitIds);
-  const bands = traits
+  const ownedBands = traits
     .filter((trait) => !trait.unique && trait.kind === "band" && owns.has(trait.id))
     .sort(byDepth);
-  if (bands[0]) return bands[0].id;
+  if (ownedBands[0]) return ownedBands[0].id;
+
+  const ownedShared = traits
+    .filter((trait) => !trait.unique && owns.has(trait.id))
+    .sort(byDepth);
+  if (ownedShared[0]) return ownedShared[0].id;
+
+  if (carry.id === "DA_BaronNashor19") {
+    const boardShared = traits.filter((trait) => !trait.unique).sort(byDepth);
+    if (boardShared[0]) return boardShared[0].id;
+  }
+
   const fallback = traits.filter((trait) => owns.has(trait.id)).sort(byDepth);
   if (!fallback[0]) {
     throw new Error(`無法聚類：${carry.id} 沒有可作為標記的羈絆`);

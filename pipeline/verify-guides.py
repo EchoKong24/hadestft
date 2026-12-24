@@ -118,6 +118,16 @@ def verify_repo(root: pathlib.Path) -> tuple[list[str], list[str], dict]:
                 ):
                     errors.append(f"[Pass3] {gid} 裝備未對應 reference.json: {it} ({uname})")
 
+        board_units = g.get("board", [])
+        board_slots = sum(2 if u.get("id") == "DA_BaronNashor19" else 1 for u in board_units)
+        board_ids = {u.get("id") for u in board_units}
+        unlock_reqs = {"DA_Sona19": ("索娜", 10), "DA_Smeech19": ("斯米奇", 9), "DA_Vladimir19": ("弗拉迪米爾", 8)}
+        for uid, (uname_req, req_lv) in unlock_reqs.items():
+            if uid in board_ids and board_slots < req_lv:
+                errors.append(
+                    f"[Pass3] {gid} 含 {req_lv} 級解鎖英雄 {uname_req}，但推薦棋盤僅 {board_slots} 人口（需至少 {req_lv} 格）"
+                )
+
         for t in g.get("transitions", []):
             if "summary" in t:
                 errors.append(f"[Pass4] {gid} transitions 誤用舊欄位 summary")

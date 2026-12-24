@@ -18,7 +18,25 @@ export function compTempo(comp: CompRecord): TempoGuide {
   const carryUnit = comp.board.find((unit) => unit.id === comp.carry.id);
   const cost = carryUnit?.cost ?? 4;
   const stars = carryUnit?.stars ?? 2;
+  const boardSlots = comp.board.reduce(
+    (sum, unit) => sum + (unit.id === "DA_BaronNashor19" ? 2 : 1),
+    0,
+  );
+  const hasSona = comp.board.some((unit) => unit.id === "DA_Sona19");
+  const hasSmeech = comp.board.some((unit) => unit.id === "DA_Smeech19");
 
+  if (hasSona || boardSlots >= 10) {
+    return {
+      label: "營運上 10",
+      difficulty: "高難",
+      steps: [
+        { stage: "2-1", level: "4 級", action: "拿經濟／經驗符文並用連勝打工保血量" },
+        { stage: "3-2", level: "6 級", action: "存 50 金利息不亂 D，穩定過渡到高費陣容" },
+        { stage: "4-2", level: "8 級", action: "小抽兩星四費鎖血，準備 5 階段連跳 9 升 10" },
+        { stage: "5-5 / 6-1", level: "10 級", action: "上 10 級解鎖並補齊最終終局棋盤" },
+      ],
+    };
+  }
   if (cost <= 1 && stars >= 3) {
     return {
       label: "賭 1 費",
@@ -51,11 +69,11 @@ export function compTempo(comp: CompRecord): TempoGuide {
         { stage: "2-1", level: "4 級", action: "打工過渡、優先做主 C 裝" },
         { stage: "3-2", level: "6 級", action: "小抽穩血不花光經濟" },
         { stage: "3-5 / 4-1", level: "7 級", action: "卡 50 利息慢 D 追 3 費 3★" },
-        { stage: "5-1", level: "8 級", action: "補齊最終大羈絆" },
+        { stage: "5-1", level: "8–9 級", action: "補齊最終大羈絆與後期上限卡" },
       ],
     };
   }
-  if (cost >= 5) {
+  if (cost >= 5 || hasSmeech || boardSlots >= 9) {
     return {
       label: "營運九五",
       difficulty: "高難",
@@ -63,7 +81,7 @@ export function compTempo(comp: CompRecord): TempoGuide {
         { stage: "2-1", level: "4 級", action: "高戰力打工保血量與經濟" },
         { stage: "3-2", level: "6 級", action: "不亂 D，優先拿經濟符文" },
         { stage: "4-2", level: "8 級", action: "抽 2★ 四費過渡鎖血" },
-        { stage: "5-1 / 5-2", level: "9 級", action: "轉出高費主 C 與終局陣容" },
+        { stage: "5-1 / 5-2", level: "9 級", action: "轉出高費或 9 級解鎖終局陣容" },
       ],
     };
   }

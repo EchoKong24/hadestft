@@ -1,3 +1,4 @@
+import { applyCanonicalArchetypeMerges } from "./canonicalComps";
 import {
   SERVERS,
   compositeScore,
@@ -54,10 +55,12 @@ function sumServerStats(
  * and the secondary board contains the primary carry.
  */
 export function mergeSameSignatureComps(dataset: Dataset): MergedDatasetResult {
+  const aliases = new Map<string, string>();
+  const canonical = applyCanonicalArchetypeMerges(dataset, aliases);
   const bySignature = new Map<string, CompRecord[]>();
   const signatureOrder: string[] = [];
 
-  for (const comp of dataset.comps) {
+  for (const comp of canonical.dataset.comps) {
     const sigKey = `${comp.signature.type}:${comp.signature.id}`;
     let list = bySignature.get(sigKey);
     if (!list) {
@@ -68,7 +71,6 @@ export function mergeSameSignatureComps(dataset: Dataset): MergedDatasetResult {
     list.push(comp);
   }
 
-  const aliases = new Map<string, string>();
   const mergedComps: CompRecord[] = [];
 
   for (const sigKey of signatureOrder) {
@@ -119,7 +121,11 @@ export function mergeSameSignatureComps(dataset: Dataset): MergedDatasetResult {
       if (matched) {
         matched.servers = sumServerStats(matched.servers, comp.servers);
         aliases.set(comp.id, matched.primary.id);
-        const subGames = totalGames(comp.servers);
+        for (const [aliasFrom, aliasTo] of aliases.entries()) {
+          if (aliasTo === comp.id) aliases.set(aliasFrom, matched.primary.id);
+        }
+        const alreadyAccounted = (comp.mergedVariants ?? []).reduce((s, v) => s + v.games, 0);
+        const subGames = Math.max(0, totalGames(comp.servers) - alreadyAccounted);
         if (subGames > 0) {
           matched.variants.push({
             id: comp.id,
@@ -129,12 +135,15 @@ export function mergeSameSignatureComps(dataset: Dataset): MergedDatasetResult {
             games: subGames,
           });
         }
+        for (const variant of comp.mergedVariants ?? []) {
+          matched.variants.push(variant);
+        }
       } else {
         groups.push({
           primary: comp,
           primaryUnits: compUnits,
           servers: comp.servers,
-          variants: [],
+          variants: [...(comp.mergedVariants ?? [])],
         });
       }
     }
@@ -157,7 +166,7 @@ export function mergeSameSignatureComps(dataset: Dataset): MergedDatasetResult {
 
   return {
     dataset: {
-      ...dataset,
+      ...canonical.dataset,
       comps: mergedComps,
     },
     aliases,
