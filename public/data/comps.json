@@ -1829,42 +1829,72 @@
       },
       "board": [
         {
-          "id": "DA_Lillia19",
-          "name": "莉莉亞",
-          "cost": 1,
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
+          "items": [
+            "日炎斗篷"
+          ],
+          "icon": "champions/DA_Ekko19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
+          "id": "DA_Gragas19",
+          "name": "古拉格斯",
+          "cost": 2,
           "stars": 3,
           "items": [
             "石像鬼磐核",
             "好戰者鎧甲",
-            "振奮盔甲"
+            "堅定之心"
           ],
-          "icon": "champions/DA_Lillia19.png",
+          "icon": "champions/DA_Gragas19.png",
           "row": 0,
-          "col": 3
+          "col": 2
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kennen19.png",
+          "row": 0,
+          "col": 1
         },
         {
           "id": "DA_Leona19",
           "name": "雷歐娜",
           "cost": 4,
           "stars": 2,
-          "items": [
-            "日炎斗篷"
-          ],
+          "items": [],
           "icon": "champions/DA_Leona19.png",
           "row": 0,
-          "col": 2
+          "col": 5
         },
         {
-          "id": "DA_AkaliKDA19",
-          "name": "阿卡莉",
-          "cost": 5,
-          "stars": 2,
+          "id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
+          "stars": 3,
           "items": [
-            "寶石手套",
+            "夜色緣界",
             "正義手套",
-            "夜色緣界"
+            "死神之刃"
           ],
-          "icon": "champions/DA_AkaliKDA19.png",
+          "icon": "champions/DA_Qiyana19.png",
           "row": 1,
           "col": 1
         },
@@ -1875,55 +1905,23 @@
           "stars": 3,
           "items": [
             "嗜血者",
-            "泰坦的決意"
+            "泰坦的決意",
+            "無盡之刃"
           ],
           "icon": "champions/DA_Evelynn19.png",
           "row": 1,
           "col": 5
         },
         {
-          "id": "DA_Neeko19",
-          "name": "妮可",
-          "cost": 1,
-          "stars": 3,
-          "items": [
-            "精進之矛",
-            "寶石手套",
-            "黑魔禁書"
-          ],
-          "icon": "champions/DA_Neeko19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Seraphine19_Indie",
-          "name": "瑟菈紛",
-          "cost": 2,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Seraphine19_Indie.png",
-          "row": 3,
-          "col": 2
-        },
-        {
-          "id": "DA_19_Ahri",
-          "name": "阿璃",
+          "id": "DA_Aurora19",
+          "name": "歐羅拉",
           "cost": 4,
           "stars": 2,
           "items": [
-            "藍Buff"
+            "黑魔禁書",
+            "精進之矛"
           ],
-          "icon": "champions/DA_19_Ahri.png",
-          "row": 3,
-          "col": 4
-        },
-        {
-          "id": "DA_Kaisa19",
-          "name": "凱莎",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Kaisa19.png",
+          "icon": "champions/DA_Aurora19.png",
           "row": 3,
           "col": 6
         }
@@ -1932,7 +1930,7 @@
         {
           "id": "DA_KDA19",
           "name": "K/DA",
-          "count": 17,
+          "count": 8,
           "countMode": "stars",
           "breakpoints": [
             3,
@@ -1948,6 +1946,46 @@
         {
           "id": "DA_Bodyguard19",
           "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Renegade19",
+          "name": "叛徒",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_TrueDamage19",
+          "name": "True Damage",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            3,
+            5,
+            5,
+            5,
+            5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Juggernaut19",
+          "name": "重裝戰士",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
@@ -1958,14 +1996,18 @@
           "unique": false
         },
         {
-          "id": "DA_Seraphine19_IndieTrait",
-          "name": "硬地音樂",
+          "id": "DA_Heartsteel19",
+          "name": "心鋼之聲",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
-            1
+            1,
+            3,
+            5,
+            7,
+            7
           ],
-          "unique": true
+          "unique": false
         },
         {
           "id": "DA_Prodigy19",
@@ -1977,42 +2019,6 @@
             3,
             4,
             5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Renegade19",
-          "name": "叛徒",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4,
-            5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Trickshot19",
-          "name": "炫技射手",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4
           ],
           "unique": false
         },
@@ -2029,15 +2035,15 @@
           "unique": false
         },
         {
-          "id": "DA_Choreographer19",
-          "name": "編舞者",
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
-            2,
             3,
-            4,
-            5
+            5,
+            7,
+            10
           ],
           "unique": false
         }
@@ -2076,61 +2082,109 @@
         {
           "stage": "前期",
           "level": "4–5 級",
-          "note": "2 階段選秀前 D 牌 4 次解鎖瑟菈紛上場滾經濟，絕不買經驗；直接給莉莉亞與妮可合裝保連勝，5 級卡 50 金慢 D 一費三星。",
+          "note": "開 3 True Damage＋2 重裝戰士過渡，強勢選 A-Side 打連勝、弱勢選 B-Side 疊閃光，留姬亞娜與古拉格斯並盡早解鎖伊芙琳。",
           "units": [
             {
-              "id": "DA_Lillia19",
-              "name": "莉莉亞",
-              "cost": 1,
+              "id": "DA_Qiyana19",
+              "name": "姬亞娜",
+              "cost": 2,
               "stars": 2,
               "items": [
-                "石像鬼磐核"
+                "正義手套"
               ],
-              "icon": "champions/DA_Lillia19.png",
+              "icon": "champions/DA_Qiyana19.png",
+              "row": 0,
+              "col": 0
+            },
+            {
+              "id": "DA_Gragas19",
+              "name": "古拉格斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gragas19.png",
               "row": 0,
               "col": 3
             },
             {
-              "id": "DA_Neeko19",
-              "name": "妮可",
-              "cost": 1,
-              "stars": 2,
-              "items": [
-                "精進之矛"
-              ],
-              "icon": "champions/DA_Neeko19.png",
-              "row": 3,
-              "col": 0
+              "id": "DA_Ekko19",
+              "name": "艾克",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_Ekko19.png",
+              "row": 0,
+              "col": 4
             },
             {
-              "id": "DA_Seraphine19_Indie",
-              "name": "瑟菈紛",
-              "cost": 2,
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
               "stars": 2,
               "items": [],
-              "icon": "champions/DA_Seraphine19_Indie.png",
-              "row": 3,
-              "col": 3
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 5
             }
           ]
         },
         {
           "stage": "中期",
-          "level": "6 級",
-          "note": "莉莉亞與妮可三星後拉 6 級，順追三星瑟菈紛與三星伊芙琳（或凱莎），湊齊 4 個三星後直接拉等補雷歐娜、阿璃與兩星 K/DA 阿卡莉。",
+          "level": "6 級慢 D",
+          "note": "3-2 升 6 級卡 50 金慢 D 三星姬亞娜與古拉格斯，利用閃光兌現補經濟，兩隻 2 費三星後升 7 追三星伊芙琳。",
           "units": [
             {
-              "id": "DA_Lillia19",
-              "name": "莉莉亞",
-              "cost": 1,
-              "stars": 3,
+              "id": "DA_Qiyana19",
+              "name": "姬亞娜",
+              "cost": 2,
+              "stars": 2,
               "items": [
-                "石像鬼磐核",
-                "好戰者鎧甲"
+                "正義手套",
+                "死神之刃"
               ],
-              "icon": "champions/DA_Lillia19.png",
+              "icon": "champions/DA_Qiyana19.png",
+              "row": 0,
+              "col": 0
+            },
+            {
+              "id": "DA_Gragas19",
+              "name": "古拉格斯",
+              "cost": 2,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Gragas19.png",
               "row": 0,
               "col": 3
+            },
+            {
+              "id": "DA_Ekko19",
+              "name": "艾克",
+              "cost": 3,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Ekko19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 5
+            },
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 6
             },
             {
               "id": "DA_Evelynn19",
@@ -2138,51 +2192,18 @@
               "cost": 3,
               "stars": 2,
               "items": [
-                "嗜血者"
+                "寶石手套"
               ],
               "icon": "champions/DA_Evelynn19.png",
               "row": 1,
-              "col": 5
-            },
-            {
-              "id": "DA_Neeko19",
-              "name": "妮可",
-              "cost": 1,
-              "stars": 3,
-              "items": [
-                "精進之矛",
-                "寶石手套"
-              ],
-              "icon": "champions/DA_Neeko19.png",
-              "row": 3,
               "col": 0
-            },
-            {
-              "id": "DA_Seraphine19_Indie",
-              "name": "瑟菈紛",
-              "cost": 2,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Seraphine19_Indie.png",
-              "row": 3,
-              "col": 2
-            },
-            {
-              "id": "DA_Kaisa19",
-              "name": "凱莎",
-              "cost": 3,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Kaisa19.png",
-              "row": 3,
-              "col": 6
             }
           ]
         }
       ],
-      "positioningNote": "【技能站位解析】三星莉莉亞係前期連勝同中後期主坦核心，企第 1 排正中配石像鬼磐核＋好戰者鎧甲＋振奮盔甲吃滿前排傷害與保鑣護盾，旁配兩星雷歐娜分擔火力；K/DA 阿卡莉企第 2 排左側配寶石手套＋正義手套＋夜色緣界作為後期大核切後收割，三星伊芙琳企第 2 排右側切入側翼；三星妮可、瑟菈紛（硬地音樂加速經濟）、阿璃與凱莎分散站第 4 排避免吃同一波範圍控場。",
+      "positioningNote": "【技能站位解析】叛徒雙核講究拉扯敵方前排製造缺口：三星姬亞娜站第 1 排最外側（第 1 排第 1 格），三星伊芙琳緊跟同側第 2 排第 1 格準備雙人繞後切敵方主 C；三星古拉格斯頂第 1 排中路主坦吸火，艾克、卡桑帝與凱能全數偏向右側拉開敵軍陣型；葛雷夫站第 4 排左側補物理輸出與 4 叛徒，歐羅拉站對角底角提供大範圍法傷與黑魔禁書重傷，對局中需偵察並鏡像調整左右側。",
       "itemSets": [],
-      "commitNote": "Patch 19.1b 穩居 A 級嘅 K/DA 低費賭狗陣，適合前期 1 費莉莉亞、妮可牌多時啟動。2 階段選秀前先刷新 4 次商店提早解鎖瑟菈紛並上場加速經濟，切忌花錢買經驗，直接給莉莉亞與妮可合裝打連勝；5 級卡 50 金慢 D 三星莉莉亞、妮可與瑟菈紛，1 費三星後拉 6 級追 2–3 費三星（伊芙琳或凱莎作副 C），集齊 4 個三星後一路拉等補高 K/DA 羈絆，最後靠兩星帶裝 K/DA 阿卡莉拉滿上限。"
+      "commitNote": "開局來多張姬亞娜與古拉格斯、有大劍（死神之刃）或 True Damage 開局即可鎖定。場上同時放 3 隻不同 K/DA 或叛徒英雄（如姬亞娜＋古拉格斯＋莉莉亞）即可提早解鎖伊芙琳；前期強勢走 A-Side 連勝、弱勢走 B-Side 疊閃光兌現助追三。3-2 升 6 級卡 50 金慢 D 三星姬亞娜與古拉格斯（順手留伊芙琳），兩隻 2 費三星後升 7 追三星伊芙琳，最後上 8 補歐羅拉與葛雷夫湊齊 4 叛徒。"
     },
     {
       "id": "da-jhin19-trait-da-virtuosos19",
@@ -4971,18 +4992,16 @@
       },
       "board": [
         {
-          "id": "DA_Qiyana19",
-          "name": "姬亞娜",
-          "cost": 2,
-          "stars": 3,
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
           "items": [
-            "正義手套",
-            "夜色緣界",
-            "死神之刃"
+            "日炎斗篷"
           ],
-          "icon": "champions/DA_Qiyana19.png",
+          "icon": "champions/DA_Ekko19.png",
           "row": 0,
-          "col": 0
+          "col": 3
         },
         {
           "id": "DA_Gragas19",
@@ -4990,23 +5009,13 @@
           "cost": 2,
           "stars": 3,
           "items": [
-            "皇冠守衛",
-            "振奮盔甲",
-            "石像鬼磐核"
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "堅定之心"
           ],
           "icon": "champions/DA_Gragas19.png",
           "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Ekko19",
-          "name": "艾克",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ekko19.png",
-          "row": 0,
-          "col": 4
+          "col": 2
         },
         {
           "id": "DA_KSante19",
@@ -5016,7 +5025,7 @@
           "items": [],
           "icon": "champions/DA_KSante19.png",
           "row": 0,
-          "col": 5
+          "col": 4
         },
         {
           "id": "DA_Kennen19",
@@ -5026,7 +5035,31 @@
           "items": [],
           "icon": "champions/DA_Kennen19.png",
           "row": 0,
-          "col": 6
+          "col": 1
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "夜色緣界",
+            "正義手套",
+            "死神之刃"
+          ],
+          "icon": "champions/DA_Qiyana19.png",
+          "row": 1,
+          "col": 1
         },
         {
           "id": "DA_Evelynn19",
@@ -5034,23 +5067,13 @@
           "cost": 3,
           "stars": 3,
           "items": [
-            "寶石手套",
-            "巨人殺手",
-            "正義手套"
+            "嗜血者",
+            "泰坦的決意",
+            "無盡之刃"
           ],
           "icon": "champions/DA_Evelynn19.png",
           "row": 1,
-          "col": 0
-        },
-        {
-          "id": "DA_Graves19",
-          "name": "葛雷夫",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Graves19.png",
-          "row": 3,
-          "col": 1
+          "col": 5
         },
         {
           "id": "DA_Aurora19",
@@ -5058,7 +5081,6 @@
           "cost": 4,
           "stars": 2,
           "items": [
-            "死亡之帽",
             "黑魔禁書",
             "精進之矛"
           ],
@@ -5071,7 +5093,7 @@
         {
           "id": "DA_KDA19",
           "name": "K/DA",
-          "count": 6,
+          "count": 8,
           "countMode": "stars",
           "breakpoints": [
             3,
@@ -5085,9 +5107,21 @@
           "unique": false
         },
         {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Renegade19",
           "name": "叛徒",
-          "count": 4,
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -5109,18 +5143,6 @@
             5,
             5,
             5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
           ],
           "unique": false
         },
@@ -5164,14 +5186,14 @@
           "unique": false
         },
         {
-          "id": "DA_OceanSong19",
-          "name": "海灘流行樂",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
+            2,
             3,
-            5,
-            7
+            4
           ],
           "unique": false
         },
@@ -9303,28 +9325,28 @@
       },
       "board": [
         {
-          "id": "DA_Amumu19",
-          "name": "阿姆姆",
-          "cost": 3,
-          "stars": 3,
-          "items": [
-            "振奮盔甲",
-            "石像鬼磐核",
-            "皇冠守衛"
-          ],
-          "icon": "champions/DA_Amumu19.png",
-          "row": 0,
-          "col": 3
-        },
-        {
           "id": "DA_Galio19",
           "name": "加里歐",
           "cost": 3,
           "stars": 2,
-          "items": [],
+          "items": [
+            "振奮盔甲",
+            "石像鬼磐核",
+            "好戰者鎧甲"
+          ],
           "icon": "champions/DA_Galio19.png",
           "row": 0,
-          "col": 0
+          "col": 3
+        },
+        {
+          "id": "DA_Swain19",
+          "name": "斯溫",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Swain19.png",
+          "row": 0,
+          "col": 2
         },
         {
           "id": "DA_KSante19",
@@ -9334,27 +9356,27 @@
           "items": [],
           "icon": "champions/DA_KSante19.png",
           "row": 0,
-          "col": 6
+          "col": 4
         },
         {
-          "id": "DA_Swain19",
-          "name": "斯溫",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Swain19.png",
-          "row": 1,
-          "col": 0
-        },
-        {
-          "id": "DA_Jax19",
-          "name": "賈克斯",
+          "id": "DA_Ezreal19",
+          "name": "伊澤瑞爾",
           "cost": 2,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Jax19.png",
-          "row": 1,
-          "col": 6
+          "icon": "champions/DA_Ezreal19.png",
+          "row": 3,
+          "col": 1
+        },
+        {
+          "id": "DA_Ziggs19",
+          "name": "希格斯",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Ziggs19.png",
+          "row": 3,
+          "col": 2
         },
         {
           "id": "DA_Bard19",
@@ -9369,6 +9391,16 @@
           "icon": "champions/DA_Bard19.png",
           "row": 3,
           "col": 0
+        },
+        {
+          "id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Lucian19.png",
+          "row": 3,
+          "col": 4
         },
         {
           "id": "DA_Mel19",
@@ -9386,6 +9418,44 @@
         }
       ],
       "traits": [
+        {
+          "id": "DA_Arcanist19",
+          "name": "奧術大師",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Heartsteel19",
+          "name": "心鋼之聲",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            1,
+            3,
+            5,
+            7,
+            7
+          ],
+          "unique": false
+        },
         {
           "id": "DA_Frontman19",
           "name": "主唱",
@@ -9412,52 +9482,13 @@
           "unique": false
         },
         {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
+          "id": "DA_Encore19",
+          "name": "要不要來首安可曲",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Arcanist19",
-          "name": "奧術大師",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
             4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Heartsteel19",
-          "name": "心鋼之聲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1,
-            3,
-            5,
-            7,
-            7
           ],
           "unique": false
         },
@@ -9473,14 +9504,40 @@
           "unique": false
         },
         {
-          "id": "DA_Amumu19_UniqueTrait",
-          "name": "情緒搖滾",
+          "id": "DA_Hitmaker19",
+          "name": "金曲製造機",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
-            1
+            2,
+            4
           ],
-          "unique": true
+          "unique": false
+        },
+        {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_GlitterBomb19",
+          "name": "超流行",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "unique": false
         },
         {
           "id": "DA_DemonVision19",
@@ -9492,16 +9549,6 @@
             4,
             5,
             7
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_EDM19",
-          "name": "電子舞曲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2
           ],
           "unique": false
         }
@@ -12092,18 +12139,16 @@
       },
       "board": [
         {
-          "id": "DA_Qiyana19",
-          "name": "姬亞娜",
-          "cost": 2,
-          "stars": 3,
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
           "items": [
-            "正義手套",
-            "夜色緣界",
-            "死神之刃"
+            "日炎斗篷"
           ],
-          "icon": "champions/DA_Qiyana19.png",
+          "icon": "champions/DA_Ekko19.png",
           "row": 0,
-          "col": 0
+          "col": 3
         },
         {
           "id": "DA_Gragas19",
@@ -12111,23 +12156,13 @@
           "cost": 2,
           "stars": 3,
           "items": [
-            "皇冠守衛",
-            "振奮盔甲",
-            "石像鬼磐核"
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "堅定之心"
           ],
           "icon": "champions/DA_Gragas19.png",
           "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Ekko19",
-          "name": "艾克",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ekko19.png",
-          "row": 0,
-          "col": 4
+          "col": 2
         },
         {
           "id": "DA_KSante19",
@@ -12137,7 +12172,7 @@
           "items": [],
           "icon": "champions/DA_KSante19.png",
           "row": 0,
-          "col": 5
+          "col": 4
         },
         {
           "id": "DA_Kennen19",
@@ -12147,7 +12182,31 @@
           "items": [],
           "icon": "champions/DA_Kennen19.png",
           "row": 0,
-          "col": 6
+          "col": 1
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "夜色緣界",
+            "正義手套",
+            "死神之刃"
+          ],
+          "icon": "champions/DA_Qiyana19.png",
+          "row": 1,
+          "col": 1
         },
         {
           "id": "DA_Evelynn19",
@@ -12155,23 +12214,13 @@
           "cost": 3,
           "stars": 3,
           "items": [
-            "寶石手套",
-            "巨人殺手",
-            "正義手套"
+            "嗜血者",
+            "泰坦的決意",
+            "無盡之刃"
           ],
           "icon": "champions/DA_Evelynn19.png",
           "row": 1,
-          "col": 0
-        },
-        {
-          "id": "DA_Graves19",
-          "name": "葛雷夫",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Graves19.png",
-          "row": 3,
-          "col": 1
+          "col": 5
         },
         {
           "id": "DA_Aurora19",
@@ -12179,7 +12228,6 @@
           "cost": 4,
           "stars": 2,
           "items": [
-            "死亡之帽",
             "黑魔禁書",
             "精進之矛"
           ],
@@ -12192,7 +12240,7 @@
         {
           "id": "DA_KDA19",
           "name": "K/DA",
-          "count": 6,
+          "count": 8,
           "countMode": "stars",
           "breakpoints": [
             3,
@@ -12206,9 +12254,21 @@
           "unique": false
         },
         {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Renegade19",
           "name": "叛徒",
-          "count": 4,
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -12230,18 +12290,6 @@
             5,
             5,
             5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
           ],
           "unique": false
         },
@@ -12285,14 +12333,14 @@
           "unique": false
         },
         {
-          "id": "DA_OceanSong19",
-          "name": "海灘流行樂",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
+            2,
             3,
-            5,
-            7
+            4
           ],
           "unique": false
         },
@@ -16178,14 +16226,18 @@
       },
       "board": [
         {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
+          "id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
           "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
+          "items": [
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "icon": "champions/DA_Shyvana19.png",
           "row": 0,
-          "col": 1
+          "col": 3
         },
         {
           "id": "DA_Leona19",
@@ -16196,20 +16248,6 @@
           "icon": "champions/DA_Leona19.png",
           "row": 0,
           "col": 2
-        },
-        {
-          "id": "DA_DrMundo19",
-          "name": "蒙多醫生",
-          "cost": 5,
-          "stars": 2,
-          "items": [
-            "好戰者鎧甲",
-            "石像鬼磐核",
-            "龍之爪"
-          ],
-          "icon": "champions/DA_DrMundo19.png",
-          "row": 0,
-          "col": 3
         },
         {
           "id": "DA_Rell19",
@@ -16229,7 +16267,29 @@
           "items": [],
           "icon": "champions/DA_Galio19.png",
           "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
           "col": 5
+        },
+        {
+          "id": "DA_Nunu19",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "日炎斗篷"
+          ],
+          "icon": "champions/DA_Nunu19.png",
+          "row": 0,
+          "col": 0
         },
         {
           "id": "DA_MissFortune19",
@@ -16246,35 +16306,36 @@
           "col": 0
         },
         {
-          "id": "DA_Lucian19",
-          "name": "路西恩",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lucian19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Xayah19",
-          "name": "剎雅",
+          "id": "DA_Jinx19",
+          "name": "吉茵珂絲",
           "cost": 4,
           "stars": 2,
           "items": [
             "鬼索的狂暴之刃",
-            "紅Buff",
-            "打手連枷"
+            "紅Buff"
           ],
-          "icon": "champions/DA_Xayah19.png",
+          "icon": "champions/DA_Jinx19.png",
           "row": 3,
           "col": 6
         }
       ],
       "traits": [
         {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Hitmaker19",
           "name": "金曲製造機",
-          "count": 3,
+          "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -16291,30 +16352,6 @@
             2,
             4,
             6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Manager19",
-          "name": "經紀人",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
           ],
           "unique": false
         },
@@ -16354,8 +16391,8 @@
           "unique": true
         },
         {
-          "id": "DA_DrMundo19_UniqueTrait",
-          "name": "音樂界巨頭",
+          "id": "DA_Nunu19_UniqueTrait",
+          "name": "迪斯可",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -16374,6 +16411,19 @@
           "unique": true
         },
         {
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_KDA19",
           "name": "K/DA",
           "count": 2,
@@ -16390,20 +16440,8 @@
           "unique": false
         },
         {
-          "id": "DA_Frontman19",
-          "name": "主唱",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Heavenscale19",
-          "name": "古風",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -16414,12 +16452,13 @@
           "unique": false
         },
         {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
             2,
+            3,
             4
           ],
           "unique": false
@@ -23342,18 +23381,16 @@
       },
       "board": [
         {
-          "id": "DA_Qiyana19",
-          "name": "姬亞娜",
-          "cost": 2,
-          "stars": 3,
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
           "items": [
-            "正義手套",
-            "夜色緣界",
-            "死神之刃"
+            "日炎斗篷"
           ],
-          "icon": "champions/DA_Qiyana19.png",
+          "icon": "champions/DA_Ekko19.png",
           "row": 0,
-          "col": 0
+          "col": 3
         },
         {
           "id": "DA_Gragas19",
@@ -23361,23 +23398,13 @@
           "cost": 2,
           "stars": 3,
           "items": [
-            "皇冠守衛",
-            "振奮盔甲",
-            "石像鬼磐核"
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "堅定之心"
           ],
           "icon": "champions/DA_Gragas19.png",
           "row": 0,
-          "col": 3
-        },
-        {
-          "id": "DA_Ekko19",
-          "name": "艾克",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ekko19.png",
-          "row": 0,
-          "col": 4
+          "col": 2
         },
         {
           "id": "DA_KSante19",
@@ -23387,7 +23414,7 @@
           "items": [],
           "icon": "champions/DA_KSante19.png",
           "row": 0,
-          "col": 5
+          "col": 4
         },
         {
           "id": "DA_Kennen19",
@@ -23397,7 +23424,31 @@
           "items": [],
           "icon": "champions/DA_Kennen19.png",
           "row": 0,
-          "col": 6
+          "col": 1
+        },
+        {
+          "id": "DA_Leona19",
+          "name": "雷歐娜",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 5
+        },
+        {
+          "id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
+          "stars": 3,
+          "items": [
+            "夜色緣界",
+            "正義手套",
+            "死神之刃"
+          ],
+          "icon": "champions/DA_Qiyana19.png",
+          "row": 1,
+          "col": 1
         },
         {
           "id": "DA_Evelynn19",
@@ -23405,23 +23456,13 @@
           "cost": 3,
           "stars": 3,
           "items": [
-            "寶石手套",
-            "巨人殺手",
-            "正義手套"
+            "嗜血者",
+            "泰坦的決意",
+            "無盡之刃"
           ],
           "icon": "champions/DA_Evelynn19.png",
           "row": 1,
-          "col": 0
-        },
-        {
-          "id": "DA_Graves19",
-          "name": "葛雷夫",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Graves19.png",
-          "row": 3,
-          "col": 1
+          "col": 5
         },
         {
           "id": "DA_Aurora19",
@@ -23429,7 +23470,6 @@
           "cost": 4,
           "stars": 2,
           "items": [
-            "死亡之帽",
             "黑魔禁書",
             "精進之矛"
           ],
@@ -23442,7 +23482,7 @@
         {
           "id": "DA_KDA19",
           "name": "K/DA",
-          "count": 6,
+          "count": 8,
           "countMode": "stars",
           "breakpoints": [
             3,
@@ -23456,9 +23496,21 @@
           "unique": false
         },
         {
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Renegade19",
           "name": "叛徒",
-          "count": 4,
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -23480,18 +23532,6 @@
             5,
             5,
             5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
           ],
           "unique": false
         },
@@ -23535,14 +23575,14 @@
           "unique": false
         },
         {
-          "id": "DA_OceanSong19",
-          "name": "海灘流行樂",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
+            2,
             3,
-            5,
-            7
+            4
           ],
           "unique": false
         },
@@ -42921,14 +42961,18 @@
       },
       "board": [
         {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
+          "id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
           "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
+          "items": [
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "icon": "champions/DA_Shyvana19.png",
           "row": 0,
-          "col": 1
+          "col": 3
         },
         {
           "id": "DA_Leona19",
@@ -42939,20 +42983,6 @@
           "icon": "champions/DA_Leona19.png",
           "row": 0,
           "col": 2
-        },
-        {
-          "id": "DA_DrMundo19",
-          "name": "蒙多醫生",
-          "cost": 5,
-          "stars": 2,
-          "items": [
-            "好戰者鎧甲",
-            "石像鬼磐核",
-            "龍之爪"
-          ],
-          "icon": "champions/DA_DrMundo19.png",
-          "row": 0,
-          "col": 3
         },
         {
           "id": "DA_Rell19",
@@ -42972,7 +43002,29 @@
           "items": [],
           "icon": "champions/DA_Galio19.png",
           "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
           "col": 5
+        },
+        {
+          "id": "DA_Nunu19",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "日炎斗篷"
+          ],
+          "icon": "champions/DA_Nunu19.png",
+          "row": 0,
+          "col": 0
         },
         {
           "id": "DA_MissFortune19",
@@ -42989,35 +43041,36 @@
           "col": 0
         },
         {
-          "id": "DA_Lucian19",
-          "name": "路西恩",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lucian19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Xayah19",
-          "name": "剎雅",
+          "id": "DA_Jinx19",
+          "name": "吉茵珂絲",
           "cost": 4,
           "stars": 2,
           "items": [
             "鬼索的狂暴之刃",
-            "紅Buff",
-            "打手連枷"
+            "紅Buff"
           ],
-          "icon": "champions/DA_Xayah19.png",
+          "icon": "champions/DA_Jinx19.png",
           "row": 3,
           "col": 6
         }
       ],
       "traits": [
         {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Hitmaker19",
           "name": "金曲製造機",
-          "count": 3,
+          "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -43034,30 +43087,6 @@
             2,
             4,
             6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Manager19",
-          "name": "經紀人",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
           ],
           "unique": false
         },
@@ -43097,8 +43126,8 @@
           "unique": true
         },
         {
-          "id": "DA_DrMundo19_UniqueTrait",
-          "name": "音樂界巨頭",
+          "id": "DA_Nunu19_UniqueTrait",
+          "name": "迪斯可",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -43117,6 +43146,19 @@
           "unique": true
         },
         {
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_KDA19",
           "name": "K/DA",
           "count": 2,
@@ -43133,20 +43175,8 @@
           "unique": false
         },
         {
-          "id": "DA_Frontman19",
-          "name": "主唱",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Heavenscale19",
-          "name": "古風",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -43157,12 +43187,13 @@
           "unique": false
         },
         {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
             2,
+            3,
             4
           ],
           "unique": false
@@ -67214,14 +67245,18 @@
       },
       "board": [
         {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
+          "id": "DA_Shyvana19",
+          "name": "希瓦娜",
+          "cost": 4,
           "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
+          "items": [
+            "石像鬼磐核",
+            "好戰者鎧甲",
+            "振奮盔甲"
+          ],
+          "icon": "champions/DA_Shyvana19.png",
           "row": 0,
-          "col": 1
+          "col": 3
         },
         {
           "id": "DA_Leona19",
@@ -67232,20 +67267,6 @@
           "icon": "champions/DA_Leona19.png",
           "row": 0,
           "col": 2
-        },
-        {
-          "id": "DA_DrMundo19",
-          "name": "蒙多醫生",
-          "cost": 5,
-          "stars": 2,
-          "items": [
-            "好戰者鎧甲",
-            "石像鬼磐核",
-            "龍之爪"
-          ],
-          "icon": "champions/DA_DrMundo19.png",
-          "row": 0,
-          "col": 3
         },
         {
           "id": "DA_Rell19",
@@ -67265,7 +67286,29 @@
           "items": [],
           "icon": "champions/DA_Galio19.png",
           "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
           "col": 5
+        },
+        {
+          "id": "DA_Nunu19",
+          "name": "努努和威朗普",
+          "cost": 5,
+          "stars": 2,
+          "items": [
+            "日炎斗篷"
+          ],
+          "icon": "champions/DA_Nunu19.png",
+          "row": 0,
+          "col": 0
         },
         {
           "id": "DA_MissFortune19",
@@ -67282,35 +67325,36 @@
           "col": 0
         },
         {
-          "id": "DA_Lucian19",
-          "name": "路西恩",
-          "cost": 2,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Lucian19.png",
-          "row": 3,
-          "col": 3
-        },
-        {
-          "id": "DA_Xayah19",
-          "name": "剎雅",
+          "id": "DA_Jinx19",
+          "name": "吉茵珂絲",
           "cost": 4,
           "stars": 2,
           "items": [
             "鬼索的狂暴之刃",
-            "紅Buff",
-            "打手連枷"
+            "紅Buff"
           ],
-          "icon": "champions/DA_Xayah19.png",
+          "icon": "champions/DA_Jinx19.png",
           "row": 3,
           "col": 6
         }
       ],
       "traits": [
         {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Hitmaker19",
           "name": "金曲製造機",
-          "count": 3,
+          "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -67327,30 +67371,6 @@
             2,
             4,
             6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Manager19",
-          "name": "經紀人",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            3,
-            4
           ],
           "unique": false
         },
@@ -67390,8 +67410,8 @@
           "unique": true
         },
         {
-          "id": "DA_DrMundo19_UniqueTrait",
-          "name": "音樂界巨頭",
+          "id": "DA_Nunu19_UniqueTrait",
+          "name": "迪斯可",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -67410,6 +67430,19 @@
           "unique": true
         },
         {
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7,
+            10
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_KDA19",
           "name": "K/DA",
           "count": 2,
@@ -67426,20 +67459,8 @@
           "unique": false
         },
         {
-          "id": "DA_Frontman19",
-          "name": "主唱",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Heavenscale19",
-          "name": "古風",
+          "id": "DA_Manager19",
+          "name": "經紀人",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -67450,12 +67471,13 @@
           "unique": false
         },
         {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
             2,
+            3,
             4
           ],
           "unique": false
@@ -74320,18 +74342,50 @@
       },
       "board": [
         {
+          "id": "DA_Ekko19",
+          "name": "艾克",
+          "cost": 3,
+          "stars": 2,
+          "items": [
+            "日炎斗篷"
+          ],
+          "icon": "champions/DA_Ekko19.png",
+          "row": 0,
+          "col": 3
+        },
+        {
           "id": "DA_Gragas19",
           "name": "古拉格斯",
           "cost": 2,
           "stars": 3,
           "items": [
-            "堅定之心",
+            "石像鬼磐核",
             "好戰者鎧甲",
-            "石像鬼磐核"
+            "堅定之心"
           ],
           "icon": "champions/DA_Gragas19.png",
           "row": 0,
-          "col": 3
+          "col": 2
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Kennen19",
+          "name": "凱能",
+          "cost": 1,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Kennen19.png",
+          "row": 0,
+          "col": 1
         },
         {
           "id": "DA_Leona19",
@@ -74341,77 +74395,46 @@
           "items": [],
           "icon": "champions/DA_Leona19.png",
           "row": 0,
-          "col": 2
+          "col": 5
         },
         {
-          "id": "DA_Ekko19",
-          "name": "艾克",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Ekko19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Lillia19",
-          "name": "莉莉亞",
-          "cost": 1,
+          "id": "DA_Qiyana19",
+          "name": "姬亞娜",
+          "cost": 2,
           "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Lillia19.png",
-          "row": 0,
+          "items": [
+            "夜色緣界",
+            "正義手套",
+            "死神之刃"
+          ],
+          "icon": "champions/DA_Qiyana19.png",
+          "row": 1,
           "col": 1
         },
         {
           "id": "DA_Evelynn19",
           "name": "伊芙琳",
           "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Evelynn19.png",
-          "row": 1,
-          "col": 1
-        },
-        {
-          "id": "DA_AkaliKDA19",
-          "name": "阿卡莉",
-          "cost": 5,
-          "stars": 2,
+          "stars": 3,
           "items": [
-            "紅Buff",
-            "夜色緣界",
-            "正義手套"
+            "嗜血者",
+            "泰坦的決意",
+            "無盡之刃"
           ],
-          "icon": "champions/DA_AkaliKDA19.png",
+          "icon": "champions/DA_Evelynn19.png",
           "row": 1,
           "col": 5
         },
         {
-          "id": "DA_Neeko19",
-          "name": "妮可",
-          "cost": 1,
-          "stars": 3,
+          "id": "DA_Aurora19",
+          "name": "歐羅拉",
+          "cost": 4,
+          "stars": 2,
           "items": [
-            "精進之矛",
-            "寶石手套",
-            "打手連枷"
+            "黑魔禁書",
+            "精進之矛"
           ],
-          "icon": "champions/DA_Neeko19.png",
-          "row": 3,
-          "col": 0
-        },
-        {
-          "id": "DA_Seraphine19_Indie",
-          "name": "瑟菈紛",
-          "cost": 2,
-          "stars": 3,
-          "items": [
-            "精進之矛",
-            "虛空之杖",
-            "黑魔禁書"
-          ],
-          "icon": "champions/DA_Seraphine19_Indie.png",
+          "icon": "champions/DA_Aurora19.png",
           "row": 3,
           "col": 6
         }
@@ -74420,7 +74443,7 @@
         {
           "id": "DA_KDA19",
           "name": "K/DA",
-          "count": 15,
+          "count": 8,
           "countMode": "stars",
           "breakpoints": [
             3,
@@ -74434,9 +74457,21 @@
           "unique": false
         },
         {
-          "id": "DA_Prodigy19",
-          "name": "不世之才",
-          "count": 2,
+          "id": "DA_Bodyguard19",
+          "name": "保鑣",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Renegade19",
+          "name": "叛徒",
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -74447,14 +74482,17 @@
           "unique": false
         },
         {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
+          "id": "DA_TrueDamage19",
+          "name": "True Damage",
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
-            2,
-            4,
-            6
+            3,
+            3,
+            5,
+            5,
+            5,
+            5
           ],
           "unique": false
         },
@@ -74471,18 +74509,22 @@
           "unique": false
         },
         {
-          "id": "DA_Seraphine19_IndieTrait",
-          "name": "硬地音樂",
+          "id": "DA_Heartsteel19",
+          "name": "心鋼之聲",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
-            1
+            1,
+            3,
+            5,
+            7,
+            7
           ],
-          "unique": true
+          "unique": false
         },
         {
-          "id": "DA_Renegade19",
-          "name": "叛徒",
+          "id": "DA_Prodigy19",
+          "name": "不世之才",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -74490,17 +74532,6 @@
             3,
             4,
             5
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Encore19",
-          "name": "要不要來首安可曲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4
           ],
           "unique": false
         },
@@ -74517,17 +74548,15 @@
           "unique": false
         },
         {
-          "id": "DA_TrueDamage19",
-          "name": "True Damage",
+          "id": "DA_IonicSpark19",
+          "name": "Ionic Spark",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
             3,
-            3,
             5,
-            5,
-            5,
-            5
+            7,
+            10
           ],
           "unique": false
         }
@@ -74558,82 +74587,79 @@
         {
           "stage": "前期",
           "level": "4–5 級",
-          "note": "2 階段選秀前刷新 4 次解鎖瑟菈紛，不買經驗用莉莉亞、古拉格斯、妮可配伊澤瑞爾開 K/DA＋2 要不要來首安可曲，5 級慢 D 三星妮可與莉莉亞。",
+          "note": "開 3 True Damage＋2 重裝戰士過渡，強勢選 A-Side 打連勝、弱勢選 B-Side 疊閃光，留姬亞娜與古拉格斯並盡早解鎖伊芙琳。",
           "units": [
+            {
+              "id": "DA_Qiyana19",
+              "name": "姬亞娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "正義手套"
+              ],
+              "icon": "champions/DA_Qiyana19.png",
+              "row": 0,
+              "col": 0
+            },
             {
               "id": "DA_Gragas19",
               "name": "古拉格斯",
               "cost": 2,
               "stars": 2,
-              "items": [
-                "好戰者鎧甲"
-              ],
+              "items": [],
               "icon": "champions/DA_Gragas19.png",
               "row": 0,
               "col": 3
             },
             {
-              "id": "DA_Lillia19",
-              "name": "莉莉亞",
-              "cost": 1,
-              "stars": 2,
-              "items": [],
-              "icon": "champions/DA_Lillia19.png",
-              "row": 0,
-              "col": 2
-            },
-            {
-              "id": "DA_Neeko19",
-              "name": "妮可",
-              "cost": 1,
-              "stars": 2,
-              "items": [
-                "精進之矛",
-                "寶石手套"
-              ],
-              "icon": "champions/DA_Neeko19.png",
-              "row": 3,
-              "col": 0
-            },
-            {
-              "id": "DA_Ezreal19",
-              "name": "伊澤瑞爾",
-              "cost": 2,
+              "id": "DA_Ekko19",
+              "name": "艾克",
+              "cost": 3,
               "stars": 1,
               "items": [],
-              "icon": "champions/DA_Ezreal19.png",
-              "row": 3,
-              "col": 6
+              "icon": "champions/DA_Ekko19.png",
+              "row": 0,
+              "col": 4
+            },
+            {
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
+              "stars": 2,
+              "items": [],
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 5
             }
           ]
         },
         {
           "stage": "中期",
-          "level": "6–7 級",
-          "note": "妮可與莉莉亞三星後升 6 補艾克與瑟菈紛追三星古拉格斯＋瑟菈紛，並部署 3 名 K/DA 解鎖伊芙琳；湊滿 12 K/DA 星等解鎖阿卡莉拉 8 成形。",
+          "level": "6 級慢 D",
+          "note": "3-2 升 6 級卡 50 金慢 D 三星姬亞娜與古拉格斯，利用閃光兌現補經濟，兩隻 2 費三星後升 7 追三星伊芙琳。",
           "units": [
+            {
+              "id": "DA_Qiyana19",
+              "name": "姬亞娜",
+              "cost": 2,
+              "stars": 2,
+              "items": [
+                "正義手套",
+                "死神之刃"
+              ],
+              "icon": "champions/DA_Qiyana19.png",
+              "row": 0,
+              "col": 0
+            },
             {
               "id": "DA_Gragas19",
               "name": "古拉格斯",
               "cost": 2,
-              "stars": 3,
-              "items": [
-                "堅定之心",
-                "好戰者鎧甲"
-              ],
+              "stars": 2,
+              "items": [],
               "icon": "champions/DA_Gragas19.png",
               "row": 0,
               "col": 3
-            },
-            {
-              "id": "DA_Lillia19",
-              "name": "莉莉亞",
-              "cost": 1,
-              "stars": 3,
-              "items": [],
-              "icon": "champions/DA_Lillia19.png",
-              "row": 0,
-              "col": 2
             },
             {
               "id": "DA_Ekko19",
@@ -74646,48 +74672,43 @@
               "col": 4
             },
             {
-              "id": "DA_Neeko19",
-              "name": "妮可",
-              "cost": 1,
-              "stars": 3,
-              "items": [
-                "精進之矛",
-                "寶石手套",
-                "打手連枷"
-              ],
-              "icon": "champions/DA_Neeko19.png",
-              "row": 3,
-              "col": 0
+              "id": "DA_KSante19",
+              "name": "卡桑帝",
+              "cost": 3,
+              "stars": 1,
+              "items": [],
+              "icon": "champions/DA_KSante19.png",
+              "row": 0,
+              "col": 5
             },
             {
-              "id": "DA_Ezreal19",
-              "name": "伊澤瑞爾",
-              "cost": 2,
+              "id": "DA_Kennen19",
+              "name": "凱能",
+              "cost": 1,
               "stars": 2,
               "items": [],
-              "icon": "champions/DA_Ezreal19.png",
-              "row": 3,
-              "col": 2
+              "icon": "champions/DA_Kennen19.png",
+              "row": 0,
+              "col": 6
             },
             {
-              "id": "DA_Seraphine19_Indie",
-              "name": "瑟菈紛",
-              "cost": 2,
+              "id": "DA_Evelynn19",
+              "name": "伊芙琳",
+              "cost": 3,
               "stars": 2,
               "items": [
-                "精進之矛",
-                "虛空之杖"
+                "寶石手套"
               ],
-              "icon": "champions/DA_Seraphine19_Indie.png",
-              "row": 3,
-              "col": 6
+              "icon": "champions/DA_Evelynn19.png",
+              "row": 1,
+              "col": 0
             }
           ]
         }
       ],
-      "positioningNote": "【技能站位解析】K/DA 靠全隊總星等解鎖多首歌曲加成，三星妮可每次擊殺還能永久疊加 1% 魔攻：古拉格斯頂第 1 排正中主坦吃滿全隊坦裝，雷歐娜與艾克分守左右開 2 保鑣＋2 重裝戰士＋2 不世之才，莉莉亞站第 1 排左翼分擔側翼火力；阿卡莉（K/DA）放第 2 排右翼帶夜色緣界安全切入後排，伊芙琳放第 2 排左翼配合收割；妮可與瑟菈紛分站第 4 排左右底角拉開防範圍技，確保妮可早早疊起永久法強並讓瑟菈紛穩定掛虛空之杖破魔抗。",
+      "positioningNote": "【技能站位解析】叛徒雙核講究拉扯敵方前排製造缺口：三星姬亞娜站第 1 排最外側（第 1 排第 1 格），三星伊芙琳緊跟同側第 2 排第 1 格準備雙人繞後切敵方主 C；三星古拉格斯頂第 1 排中路主坦吸火，艾克、卡桑帝與凱能全數偏向右側拉開敵軍陣型；葛雷夫站第 4 排左側補物理輸出與 4 叛徒，歐羅拉站對角底角提供大範圍法傷與黑魔禁書重傷，對局中需偵察並鏡像調整左右側。",
       "itemSets": [],
-      "commitNote": "開局多張妮可／莉莉亞且有法系散件（水滴、大棒、暴擊拳套）時首選。2 階段選秀前務必主動刷新 4 次解鎖瑟菈紛，且前期不買經驗卡 5 級慢 D 三星妮可與三星莉莉亞；雙一費三星後拉 6 級追三星古拉格斯與三星瑟菈紛（若有 K/DA 紋章優先給瑟菈紛），累積 12 個不重複 K/DA 星等即可解鎖五費 K/DA 阿卡莉，8 級補雷歐娜與艾克開滿高星等 K/DA 歌曲加成。"
+      "commitNote": "開局來多張姬亞娜與古拉格斯、有大劍（死神之刃）或 True Damage 開局即可鎖定。場上同時放 3 隻不同 K/DA 或叛徒英雄（如姬亞娜＋古拉格斯＋莉莉亞）即可提早解鎖伊芙琳；前期強勢走 A-Side 連勝、弱勢走 B-Side 疊閃光兌現助追三。3-2 升 6 級卡 50 金慢 D 三星姬亞娜與古拉格斯（順手留伊芙琳），兩隻 2 費三星後升 7 追三星伊芙琳，最後上 8 補歐羅拉與葛雷夫湊齊 4 叛徒。"
     },
     {
       "id": "da-kayn19-trait-da-mosher19",
