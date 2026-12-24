@@ -51,7 +51,7 @@ jobs:
           HADES_BALANCE_CUTOFF: ${{ inputs.balance_cutoff || vars.HADES_BALANCE_CUTOFF }}
           TFT_SET_ID: ${{ vars.TFT_SET_ID }}
           HADES_MATCHES_PER_PLAYER: ${{ vars.HADES_MATCHES_PER_PLAYER || '8' }}
-          HADES_TIME_BUDGET_MS: ${{ vars.HADES_TIME_BUDGET_MS || '2880000' }}
+          HADES_TIME_BUDGET_MS: ${{ vars.HADES_TIME_BUDGET_MS || '2640000' }}
           HADES_LISTING_BUDGET_MS: ${{ vars.HADES_LISTING_BUDGET_MS || '600000' }}
         run: npm run generate
 
