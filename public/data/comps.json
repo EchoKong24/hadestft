@@ -2,7 +2,7 @@
   "meta": {
     "isSample": false,
     "disclaimer": "",
-    "generatedAt": "2026-12-27T16:13:54.847Z",
+    "generatedAt": "2026-12-27T17:11:28.120Z",
     "source": "riot",
     "rankFilter": "EMERALD+",
     "servers": [
@@ -10,9 +10,9 @@
       "NA1"
     ],
     "observedGames": {
-      "TW2": 133783,
+      "TW2": 139605,
       "KR": 0,
-      "NA1": 145347
+      "NA1": 151319
     },
     "patch": {
       "label": "19.2b",
@@ -57,11 +57,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 9806,
-          "wins": 934,
-          "top4": 4264,
-          "placementSum": 47050,
-          "uniquePlayers": 4507
+          "games": 10230,
+          "wins": 975,
+          "top4": 4435,
+          "placementSum": 49137,
+          "uniquePlayers": 4600
         },
         "KR": {
           "games": 0,
@@ -71,11 +71,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 8372,
-          "wins": 862,
-          "top4": 3844,
-          "placementSum": 39155,
-          "uniquePlayers": 4469
+          "games": 8714,
+          "wins": 899,
+          "top4": 3999,
+          "placementSum": 40736,
+          "uniquePlayers": 4576
         }
       },
       "board": [
@@ -522,11 +522,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1345,
-          "wins": 183,
-          "top4": 578,
-          "placementSum": 6544,
-          "uniquePlayers": 1104
+          "games": 1388,
+          "wins": 189,
+          "top4": 598,
+          "placementSum": 6745,
+          "uniquePlayers": 1134
         },
         "KR": {
           "games": 0,
@@ -536,11 +536,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1678,
-          "wins": 210,
-          "top4": 691,
-          "placementSum": 8376,
-          "uniquePlayers": 1356
+          "games": 1737,
+          "wins": 219,
+          "top4": 718,
+          "placementSum": 8667,
+          "uniquePlayers": 1403
         }
       },
       "board": [
@@ -879,11 +879,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1627,
-          "wins": 316,
-          "top4": 1332,
-          "placementSum": 4965,
-          "uniquePlayers": 1270
+          "games": 1699,
+          "wins": 337,
+          "top4": 1388,
+          "placementSum": 5180,
+          "uniquePlayers": 1313
         },
         "KR": {
           "games": 0,
@@ -893,11 +893,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1827,
-          "wins": 360,
-          "top4": 1481,
-          "placementSum": 5619,
-          "uniquePlayers": 1486
+          "games": 1907,
+          "wins": 373,
+          "top4": 1541,
+          "placementSum": 5881,
+          "uniquePlayers": 1541
         }
       },
       "board": [
@@ -1325,11 +1325,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 7940,
-          "wins": 932,
-          "top4": 3913,
-          "placementSum": 35892,
-          "uniquePlayers": 3870
+          "games": 8231,
+          "wins": 970,
+          "top4": 4050,
+          "placementSum": 37228,
+          "uniquePlayers": 3964
         },
         "KR": {
           "games": 0,
@@ -1339,11 +1339,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 8038,
-          "wins": 1050,
-          "top4": 4204,
-          "placementSum": 35109,
-          "uniquePlayers": 4212
+          "games": 8387,
+          "wins": 1090,
+          "top4": 4386,
+          "placementSum": 36640,
+          "uniquePlayers": 4338
         }
       },
       "board": [
@@ -1663,11 +1663,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4148,
-          "wins": 624,
-          "top4": 2653,
-          "placementSum": 15951,
-          "uniquePlayers": 2519
+          "games": 4359,
+          "wins": 653,
+          "top4": 2789,
+          "placementSum": 16750,
+          "uniquePlayers": 2601
         },
         "KR": {
           "games": 0,
@@ -1677,11 +1677,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3885,
-          "wins": 481,
-          "top4": 2280,
-          "placementSum": 15978,
-          "uniquePlayers": 2538
+          "games": 4023,
+          "wins": 498,
+          "top4": 2368,
+          "placementSum": 16518,
+          "uniquePlayers": 2610
         }
       },
       "board": [
@@ -2039,11 +2039,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 5646,
-          "wins": 564,
-          "top4": 2439,
-          "placementSum": 26947,
-          "uniquePlayers": 3326
+          "games": 5892,
+          "wins": 584,
+          "top4": 2547,
+          "placementSum": 28130,
+          "uniquePlayers": 3404
         },
         "KR": {
           "games": 0,
@@ -2053,11 +2053,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 4852,
-          "wins": 437,
-          "top4": 2030,
-          "placementSum": 23593,
-          "uniquePlayers": 3203
+          "games": 5052,
+          "wins": 461,
+          "top4": 2122,
+          "placementSum": 24556,
+          "uniquePlayers": 3285
         }
       },
       "board": [
@@ -2420,11 +2420,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 7212,
-          "wins": 1248,
-          "top4": 3858,
-          "placementSum": 31059,
-          "uniquePlayers": 3928
+          "games": 7534,
+          "wins": 1295,
+          "top4": 4031,
+          "placementSum": 32461,
+          "uniquePlayers": 4025
         },
         "KR": {
           "games": 0,
@@ -2434,11 +2434,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 9685,
-          "wins": 1935,
-          "top4": 5290,
-          "placementSum": 41042,
-          "uniquePlayers": 4902
+          "games": 10086,
+          "wins": 2017,
+          "top4": 5493,
+          "placementSum": 42817,
+          "uniquePlayers": 5010
         }
       },
       "board": [
@@ -2873,11 +2873,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 112,
-          "wins": 13,
-          "top4": 35,
-          "placementSum": 603,
-          "uniquePlayers": 109
+          "games": 118,
+          "wins": 14,
+          "top4": 37,
+          "placementSum": 633,
+          "uniquePlayers": 114
         },
         "KR": {
           "games": 0,
@@ -2887,11 +2887,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 93,
+          "games": 98,
           "wins": 6,
-          "top4": 12,
-          "placementSum": 580,
-          "uniquePlayers": 88
+          "top4": 13,
+          "placementSum": 610,
+          "uniquePlayers": 92
         }
       },
       "board": [
@@ -3240,11 +3240,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1523,
-          "wins": 347,
-          "top4": 1090,
-          "placementSum": 5179,
-          "uniquePlayers": 1175
+          "games": 1592,
+          "wins": 362,
+          "top4": 1130,
+          "placementSum": 5460,
+          "uniquePlayers": 1219
         },
         "KR": {
           "games": 0,
@@ -3254,11 +3254,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1097,
-          "wins": 230,
-          "top4": 746,
-          "placementSum": 3938,
-          "uniquePlayers": 925
+          "games": 1134,
+          "wins": 239,
+          "top4": 769,
+          "placementSum": 4076,
+          "uniquePlayers": 953
         }
       },
       "board": [
@@ -3725,11 +3725,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 6696,
-          "wins": 560,
-          "top4": 3700,
-          "placementSum": 29005,
-          "uniquePlayers": 3497
+          "games": 7027,
+          "wins": 583,
+          "top4": 3884,
+          "placementSum": 30427,
+          "uniquePlayers": 3583
         },
         "KR": {
           "games": 0,
@@ -3739,11 +3739,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 5864,
-          "wins": 461,
-          "top4": 3125,
-          "placementSum": 25949,
-          "uniquePlayers": 3566
+          "games": 6123,
+          "wins": 481,
+          "top4": 3255,
+          "placementSum": 27117,
+          "uniquePlayers": 3660
         }
       },
       "board": [
@@ -4173,11 +4173,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 10220,
-          "wins": 754,
-          "top4": 4304,
-          "placementSum": 49598,
-          "uniquePlayers": 4750
+          "games": 10675,
+          "wins": 789,
+          "top4": 4511,
+          "placementSum": 51749,
+          "uniquePlayers": 4852
         },
         "KR": {
           "games": 0,
@@ -4187,11 +4187,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 8921,
-          "wins": 676,
-          "top4": 3835,
-          "placementSum": 42896,
-          "uniquePlayers": 4597
+          "games": 9260,
+          "wins": 694,
+          "top4": 3984,
+          "placementSum": 44522,
+          "uniquePlayers": 4691
         }
       },
       "board": [
@@ -4575,11 +4575,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2025,
-          "wins": 134,
-          "top4": 704,
-          "placementSum": 10593,
-          "uniquePlayers": 1605
+          "games": 2116,
+          "wins": 140,
+          "top4": 738,
+          "placementSum": 11053,
+          "uniquePlayers": 1663
         },
         "KR": {
           "games": 0,
@@ -4589,11 +4589,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2672,
-          "wins": 161,
-          "top4": 859,
-          "placementSum": 14366,
-          "uniquePlayers": 2077
+          "games": 2790,
+          "wins": 166,
+          "top4": 894,
+          "placementSum": 15014,
+          "uniquePlayers": 2151
         }
       },
       "board": [
@@ -4935,11 +4935,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4626,
-          "wins": 738,
-          "top4": 2252,
-          "placementSum": 20619,
-          "uniquePlayers": 2940
+          "games": 4834,
+          "wins": 771,
+          "top4": 2348,
+          "placementSum": 21594,
+          "uniquePlayers": 3024
         },
         "KR": {
           "games": 0,
@@ -4949,11 +4949,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 6010,
-          "wins": 972,
-          "top4": 2945,
-          "placementSum": 26810,
-          "uniquePlayers": 3764
+          "games": 6268,
+          "wins": 1004,
+          "top4": 3069,
+          "placementSum": 28003,
+          "uniquePlayers": 3873
         }
       },
       "board": [
@@ -5289,11 +5289,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2534,
-          "wins": 589,
-          "top4": 1912,
-          "placementSum": 8136,
-          "uniquePlayers": 1862
+          "games": 2667,
+          "wins": 619,
+          "top4": 2011,
+          "placementSum": 8572,
+          "uniquePlayers": 1940
         },
         "KR": {
           "games": 0,
@@ -5303,11 +5303,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1885,
-          "wins": 480,
-          "top4": 1485,
-          "placementSum": 5741,
-          "uniquePlayers": 1482
+          "games": 1987,
+          "wins": 512,
+          "top4": 1564,
+          "placementSum": 6037,
+          "uniquePlayers": 1551
         }
       },
       "board": [
@@ -5647,11 +5647,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1150,
-          "wins": 133,
-          "top4": 670,
-          "placementSum": 4776,
-          "uniquePlayers": 941
+          "games": 1208,
+          "wins": 139,
+          "top4": 710,
+          "placementSum": 4987,
+          "uniquePlayers": 987
         },
         "KR": {
           "games": 0,
@@ -5661,11 +5661,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1245,
-          "wins": 126,
-          "top4": 702,
-          "placementSum": 5332,
-          "uniquePlayers": 1037
+          "games": 1278,
+          "wins": 132,
+          "top4": 718,
+          "placementSum": 5467,
+          "uniquePlayers": 1058
         }
       },
       "board": [
@@ -6093,11 +6093,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 5009,
-          "wins": 627,
-          "top4": 2571,
-          "placementSum": 22433,
-          "uniquePlayers": 3040
+          "games": 5213,
+          "wins": 663,
+          "top4": 2681,
+          "placementSum": 23318,
+          "uniquePlayers": 3127
         },
         "KR": {
           "games": 0,
@@ -6107,11 +6107,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3798,
-          "wins": 551,
-          "top4": 2012,
-          "placementSum": 16583,
-          "uniquePlayers": 2622
+          "games": 3956,
+          "wins": 574,
+          "top4": 2100,
+          "placementSum": 17248,
+          "uniquePlayers": 2712
         }
       },
       "board": [
@@ -6462,11 +6462,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 855,
-          "wins": 103,
-          "top4": 514,
-          "placementSum": 3544,
-          "uniquePlayers": 728
+          "games": 910,
+          "wins": 110,
+          "top4": 541,
+          "placementSum": 3796,
+          "uniquePlayers": 770
         },
         "KR": {
           "games": 0,
@@ -6476,11 +6476,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 977,
-          "wins": 118,
-          "top4": 564,
-          "placementSum": 4053,
-          "uniquePlayers": 859
+          "games": 1024,
+          "wins": 126,
+          "top4": 587,
+          "placementSum": 4257,
+          "uniquePlayers": 898
         }
       },
       "board": [
@@ -6817,11 +6817,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 7807,
-          "wins": 500,
-          "top4": 4012,
-          "placementSum": 35123,
-          "uniquePlayers": 3766
+          "games": 8137,
+          "wins": 522,
+          "top4": 4177,
+          "placementSum": 36595,
+          "uniquePlayers": 3844
         },
         "KR": {
           "games": 0,
@@ -6831,11 +6831,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 9854,
-          "wins": 686,
-          "top4": 5170,
-          "placementSum": 43757,
-          "uniquePlayers": 4726
+          "games": 10268,
+          "wins": 717,
+          "top4": 5389,
+          "placementSum": 45568,
+          "uniquePlayers": 4847
         }
       },
       "board": [
@@ -7241,11 +7241,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 861,
-          "wins": 79,
-          "top4": 284,
-          "placementSum": 4548,
-          "uniquePlayers": 754
+          "games": 896,
+          "wins": 87,
+          "top4": 297,
+          "placementSum": 4725,
+          "uniquePlayers": 783
         },
         "KR": {
           "games": 0,
@@ -7255,11 +7255,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1018,
-          "wins": 72,
-          "top4": 342,
-          "placementSum": 5459,
-          "uniquePlayers": 886
+          "games": 1051,
+          "wins": 78,
+          "top4": 356,
+          "placementSum": 5626,
+          "uniquePlayers": 914
         }
       },
       "board": [
@@ -7700,11 +7700,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 3458,
-          "wins": 309,
-          "top4": 1745,
-          "placementSum": 15827,
-          "uniquePlayers": 2296
+          "games": 3613,
+          "wins": 319,
+          "top4": 1832,
+          "placementSum": 16533,
+          "uniquePlayers": 2379
         },
         "KR": {
           "games": 0,
@@ -7714,11 +7714,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 6761,
-          "wins": 564,
-          "top4": 3400,
-          "placementSum": 31042,
-          "uniquePlayers": 3734
+          "games": 7050,
+          "wins": 598,
+          "top4": 3550,
+          "placementSum": 32311,
+          "uniquePlayers": 3838
         }
       },
       "board": [
@@ -8079,11 +8079,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2819,
-          "wins": 991,
-          "top4": 2414,
-          "placementSum": 7240,
-          "uniquePlayers": 2034
+          "games": 2938,
+          "wins": 1036,
+          "top4": 2515,
+          "placementSum": 7519,
+          "uniquePlayers": 2109
         },
         "KR": {
           "games": 0,
@@ -8093,11 +8093,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2256,
-          "wins": 845,
-          "top4": 2019,
-          "placementSum": 5331,
-          "uniquePlayers": 1786
+          "games": 2351,
+          "wins": 880,
+          "top4": 2104,
+          "placementSum": 5554,
+          "uniquePlayers": 1851
         }
       },
       "board": [
@@ -8452,11 +8452,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 659,
-          "wins": 53,
-          "top4": 267,
-          "placementSum": 3308,
-          "uniquePlayers": 568
+          "games": 689,
+          "wins": 56,
+          "top4": 275,
+          "placementSum": 3481,
+          "uniquePlayers": 590
         },
         "KR": {
           "games": 0,
@@ -8466,11 +8466,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1140,
-          "wins": 127,
-          "top4": 487,
-          "placementSum": 5536,
-          "uniquePlayers": 978
+          "games": 1184,
+          "wins": 132,
+          "top4": 504,
+          "placementSum": 5763,
+          "uniquePlayers": 1013
         }
       },
       "board": [
@@ -8832,11 +8832,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 248,
-          "wins": 32,
-          "top4": 127,
-          "placementSum": 1096,
-          "uniquePlayers": 226
+          "games": 256,
+          "wins": 33,
+          "top4": 133,
+          "placementSum": 1124,
+          "uniquePlayers": 234
         },
         "KR": {
           "games": 0,
@@ -8846,11 +8846,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 245,
-          "wins": 38,
-          "top4": 134,
-          "placementSum": 1007,
-          "uniquePlayers": 233
+          "games": 256,
+          "wins": 40,
+          "top4": 140,
+          "placementSum": 1050,
+          "uniquePlayers": 244
         }
       },
       "board": [
@@ -9318,11 +9318,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2553,
-          "wins": 253,
-          "top4": 934,
-          "placementSum": 13133,
-          "uniquePlayers": 1862
+          "games": 2703,
+          "wins": 263,
+          "top4": 981,
+          "placementSum": 13930,
+          "uniquePlayers": 1934
         },
         "KR": {
           "games": 0,
@@ -9332,11 +9332,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1729,
-          "wins": 166,
-          "top4": 558,
-          "placementSum": 9198,
-          "uniquePlayers": 1403
+          "games": 1805,
+          "wins": 171,
+          "top4": 585,
+          "placementSum": 9603,
+          "uniquePlayers": 1461
         }
       },
       "board": [
@@ -9783,11 +9783,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1043,
-          "wins": 34,
-          "top4": 227,
-          "placementSum": 6178,
-          "uniquePlayers": 892
+          "games": 1090,
+          "wins": 38,
+          "top4": 234,
+          "placementSum": 6471,
+          "uniquePlayers": 932
         },
         "KR": {
           "games": 0,
@@ -9797,11 +9797,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1252,
-          "wins": 49,
-          "top4": 271,
-          "placementSum": 7380,
-          "uniquePlayers": 1074
+          "games": 1313,
+          "wins": 53,
+          "top4": 286,
+          "placementSum": 7729,
+          "uniquePlayers": 1123
         }
       },
       "board": [
@@ -10111,7 +10111,7 @@
       "id": "da-teemo19-trait-da-glitterbomb19",
       "name": "超流行・提摩",
       "clusterKey": "DA_Teemo19|trait:DA_GlitterBomb19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Teemo19",
         "name": "提摩",
@@ -10127,11 +10127,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 116,
+          "games": 121,
           "wins": 8,
-          "top4": 28,
-          "placementSum": 645,
-          "uniquePlayers": 109
+          "top4": 29,
+          "placementSum": 676,
+          "uniquePlayers": 113
         },
         "KR": {
           "games": 0,
@@ -10141,11 +10141,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 89,
+          "games": 97,
           "wins": 10,
-          "top4": 29,
-          "placementSum": 465,
-          "uniquePlayers": 86
+          "top4": 30,
+          "placementSum": 519,
+          "uniquePlayers": 94
         }
       },
       "board": [
@@ -10484,11 +10484,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 739,
-          "wins": 245,
-          "top4": 584,
-          "placementSum": 2117,
-          "uniquePlayers": 649
+          "games": 771,
+          "wins": 254,
+          "top4": 606,
+          "placementSum": 2227,
+          "uniquePlayers": 672
         },
         "KR": {
           "games": 0,
@@ -10498,11 +10498,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 774,
-          "wins": 251,
-          "top4": 608,
-          "placementSum": 2260,
-          "uniquePlayers": 666
+          "games": 807,
+          "wins": 258,
+          "top4": 629,
+          "placementSum": 2378,
+          "uniquePlayers": 692
         }
       },
       "board": [
@@ -10993,11 +10993,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 652,
-          "wins": 28,
-          "top4": 148,
-          "placementSum": 3965,
-          "uniquePlayers": 586
+          "games": 680,
+          "wins": 29,
+          "top4": 156,
+          "placementSum": 4140,
+          "uniquePlayers": 608
         },
         "KR": {
           "games": 0,
@@ -11007,11 +11007,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 569,
+          "games": 594,
           "wins": 24,
-          "top4": 105,
-          "placementSum": 3586,
-          "uniquePlayers": 507
+          "top4": 110,
+          "placementSum": 3735,
+          "uniquePlayers": 529
         }
       },
       "board": [
@@ -11379,11 +11379,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 315,
-          "wins": 192,
-          "top4": 309,
-          "placementSum": 511,
-          "uniquePlayers": 285
+          "games": 340,
+          "wins": 208,
+          "top4": 332,
+          "placementSum": 553,
+          "uniquePlayers": 308
         },
         "KR": {
           "games": 0,
@@ -11393,11 +11393,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 362,
-          "wins": 236,
-          "top4": 355,
-          "placementSum": 566,
-          "uniquePlayers": 328
+          "games": 372,
+          "wins": 243,
+          "top4": 365,
+          "placementSum": 579,
+          "uniquePlayers": 336
         }
       },
       "board": [
@@ -11756,11 +11756,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1891,
-          "wins": 274,
-          "top4": 922,
-          "placementSum": 8678,
-          "uniquePlayers": 1453
+          "games": 1971,
+          "wins": 289,
+          "top4": 965,
+          "placementSum": 9028,
+          "uniquePlayers": 1496
         },
         "KR": {
           "games": 0,
@@ -11770,11 +11770,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2292,
-          "wins": 381,
-          "top4": 1151,
-          "placementSum": 10246,
-          "uniquePlayers": 1769
+          "games": 2372,
+          "wins": 390,
+          "top4": 1188,
+          "placementSum": 10606,
+          "uniquePlayers": 1819
         }
       },
       "board": [
@@ -12117,11 +12117,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1252,
-          "wins": 68,
-          "top4": 342,
-          "placementSum": 6982,
-          "uniquePlayers": 1055
+          "games": 1297,
+          "wins": 69,
+          "top4": 350,
+          "placementSum": 7247,
+          "uniquePlayers": 1090
         },
         "KR": {
           "games": 0,
@@ -12131,11 +12131,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1817,
-          "wins": 63,
-          "top4": 542,
-          "placementSum": 9982,
-          "uniquePlayers": 1443
+          "games": 1888,
+          "wins": 68,
+          "top4": 561,
+          "placementSum": 10369,
+          "uniquePlayers": 1488
         }
       },
       "board": [
@@ -12455,11 +12455,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 166,
+          "games": 170,
           "wins": 4,
-          "top4": 34,
-          "placementSum": 1001,
-          "uniquePlayers": 149
+          "top4": 35,
+          "placementSum": 1023,
+          "uniquePlayers": 153
         },
         "KR": {
           "games": 0,
@@ -12469,11 +12469,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 154,
+          "games": 158,
           "wins": 7,
           "top4": 31,
-          "placementSum": 913,
-          "uniquePlayers": 142
+          "placementSum": 938,
+          "uniquePlayers": 145
         }
       },
       "board": [
@@ -12811,11 +12811,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2628,
-          "wins": 654,
-          "top4": 1861,
-          "placementSum": 9047,
-          "uniquePlayers": 1900
+          "games": 2734,
+          "wins": 675,
+          "top4": 1935,
+          "placementSum": 9415,
+          "uniquePlayers": 1959
         },
         "KR": {
           "games": 0,
@@ -12825,11 +12825,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3231,
-          "wins": 847,
-          "top4": 2445,
-          "placementSum": 10239,
-          "uniquePlayers": 2319
+          "games": 3371,
+          "wins": 885,
+          "top4": 2546,
+          "placementSum": 10704,
+          "uniquePlayers": 2404
         }
       },
       "board": [
@@ -13165,11 +13165,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 279,
-          "wins": 130,
-          "top4": 264,
-          "placementSum": 536,
-          "uniquePlayers": 254
+          "games": 292,
+          "wins": 136,
+          "top4": 274,
+          "placementSum": 569,
+          "uniquePlayers": 266
         },
         "KR": {
           "games": 0,
@@ -13179,11 +13179,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 315,
-          "wins": 143,
-          "top4": 299,
-          "placementSum": 613,
-          "uniquePlayers": 284
+          "games": 326,
+          "wins": 148,
+          "top4": 310,
+          "placementSum": 634,
+          "uniquePlayers": 294
         }
       },
       "board": [
@@ -13496,11 +13496,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1615,
-          "wins": 67,
-          "top4": 390,
-          "placementSum": 9509,
-          "uniquePlayers": 1318
+          "games": 1695,
+          "wins": 71,
+          "top4": 408,
+          "placementSum": 9982,
+          "uniquePlayers": 1375
         },
         "KR": {
           "games": 0,
@@ -13510,11 +13510,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1789,
+          "games": 1851,
           "wins": 64,
-          "top4": 387,
-          "placementSum": 10595,
-          "uniquePlayers": 1473
+          "top4": 396,
+          "placementSum": 10989,
+          "uniquePlayers": 1521
         }
       },
       "board": [
@@ -13831,11 +13831,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1753,
-          "wins": 267,
-          "top4": 859,
-          "placementSum": 7903,
-          "uniquePlayers": 1422
+          "games": 1834,
+          "wins": 275,
+          "top4": 895,
+          "placementSum": 8294,
+          "uniquePlayers": 1479
         },
         "KR": {
           "games": 0,
@@ -13845,11 +13845,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1856,
-          "wins": 307,
-          "top4": 1008,
-          "placementSum": 7850,
-          "uniquePlayers": 1532
+          "games": 1924,
+          "wins": 315,
+          "top4": 1046,
+          "placementSum": 8146,
+          "uniquePlayers": 1581
         }
       },
       "board": [
@@ -14172,7 +14172,7 @@
       "id": "da-mel19-trait-da-rnb19",
       "name": "R&B・梅爾",
       "clusterKey": "DA_Mel19|trait:DA_RnB19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Mel19",
         "name": "梅爾",
@@ -14188,11 +14188,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 276,
-          "wins": 33,
-          "top4": 101,
-          "placementSum": 1369,
-          "uniquePlayers": 258
+          "games": 288,
+          "wins": 35,
+          "top4": 110,
+          "placementSum": 1416,
+          "uniquePlayers": 270
         },
         "KR": {
           "games": 0,
@@ -14202,11 +14202,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 331,
+          "games": 343,
           "wins": 40,
-          "top4": 127,
-          "placementSum": 1643,
-          "uniquePlayers": 306
+          "top4": 131,
+          "placementSum": 1705,
+          "uniquePlayers": 317
         }
       },
       "board": [
@@ -14545,11 +14545,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1123,
-          "wins": 236,
-          "top4": 680,
-          "placementSum": 4389,
-          "uniquePlayers": 937
+          "games": 1168,
+          "wins": 242,
+          "top4": 704,
+          "placementSum": 4586,
+          "uniquePlayers": 972
         },
         "KR": {
           "games": 0,
@@ -14559,11 +14559,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1193,
-          "wins": 260,
-          "top4": 712,
-          "placementSum": 4683,
-          "uniquePlayers": 998
+          "games": 1242,
+          "wins": 272,
+          "top4": 744,
+          "placementSum": 4870,
+          "uniquePlayers": 1035
         }
       },
       "board": [
@@ -15042,11 +15042,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1349,
-          "wins": 103,
-          "top4": 559,
-          "placementSum": 6654,
-          "uniquePlayers": 1109
+          "games": 1407,
+          "wins": 107,
+          "top4": 586,
+          "placementSum": 6926,
+          "uniquePlayers": 1149
         },
         "KR": {
           "games": 0,
@@ -15056,11 +15056,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2672,
-          "wins": 178,
-          "top4": 1078,
-          "placementSum": 13270,
-          "uniquePlayers": 1887
+          "games": 2775,
+          "wins": 183,
+          "top4": 1120,
+          "placementSum": 13785,
+          "uniquePlayers": 1942
         }
       },
       "board": [
@@ -15361,11 +15361,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 306,
-          "wins": 35,
-          "top4": 123,
-          "placementSum": 1504,
-          "uniquePlayers": 278
+          "games": 319,
+          "wins": 37,
+          "top4": 130,
+          "placementSum": 1564,
+          "uniquePlayers": 289
         },
         "KR": {
           "games": 0,
@@ -15375,11 +15375,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 291,
-          "wins": 53,
-          "top4": 167,
-          "placementSum": 1199,
-          "uniquePlayers": 267
+          "games": 303,
+          "wins": 57,
+          "top4": 174,
+          "placementSum": 1247,
+          "uniquePlayers": 278
         }
       },
       "board": [
@@ -15762,11 +15762,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2268,
-          "wins": 380,
-          "top4": 1261,
-          "placementSum": 9499,
-          "uniquePlayers": 1684
+          "games": 2362,
+          "wins": 399,
+          "top4": 1316,
+          "placementSum": 9859,
+          "uniquePlayers": 1740
         },
         "KR": {
           "games": 0,
@@ -15776,11 +15776,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2388,
-          "wins": 428,
-          "top4": 1335,
-          "placementSum": 9846,
-          "uniquePlayers": 1834
+          "games": 2476,
+          "wins": 439,
+          "top4": 1380,
+          "placementSum": 10226,
+          "uniquePlayers": 1893
         }
       },
       "board": [
@@ -16098,11 +16098,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1223,
-          "wins": 79,
-          "top4": 504,
-          "placementSum": 6095,
-          "uniquePlayers": 1041
+          "games": 1270,
+          "wins": 84,
+          "top4": 528,
+          "placementSum": 6313,
+          "uniquePlayers": 1079
         },
         "KR": {
           "games": 0,
@@ -16112,11 +16112,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1610,
-          "wins": 129,
-          "top4": 680,
-          "placementSum": 7800,
-          "uniquePlayers": 1330
+          "games": 1674,
+          "wins": 133,
+          "top4": 705,
+          "placementSum": 8127,
+          "uniquePlayers": 1377
         }
       },
       "board": [
@@ -16450,11 +16450,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2193,
-          "wins": 147,
-          "top4": 682,
-          "placementSum": 11899,
-          "uniquePlayers": 1747
+          "games": 2288,
+          "wins": 154,
+          "top4": 710,
+          "placementSum": 12412,
+          "uniquePlayers": 1808
         },
         "KR": {
           "games": 0,
@@ -16464,11 +16464,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2552,
-          "wins": 173,
-          "top4": 790,
-          "placementSum": 13629,
-          "uniquePlayers": 1983
+          "games": 2660,
+          "wins": 183,
+          "top4": 822,
+          "placementSum": 14222,
+          "uniquePlayers": 2060
         }
       },
       "board": [
@@ -16796,11 +16796,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 664,
-          "wins": 83,
-          "top4": 374,
-          "placementSum": 2778,
-          "uniquePlayers": 591
+          "games": 685,
+          "wins": 86,
+          "top4": 385,
+          "placementSum": 2865,
+          "uniquePlayers": 611
         },
         "KR": {
           "games": 0,
@@ -16810,11 +16810,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 944,
-          "wins": 137,
-          "top4": 555,
-          "placementSum": 3798,
-          "uniquePlayers": 815
+          "games": 990,
+          "wins": 147,
+          "top4": 586,
+          "placementSum": 3961,
+          "uniquePlayers": 847
         }
       },
       "board": [
@@ -17154,11 +17154,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 241,
-          "wins": 17,
-          "top4": 91,
-          "placementSum": 1239,
-          "uniquePlayers": 221
+          "games": 252,
+          "wins": 18,
+          "top4": 97,
+          "placementSum": 1294,
+          "uniquePlayers": 232
         },
         "KR": {
           "games": 0,
@@ -17168,11 +17168,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 192,
-          "wins": 10,
-          "top4": 61,
-          "placementSum": 1067,
-          "uniquePlayers": 176
+          "games": 198,
+          "wins": 11,
+          "top4": 64,
+          "placementSum": 1093,
+          "uniquePlayers": 182
         }
       },
       "board": [
@@ -17578,11 +17578,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1825,
-          "wins": 193,
-          "top4": 835,
-          "placementSum": 8723,
-          "uniquePlayers": 1374
+          "games": 1880,
+          "wins": 198,
+          "top4": 862,
+          "placementSum": 8970,
+          "uniquePlayers": 1405
         },
         "KR": {
           "games": 0,
@@ -17592,11 +17592,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1899,
-          "wins": 190,
-          "top4": 838,
-          "placementSum": 9175,
-          "uniquePlayers": 1536
+          "games": 1961,
+          "wins": 198,
+          "top4": 865,
+          "placementSum": 9467,
+          "uniquePlayers": 1582
         }
       },
       "board": [
@@ -17959,11 +17959,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1108,
-          "wins": 216,
-          "top4": 837,
-          "placementSum": 3647,
-          "uniquePlayers": 906
+          "games": 1151,
+          "wins": 226,
+          "top4": 867,
+          "placementSum": 3789,
+          "uniquePlayers": 938
         },
         "KR": {
           "games": 0,
@@ -17973,11 +17973,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1180,
-          "wins": 270,
-          "top4": 932,
-          "placementSum": 3635,
-          "uniquePlayers": 973
+          "games": 1247,
+          "wins": 281,
+          "top4": 985,
+          "placementSum": 3853,
+          "uniquePlayers": 1028
         }
       },
       "board": [
@@ -18405,11 +18405,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2009,
-          "wins": 173,
-          "top4": 1061,
-          "placementSum": 8833,
-          "uniquePlayers": 1397
+          "games": 2088,
+          "wins": 179,
+          "top4": 1097,
+          "placementSum": 9205,
+          "uniquePlayers": 1437
         },
         "KR": {
           "games": 0,
@@ -18419,11 +18419,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3031,
-          "wins": 239,
-          "top4": 1672,
-          "placementSum": 13137,
-          "uniquePlayers": 2130
+          "games": 3127,
+          "wins": 249,
+          "top4": 1723,
+          "placementSum": 13549,
+          "uniquePlayers": 2176
         }
       },
       "board": [
@@ -18767,11 +18767,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 149,
-          "wins": 9,
-          "top4": 73,
-          "placementSum": 716,
-          "uniquePlayers": 146
+          "games": 153,
+          "wins": 10,
+          "top4": 77,
+          "placementSum": 726,
+          "uniquePlayers": 150
         },
         "KR": {
           "games": 0,
@@ -18781,11 +18781,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 164,
+          "games": 169,
           "wins": 18,
-          "top4": 80,
-          "placementSum": 737,
-          "uniquePlayers": 157
+          "top4": 84,
+          "placementSum": 754,
+          "uniquePlayers": 161
         }
       },
       "board": [
@@ -19110,11 +19110,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 385,
-          "wins": 32,
-          "top4": 147,
-          "placementSum": 2021,
-          "uniquePlayers": 353
+          "games": 402,
+          "wins": 33,
+          "top4": 150,
+          "placementSum": 2126,
+          "uniquePlayers": 369
         },
         "KR": {
           "games": 0,
@@ -19124,11 +19124,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 395,
-          "wins": 36,
-          "top4": 147,
-          "placementSum": 2052,
-          "uniquePlayers": 364
+          "games": 417,
+          "wins": 39,
+          "top4": 159,
+          "placementSum": 2145,
+          "uniquePlayers": 383
         }
       },
       "board": [
@@ -19575,11 +19575,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 176,
+          "games": 181,
           "wins": 12,
-          "top4": 49,
-          "placementSum": 980,
-          "uniquePlayers": 165
+          "top4": 50,
+          "placementSum": 1008,
+          "uniquePlayers": 170
         },
         "KR": {
           "games": 0,
@@ -19967,11 +19967,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 161,
+          "games": 165,
           "wins": 40,
-          "top4": 88,
-          "placementSum": 651,
-          "uniquePlayers": 144
+          "top4": 90,
+          "placementSum": 674,
+          "uniquePlayers": 147
         },
         "KR": {
           "games": 0,
@@ -19981,11 +19981,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 219,
-          "wins": 53,
-          "top4": 143,
-          "placementSum": 834,
-          "uniquePlayers": 190
+          "games": 229,
+          "wins": 54,
+          "top4": 148,
+          "placementSum": 883,
+          "uniquePlayers": 199
         }
       },
       "board": [
@@ -20340,11 +20340,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 815,
-          "wins": 96,
-          "top4": 396,
-          "placementSum": 3717,
-          "uniquePlayers": 678
+          "games": 845,
+          "wins": 99,
+          "top4": 407,
+          "placementSum": 3866,
+          "uniquePlayers": 698
         },
         "KR": {
           "games": 0,
@@ -20354,11 +20354,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 954,
-          "wins": 110,
-          "top4": 445,
-          "placementSum": 4358,
-          "uniquePlayers": 789
+          "games": 992,
+          "wins": 112,
+          "top4": 465,
+          "placementSum": 4531,
+          "uniquePlayers": 818
         }
       },
       "board": [
@@ -20698,11 +20698,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 1203,
-          "wins": 28,
-          "top4": 252,
-          "placementSum": 7104,
-          "uniquePlayers": 1001
+          "games": 1243,
+          "wins": 29,
+          "top4": 262,
+          "placementSum": 7340,
+          "uniquePlayers": 1032
         },
         "KR": {
           "games": 0,
@@ -20712,11 +20712,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1359,
-          "wins": 20,
-          "top4": 320,
-          "placementSum": 7877,
-          "uniquePlayers": 1167
+          "games": 1398,
+          "wins": 21,
+          "top4": 327,
+          "placementSum": 8107,
+          "uniquePlayers": 1198
         }
       },
       "board": [
@@ -21036,11 +21036,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2343,
-          "wins": 625,
-          "top4": 1935,
-          "placementSum": 6706,
-          "uniquePlayers": 1731
+          "games": 2442,
+          "wins": 648,
+          "top4": 2016,
+          "placementSum": 6998,
+          "uniquePlayers": 1793
         },
         "KR": {
           "games": 0,
@@ -21050,11 +21050,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2572,
-          "wins": 613,
-          "top4": 1995,
-          "placementSum": 8007,
-          "uniquePlayers": 1928
+          "games": 2679,
+          "wins": 639,
+          "top4": 2080,
+          "placementSum": 8333,
+          "uniquePlayers": 1995
         }
       },
       "board": [
@@ -21396,11 +21396,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 126,
+          "games": 131,
           "wins": 6,
-          "top4": 50,
-          "placementSum": 636,
-          "uniquePlayers": 115
+          "top4": 52,
+          "placementSum": 660,
+          "uniquePlayers": 120
         },
         "KR": {
           "games": 0,
@@ -21410,11 +21410,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 222,
-          "wins": 7,
-          "top4": 102,
-          "placementSum": 1064,
-          "uniquePlayers": 209
+          "games": 234,
+          "wins": 8,
+          "top4": 109,
+          "placementSum": 1112,
+          "uniquePlayers": 221
         }
       },
       "board": [
@@ -21739,7 +21739,7 @@
       "id": "da-lucian19-trait-da-jazz19",
       "name": "爵士樂・路西恩",
       "clusterKey": "DA_Lucian19|trait:DA_Jazz19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lucian19",
         "name": "路西恩",
@@ -21755,11 +21755,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 56,
+          "games": 57,
           "wins": 5,
           "top4": 22,
-          "placementSum": 270,
-          "uniquePlayers": 52
+          "placementSum": 275,
+          "uniquePlayers": 53
         },
         "KR": {
           "games": 0,
@@ -21769,11 +21769,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 347,
-          "wins": 13,
-          "top4": 91,
-          "placementSum": 1991,
-          "uniquePlayers": 322
+          "games": 358,
+          "wins": 14,
+          "top4": 95,
+          "placementSum": 2040,
+          "uniquePlayers": 331
         }
       },
       "board": [
@@ -22260,11 +22260,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 2017,
-          "wins": 411,
-          "top4": 1313,
-          "placementSum": 7468,
-          "uniquePlayers": 1568
+          "games": 2093,
+          "wins": 426,
+          "top4": 1365,
+          "placementSum": 7759,
+          "uniquePlayers": 1617
         },
         "KR": {
           "games": 0,
@@ -22274,11 +22274,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 1788,
-          "wins": 365,
-          "top4": 1189,
-          "placementSum": 6641,
-          "uniquePlayers": 1421
+          "games": 1866,
+          "wins": 382,
+          "top4": 1242,
+          "placementSum": 6920,
+          "uniquePlayers": 1473
         }
       },
       "board": [
@@ -22773,11 +22773,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 142,
+          "games": 150,
           "wins": 5,
           "top4": 30,
-          "placementSum": 866,
-          "uniquePlayers": 128
+          "placementSum": 923,
+          "uniquePlayers": 136
         },
         "KR": {
           "games": 0,
@@ -22787,11 +22787,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 300,
+          "games": 311,
           "wins": 6,
-          "top4": 48,
-          "placementSum": 1888,
-          "uniquePlayers": 277
+          "top4": 49,
+          "placementSum": 1968,
+          "uniquePlayers": 287
         }
       },
       "board": [
@@ -23106,11 +23106,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 198,
-          "wins": 84,
-          "top4": 131,
-          "placementSum": 656,
-          "uniquePlayers": 176
+          "games": 211,
+          "wins": 92,
+          "top4": 140,
+          "placementSum": 692,
+          "uniquePlayers": 187
         },
         "KR": {
           "games": 0,
@@ -23120,11 +23120,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 247,
-          "wins": 119,
-          "top4": 165,
-          "placementSum": 814,
-          "uniquePlayers": 225
+          "games": 255,
+          "wins": 121,
+          "top4": 168,
+          "placementSum": 850,
+          "uniquePlayers": 232
         }
       },
       "board": [
@@ -23490,11 +23490,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 251,
+          "games": 260,
           "wins": 22,
-          "top4": 60,
-          "placementSum": 1465,
-          "uniquePlayers": 225
+          "top4": 61,
+          "placementSum": 1521,
+          "uniquePlayers": 232
         },
         "KR": {
           "games": 0,
@@ -23504,11 +23504,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 321,
-          "wins": 18,
-          "top4": 79,
-          "placementSum": 1850,
-          "uniquePlayers": 294
+          "games": 344,
+          "wins": 19,
+          "top4": 83,
+          "placementSum": 1994,
+          "uniquePlayers": 307
         }
       },
       "board": [
@@ -23852,11 +23852,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 388,
-          "wins": 81,
-          "top4": 322,
-          "placementSum": 1135,
-          "uniquePlayers": 349
+          "games": 405,
+          "wins": 83,
+          "top4": 337,
+          "placementSum": 1183,
+          "uniquePlayers": 365
         },
         "KR": {
           "games": 0,
@@ -23866,11 +23866,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 538,
-          "wins": 108,
-          "top4": 419,
-          "placementSum": 1665,
-          "uniquePlayers": 484
+          "games": 559,
+          "wins": 114,
+          "top4": 436,
+          "placementSum": 1731,
+          "uniquePlayers": 498
         }
       },
       "board": [
@@ -24312,11 +24312,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 15,
+          "games": 17,
           "wins": 2,
-          "top4": 5,
-          "placementSum": 79,
-          "uniquePlayers": 14
+          "top4": 6,
+          "placementSum": 86,
+          "uniquePlayers": 16
         }
       },
       "board": [
@@ -24416,7 +24416,7 @@
         {
           "id": "DA_Encore19",
           "name": "要不要來首安可曲",
-          "count": 5,
+          "count": 4,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -24437,9 +24437,9 @@
           "unique": false
         },
         {
-          "id": "DA_Jazz19",
-          "name": "爵士樂",
-          "count": 2,
+          "id": "DA_Illbeats19",
+          "name": "IllBeats",
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -24449,8 +24449,8 @@
           "unique": false
         },
         {
-          "id": "DA_Illbeats19",
-          "name": "IllBeats",
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
@@ -24477,27 +24477,27 @@
       "carryItems": [
         {
           "name": "無盡之刃",
-          "rate": 0.61
+          "rate": 0.65
         },
         {
           "name": "精進之矛",
-          "rate": 0.61
+          "rate": 0.6
         },
         {
           "name": "最後耳語",
-          "rate": 0.22
-        },
-        {
-          "name": "死神之刃",
-          "rate": 0.17
+          "rate": 0.25
         },
         {
           "name": "巨人殺手",
-          "rate": 0.17
+          "rate": 0.2
         },
         {
           "name": "藍Buff",
-          "rate": 0.17
+          "rate": 0.2
+        },
+        {
+          "name": "死神之刃",
+          "rate": 0.15
         }
       ],
       "augments": {
@@ -24713,11 +24713,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 57,
+          "games": 60,
           "wins": 4,
-          "top4": 23,
-          "placementSum": 282,
-          "uniquePlayers": 50
+          "top4": 24,
+          "placementSum": 300,
+          "uniquePlayers": 52
         },
         "KR": {
           "games": 0,
@@ -24727,11 +24727,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 172,
-          "wins": 22,
-          "top4": 80,
-          "placementSum": 808,
-          "uniquePlayers": 140
+          "games": 179,
+          "wins": 23,
+          "top4": 82,
+          "placementSum": 847,
+          "uniquePlayers": 144
         }
       },
       "board": [
@@ -25119,11 +25119,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 260,
+          "games": 266,
           "wins": 16,
-          "top4": 160,
-          "placementSum": 1096,
-          "uniquePlayers": 238
+          "top4": 165,
+          "placementSum": 1119,
+          "uniquePlayers": 242
         },
         "KR": {
           "games": 0,
@@ -25133,11 +25133,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 563,
-          "wins": 24,
-          "top4": 311,
-          "placementSum": 2460,
-          "uniquePlayers": 511
+          "games": 591,
+          "wins": 25,
+          "top4": 322,
+          "placementSum": 2597,
+          "uniquePlayers": 536
         }
       },
       "board": [
@@ -25481,11 +25481,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 407,
-          "wins": 34,
-          "top4": 151,
-          "placementSum": 2119,
-          "uniquePlayers": 373
+          "games": 425,
+          "wins": 36,
+          "top4": 160,
+          "placementSum": 2208,
+          "uniquePlayers": 388
         },
         "KR": {
           "games": 0,
@@ -25495,11 +25495,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 634,
-          "wins": 48,
-          "top4": 203,
-          "placementSum": 3385,
-          "uniquePlayers": 567
+          "games": 652,
+          "wins": 49,
+          "top4": 211,
+          "placementSum": 3476,
+          "uniquePlayers": 581
         }
       },
       "board": [
@@ -25845,11 +25845,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 43,
-          "wins": 4,
-          "top4": 24,
-          "placementSum": 190,
-          "uniquePlayers": 41
+          "games": 48,
+          "wins": 5,
+          "top4": 26,
+          "placementSum": 215,
+          "uniquePlayers": 46
         },
         "KR": {
           "games": 0,
@@ -26341,11 +26341,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 126,
+          "games": 133,
           "wins": 4,
-          "top4": 33,
-          "placementSum": 741,
-          "uniquePlayers": 115
+          "top4": 34,
+          "placementSum": 782,
+          "uniquePlayers": 121
         },
         "KR": {
           "games": 0,
@@ -26355,11 +26355,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 71,
-          "wins": 7,
-          "top4": 21,
-          "placementSum": 395,
-          "uniquePlayers": 62
+          "games": 74,
+          "wins": 8,
+          "top4": 23,
+          "placementSum": 407,
+          "uniquePlayers": 65
         }
       },
       "board": [
@@ -26787,7 +26787,7 @@
       "id": "da-lux19-trait-da-prodigy19",
       "name": "不世之才・拉克絲",
       "clusterKey": "DA_Lux19|trait:DA_Prodigy19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Lux19",
         "name": "拉克絲",
@@ -26803,11 +26803,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 48,
-          "wins": 6,
-          "top4": 21,
-          "placementSum": 226,
-          "uniquePlayers": 44
+          "games": 49,
+          "wins": 7,
+          "top4": 22,
+          "placementSum": 227,
+          "uniquePlayers": 45
         },
         "KR": {
           "games": 0,
@@ -26817,11 +26817,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 107,
+          "games": 113,
           "wins": 8,
-          "top4": 45,
-          "placementSum": 525,
-          "uniquePlayers": 86
+          "top4": 49,
+          "placementSum": 551,
+          "uniquePlayers": 90
         }
       },
       "board": [
@@ -27260,11 +27260,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 166,
+          "games": 179,
           "wins": 16,
-          "top4": 76,
-          "placementSum": 808,
-          "uniquePlayers": 142
+          "top4": 87,
+          "placementSum": 859,
+          "uniquePlayers": 155
         },
         "KR": {
           "games": 0,
@@ -27274,11 +27274,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 328,
-          "wins": 22,
-          "top4": 137,
-          "placementSum": 1641,
-          "uniquePlayers": 288
+          "games": 351,
+          "wins": 24,
+          "top4": 144,
+          "placementSum": 1762,
+          "uniquePlayers": 304
         }
       },
       "board": [
@@ -27760,11 +27760,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 141,
+          "games": 150,
           "wins": 11,
-          "top4": 50,
-          "placementSum": 747,
-          "uniquePlayers": 135
+          "top4": 55,
+          "placementSum": 794,
+          "uniquePlayers": 144
         },
         "KR": {
           "games": 0,
@@ -27774,11 +27774,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 208,
+          "games": 216,
           "wins": 10,
-          "top4": 63,
-          "placementSum": 1107,
-          "uniquePlayers": 197
+          "top4": 66,
+          "placementSum": 1150,
+          "uniquePlayers": 205
         }
       },
       "board": [
@@ -28229,11 +28229,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 139,
+          "games": 145,
           "wins": 25,
-          "top4": 86,
-          "placementSum": 534,
-          "uniquePlayers": 131
+          "top4": 91,
+          "placementSum": 554,
+          "uniquePlayers": 136
         },
         "KR": {
           "games": 0,
@@ -28243,11 +28243,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 161,
-          "wins": 31,
-          "top4": 124,
-          "placementSum": 535,
-          "uniquePlayers": 146
+          "games": 168,
+          "wins": 32,
+          "top4": 129,
+          "placementSum": 560,
+          "uniquePlayers": 153
         }
       },
       "board": [
@@ -28663,11 +28663,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 53,
+          "games": 57,
           "wins": 3,
-          "top4": 26,
-          "placementSum": 250,
-          "uniquePlayers": 51
+          "top4": 28,
+          "placementSum": 266,
+          "uniquePlayers": 54
         },
         "KR": {
           "games": 0,
@@ -29037,11 +29037,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 696,
-          "wins": 271,
-          "top4": 604,
-          "placementSum": 1755,
-          "uniquePlayers": 627
+          "games": 732,
+          "wins": 283,
+          "top4": 631,
+          "placementSum": 1863,
+          "uniquePlayers": 658
         },
         "KR": {
           "games": 0,
@@ -29051,11 +29051,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 487,
-          "wins": 162,
-          "top4": 402,
-          "placementSum": 1322,
-          "uniquePlayers": 439
+          "games": 515,
+          "wins": 170,
+          "top4": 424,
+          "placementSum": 1409,
+          "uniquePlayers": 466
         }
       },
       "board": [
@@ -29406,11 +29406,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 343,
-          "wins": 28,
-          "top4": 117,
-          "placementSum": 1774,
-          "uniquePlayers": 322
+          "games": 354,
+          "wins": 29,
+          "top4": 121,
+          "placementSum": 1831,
+          "uniquePlayers": 332
         },
         "KR": {
           "games": 0,
@@ -29420,11 +29420,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 526,
-          "wins": 52,
-          "top4": 215,
-          "placementSum": 2629,
-          "uniquePlayers": 463
+          "games": 563,
+          "wins": 53,
+          "top4": 229,
+          "placementSum": 2826,
+          "uniquePlayers": 494
         }
       },
       "board": [
@@ -29764,11 +29764,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 773,
+          "games": 815,
           "wins": 29,
-          "top4": 321,
-          "placementSum": 3790,
-          "uniquePlayers": 570
+          "top4": 340,
+          "placementSum": 3995,
+          "uniquePlayers": 595
         },
         "KR": {
           "games": 0,
@@ -29778,11 +29778,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 391,
-          "wins": 15,
-          "top4": 179,
-          "placementSum": 1867,
-          "uniquePlayers": 322
+          "games": 407,
+          "wins": 16,
+          "top4": 186,
+          "placementSum": 1952,
+          "uniquePlayers": 336
         }
       },
       "board": [
@@ -30258,11 +30258,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 42,
+          "games": 43,
           "wins": 2,
           "top4": 11,
-          "placementSum": 256,
-          "uniquePlayers": 39
+          "placementSum": 264,
+          "uniquePlayers": 40
         }
       },
       "board": [
@@ -30675,11 +30675,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 112,
+          "games": 114,
           "wins": 4,
           "top4": 45,
-          "placementSum": 568,
-          "uniquePlayers": 102
+          "placementSum": 584,
+          "uniquePlayers": 104
         },
         "KR": {
           "games": 0,
@@ -30689,11 +30689,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 192,
+          "games": 202,
           "wins": 18,
-          "top4": 80,
-          "placementSum": 946,
-          "uniquePlayers": 173
+          "top4": 84,
+          "placementSum": 998,
+          "uniquePlayers": 181
         }
       },
       "board": [
@@ -31043,11 +31043,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 19,
+          "games": 21,
           "wins": 3,
-          "top4": 4,
-          "placementSum": 110,
-          "uniquePlayers": 18
+          "top4": 5,
+          "placementSum": 119,
+          "uniquePlayers": 20
         },
         "KR": {
           "games": 0,
@@ -31301,11 +31301,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 46,
+          "games": 47,
           "wins": 1,
           "top4": 7,
-          "placementSum": 306,
-          "uniquePlayers": 44
+          "placementSum": 314,
+          "uniquePlayers": 45
         },
         "KR": {
           "games": 0,
@@ -31315,11 +31315,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 85,
+          "games": 87,
           "wins": 4,
           "top4": 24,
-          "placementSum": 510,
-          "uniquePlayers": 82
+          "placementSum": 524,
+          "uniquePlayers": 84
         }
       },
       "board": [
@@ -31640,7 +31640,7 @@
       "id": "da-yone19-trait-da-mosher19",
       "name": "殺戮者・犽凝",
       "clusterKey": "DA_Yone19|trait:DA_Mosher19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Yone19",
         "name": "犽凝",
@@ -31656,11 +31656,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 154,
+          "games": 164,
           "wins": 19,
-          "top4": 47,
-          "placementSum": 825,
-          "uniquePlayers": 144
+          "top4": 48,
+          "placementSum": 887,
+          "uniquePlayers": 154
         },
         "KR": {
           "games": 0,
@@ -31670,11 +31670,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 131,
+          "games": 140,
           "wins": 12,
-          "top4": 42,
-          "placementSum": 684,
-          "uniquePlayers": 124
+          "top4": 45,
+          "placementSum": 735,
+          "uniquePlayers": 133
         }
       },
       "board": [
@@ -31992,7 +31992,7 @@
       "id": "da-ksante19-trait-da-bodyguard19",
       "name": "保鑣・卡桑帝",
       "clusterKey": "DA_KSante19|trait:DA_Bodyguard19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_KSante19",
         "name": "卡桑帝",
@@ -32008,11 +32008,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 34,
+          "games": 35,
           "wins": 1,
           "top4": 4,
-          "placementSum": 224,
-          "uniquePlayers": 32
+          "placementSum": 232,
+          "uniquePlayers": 33
         },
         "KR": {
           "games": 0,
@@ -32022,11 +32022,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 20,
+          "games": 22,
           "wins": 1,
-          "top4": 3,
-          "placementSum": 132,
-          "uniquePlayers": 17
+          "top4": 4,
+          "placementSum": 144,
+          "uniquePlayers": 19
         }
       },
       "board": [
@@ -32243,11 +32243,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 33,
+          "games": 35,
           "wins": 2,
           "top4": 13,
-          "placementSum": 175,
-          "uniquePlayers": 30
+          "placementSum": 186,
+          "uniquePlayers": 32
         },
         "KR": {
           "games": 0,
@@ -32257,11 +32257,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 71,
+          "games": 72,
           "wins": 7,
           "top4": 35,
-          "placementSum": 345,
-          "uniquePlayers": 65
+          "placementSum": 351,
+          "uniquePlayers": 66
         }
       },
       "board": [
@@ -32971,11 +32971,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 306,
-          "wins": 37,
-          "top4": 152,
-          "placementSum": 1391,
-          "uniquePlayers": 285
+          "games": 324,
+          "wins": 38,
+          "top4": 160,
+          "placementSum": 1476,
+          "uniquePlayers": 300
         },
         "KR": {
           "games": 0,
@@ -32985,11 +32985,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 206,
-          "wins": 40,
-          "top4": 112,
-          "placementSum": 878,
-          "uniquePlayers": 187
+          "games": 214,
+          "wins": 41,
+          "top4": 117,
+          "placementSum": 910,
+          "uniquePlayers": 194
         }
       },
       "board": [
@@ -33371,11 +33371,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 58,
-          "wins": 2,
-          "top4": 17,
-          "placementSum": 311,
-          "uniquePlayers": 57
+          "games": 61,
+          "wins": 3,
+          "top4": 18,
+          "placementSum": 324,
+          "uniquePlayers": 60
         },
         "KR": {
           "games": 0,
@@ -33849,11 +33849,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 338,
-          "wins": 172,
-          "top4": 259,
-          "placementSum": 934,
-          "uniquePlayers": 272
+          "games": 356,
+          "wins": 181,
+          "top4": 274,
+          "placementSum": 983,
+          "uniquePlayers": 284
         },
         "KR": {
           "games": 0,
@@ -33863,11 +33863,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 298,
-          "wins": 136,
-          "top4": 218,
-          "placementSum": 884,
-          "uniquePlayers": 258
+          "games": 313,
+          "wins": 146,
+          "top4": 232,
+          "placementSum": 913,
+          "uniquePlayers": 270
         }
       },
       "board": [
@@ -34243,11 +34243,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 324,
-          "wins": 25,
-          "top4": 80,
-          "placementSum": 1910,
-          "uniquePlayers": 295
+          "games": 332,
+          "wins": 26,
+          "top4": 82,
+          "placementSum": 1960,
+          "uniquePlayers": 302
         },
         "KR": {
           "games": 0,
@@ -34257,11 +34257,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 456,
-          "wins": 38,
-          "top4": 133,
-          "placementSum": 2610,
-          "uniquePlayers": 433
+          "games": 474,
+          "wins": 40,
+          "top4": 140,
+          "placementSum": 2704,
+          "uniquePlayers": 449
         }
       },
       "board": [
@@ -34600,11 +34600,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 268,
+          "games": 276,
           "wins": 5,
           "top4": 30,
-          "placementSum": 1806,
-          "uniquePlayers": 252
+          "placementSum": 1859,
+          "uniquePlayers": 259
         },
         "KR": {
           "games": 0,
@@ -34614,11 +34614,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 330,
+          "games": 345,
           "wins": 4,
-          "top4": 30,
-          "placementSum": 2267,
-          "uniquePlayers": 310
+          "top4": 32,
+          "placementSum": 2366,
+          "uniquePlayers": 325
         }
       },
       "board": [
@@ -34962,11 +34962,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 56,
+          "games": 60,
           "wins": 2,
           "top4": 20,
-          "placementSum": 303,
-          "uniquePlayers": 53
+          "placementSum": 326,
+          "uniquePlayers": 57
         },
         "KR": {
           "games": 0,
@@ -34976,11 +34976,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 134,
+          "games": 137,
           "wins": 9,
-          "top4": 50,
-          "placementSum": 701,
-          "uniquePlayers": 131
+          "top4": 51,
+          "placementSum": 719,
+          "uniquePlayers": 134
         }
       },
       "board": [
@@ -35296,7 +35296,7 @@
       "id": "da-zeri19-trait-da-zeri19-uniquetrait",
       "name": "哥特・婕莉",
       "clusterKey": "DA_Zeri19|trait:DA_Zeri19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Zeri19",
         "name": "婕莉",
@@ -35312,11 +35312,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 90,
+          "games": 92,
           "wins": 7,
           "top4": 28,
-          "placementSum": 508,
-          "uniquePlayers": 84
+          "placementSum": 524,
+          "uniquePlayers": 86
         },
         "KR": {
           "games": 0,
@@ -35326,11 +35326,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 77,
+          "games": 81,
           "wins": 5,
-          "top4": 18,
-          "placementSum": 441,
-          "uniquePlayers": 76
+          "top4": 19,
+          "placementSum": 465,
+          "uniquePlayers": 80
         }
       },
       "board": [
@@ -35703,11 +35703,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 70,
+          "games": 73,
           "wins": 0,
-          "top4": 13,
-          "placementSum": 428,
-          "uniquePlayers": 65
+          "top4": 14,
+          "placementSum": 444,
+          "uniquePlayers": 68
         },
         "KR": {
           "games": 0,
@@ -35717,11 +35717,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 145,
+          "games": 153,
           "wins": 1,
           "top4": 22,
-          "placementSum": 924,
-          "uniquePlayers": 142
+          "placementSum": 983,
+          "uniquePlayers": 149
         }
       },
       "board": [
@@ -36183,11 +36183,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 19,
+          "games": 20,
           "wins": 0,
           "top4": 8,
-          "placementSum": 93,
-          "uniquePlayers": 19
+          "placementSum": 101,
+          "uniquePlayers": 20
         },
         "KR": {
           "games": 0,
@@ -36558,7 +36558,7 @@
       "id": "da-elise19-trait-da-frontman19",
       "name": "主唱・伊莉絲",
       "clusterKey": "DA_Elise19|trait:DA_Frontman19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Elise19",
         "name": "伊莉絲",
@@ -36588,11 +36588,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 12,
+          "games": 13,
           "wins": 0,
-          "top4": 1,
-          "placementSum": 84,
-          "uniquePlayers": 12
+          "top4": 2,
+          "placementSum": 87,
+          "uniquePlayers": 13
         }
       },
       "board": [
@@ -36742,23 +36742,23 @@
       "carryItems": [
         {
           "name": "寶石手套",
-          "rate": 0.7
+          "rate": 0.71
         },
         {
           "name": "正義手套",
-          "rate": 0.52
+          "rate": 0.54
         },
         {
           "name": "嗜血者",
-          "rate": 0.26
+          "rate": 0.25
         },
         {
           "name": "死亡之帽",
-          "rate": 0.22
+          "rate": 0.21
         },
         {
           "name": "夜色緣界",
-          "rate": 0.17
+          "rate": 0.21
         },
         {
           "name": "鎖子甲",
@@ -36905,7 +36905,7 @@
       "id": "da-lucian19-trait-da-hitmaker19",
       "name": "金曲製造機・路西恩",
       "clusterKey": "DA_Lucian19|trait:DA_Hitmaker19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lucian19",
         "name": "路西恩",
@@ -37374,7 +37374,7 @@
       "id": "da-katarina19-trait-da-virtuosos19",
       "name": "古典樂・卡特蓮娜",
       "clusterKey": "DA_Katarina19|trait:DA_Virtuosos19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Katarina19",
         "name": "卡特蓮娜",
@@ -37404,11 +37404,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 16,
+          "games": 17,
           "wins": 2,
           "top4": 8,
-          "placementSum": 74,
-          "uniquePlayers": 14
+          "placementSum": 80,
+          "uniquePlayers": 15
         }
       },
       "board": [
@@ -37767,11 +37767,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 35,
+          "games": 36,
           "wins": 4,
           "top4": 13,
-          "placementSum": 180,
-          "uniquePlayers": 32
+          "placementSum": 187,
+          "uniquePlayers": 33
         },
         "KR": {
           "games": 0,
@@ -38113,7 +38113,7 @@
       "id": "da-karthus19-trait-da-arcanist19",
       "name": "奧術大師・卡爾瑟斯",
       "clusterKey": "DA_Karthus19|trait:DA_Arcanist19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Karthus19",
         "name": "卡爾瑟斯",
@@ -38129,11 +38129,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 79,
+          "games": 82,
           "wins": 1,
           "top4": 15,
-          "placementSum": 481,
-          "uniquePlayers": 77
+          "placementSum": 504,
+          "uniquePlayers": 80
         },
         "KR": {
           "games": 0,
@@ -38481,7 +38481,7 @@
       "id": "da-missfortune19-trait-da-missfortune19-uniquetrait",
       "name": "8-Bit・好運姐",
       "clusterKey": "DA_MissFortune19|trait:DA_MissFortune19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_MissFortune19",
         "name": "好運姐",
@@ -38497,11 +38497,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 87,
-          "wins": 10,
-          "top4": 36,
-          "placementSum": 433,
-          "uniquePlayers": 84
+          "games": 90,
+          "wins": 11,
+          "top4": 37,
+          "placementSum": 450,
+          "uniquePlayers": 87
         },
         "KR": {
           "games": 0,
@@ -38511,11 +38511,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 97,
+          "games": 101,
           "wins": 14,
-          "top4": 33,
-          "placementSum": 518,
-          "uniquePlayers": 93
+          "top4": 34,
+          "placementSum": 541,
+          "uniquePlayers": 97
         }
       },
       "board": [
@@ -38973,7 +38973,7 @@
       "id": "da-lucian19-trait-da-encore19",
       "name": "要不要來首安可曲・路西恩",
       "clusterKey": "DA_Lucian19|trait:DA_Encore19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Lucian19",
         "name": "路西恩",
@@ -39003,11 +39003,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 80,
+          "games": 82,
           "wins": 4,
-          "top4": 24,
-          "placementSum": 453,
-          "uniquePlayers": 77
+          "top4": 25,
+          "placementSum": 464,
+          "uniquePlayers": 79
         }
       },
       "board": [
@@ -39375,11 +39375,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 151,
+          "games": 157,
           "wins": 22,
-          "top4": 63,
-          "placementSum": 733,
-          "uniquePlayers": 147
+          "top4": 64,
+          "placementSum": 769,
+          "uniquePlayers": 153
         },
         "KR": {
           "games": 0,
@@ -39389,11 +39389,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 215,
-          "wins": 16,
-          "top4": 67,
-          "placementSum": 1148,
-          "uniquePlayers": 207
+          "games": 224,
+          "wins": 18,
+          "top4": 71,
+          "placementSum": 1191,
+          "uniquePlayers": 214
         }
       },
       "board": [
@@ -39754,11 +39754,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 22,
+          "games": 23,
           "wins": 1,
           "top4": 3,
-          "placementSum": 148,
-          "uniquePlayers": 21
+          "placementSum": 154,
+          "uniquePlayers": 22
         },
         "KR": {
           "games": 0,
@@ -40001,11 +40001,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 54,
+          "games": 59,
           "wins": 3,
           "top4": 15,
-          "placementSum": 301,
-          "uniquePlayers": 53
+          "placementSum": 337,
+          "uniquePlayers": 58
         },
         "KR": {
           "games": 0,
@@ -40015,11 +40015,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 98,
+          "games": 103,
           "wins": 9,
-          "top4": 36,
-          "placementSum": 522,
-          "uniquePlayers": 90
+          "top4": 38,
+          "placementSum": 550,
+          "uniquePlayers": 94
         }
       },
       "board": [
@@ -40347,11 +40347,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 125,
+          "games": 131,
           "wins": 4,
-          "top4": 28,
-          "placementSum": 766,
-          "uniquePlayers": 122
+          "top4": 29,
+          "placementSum": 803,
+          "uniquePlayers": 128
         },
         "KR": {
           "games": 0,
@@ -40361,11 +40361,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 260,
+          "games": 268,
           "wins": 17,
-          "top4": 72,
-          "placementSum": 1502,
-          "uniquePlayers": 230
+          "top4": 74,
+          "placementSum": 1552,
+          "uniquePlayers": 238
         }
       },
       "board": [
@@ -40716,11 +40716,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 27,
+          "games": 28,
           "wins": 1,
-          "top4": 6,
-          "placementSum": 179,
-          "uniquePlayers": 27
+          "top4": 7,
+          "placementSum": 182,
+          "uniquePlayers": 28
         },
         "KR": {
           "games": 0,
@@ -40730,11 +40730,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 48,
-          "wins": 10,
-          "top4": 23,
-          "placementSum": 226,
-          "uniquePlayers": 46
+          "games": 52,
+          "wins": 11,
+          "top4": 25,
+          "placementSum": 241,
+          "uniquePlayers": 50
         }
       },
       "board": [
@@ -41133,7 +41133,7 @@
       "id": "da-amumu19-trait-da-amumu19-uniquetrait",
       "name": "情緒搖滾・阿姆姆",
       "clusterKey": "DA_Amumu19|trait:DA_Amumu19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Amumu19",
         "name": "阿姆姆",
@@ -41469,7 +41469,7 @@
       "id": "da-olaf19-trait-da-juggernaut19",
       "name": "重裝戰士・歐拉夫",
       "clusterKey": "DA_Olaf19|trait:DA_Juggernaut19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Olaf19",
         "name": "歐拉夫",
@@ -41485,11 +41485,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 74,
+          "games": 80,
           "wins": 3,
           "top4": 29,
-          "placementSum": 375,
-          "uniquePlayers": 72
+          "placementSum": 415,
+          "uniquePlayers": 78
         },
         "KR": {
           "games": 0,
@@ -41499,11 +41499,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 113,
+          "games": 122,
           "wins": 8,
-          "top4": 51,
-          "placementSum": 549,
-          "uniquePlayers": 110
+          "top4": 54,
+          "placementSum": 605,
+          "uniquePlayers": 118
         }
       },
       "board": [
@@ -41806,7 +41806,7 @@
       "id": "da-zoe19-trait-da-oceansong19",
       "name": "海灘流行樂・柔依",
       "clusterKey": "DA_Zoe19|trait:DA_OceanSong19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Zoe19",
         "name": "柔依",
@@ -41822,11 +41822,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 35,
+          "games": 36,
           "wins": 1,
           "top4": 9,
-          "placementSum": 198,
-          "uniquePlayers": 33
+          "placementSum": 206,
+          "uniquePlayers": 34
         },
         "KR": {
           "games": 0,
@@ -41836,11 +41836,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 44,
+          "games": 46,
           "wins": 1,
-          "top4": 9,
-          "placementSum": 273,
-          "uniquePlayers": 43
+          "top4": 10,
+          "placementSum": 285,
+          "uniquePlayers": 45
         }
       },
       "board": [
@@ -42259,11 +42259,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 74,
+          "games": 75,
           "wins": 3,
-          "top4": 26,
-          "placementSum": 391,
-          "uniquePlayers": 61
+          "top4": 27,
+          "placementSum": 395,
+          "uniquePlayers": 62
         },
         "KR": {
           "games": 0,
@@ -42273,11 +42273,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 77,
+          "games": 83,
           "wins": 5,
-          "top4": 34,
-          "placementSum": 383,
-          "uniquePlayers": 74
+          "top4": 36,
+          "placementSum": 416,
+          "uniquePlayers": 79
         }
       },
       "board": [
@@ -42687,7 +42687,7 @@
       "id": "da-jax19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・賈克斯",
       "clusterKey": "DA_Jax19|trait:DA_Swiftstriker19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Jax19",
         "name": "賈克斯",
@@ -43213,11 +43213,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 21,
+          "games": 22,
           "wins": 0,
           "top4": 4,
-          "placementSum": 128,
-          "uniquePlayers": 19
+          "placementSum": 136,
+          "uniquePlayers": 20
         }
       },
       "board": [
@@ -43635,7 +43635,7 @@
       "id": "da-malzahar19-trait-da-malzahar19-uniquetrait",
       "name": "作曲・馬爾札哈",
       "clusterKey": "DA_Malzahar19|trait:DA_Malzahar19_UniqueTrait",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Malzahar19",
         "name": "馬爾札哈",
@@ -43651,11 +43651,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 20,
+          "games": 23,
           "wins": 2,
-          "top4": 5,
-          "placementSum": 113,
-          "uniquePlayers": 19
+          "top4": 6,
+          "placementSum": 130,
+          "uniquePlayers": 22
         },
         "KR": {
           "games": 0,
@@ -43990,7 +43990,7 @@
       "id": "da-locke19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・洛克",
       "clusterKey": "DA_Locke19|trait:DA_Swiftstriker19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Locke19",
         "name": "洛克",
@@ -44006,11 +44006,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 159,
-          "wins": 31,
-          "top4": 64,
-          "placementSum": 758,
-          "uniquePlayers": 146
+          "games": 170,
+          "wins": 34,
+          "top4": 70,
+          "placementSum": 797,
+          "uniquePlayers": 156
         },
         "KR": {
           "games": 0,
@@ -44020,11 +44020,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 126,
+          "games": 133,
           "wins": 20,
-          "top4": 46,
-          "placementSum": 626,
-          "uniquePlayers": 122
+          "top4": 49,
+          "placementSum": 661,
+          "uniquePlayers": 129
         }
       },
       "board": [
@@ -44414,7 +44414,7 @@
       "id": "da-smeech19-trait-da-mosher19",
       "name": "殺戮者・斯米奇",
       "clusterKey": "DA_Smeech19|trait:DA_Mosher19",
-      "trend": "down",
+      "trend": "up",
       "carry": {
         "id": "DA_Smeech19",
         "name": "斯米奇",
@@ -44430,11 +44430,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 67,
-          "wins": 19,
-          "top4": 45,
-          "placementSum": 237,
-          "uniquePlayers": 58
+          "games": 68,
+          "wins": 20,
+          "top4": 46,
+          "placementSum": 238,
+          "uniquePlayers": 59
         },
         "KR": {
           "games": 0,
@@ -44444,11 +44444,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 35,
-          "wins": 12,
-          "top4": 24,
-          "placementSum": 112,
-          "uniquePlayers": 32
+          "games": 36,
+          "wins": 13,
+          "top4": 25,
+          "placementSum": 113,
+          "uniquePlayers": 33
         }
       },
       "board": [
@@ -44798,7 +44798,7 @@
       "id": "da-akalikda19-trait-da-kda19",
       "name": "K/DA・阿卡莉",
       "clusterKey": "DA_AkaliKDA19|trait:DA_KDA19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_AkaliKDA19",
         "name": "阿卡莉",
@@ -44814,11 +44814,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 36,
+          "games": 39,
           "wins": 7,
-          "top4": 14,
-          "placementSum": 178,
-          "uniquePlayers": 34
+          "top4": 15,
+          "placementSum": 196,
+          "uniquePlayers": 37
         },
         "KR": {
           "games": 0,
@@ -44828,11 +44828,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 64,
+          "games": 71,
           "wins": 4,
-          "top4": 24,
-          "placementSum": 332,
-          "uniquePlayers": 61
+          "top4": 26,
+          "placementSum": 370,
+          "uniquePlayers": 68
         }
       },
       "board": [
@@ -45147,7 +45147,7 @@
       "id": "da-tristana19-trait-da-glitterbomb19",
       "name": "超流行・崔絲塔娜",
       "clusterKey": "DA_Tristana19|trait:DA_GlitterBomb19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Tristana19",
         "name": "崔絲塔娜",
@@ -45177,11 +45177,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 59,
+          "games": 62,
           "wins": 6,
-          "top4": 22,
-          "placementSum": 297,
-          "uniquePlayers": 53
+          "top4": 23,
+          "placementSum": 315,
+          "uniquePlayers": 55
         }
       },
       "board": [
@@ -45504,7 +45504,7 @@
       "id": "da-janna19-trait-da-prodigy19",
       "name": "不世之才・珍娜",
       "clusterKey": "DA_Janna19|trait:DA_Prodigy19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Janna19",
         "name": "珍娜",
@@ -45763,11 +45763,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 74,
+          "games": 76,
           "wins": 7,
           "top4": 23,
-          "placementSum": 400,
-          "uniquePlayers": 68
+          "placementSum": 412,
+          "uniquePlayers": 70
         },
         "KR": {
           "games": 0,
@@ -45777,11 +45777,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 135,
+          "games": 142,
           "wins": 12,
-          "top4": 45,
-          "placementSum": 682,
-          "uniquePlayers": 127
+          "top4": 46,
+          "placementSum": 722,
+          "uniquePlayers": 133
         }
       },
       "board": [
@@ -46121,11 +46121,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 37,
+          "games": 38,
           "wins": 4,
           "top4": 12,
-          "placementSum": 197,
-          "uniquePlayers": 37
+          "placementSum": 203,
+          "uniquePlayers": 38
         },
         "KR": {
           "games": 0,
@@ -46135,11 +46135,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 81,
+          "games": 86,
           "wins": 10,
-          "top4": 30,
-          "placementSum": 410,
-          "uniquePlayers": 80
+          "top4": 32,
+          "placementSum": 434,
+          "uniquePlayers": 85
         }
       },
       "board": [
@@ -46824,7 +46824,7 @@
       "id": "da-viego19-trait-da-pentakill19",
       "name": "殺五社・維爾戈",
       "clusterKey": "DA_Viego19|trait:DA_Pentakill19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Viego19",
         "name": "維爾戈",
@@ -46854,11 +46854,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 36,
+          "games": 39,
           "wins": 3,
           "top4": 10,
-          "placementSum": 210,
-          "uniquePlayers": 36
+          "placementSum": 232,
+          "uniquePlayers": 39
         }
       },
       "board": [
@@ -47809,7 +47809,7 @@
       "id": "da-lillia19-trait-da-bodyguard19",
       "name": "保鑣・莉莉亞",
       "clusterKey": "DA_Lillia19|trait:DA_Bodyguard19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Lillia19",
         "name": "莉莉亞",
@@ -47825,11 +47825,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 6,
+          "games": 7,
           "wins": 1,
           "top4": 1,
-          "placementSum": 38,
-          "uniquePlayers": 5
+          "placementSum": 45,
+          "uniquePlayers": 6
         },
         "KR": {
           "games": 0,
@@ -47999,27 +47999,27 @@
       "carryItems": [
         {
           "name": "寶石手套",
-          "rate": 0.27
+          "rate": 0.25
         },
         {
           "name": "正義手套",
-          "rate": 0.27
+          "rate": 0.25
         },
         {
           "name": "嗜血者",
-          "rate": 0.27
-        },
-        {
-          "name": "泰坦的決意",
-          "rate": 0.2
+          "rate": 0.25
         },
         {
           "name": "大天使之杖",
-          "rate": 0.13
+          "rate": 0.19
         },
         {
-          "name": "格鬥手套",
-          "rate": 0.13
+          "name": "泰坦的決意",
+          "rate": 0.19
+        },
+        {
+          "name": "竊賊手套",
+          "rate": 0.19
         }
       ],
       "augments": {
@@ -48393,11 +48393,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 22,
+          "games": 24,
           "wins": 0,
           "top4": 8,
-          "placementSum": 114,
-          "uniquePlayers": 22
+          "placementSum": 127,
+          "uniquePlayers": 24
         }
       },
       "board": [
@@ -48591,11 +48591,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 58,
+          "games": 59,
           "wins": 1,
-          "top4": 24,
-          "placementSum": 289,
-          "uniquePlayers": 57
+          "top4": 25,
+          "placementSum": 291,
+          "uniquePlayers": 58
         },
         "KR": {
           "games": 0,
@@ -48605,11 +48605,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 117,
+          "games": 120,
           "wins": 6,
-          "top4": 71,
-          "placementSum": 490,
-          "uniquePlayers": 116
+          "top4": 72,
+          "placementSum": 502,
+          "uniquePlayers": 119
         }
       },
       "board": [
@@ -48921,7 +48921,7 @@
       "id": "da-nunu19-trait-da-nunu19-uniquetrait",
       "name": "迪斯可・努努和威朗普",
       "clusterKey": "DA_Nunu19|trait:DA_Nunu19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Nunu19",
         "name": "努努和威朗普",
@@ -49349,11 +49349,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 115,
-          "wins": 21,
-          "top4": 59,
-          "placementSum": 496,
-          "uniquePlayers": 108
+          "games": 116,
+          "wins": 22,
+          "top4": 60,
+          "placementSum": 497,
+          "uniquePlayers": 109
         },
         "KR": {
           "games": 0,
@@ -49363,11 +49363,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 123,
+          "games": 130,
           "wins": 24,
-          "top4": 68,
-          "placementSum": 529,
-          "uniquePlayers": 120
+          "top4": 69,
+          "placementSum": 570,
+          "uniquePlayers": 126
         }
       },
       "board": [
@@ -50052,11 +50052,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 44,
+          "games": 47,
           "wins": 1,
-          "top4": 13,
-          "placementSum": 262,
-          "uniquePlayers": 43
+          "top4": 14,
+          "placementSum": 279,
+          "uniquePlayers": 46
         },
         "KR": {
           "games": 0,
@@ -50066,11 +50066,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 49,
+          "games": 50,
           "wins": 1,
-          "top4": 8,
-          "placementSum": 314,
-          "uniquePlayers": 48
+          "top4": 9,
+          "placementSum": 317,
+          "uniquePlayers": 49
         }
       },
       "board": [
@@ -50703,7 +50703,7 @@
       "id": "da-syndra19-trait-da-choreographer19",
       "name": "編舞者・星朵拉",
       "clusterKey": "DA_Syndra19|trait:DA_Choreographer19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Syndra19",
         "name": "星朵拉",
@@ -50719,11 +50719,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 27,
+          "games": 28,
           "wins": 0,
-          "top4": 10,
-          "placementSum": 138,
-          "uniquePlayers": 25
+          "top4": 11,
+          "placementSum": 141,
+          "uniquePlayers": 26
         },
         "KR": {
           "games": 0,
@@ -50733,11 +50733,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 46,
+          "games": 51,
           "wins": 2,
-          "top4": 11,
-          "placementSum": 268,
-          "uniquePlayers": 46
+          "top4": 13,
+          "placementSum": 294,
+          "uniquePlayers": 51
         }
       },
       "board": [
@@ -51145,7 +51145,7 @@
       "id": "da-drmundo19-trait-da-drmundo19-uniquetrait",
       "name": "音樂界巨頭・蒙多醫生",
       "clusterKey": "DA_DrMundo19|trait:DA_DrMundo19_UniqueTrait",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_DrMundo19",
         "name": "蒙多醫生",
@@ -51405,11 +51405,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 16,
+          "games": 17,
           "wins": 0,
           "top4": 9,
-          "placementSum": 72,
-          "uniquePlayers": 16
+          "placementSum": 80,
+          "uniquePlayers": 17
         },
         "KR": {
           "games": 0,
@@ -51419,11 +51419,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 12,
+          "games": 13,
           "wins": 0,
-          "top4": 2,
-          "placementSum": 69,
-          "uniquePlayers": 11
+          "top4": 3,
+          "placementSum": 71,
+          "uniquePlayers": 12
         }
       },
       "board": [
@@ -52697,11 +52697,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 20,
-          "wins": 3,
-          "top4": 12,
-          "placementSum": 90,
-          "uniquePlayers": 20
+          "games": 22,
+          "wins": 4,
+          "top4": 13,
+          "placementSum": 99,
+          "uniquePlayers": 22
         }
       },
       "board": [
@@ -52912,7 +52912,7 @@
       "id": "da-taric19-trait-da-juggernaut19",
       "name": "重裝戰士・塔里克",
       "clusterKey": "DA_Taric19|trait:DA_Juggernaut19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Taric19",
         "name": "塔里克",
@@ -52942,11 +52942,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
           "top4": 0,
-          "placementSum": 32,
-          "uniquePlayers": 4
+          "placementSum": 40,
+          "uniquePlayers": 5
         }
       },
       "board": [
@@ -53045,26 +53045,26 @@
       ],
       "traits": [
         {
-          "id": "DA_OceanSong19",
-          "name": "海灘流行樂",
-          "count": 4,
-          "countMode": "units",
-          "breakpoints": [
-            3,
-            5,
-            7
-          ],
-          "unique": false
-        },
-        {
           "id": "DA_Juggernaut19",
           "name": "重裝戰士",
-          "count": 4,
+          "count": 5,
           "countMode": "units",
           "breakpoints": [
             2,
             4,
             6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_OceanSong19",
+          "name": "海灘流行樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            5,
+            7
           ],
           "unique": false
         },
@@ -53079,32 +53079,44 @@
             7
           ],
           "unique": false
+        },
+        {
+          "id": "DA_Arcanist19",
+          "name": "奧術大師",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
+          ],
+          "unique": false
         }
       ],
       "carryItems": [
         {
           "name": "石像鬼磐核",
-          "rate": 0.2
+          "rate": 0.18
+        },
+        {
+          "name": "史特拉克手套",
+          "rate": 0.18
+        },
+        {
+          "name": "鎖子甲",
+          "rate": 0.18
         },
         {
           "name": "竊賊手套",
-          "rate": 0.2
+          "rate": 0.18
         },
         {
           "name": "皇冠守衛",
-          "rate": 0.1
+          "rate": 0.09
         },
         {
           "name": "負極斗篷",
-          "rate": 0.1
-        },
-        {
-          "name": "不屈鬥魂",
-          "rate": 0.1
-        },
-        {
-          "name": "均等法衣",
-          "rate": 0.1
+          "rate": 0.09
         }
       ],
       "augments": {
@@ -53265,11 +53277,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 6,
+          "games": 7,
           "wins": 0,
           "top4": 0,
-          "placementSum": 47,
-          "uniquePlayers": 6
+          "placementSum": 55,
+          "uniquePlayers": 7
         },
         "KR": {
           "games": 0,
@@ -53279,11 +53291,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 11,
+          "games": 12,
           "wins": 1,
           "top4": 4,
-          "placementSum": 63,
-          "uniquePlayers": 11
+          "placementSum": 70,
+          "uniquePlayers": 12
         }
       },
       "board": [
@@ -53295,7 +53307,7 @@
           "items": [
             "史特拉克手套",
             "鎖子甲",
-            "保衛者之誓"
+            "石像鬼磐核"
           ],
           "icon": "champions/DA_Illaoi19.png",
           "row": 0,
@@ -53312,6 +53324,16 @@
           "col": 2
         },
         {
+          "id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
           "id": "DA_KSante19",
           "name": "卡桑帝",
           "cost": 3,
@@ -53319,7 +53341,7 @@
           "items": [],
           "icon": "champions/DA_KSante19.png",
           "row": 0,
-          "col": 4
+          "col": 1
         },
         {
           "id": "DA_Lucian19",
@@ -53332,14 +53354,14 @@
           "col": 0
         },
         {
-          "id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
+          "id": "DA_Sett19",
+          "name": "賽特",
+          "cost": 1,
           "stars": 2,
           "items": [],
-          "icon": "champions/DA_Braum19.png",
+          "icon": "champions/DA_Sett19.png",
           "row": 0,
-          "col": 1
+          "col": 5
         },
         {
           "id": "DA_Garen19",
@@ -53349,7 +53371,7 @@
           "items": [],
           "icon": "champions/DA_Garen19.png",
           "row": 0,
-          "col": 5
+          "col": 0
         },
         {
           "id": "DA_Yuumi19",
@@ -53360,16 +53382,6 @@
           "icon": "champions/DA_Yuumi19.png",
           "row": 3,
           "col": 6
-        },
-        {
-          "id": "DA_Sett19",
-          "name": "賽特",
-          "cost": 1,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Sett19.png",
-          "row": 0,
-          "col": 0
         }
       ],
       "traits": [
@@ -53447,27 +53459,27 @@
       "carryItems": [
         {
           "name": "史特拉克手套",
-          "rate": 0.29
+          "rate": 0.32
         },
         {
           "name": "鎖子甲",
-          "rate": 0.24
-        },
-        {
-          "name": "保衛者之誓",
-          "rate": 0.18
+          "rate": 0.21
         },
         {
           "name": "石像鬼磐核",
-          "rate": 0.18
+          "rate": 0.21
         },
         {
-          "name": "竊賊手套",
-          "rate": 0.12
+          "name": "保衛者之誓",
+          "rate": 0.16
         },
         {
           "name": "嗜血者",
-          "rate": 0.12
+          "rate": 0.16
+        },
+        {
+          "name": "皇冠守衛",
+          "rate": 0.16
         }
       ],
       "augments": {
@@ -53928,7 +53940,7 @@
       "id": "da-rell19-trait-da-rnb19",
       "name": "R&B・銳兒",
       "clusterKey": "DA_Rell19|trait:DA_RnB19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Rell19",
         "name": "銳兒",
@@ -53944,11 +53956,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 25,
+          "games": 26,
           "wins": 3,
-          "top4": 21,
-          "placementSum": 73,
-          "uniquePlayers": 25
+          "top4": 22,
+          "placementSum": 75,
+          "uniquePlayers": 26
         },
         "KR": {
           "games": 0,
@@ -54635,11 +54647,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 14,
+          "games": 15,
           "wins": 0,
           "top4": 6,
-          "placementSum": 75,
-          "uniquePlayers": 14
+          "placementSum": 83,
+          "uniquePlayers": 15
         },
         "KR": {
           "games": 0,
@@ -54998,7 +55010,7 @@
       "id": "da-yunara19-trait-da-swiftstriker19",
       "name": "迅捷先鋒・尤娜拉",
       "clusterKey": "DA_Yunara19|trait:DA_Swiftstriker19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Yunara19",
         "name": "尤娜拉",
@@ -55014,10 +55026,10 @@
       },
       "servers": {
         "TW2": {
-          "games": 43,
-          "wins": 0,
-          "top4": 14,
-          "placementSum": 237,
+          "games": 44,
+          "wins": 1,
+          "top4": 15,
+          "placementSum": 238,
           "uniquePlayers": 41
         },
         "KR": {
@@ -55028,11 +55040,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 57,
+          "games": 61,
           "wins": 0,
-          "top4": 19,
-          "placementSum": 321,
-          "uniquePlayers": 55
+          "top4": 20,
+          "placementSum": 348,
+          "uniquePlayers": 59
         }
       },
       "board": [
@@ -55472,7 +55484,7 @@
       "id": "da-zac19-trait-da-juggernaut19",
       "name": "重裝戰士・札克",
       "clusterKey": "DA_Zac19|trait:DA_Juggernaut19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Zac19",
         "name": "札克",
@@ -55502,11 +55514,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
-          "top4": 0,
-          "placementSum": 24,
-          "uniquePlayers": 4
+          "top4": 1,
+          "placementSum": 26,
+          "uniquePlayers": 5
         }
       },
       "board": [
@@ -55681,27 +55693,27 @@
       "carryItems": [
         {
           "name": "保衛者之誓",
-          "rate": 0.5
+          "rate": 0.47
         },
         {
           "name": "石像鬼磐核",
-          "rate": 0.29
+          "rate": 0.27
         },
         {
           "name": "竊賊手套",
-          "rate": 0.21
+          "rate": 0.2
         },
         {
           "name": "好戰者鎧甲",
-          "rate": 0.21
+          "rate": 0.2
         },
         {
           "name": "均等法衣",
-          "rate": 0.21
+          "rate": 0.2
         },
         {
-          "name": "振奮盔甲",
-          "rate": 0.14
+          "name": "正義手套",
+          "rate": 0.13
         }
       ],
       "augments": {
@@ -55941,7 +55953,7 @@
       "id": "da-samira19-trait-da-virtuosos19",
       "name": "古典樂・煞蜜拉",
       "clusterKey": "DA_Samira19|trait:DA_Virtuosos19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Samira19",
         "name": "煞蜜拉",
@@ -55957,11 +55969,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 8,
+          "games": 10,
           "wins": 0,
           "top4": 0,
-          "placementSum": 64,
-          "uniquePlayers": 8
+          "placementSum": 80,
+          "uniquePlayers": 10
         },
         "KR": {
           "games": 0,
@@ -55971,11 +55983,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 20,
+          "games": 26,
           "wins": 0,
-          "top4": 0,
-          "placementSum": 149,
-          "uniquePlayers": 20
+          "top4": 1,
+          "placementSum": 191,
+          "uniquePlayers": 26
         }
       },
       "board": [
@@ -56332,7 +56344,7 @@
       "id": "da-katarina19-trait-da-mosher19",
       "name": "殺戮者・卡特蓮娜",
       "clusterKey": "DA_Katarina19|trait:DA_Mosher19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Katarina19",
         "name": "卡特蓮娜",
@@ -56362,11 +56374,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 69,
+          "games": 72,
           "wins": 4,
-          "top4": 29,
-          "placementSum": 327,
-          "uniquePlayers": 64
+          "top4": 30,
+          "placementSum": 346,
+          "uniquePlayers": 67
         }
       },
       "board": [
@@ -56698,7 +56710,7 @@
       "id": "da-zoe19-trait-da-arcanist19",
       "name": "奧術大師・柔依",
       "clusterKey": "DA_Zoe19|trait:DA_Arcanist19",
-      "trend": "up",
+      "trend": "steady",
       "carry": {
         "id": "DA_Zoe19",
         "name": "柔依",
@@ -57412,11 +57424,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 7,
+          "games": 9,
           "wins": 1,
-          "top4": 2,
-          "placementSum": 36,
-          "uniquePlayers": 7
+          "top4": 3,
+          "placementSum": 47,
+          "uniquePlayers": 9
         },
         "KR": {
           "games": 0,
@@ -58203,11 +58215,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 9,
+          "games": 10,
           "wins": 0,
           "top4": 2,
-          "placementSum": 55,
-          "uniquePlayers": 9
+          "placementSum": 60,
+          "uniquePlayers": 10
         },
         "KR": {
           "games": 0,
@@ -59073,7 +59085,7 @@
       "id": "da-samira19-trait-da-trickshot19",
       "name": "炫技射手・煞蜜拉",
       "clusterKey": "DA_Samira19|trait:DA_Trickshot19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Samira19",
         "name": "煞蜜拉",
@@ -59089,10 +59101,10 @@
       },
       "servers": {
         "TW2": {
-          "games": 12,
+          "games": 13,
           "wins": 2,
           "top4": 3,
-          "placementSum": 65,
+          "placementSum": 72,
           "uniquePlayers": 11
         },
         "KR": {
@@ -59458,11 +59470,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
-          "top4": 4,
-          "placementSum": 8,
-          "uniquePlayers": 4
+          "top4": 5,
+          "placementSum": 11,
+          "uniquePlayers": 5
         }
       },
       "board": [
@@ -59586,8 +59598,8 @@
           "unique": true
         },
         {
-          "id": "DA_Nunu19_UniqueTrait",
-          "name": "迪斯可",
+          "id": "DA_MissFortune19_UniqueTrait",
+          "name": "8-Bit",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -59596,8 +59608,8 @@
           "unique": true
         },
         {
-          "id": "DA_MissFortune19_UniqueTrait",
-          "name": "8-Bit",
+          "id": "DA_Nunu19_UniqueTrait",
+          "name": "迪斯可",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -59650,26 +59662,26 @@
       "carryItems": [
         {
           "name": "寶石手套",
-          "rate": 0.47
+          "rate": 0.44
         },
         {
           "name": "虛空之杖",
-          "rate": 0.33
+          "rate": 0.31
         },
         {
           "name": "黑魔禁書",
-          "rate": 0.33
+          "rate": 0.31
         },
         {
           "name": "正義手套",
-          "rate": 0.27
+          "rate": 0.25
         },
         {
           "name": "死亡之帽",
-          "rate": 0.2
+          "rate": 0.19
         },
         {
-          "name": "大天使之杖",
+          "name": "藍Buff",
           "rate": 0.13
         }
       ],
@@ -59813,7 +59825,7 @@
       "id": "da-drmundo19-trait-da-manager19",
       "name": "經紀人・蒙多醫生",
       "clusterKey": "DA_DrMundo19|trait:DA_Manager19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_DrMundo19",
         "name": "蒙多醫生",
@@ -59829,11 +59841,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 15,
+          "games": 17,
           "wins": 5,
-          "top4": 10,
-          "placementSum": 55,
-          "uniquePlayers": 15
+          "top4": 11,
+          "placementSum": 66,
+          "uniquePlayers": 17
         },
         "KR": {
           "games": 0,
@@ -59984,18 +59996,6 @@
           "unique": false
         },
         {
-          "id": "DA_Frontman19",
-          "name": "主唱",
-          "count": 2,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
           "id": "DA_Choreographer19",
           "name": "編舞者",
           "count": 2,
@@ -60005,6 +60005,18 @@
             3,
             4,
             5
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            4,
+            6
           ],
           "unique": false
         },
@@ -60029,8 +60041,8 @@
           "unique": true
         },
         {
-          "id": "DA_Nunu19_UniqueTrait",
-          "name": "迪斯可",
+          "id": "DA_Garen19_UniqueTrait",
+          "name": "合成波",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -60039,8 +60051,8 @@
           "unique": true
         },
         {
-          "id": "DA_Garen19_UniqueTrait",
-          "name": "合成波",
+          "id": "DA_Nunu19_UniqueTrait",
+          "name": "迪斯可",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -60052,26 +60064,26 @@
       "carryItems": [
         {
           "name": "史特拉克手套",
-          "rate": 0.7
+          "rate": 0.71
         },
         {
           "name": "竊賊手套",
-          "rate": 0.43
+          "rate": 0.42
         },
         {
           "name": "泰坦的決意",
-          "rate": 0.26
+          "rate": 0.25
         },
         {
           "name": "嗜血者",
-          "rate": 0.17
+          "rate": 0.21
         },
         {
           "name": "石像鬼磐核",
           "rate": 0.13
         },
         {
-          "name": "海妖之怒",
+          "name": "好戰者鎧甲",
           "rate": 0.13
         }
       ],
@@ -60310,7 +60322,7 @@
       "id": "da-tibbers19-trait-da-ionicspark19",
       "name": "Ionic Spark・泰貝爾",
       "clusterKey": "DA_Tibbers19|trait:DA_IonicSpark19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Tibbers19",
         "name": "泰貝爾",
@@ -60326,11 +60338,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
-          "top4": 1,
-          "placementSum": 27,
-          "uniquePlayers": 4
+          "top4": 2,
+          "placementSum": 31,
+          "uniquePlayers": 5
         },
         "KR": {
           "games": 0,
@@ -60481,27 +60493,27 @@
       "carryItems": [
         {
           "name": "泰坦的決意",
-          "rate": 0.6
-        },
-        {
-          "name": "竊賊手套",
-          "rate": 0.4
+          "rate": 0.67
         },
         {
           "name": "嗜血者",
-          "rate": 0.4
-        },
-        {
-          "name": "適性神盔",
-          "rate": 0.2
-        },
-        {
-          "name": "心鋼之聲徽章",
-          "rate": 0.2
+          "rate": 0.5
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.2
+          "rate": 0.33
+        },
+        {
+          "name": "竊賊手套",
+          "rate": 0.33
+        },
+        {
+          "name": "適性神盔",
+          "rate": 0.17
+        },
+        {
+          "name": "心鋼之聲徽章",
+          "rate": 0.17
         }
       ],
       "augments": {
@@ -60644,7 +60656,7 @@
       "id": "da-taliyah19-trait-da-encore19",
       "name": "要不要來首安可曲・塔莉雅",
       "clusterKey": "DA_Taliyah19|trait:DA_Encore19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Taliyah19",
         "name": "塔莉雅",
@@ -60660,11 +60672,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 3,
+          "games": 4,
           "wins": 1,
           "top4": 2,
-          "placementSum": 11,
-          "uniquePlayers": 3
+          "placementSum": 19,
+          "uniquePlayers": 4
         },
         "KR": {
           "games": 0,
@@ -60674,11 +60686,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 22,
+          "games": 25,
           "wins": 6,
-          "top4": 15,
-          "placementSum": 79,
-          "uniquePlayers": 8
+          "top4": 16,
+          "placementSum": 96,
+          "uniquePlayers": 9
         }
       },
       "board": [
@@ -61024,7 +61036,7 @@
       "id": "da-briar19-trait-da-ionicspark19",
       "name": "Ionic Spark・布蕾爾",
       "clusterKey": "DA_Briar19|trait:DA_IonicSpark19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Briar19",
         "name": "布蕾爾",
@@ -61040,11 +61052,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 23,
+          "games": 24,
           "wins": 0,
           "top4": 5,
-          "placementSum": 142,
-          "uniquePlayers": 23
+          "placementSum": 150,
+          "uniquePlayers": 24
         },
         "KR": {
           "games": 0,
@@ -61705,7 +61717,7 @@
       "id": "da-leona19-trait-da-bodyguard19",
       "name": "保鑣・雷歐娜",
       "clusterKey": "DA_Leona19|trait:DA_Bodyguard19",
-      "trend": "down",
+      "trend": "steady",
       "carry": {
         "id": "DA_Leona19",
         "name": "雷歐娜",
@@ -61929,7 +61941,7 @@
       "id": "da-yorick19-trait-da-pentakill19",
       "name": "殺五社・約瑞科",
       "clusterKey": "DA_Yorick19|trait:DA_Pentakill19",
-      "trend": "steady",
+      "trend": "up",
       "carry": {
         "id": "DA_Yorick19",
         "name": "約瑞科",
@@ -61945,11 +61957,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4,
-          "wins": 0,
-          "top4": 1,
-          "placementSum": 21,
-          "uniquePlayers": 4
+          "games": 5,
+          "wins": 1,
+          "top4": 2,
+          "placementSum": 22,
+          "uniquePlayers": 5
         },
         "KR": {
           "games": 0,
@@ -61959,11 +61971,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 2,
+          "games": 3,
           "wins": 0,
           "top4": 0,
-          "placementSum": 16,
-          "uniquePlayers": 2
+          "placementSum": 24,
+          "uniquePlayers": 3
         }
       },
       "board": [
@@ -62066,7 +62078,7 @@
         {
           "id": "DA_Pentakill19",
           "name": "殺五社",
-          "count": 5,
+          "count": 4,
           "countMode": "units",
           "breakpoints": [
             3,
@@ -62076,14 +62088,15 @@
           "unique": false
         },
         {
-          "id": "DA_Arcanist19",
-          "name": "奧術大師",
+          "id": "DA_Swiftstriker19",
+          "name": "迅捷先鋒",
           "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
+            3,
             4,
-            6
+            5
           ],
           "unique": false
         },
@@ -62100,15 +62113,14 @@
           "unique": false
         },
         {
-          "id": "DA_Swiftstriker19",
-          "name": "迅捷先鋒",
+          "id": "DA_Arcanist19",
+          "name": "奧術大師",
           "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
-            3,
             4,
-            5
+            6
           ],
           "unique": false
         },
@@ -62123,32 +62135,44 @@
             6
           ],
           "unique": false
+        },
+        {
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
         }
       ],
       "carryItems": [
         {
           "name": "竊賊手套",
-          "rate": 0.33
+          "rate": 0.25
+        },
+        {
+          "name": "鎖子甲",
+          "rate": 0.25
+        },
+        {
+          "name": "史特拉克手套",
+          "rate": 0.25
+        },
+        {
+          "name": "嗜血者",
+          "rate": 0.25
+        },
+        {
+          "name": "泰坦的決意",
+          "rate": 0.25
         },
         {
           "name": "巨人殺手",
-          "rate": 0.33
-        },
-        {
-          "name": "龍之爪",
-          "rate": 0.17
-        },
-        {
-          "name": "黃昏聖盾",
-          "rate": 0.17
-        },
-        {
-          "name": "好戰者鎧甲",
-          "rate": 0.17
-        },
-        {
-          "name": "藍Buff",
-          "rate": 0.17
+          "rate": 0.25
         }
       ],
       "augments": {
@@ -62285,11 +62309,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 5,
+          "games": 6,
           "wins": 0,
           "top4": 1,
-          "placementSum": 33,
-          "uniquePlayers": 5
+          "placementSum": 39,
+          "uniquePlayers": 6
         },
         "KR": {
           "games": 0,
@@ -62299,11 +62323,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 4,
+          "games": 6,
           "wins": 0,
           "top4": 0,
-          "placementSum": 25,
-          "uniquePlayers": 4
+          "placementSum": 40,
+          "uniquePlayers": 6
         }
       },
       "board": [
@@ -62414,9 +62438,34 @@
           "unique": false
         },
         {
+          "id": "DA_Trickshot19",
+          "name": "炫技射手",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_DemonVision19",
+          "name": "搖滾樂",
+          "count": 3,
+          "countMode": "units",
+          "breakpoints": [
+            3,
+            4,
+            5,
+            7
+          ],
+          "unique": false
+        },
+        {
           "id": "DA_Juggernaut19",
           "name": "重裝戰士",
-          "count": 3,
+          "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -62426,14 +62475,14 @@
           "unique": false
         },
         {
-          "id": "DA_Trickshot19",
-          "name": "炫技射手",
-          "count": 3,
+          "id": "DA_Frontman19",
+          "name": "主唱",
+          "count": 2,
           "countMode": "units",
           "breakpoints": [
             2,
-            3,
-            4
+            4,
+            6
           ],
           "unique": false
         },
@@ -62451,27 +62500,27 @@
       "carryItems": [
         {
           "name": "竊賊手套",
-          "rate": 0.44
+          "rate": 0.42
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.33
+          "rate": 0.25
         },
         {
-          "name": "嗜血者",
-          "rate": 0.22
-        },
-        {
-          "name": "巨人腰帶",
-          "rate": 0.22
+          "name": "石像鬼磐核",
+          "rate": 0.25
         },
         {
           "name": "紅Buff",
-          "rate": 0.22
+          "rate": 0.25
         },
         {
-          "name": "虛空之門",
-          "rate": 0.11
+          "name": "嗜血者",
+          "rate": 0.17
+        },
+        {
+          "name": "巨人腰帶",
+          "rate": 0.17
         }
       ],
       "augments": {
@@ -65241,7 +65290,7 @@
       "id": "da-nasus19-trait-da-virtuosos19",
       "name": "古典樂・納瑟斯",
       "clusterKey": "DA_Nasus19|trait:DA_Virtuosos19",
-      "trend": "steady",
+      "trend": "down",
       "carry": {
         "id": "DA_Nasus19",
         "name": "納瑟斯",
@@ -65257,11 +65306,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4,
+          "games": 5,
           "wins": 1,
           "top4": 2,
-          "placementSum": 19,
-          "uniquePlayers": 4
+          "placementSum": 27,
+          "uniquePlayers": 5
         },
         "KR": {
           "games": 0,
@@ -65379,19 +65428,7 @@
         {
           "id": "DA_Virtuosos19",
           "name": "古典樂",
-          "count": 4,
-          "countMode": "units",
-          "breakpoints": [
-            2,
-            4,
-            6
-          ],
-          "unique": false
-        },
-        {
-          "id": "DA_Bodyguard19",
-          "name": "保鑣",
-          "count": 2,
+          "count": 5,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -65447,45 +65484,32 @@
             4
           ],
           "unique": false
-        },
-        {
-          "id": "DA_Heartsteel19",
-          "name": "心鋼之聲",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1,
-            3,
-            5,
-            7
-          ],
-          "unique": false
         }
       ],
       "carryItems": [
         {
           "name": "石像鬼磐核",
-          "rate": 0.5
+          "rate": 0.43
         },
         {
           "name": "鎖子甲",
-          "rate": 0.33
+          "rate": 0.29
+        },
+        {
+          "name": "竊賊手套",
+          "rate": 0.29
         },
         {
           "name": "皇冠守衛",
-          "rate": 0.17
+          "rate": 0.14
         },
         {
           "name": "好戰者鎧甲",
-          "rate": 0.17
+          "rate": 0.14
         },
         {
           "name": "嗜血者",
-          "rate": 0.17
-        },
-        {
-          "name": "海克斯科技槍刃",
-          "rate": 0.17
+          "rate": 0.14
         }
       ],
       "augments": {
@@ -65655,11 +65679,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3,
+          "games": 4,
           "wins": 0,
           "top4": 0,
-          "placementSum": 24,
-          "uniquePlayers": 3
+          "placementSum": 32,
+          "uniquePlayers": 4
         }
       },
       "board": [
@@ -65824,27 +65848,27 @@
       "carryItems": [
         {
           "name": "鎖子甲",
-          "rate": 0.4
+          "rate": 0.5
         },
         {
           "name": "石像鬼磐核",
-          "rate": 0.4
+          "rate": 0.5
         },
         {
           "name": "嗜血者",
-          "rate": 0.2
+          "rate": 0.17
         },
         {
           "name": "振奮盔甲",
-          "rate": 0.2
+          "rate": 0.17
         },
         {
           "name": "負極斗篷",
-          "rate": 0.2
+          "rate": 0.17
         },
         {
           "name": "女神之淚",
-          "rate": 0.2
+          "rate": 0.17
         }
       ],
       "augments": {
@@ -66338,7 +66362,7 @@
       "id": "da-kayn19-trait-da-mosher19",
       "name": "殺戮者・慨影",
       "clusterKey": "DA_Kayn19|trait:DA_Mosher19",
-      "trend": "up",
+      "trend": "down",
       "carry": {
         "id": "DA_Kayn19",
         "name": "慨影",
@@ -66354,11 +66378,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4,
+          "games": 5,
           "wins": 0,
           "top4": 3,
-          "placementSum": 19,
-          "uniquePlayers": 4
+          "placementSum": 27,
+          "uniquePlayers": 5
         },
         "KR": {
           "games": 0,
@@ -66368,11 +66392,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 15,
+          "games": 17,
           "wins": 0,
-          "top4": 3,
-          "placementSum": 96,
-          "uniquePlayers": 15
+          "top4": 4,
+          "placementSum": 104,
+          "uniquePlayers": 17
         }
       },
       "board": [
@@ -66523,27 +66547,27 @@
       "carryItems": [
         {
           "name": "無盡之刃",
-          "rate": 0.63
+          "rate": 0.59
         },
         {
           "name": "正義手套",
-          "rate": 0.58
+          "rate": 0.55
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.26
+          "rate": 0.32
         },
         {
           "name": "死神之刃",
-          "rate": 0.16
-        },
-        {
-          "name": "嗜血者",
-          "rate": 0.16
+          "rate": 0.18
         },
         {
           "name": "最後耳語",
-          "rate": 0.11
+          "rate": 0.14
+        },
+        {
+          "name": "泰坦的決意",
+          "rate": 0.14
         }
       ],
       "augments": {
@@ -67887,11 +67911,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 8,
+          "games": 10,
           "wins": 0,
           "top4": 0,
-          "placementSum": 60,
-          "uniquePlayers": 8
+          "placementSum": 76,
+          "uniquePlayers": 10
         }
       },
       "board": [
@@ -67899,11 +67923,11 @@
           "id": "DA_Shyvana19",
           "name": "希瓦娜",
           "cost": 4,
-          "stars": 2,
+          "stars": 1,
           "items": [
             "振奮盔甲",
-            "竊賊手套",
-            "石像鬼磐核"
+            "石像鬼磐核",
+            "竊賊手套"
           ],
           "icon": "champions/DA_Shyvana19.png",
           "row": 0,
@@ -67920,22 +67944,22 @@
           "col": 2
         },
         {
-          "id": "DA_KSante19",
-          "name": "卡桑帝",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_KSante19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
           "id": "DA_Leona19",
           "name": "雷歐娜",
           "cost": 4,
           "stars": 1,
           "items": [],
           "icon": "champions/DA_Leona19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_KSante19",
+          "name": "卡桑帝",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_KSante19.png",
           "row": 0,
           "col": 1
         },
@@ -67960,6 +67984,16 @@
           "col": 0
         },
         {
+          "id": "DA_Lucian19",
+          "name": "路西恩",
+          "cost": 2,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Lucian19.png",
+          "row": 3,
+          "col": 0
+        },
+        {
           "id": "DA_Nasus19",
           "name": "納瑟斯",
           "cost": 2,
@@ -67968,23 +68002,13 @@
           "icon": "champions/DA_Nasus19.png",
           "row": 0,
           "col": 6
-        },
-        {
-          "id": "DA_Elise19",
-          "name": "伊莉絲",
-          "cost": 1,
-          "stars": 3,
-          "items": [],
-          "icon": "champions/DA_Elise19.png",
-          "row": 1,
-          "col": 1
         }
       ],
       "traits": [
         {
           "id": "DA_Frontman19",
           "name": "主唱",
-          "count": 4,
+          "count": 3,
           "countMode": "units",
           "breakpoints": [
             2,
@@ -68002,6 +68026,18 @@
             2,
             4,
             6
+          ],
+          "unique": false
+        },
+        {
+          "id": "DA_Jazz19",
+          "name": "爵士樂",
+          "count": 2,
+          "countMode": "units",
+          "breakpoints": [
+            2,
+            3,
+            4
           ],
           "unique": false
         },
@@ -68044,27 +68080,27 @@
       "carryItems": [
         {
           "name": "振奮盔甲",
-          "rate": 0.27
-        },
-        {
-          "name": "竊賊手套",
-          "rate": 0.27
+          "rate": 0.23
         },
         {
           "name": "石像鬼磐核",
-          "rate": 0.18
+          "rate": 0.23
         },
         {
-          "name": "寶石手套",
-          "rate": 0.18
+          "name": "竊賊手套",
+          "rate": 0.23
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.18
+          "rate": 0.23
         },
         {
-          "name": "負極斗篷",
-          "rate": 0.18
+          "name": "寶石手套",
+          "rate": 0.15
+        },
+        {
+          "name": "刺藤胸甲",
+          "rate": 0.15
         }
       ],
       "augments": {
@@ -69251,11 +69287,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 23,
-          "wins": 12,
-          "top4": 18,
-          "placementSum": 56,
-          "uniquePlayers": 23
+          "games": 24,
+          "wins": 13,
+          "top4": 19,
+          "placementSum": 57,
+          "uniquePlayers": 24
         },
         "KR": {
           "games": 0,
@@ -69504,11 +69540,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 13,
-          "wins": 6,
-          "top4": 10,
-          "placementSum": 36,
-          "uniquePlayers": 13
+          "games": 14,
+          "wins": 7,
+          "top4": 11,
+          "placementSum": 37,
+          "uniquePlayers": 14
         },
         "KR": {
           "games": 0,
@@ -69717,27 +69753,27 @@
       "carryItems": [
         {
           "name": "寶石手套",
-          "rate": 0.35
+          "rate": 0.33
         },
         {
           "name": "無盡之刃",
-          "rate": 0.35
+          "rate": 0.33
         },
         {
           "name": "藍Buff",
-          "rate": 0.3
+          "rate": 0.29
         },
         {
           "name": "精進之矛",
-          "rate": 0.25
+          "rate": 0.24
         },
         {
           "name": "打手連枷",
-          "rate": 0.25
+          "rate": 0.24
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.25
+          "rate": 0.24
         }
       ],
       "augments": {
@@ -70016,11 +70052,11 @@
           "uniquePlayers": 0
         },
         "NA1": {
-          "games": 3,
+          "games": 4,
           "wins": 0,
           "top4": 1,
-          "placementSum": 17,
-          "uniquePlayers": 3
+          "placementSum": 22,
+          "uniquePlayers": 4
         }
       },
       "board": [
@@ -70039,16 +70075,6 @@
           "col": 3
         },
         {
-          "id": "DA_Braum19",
-          "name": "布郎姆",
-          "cost": 3,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Braum19.png",
-          "row": 0,
-          "col": 2
-        },
-        {
           "id": "DA_Ekko19",
           "name": "艾克",
           "cost": 3,
@@ -70056,17 +70082,7 @@
           "items": [],
           "icon": "champions/DA_Ekko19.png",
           "row": 0,
-          "col": 4
-        },
-        {
-          "id": "DA_Annie19",
-          "name": "安妮",
-          "cost": 2,
-          "stars": 1,
-          "items": [],
-          "icon": "champions/DA_Annie19.png",
-          "row": 0,
-          "col": 1
+          "col": 2
         },
         {
           "id": "DA_Zac19",
@@ -70075,6 +70091,26 @@
           "stars": 2,
           "items": [],
           "icon": "champions/DA_Zac19.png",
+          "row": 0,
+          "col": 4
+        },
+        {
+          "id": "DA_Braum19",
+          "name": "布郎姆",
+          "cost": 3,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Braum19.png",
+          "row": 0,
+          "col": 1
+        },
+        {
+          "id": "DA_Annie19",
+          "name": "安妮",
+          "cost": 2,
+          "stars": 1,
+          "items": [],
+          "icon": "champions/DA_Annie19.png",
           "row": 0,
           "col": 5
         },
@@ -70136,27 +70172,27 @@
       "carryItems": [
         {
           "name": "藍Buff",
-          "rate": 0.63
+          "rate": 0.56
         },
         {
           "name": "無盡之刃",
-          "rate": 0.5
+          "rate": 0.56
         },
         {
           "name": "史特拉克手套",
-          "rate": 0.38
+          "rate": 0.33
         },
         {
           "name": "精進之矛",
-          "rate": 0.25
+          "rate": 0.22
         },
         {
           "name": "最後耳語",
-          "rate": 0.25
+          "rate": 0.22
         },
         {
-          "name": "巨人殺手",
-          "rate": 0.25
+          "name": "打手連枷",
+          "rate": 0.22
         }
       ],
       "augments": {
@@ -71233,11 +71269,11 @@
       },
       "servers": {
         "TW2": {
-          "games": 4,
-          "wins": 3,
-          "top4": 4,
-          "placementSum": 5,
-          "uniquePlayers": 4
+          "games": 5,
+          "wins": 4,
+          "top4": 5,
+          "placementSum": 6,
+          "uniquePlayers": 5
         },
         "KR": {
           "games": 0,
@@ -71280,16 +71316,6 @@
           "col": 2
         },
         {
-          "id": "DA_Garen19",
-          "name": "蓋倫",
-          "cost": 4,
-          "stars": 2,
-          "items": [],
-          "icon": "champions/DA_Garen19.png",
-          "row": 0,
-          "col": 4
-        },
-        {
           "id": "DA_DrMundo19",
           "name": "蒙多醫生",
           "cost": 5,
@@ -71297,7 +71323,7 @@
           "items": [],
           "icon": "champions/DA_DrMundo19.png",
           "row": 0,
-          "col": 1
+          "col": 4
         },
         {
           "id": "DA_Sona19",
@@ -71308,6 +71334,16 @@
           "icon": "champions/DA_Sona19.png",
           "row": 3,
           "col": 0
+        },
+        {
+          "id": "DA_Garen19",
+          "name": "蓋倫",
+          "cost": 4,
+          "stars": 2,
+          "items": [],
+          "icon": "champions/DA_Garen19.png",
+          "row": 0,
+          "col": 1
         },
         {
           "id": "DA_KSante19",
@@ -71389,16 +71425,6 @@
           "unique": true
         },
         {
-          "id": "DA_Garen19_UniqueTrait",
-          "name": "合成波",
-          "count": 1,
-          "countMode": "units",
-          "breakpoints": [
-            1
-          ],
-          "unique": true
-        },
-        {
           "id": "DA_DrMundo19_UniqueTrait",
           "name": "音樂界巨頭",
           "count": 1,
@@ -71411,6 +71437,16 @@
         {
           "id": "DA_Sona19_UniqueTrait",
           "name": "製作人",
+          "count": 1,
+          "countMode": "units",
+          "breakpoints": [
+            1
+          ],
+          "unique": true
+        },
+        {
+          "id": "DA_Garen19_UniqueTrait",
+          "name": "合成波",
           "count": 1,
           "countMode": "units",
           "breakpoints": [
@@ -71445,27 +71481,27 @@
       "carryItems": [
         {
           "name": "無盡之刃",
-          "rate": 0.71
+          "rate": 0.75
         },
         {
           "name": "精進之矛",
-          "rate": 0.29
+          "rate": 0.38
         },
         {
           "name": "嗜血者",
-          "rate": 0.29
+          "rate": 0.25
+        },
+        {
+          "name": "正義手套",
+          "rate": 0.25
         },
         {
           "name": "大天使之杖",
-          "rate": 0.14
+          "rate": 0.13
         },
         {
           "name": "夜色緣界",
-          "rate": 0.14
-        },
-        {
-          "name": "帽帽果汁",
-          "rate": 0.14
+          "rate": 0.13
         }
       ],
       "augments": {
